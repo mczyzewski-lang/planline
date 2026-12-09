@@ -195,6 +195,8 @@ export default function App() {
       onPick={togglePick}
       active={(date ?? 'later') === selected}
       onOpen={setOpenId}
+      goal={settings.mainGoal?.text || ''}
+      onGoal={() => setShowStars(true)}
     />
   )
 
@@ -299,13 +301,6 @@ export default function App() {
         </nav>
 
         <section className="stars" aria-label="North Star tygodnia">
-          {/* telefon: sam pasek z głównym celem — wyjaśnienie i droga do celu po dotknięciu */}
-          <button className="starsbar" onClick={() => setShowStars(true)}>
-            <Star filled width={16} height={16} />
-            <strong>North Star</strong>
-            <span className="starsbar-text">{settings.mainGoal?.text || 'Nazwij swój główny cel'}</span>
-            <ChevRight width={16} height={16} />
-          </button>
           <div className="stars-head">
             <Star filled width={16} height={16} />
             <button className="stars-title" onClick={() => setShowStars(true)} title={settings.mainGoal?.text ? `Główny cel: ${settings.mainGoal.text}` : 'Czym jest North Star? Nazwij swój główny cel'}>

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { dayMonth, dayNum, formatDuration, longDate, today, weekdayShort, type ISODate } from './dates'
 import { toggleDone } from './actions'
 import { mountStar } from './star3d'
-import { Check, Clock, MeetLogo, Rollover, Star, Video } from './icons'
+import { Check, ChevRight, Clock, MeetLogo, Rollover, Star, Video } from './icons'
 import { QuickAdd } from './QuickAdd'
 import { moveTasks, plannedMinutes, tasksFor, type Task } from './store'
 
@@ -192,9 +192,12 @@ interface ColumnProps {
   active: boolean
   onOpen: (id: string) => void
   onPick: (id: string) => void
+  /** nazwa głównego celu (North Star) — na telefonie linia pod nagłówkiem dnia */
+  goal: string
+  onGoal: () => void
 }
 
-export function DayColumn({ date, tasks, selectedId, picked, picking, active, onOpen, onPick }: ColumnProps) {
+export function DayColumn({ date, tasks, selectedId, picked, picking, active, onOpen, onPick, goal, onGoal }: ColumnProps) {
   const dragIds = [...picked]
   const [over, setOver] = useState(false)
   const items = tasksFor(tasks, date)
@@ -236,6 +239,11 @@ export function DayColumn({ date, tasks, selectedId, picked, picking, active, on
           {minutes > 0 && <span className="chip chip--total">{formatDuration(minutes)}</span>}
         </span>
       </header>
+      <button className="col-goal" onClick={onGoal} aria-label={goal ? `North Star: ${goal}` : 'North Star: nazwij swój główny cel'}>
+        <Star filled width={14} height={14} />
+        <span>{goal || 'Nazwij swój główny cel'}</span>
+        <ChevRight width={14} height={14} />
+      </button>
       <ul className="col-list">
         {items.map((t) => (
           <TaskItem

@@ -4113,47 +4113,38 @@ button.origin:hover {
 }
 
 /* North Star na telefonie: pasek + arkusz zamiast przewijanych kafelków */
-.starsbar {
+.col-goal {
   display: none;
 }
 @media (max-width: 959px) {
   .stars {
-    margin: 10px 12px 2px;
-  }
-  .stars > :not(.starsbar) {
     display: none;
   }
-  .starsbar {
+  .col-goal {
     display: flex;
     align-items: center;
-    gap: 8px;
-    width: 100%;
-    min-height: 44px;
-    padding: 0 10px 0 12px;
-    border-radius: 12px;
-    background: var(--ink);
-    color: #fff;
+    gap: 6px;
+    max-width: 100%;
+    min-height: 32px;
+    margin: -6px 0 4px;
+    padding: 0 4px;
+    color: var(--muted);
     font-size: 14px;
     text-align: left;
   }
-  .starsbar > svg:first-child {
+  .col-goal > svg:first-child {
     flex: none;
     color: var(--star);
   }
-  .starsbar > svg:last-child {
+  .col-goal > svg:last-child {
     flex: none;
     opacity: 0.6;
   }
-  .starsbar strong {
-    flex: none;
-  }
-  .starsbar-text {
-    flex: 1;
+  .col-goal span {
     min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    opacity: 0.75;
   }
 }
 .starsheet .sheet-head h2 {
