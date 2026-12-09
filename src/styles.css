@@ -551,8 +551,19 @@ textarea::placeholder {
 .quickadd-row {
   display: flex;
   align-items: center;
+  gap: 6px;
+}
+.quickadd-row .chip {
+  cursor: pointer;
+}
+.quickadd-row .chip:hover {
+  text-decoration: line-through;
+}
+.quickadd--bar .quickadd-row .chip:first-child {
+  margin-left: 10px;
 }
 .quickadd input {
+  color: var(--text);
   flex: 1;
   min-width: 0;
   border: 0;
@@ -1181,11 +1192,13 @@ textarea::placeholder {
     }
     .col:hover .quickadd--inline,
     .quickadd--inline:focus-within,
+    .quickadd--inline:has(.chip),
     .quickadd--inline:has(input:not(:placeholder-shown)) {
       border-bottom-color: var(--line);
     }
     .col:hover .quickadd--inline > *,
     .quickadd--inline:focus-within > *,
+    .quickadd--inline:has(.chip) > *,
     .quickadd--inline:has(input:not(:placeholder-shown)) > * {
       opacity: 1;
     }

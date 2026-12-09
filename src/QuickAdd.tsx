@@ -11,16 +11,69 @@ interface Props {
   inputRef?: Ref<HTMLInputElement>
 }
 
-/** Pole szybkiego dodawania z podglądem tego, jak wpis zostanie zrozumiany. */
+const TIME = /^(\d{1,2})[:.](\d{2})\s+/
+const DUR = /^(\S+)\s+/
+
+interface Meta {
+  northStar: boolean
+  time: string | null
+  duration: number | null
+}
+const EMPTY: Meta = { northStar: false, time: null, duration: null }
+
+/** Zamienia wpisane na początku „*”, „hh:mm ” i „XXm ” na znaczniki; zwraca resztę tekstu. */
+function absorb(text: string, meta: Meta, withTime: boolean): [string, Meta] {
+  let rest = text
+  let m = meta
+  for (;;) {
+    // spacja zaraz po znaczniku nie jest częścią nazwy
+    if (m.northStar || m.time || m.duration) rest = rest.trimStart()
+    if (!m.northStar && !m.time && !m.duration && rest.startsWith('*')) {
+      m = { ...m, northStar: true }
+      rest = rest.slice(1).trimStart()
+      continue
+    }
+    const t = withTime && !m.time && !m.duration ? TIME.exec(rest) : null
+    if (t && Number(t[1]) <= 23 && Number(t[2]) <= 59) {
+      m = { ...m, time: `${t[1].padStart(2, '0')}:${t[2]}` }
+      rest = rest.slice(t[0].length)
+      continue
+    }
+    const d = !m.duration ? DUR.exec(rest) : null
+    const parsed = d ? parseInput(`${d[1]} x`) : null
+    if (d && parsed?.duration && parsed.title === 'x') {
+      m = { ...m, duration: parsed.duration }
+      rest = rest.slice(d[0].length)
+      continue
+    }
+    return [rest, m]
+  }
+}
+
+/** Pole szybkiego dodawania: godzina, czas trwania i North Star zamieniają się w znaczniki już podczas pisania. */
 export function QuickAdd({ date, variant, placeholder, inputRef }: Props) {
   const [value, setValue] = useState('')
-  const parsed = value.trim() ? parseInput(value) : null
-  const hasMeta = parsed && (parsed.time || parsed.duration || parsed.northStar)
+  const [meta, setMeta] = useState<Meta>(EMPTY)
+  const hasMeta = meta.northStar || meta.time || meta.duration
+
+  const change = (text: string) => {
+    const [rest, next] = absorb(text, meta, !!date)
+    setValue(rest)
+    setMeta(next)
+  }
+
+  /** Backspace na początku pola zdejmuje ostatni znacznik. */
+  const popMeta = () => {
+    if (meta.duration) setMeta({ ...meta, duration: null })
+    else if (meta.time) setMeta({ ...meta, time: null })
+    else if (meta.northStar) setMeta({ ...meta, northStar: false })
+  }
 
   const submit = () => {
     if (!value.trim()) return
-    addTask(value, date)
+    addTask(`${meta.northStar ? '* ' : ''}${meta.time ? `${meta.time} ` : ''}${meta.duration ? `${meta.duration}m ` : ''}${value}`, date)
     setValue('')
+    setMeta(EMPTY)
   }
 
   return (
@@ -31,29 +84,34 @@ export function QuickAdd({ date, variant, placeholder, inputRef }: Props) {
         submit()
       }}
     >
-      {hasMeta && (
-        <div className="quickadd-preview" aria-live="polite">
-          {parsed.northStar && (
-            <span className="chip chip--star">
-              <Star filled width={12} height={12} /> North Star
-            </span>
-          )}
-          {parsed.time && date && (
-            <span className="chip chip--accent">
-              <Clock width={12} height={12} /> {parsed.time}
-            </span>
-          )}
-          {parsed.duration && <span className="chip chip--accent">{formatDuration(parsed.duration)}</span>}
-          <span className="quickadd-title">{parsed.title}</span>
-        </div>
-      )}
       <div className="quickadd-row">
         {variant === 'inline' && <Plus className="quickadd-plus" width={16} height={16} />}
+        {meta.northStar && (
+          <button type="button" className="chip chip--star" onClick={() => setMeta({ ...meta, northStar: false })} title="Usuń North Star">
+            <Star filled width={12} height={12} />
+          </button>
+        )}
+        {meta.time && (
+          <button type="button" className="chip chip--accent" onClick={() => setMeta({ ...meta, time: null })} title="Usuń godzinę">
+            <Clock width={12} height={12} /> {meta.time}
+          </button>
+        )}
+        {meta.duration && (
+          <button type="button" className="chip chip--accent" onClick={() => setMeta({ ...meta, duration: null })} title="Usuń czas trwania">
+            {formatDuration(meta.duration)}
+          </button>
+        )}
         <input
           ref={inputRef}
           value={value}
-          onChange={(e) => setValue(e.target.value)}
-          placeholder={placeholder ?? 'Dodaj zadanie'}
+          onChange={(e) => change(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === 'Backspace' && hasMeta && e.currentTarget.selectionStart === 0 && e.currentTarget.selectionEnd === 0) {
+              e.preventDefault()
+              popMeta()
+            }
+          }}
+          placeholder={hasMeta ? 'Nazwa zadania' : (placeholder ?? 'Dodaj zadanie')}
           aria-label="Nowe zadanie"
           enterKeyHint="done"
           autoComplete="off"
