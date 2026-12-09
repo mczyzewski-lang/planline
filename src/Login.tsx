@@ -79,7 +79,7 @@ export function Login() {
         <button className="login-skip" onClick={() => updateSettings({ skippedLogin: true })}>
           Kontynuuj bez logowania
         </button>
-        <small className="hint">Zadania zapisują się w tej przeglądarce. Logowanie dodaje spotkania z kalendarza i Google Meet.</small>
+        <small className="hint">Bez logowania zadania zostają w tej przeglądarce. Logowanie synchronizuje je między urządzeniami i dodaje spotkania z kalendarza oraz Google Meet.</small>
       </div>
     </main>
   )

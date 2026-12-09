@@ -6,6 +6,7 @@ import { signIn } from './auth'
 import { addDays, dayNum, monthLabel, today, weekDays, weekStart, weekdayShort, type ISODate } from './dates'
 import { DetailPanel } from './DetailPanel'
 import { SocialPanel } from './SocialPanel'
+import { initSync } from './sync'
 import { closeSocial, initSocial, openSocial, totalUnread, trackProposals, useSocial } from './social'
 import { StarWorkshop } from './StarWorkshop'
 import { formatClock, isRunning, openFocus, secondsLeft, setPeek, setPlaying, useFocus } from './focus'
@@ -48,6 +49,7 @@ export default function App() {
   useEffect(() => {
     trackProposals()
     initSocial()
+    initSync()
   }, [])
   // jeden panel po prawej naraz: rozmowy albo szczegóły zadania
   useEffect(() => {

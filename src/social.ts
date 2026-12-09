@@ -110,7 +110,7 @@ export const useSocial = () =>
 
 const session = () => localStorage.getItem(SESSION)
 
-async function api<T>(method: string, url: string, body?: unknown): Promise<T> {
+export async function api<T>(method: string, url: string, body?: unknown): Promise<T> {
   const token = session()
   const res = await fetch(`/api${url}`, {
     method,
@@ -261,7 +261,17 @@ export function setChannelVisible(v: boolean) {
 }
 const watching = (t: ThreadRef) => (t.peer !== CHANNEL || channelVisible) && state.open && state.view !== null && key(state.view) === key(t) && document.visibilityState === 'visible'
 
+let planHandler: (() => void) | null = null
+/** Wywoływane, gdy plan zmienił się na innym urządzeniu tego konta. */
+export const onPlanChange = (fn: () => void) => void (planHandler = fn)
+export const subscribeSocial = (l: () => void) => {
+  listeners.add(l)
+  return () => void listeners.delete(l)
+}
+export const socialState = () => state
+
 function onEvent(ev: { type: string; message?: Message; action?: string; actorId?: number; task?: SpaceTask }) {
+  if (ev.type === 'plan') return planHandler?.()
   if (ev.type === 'refresh') return void refresh().catch(() => {})
   if (ev.type === 'spacetask') {
     const t = ev.task

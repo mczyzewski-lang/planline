@@ -71,7 +71,18 @@ export function QuickAdd({ date, variant, placeholder, inputRef }: Props) {
 
   const submit = () => {
     if (!value.trim()) return
-    addTask(`${meta.northStar ? '* ' : ''}${meta.time ? `${meta.time} ` : ''}${meta.duration ? `${meta.duration}m ` : ''}${value}`, date)
+    const added = addTask(`${meta.northStar ? '* ' : ''}${meta.time ? `${meta.time} ` : ''}${meta.duration ? `${meta.duration}m ` : ''}${value}`, date)
+    // nowe zadanie może wylądować poza ekranem (zwłaszcza na telefonie) — pokazujemy, gdzie jest
+    if (added)
+      requestAnimationFrame(() => {
+        const el = document.querySelector<HTMLElement>(`[data-task-id="${added.id}"]`)
+        if (!el) return
+        const r = el.getBoundingClientRect()
+        const bottom = (window.visualViewport?.height ?? window.innerHeight) - 90
+        if (r.top < 70 || r.bottom > bottom) el.scrollIntoView({ block: 'center', behavior: 'smooth' })
+        el.classList.add('task--landed')
+        setTimeout(() => el.classList.remove('task--landed'), 1800)
+      })
     setValue('')
     setMeta(EMPTY)
   }

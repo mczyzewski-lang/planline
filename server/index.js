@@ -81,6 +81,12 @@ create table if not exists reads (
   last_id bigint not null default 0,
   primary key (user_id, space_id, peer_id)
 );
+create table if not exists plans (
+  user_id bigint primary key references users(id) on delete cascade,
+  version bigint not null default 0,
+  data jsonb not null,
+  updated_at timestamptz not null default now()
+);
 `
 
 const code = (n = 9) => randomBytes(n).toString('base64url')
@@ -220,6 +226,8 @@ const audience = async (m) => (m.recipientId === null ? memberIds(m.spaceId) : [
 // ——— API ———
 
 const app = express()
+// plan (zadania użytkownika) bywa większy niż zwykłe żądania
+app.use('/api/plan', express.json({ limit: '4mb' }))
 app.use(express.json({ limit: '96kb' }))
 const api = express.Router()
 
@@ -544,6 +552,37 @@ api.post(
     const message = messageRow(row)
     push(await audience(message), { type: 'update', message })
     res.json(message)
+  }),
+)
+
+// ——— plan: zadania użytkownika synchronizowane między jego urządzeniami ———
+// Serwer trzyma jeden dokument na konto; scalaniem zajmuje się klient, a wersja chroni przed nadpisaniem cudzej zmiany.
+
+api.get(
+  '/plan',
+  requireAuth,
+  wrap(async (req, res) => {
+    const [row] = await q('select version, data from plans where user_id = $1', [req.user.id])
+    res.json({ version: Number(row?.version ?? 0), tasks: row?.data?.tasks ?? [], deleted: row?.data?.deleted ?? {} })
+  }),
+)
+
+api.put(
+  '/plan',
+  requireAuth,
+  wrap(async (req, res) => {
+    const base = Number(req.body?.base) || 0
+    const tasks = req.body?.tasks
+    const deleted = req.body?.deleted
+    if (!Array.isArray(tasks) || tasks.length > 20000 || !deleted || typeof deleted !== 'object' || Array.isArray(deleted)) throw fail(400, 'Nieprawidłowy plan.')
+    if (tasks.some((t) => !t || typeof t !== 'object' || typeof t.id !== 'string')) throw fail(400, 'Nieprawidłowy plan.')
+    const data = JSON.stringify({ tasks, deleted })
+    const rows = base
+      ? await q('update plans set data = $2, version = version + 1, updated_at = now() where user_id = $1 and version = $3 returning version', [req.user.id, data, base])
+      : await q('insert into plans (user_id, version, data) values ($1, 1, $2) on conflict (user_id) do nothing returning version', [req.user.id, data])
+    if (!rows.length) throw fail(409, 'Plan zmienił się na innym urządzeniu.')
+    push([req.user.id], { type: 'plan', version: Number(rows[0].version) })
+    res.json({ version: Number(rows[0].version) })
   }),
 )
 

@@ -37,6 +37,8 @@ export interface Task {
   /** zadanie wzięte z listy przestrzeni */
   spaceTaskId?: number
   proposedBy?: string
+  /** Czas ostatniej zmiany (ms) — rozstrzyga, która wersja wygrywa przy synchronizacji urządzeń. */
+  u?: number
 }
 
 export interface User {
@@ -102,15 +104,68 @@ function load(): State {
 let state = load()
 const listeners = new Set<() => void>()
 
-function set(next: State) {
+/** Usunięte zadania (id → czas), żeby synchronizacja nie przywróciła ich z innego urządzenia. */
+const deletedKey = (email?: string | null) => `planline:deleted:${email ?? 'guest'}`
+function readDeleted(email?: string | null): Record<string, number> {
+  try {
+    return JSON.parse(localStorage.getItem(deletedKey(email)) ?? '{}') ?? {}
+  } catch {
+    return {}
+  }
+}
+let deleted = readDeleted(state.settings.user?.email)
+export const getDeleted = () => deleted
+
+const sameTask = (a: Task, b: Task) => JSON.stringify({ ...a, u: 0 }) === JSON.stringify({ ...b, u: 0 })
+
+/** Oznacza czasem zmienione zadania i zapamiętuje usunięte. */
+function stamp(before: Task[], after: Task[]): Task[] {
+  const old = new Map(before.map((t) => [t.id, t]))
+  const now = Date.now()
+  let touched = false
+  const next = { ...deleted }
+  const tasks = after.map((t) => {
+    const o = old.get(t.id)
+    old.delete(t.id)
+    if (o === t) return t
+    if (o && sameTask(o, t)) return o
+    if (next[t.id]) {
+      delete next[t.id]
+      touched = true
+    }
+    return { ...t, u: now }
+  })
+  for (const id of old.keys()) {
+    next[id] = now
+    touched = true
+  }
+  if (touched) deleted = next
+  return tasks
+}
+
+function set(next: State, synced = false) {
+  const sameUser = (state.settings.user?.email ?? null) === (next.settings.user?.email ?? null)
+  if (!sameUser) deleted = readDeleted(next.settings.user?.email)
+  else if (!synced && next.tasks !== state.tasks) next = { ...next, tasks: stamp(state.tasks, next.tasks) }
   state = next
   try {
     localStorage.setItem(KEY, JSON.stringify({ settings: state.settings }))
     localStorage.setItem(tasksKey(state.settings.user?.email), JSON.stringify(state.tasks))
+    localStorage.setItem(deletedKey(state.settings.user?.email), JSON.stringify(deleted))
   } catch {
     /* brak miejsca / tryb prywatny — działamy dalej w pamięci */
   }
   listeners.forEach((l) => l())
+}
+
+/** Wynik scalenia z serwerem: zastępuje zadania bez oznaczania ich jako zmienione tutaj. */
+export function applySynced(tasks: Task[], nextDeleted: Record<string, number>) {
+  const kept = new Set(tasks.map((t) => t.id))
+  // wydarzenie Google usunięte na innym urządzeniu — tutaj kalendarz też nie może go przywrócić
+  const hide = state.tasks.filter((t) => t.gSynced && t.gEventId && !kept.has(t.id) && nextDeleted[t.id]).map((t) => t.gEventId!)
+  const hiddenEvents = hide.length ? [...state.settings.hiddenEvents, ...hide].slice(-1000) : state.settings.hiddenEvents
+  deleted = nextDeleted
+  set({ tasks, settings: { ...state.settings, hiddenEvents } }, true)
 }
 
 const subscribe = (l: () => void) => {

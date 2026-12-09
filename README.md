@@ -1,6 +1,6 @@
 # Planline
 
-Tygodniowy task manager, mobile-first. Dane trzymane lokalnie w przeglądarce (localStorage).
+Tygodniowy task manager, mobile-first. Dane trzymane lokalnie w przeglądarce (localStorage); po zalogowaniu, gdy działa serwer z bazą, plan synchronizuje się między urządzeniami konta.
 
 ## Uruchomienie
 
@@ -35,7 +35,7 @@ Logowanie i kalendarz działają w całości w przeglądarce, bez backendu. Jedn
    - zmienna środowiskowa **`VITE_GOOGLE_CLIENT_ID`** ustawiona przy budowaniu (np. w Variables na hostingu) — wtedy nikt nie musi niczego wklejać,
    - albo pole *OAuth Client ID* na ekranie logowania / w Ustawieniach.
 
-Zakresy: `openid email profile calendar.events`. Token dostępu żyje ok. godziny i jest trzymany tylko w sessionStorage — po wygaśnięciu aplikacja poprosi o ponowne zalogowanie jednym kliknięciem. Zadania pozostają w localStorage przeglądarki; logowanie nie synchronizuje ich między urządzeniami.
+Zakresy: `openid email profile calendar.events`. Token dostępu żyje ok. godziny i jest trzymany tylko w sessionStorage — po wygaśnięciu aplikacja poprosi o ponowne zalogowanie jednym kliknięciem. Zadania leżą w localStorage przeglądarki; gdy działa serwer z bazą, zalogowane konto synchronizuje je między swoimi urządzeniami (`GET/PUT /api/plan`).
 
 ## Udostępnienie innym użytkownikom
 
@@ -47,7 +47,9 @@ Zakresy: `openid email profile calendar.events`. Token dostępu żyje ok. godzin
 
 Zalogowany użytkownik tworzy przestrzenie (np. projekt albo zespół); każda ma link z zaproszeniem (`?join=KOD`), zakładki Zadania · Czat · Ludzie, a w czacie `@` wywołuje osobę albo konkretne zadanie. W przestrzeni wypisuje się **zadania do wzięcia**: kto dołączy z linku, bierze zadanie do swojego planu jednym kliknięciem („Biorę”), a pozostali widzą, kto je robi i kiedy skończył. Kto wejdzie z linku i się zaloguje, dołącza do przestrzeni: dostaje wspólny kanał oraz rozmowy 1:1, w których każdy może każdemu zaproponować zadanie. Przyjęta propozycja trafia do lokalnego planu odbiorcy, a nadawca widzi tylko jej status (czeka / przyjęte / zrobione / odrzucone).
 
-**Prywatność:** serwer przechowuje wyłącznie konta, członkostwa, wiadomości, propozycje i zadania wystawione w przestrzeni. Plany i zadania użytkowników nigdy nie opuszczają przeglądarki.
+**Prywatność:** serwer przechowuje konta, członkostwa, wiadomości, propozycje, zadania wystawione w przestrzeni oraz plan zalogowanego użytkownika (jego zadania — do synchronizacji między urządzeniami; widzi go tylko to konto). Praca bez logowania zostaje wyłącznie w przeglądarce.
+
+**Synchronizacja planu:** każde zadanie niesie czas ostatniej zmiany; przy różnicy między urządzeniami wygrywa nowsza wersja, a usunięcia są pamiętane 90 dni. Scalanie robi klient (`src/sync.ts`), serwer trzyma jeden dokument na konto z numerem wersji. Ustawienia (limit North Star, cel tygodnia, dźwięki) nie są synchronizowane.
 
 Serwer (`server/index.js`, Express + WebSocket + Postgres) sam zakłada tabele przy starcie. Zmienne środowiskowe:
 
