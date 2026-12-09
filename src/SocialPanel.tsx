@@ -12,6 +12,9 @@ import {
   closeSocial,
   inviteTitle,
   closeThread,
+  createSpace,
+  deleteSpace,
+  setChannelVisible,
   connectSocial,
   inviteUrl,
   messagesOf,
@@ -24,6 +27,7 @@ import {
   respond,
   sendText,
   useSocial,
+  type Mention,
   type Message,
   type Person,
   type Space,
@@ -44,37 +48,40 @@ const dayLabel = (iso: string) => {
 }
 const when = (date: ISODate | null) => (!date ? 'Później' : date === today() ? 'Dziś' : date === addDays(today(), 1) ? 'Jutro' : `${weekdayShort(date)} ${dayMonth(date)}`)
 
-/** Panel przestrzeni: lista rozmów albo otwarta rozmowa. */
+/** Panel przestrzeni: lista przestrzeni, jedna przestrzeń (zadania · czat · ludzie) albo rozmowa 1:1. */
 export function SocialPanel({ toast }: Props) {
   const s = useSocial()
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key !== 'Escape') return
+      if (e.key !== 'Escape' || e.defaultPrevented) return
       e.stopPropagation()
-      if (s.view) closeThread()
+      if (s.view && s.view.peer !== CHANNEL) openThread({ spaceId: s.view.spaceId, peer: CHANNEL })
+      else if (s.view) closeThread()
       else closeSocial()
     }
-    document.addEventListener('keydown', onKey, true)
-    return () => document.removeEventListener('keydown', onKey, true)
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
   }, [s.view])
 
   const space = s.view ? s.spaces.find((x) => x.id === s.view!.spaceId) : null
   const peer = s.view && s.view.peer !== CHANNEL ? person(s.view.spaceId, s.view.peer) : null
-  const inThread = s.status === 'ready' && s.view && space && (s.view.peer === CHANNEL || peer)
+  const ready = s.status === 'ready'
+  const inSpace = ready && s.view && space && s.view.peer === CHANNEL
+  const inDm = ready && s.view && space && peer
 
   return (
     <aside className="panel social" role="dialog" aria-label="Przestrzenie">
       <header className="panel-bar">
-        {inThread ? (
+        {inSpace || inDm ? (
           <>
-            <button className="iconbtn" onClick={closeThread} aria-label="Wróć do listy rozmów">
+            <button className="iconbtn" onClick={() => (inDm ? openThread({ spaceId: space!.id, peer: CHANNEL }) : closeThread())} aria-label={inDm ? 'Wróć do przestrzeni' : 'Wróć do listy przestrzeni'}>
               <ChevLeft />
             </button>
             {peer ? <Avatar user={peer} size={30} /> : <span className="social-hash"><Hash width={16} height={16} /></span>}
             <div className="social-title">
-              <strong>{peer ? peer.name : 'Wspólny kanał'}</strong>
-              <small>{space!.name}</small>
+              <strong>{peer ? peer.name : space!.name}</strong>
+              <small>{peer ? space!.name : people(space!.members.length)}</small>
             </div>
           </>
         ) : (
@@ -88,21 +95,276 @@ export function SocialPanel({ toast }: Props) {
         </button>
       </header>
 
-      {s.status !== 'ready' ? (
+      {!ready ? (
         <Gate toast={toast} />
-      ) : inThread ? (
-        <Thread key={`${s.view!.spaceId}:${s.view!.peer}`} view={s.view!} me={s.me!} peer={peer ?? null} toast={toast} />
+      ) : inDm ? (
+        <Thread key={`${s.view!.spaceId}:${s.view!.peer}`} view={s.view!} me={s.me!} peer={peer!} space={space!} toast={toast} />
+      ) : inSpace ? (
+        <SpaceView key={space!.id} space={space!} me={s.me!} toast={toast} />
       ) : (
-        <div className="panel-body social-home">
-          {[...s.spaces].sort((a, b) => Number(b.tasks.some((t) => t.status === 'open')) - Number(a.tasks.some((t) => t.status === 'open'))).map((sp) => (
-            <SpaceCard key={sp.id} space={sp} me={s.me!} toast={toast} />
-          ))}
-          <p className="hint">
-            Nikt nie widzi Twojego planu. Inni widzą tylko rozmowy z Tobą i status zadań, które wziąłeś z przestrzeni albo dostałeś w propozycji.
-          </p>
-        </div>
+        <Home spaces={s.spaces} toast={toast} />
       )}
     </aside>
+  )
+}
+
+const people = (n: number) => (n === 1 ? 'tylko Ty' : n < 5 ? `${n} osoby` : `${n} osób`)
+const sumUnread = (sp: Space) => Object.values(sp.unread).reduce((a, b) => a + b, 0)
+
+/** Lista przestrzeni i tworzenie nowej. */
+function Home({ spaces, toast }: { spaces: Space[]; toast: Props['toast'] }) {
+  const [name, setName] = useState('')
+  const [busy, setBusy] = useState(false)
+  const create = async (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!name.trim() || busy) return
+    setBusy(true)
+    try {
+      await createSpace(name)
+      setName('')
+    } catch (err) {
+      toast((err as Error).message)
+    } finally {
+      setBusy(false)
+    }
+  }
+  const form = (
+    <form className="social-create" onSubmit={create}>
+      <input className="input" value={name} onChange={(e) => setName(e.target.value)} placeholder="Nazwa, np. Remont biura" maxLength={60} aria-label="Nazwa nowej przestrzeni" />
+      <button className="btn" disabled={!name.trim() || busy}>
+        Utwórz
+      </button>
+    </form>
+  )
+  if (!spaces.length)
+    return (
+      <div className="panel-body social-home social-first">
+        <span className="social-gate-icon">
+          <Chat width={28} height={28} />
+        </span>
+        <h3>Utwórz pierwszą przestrzeń</h3>
+        <p>Przestrzeń to wspólna lista zadań i czat dla ludzi, z którymi coś robisz. Twój własny plan zostaje prywatny.</p>
+        <ol className="social-steps">
+          <li>
+            <strong>Nazwij przestrzeń</strong> — projekt, zespół albo dom.
+          </li>
+          <li>
+            <strong>Dodaj zadania</strong>, które są do zrobienia.
+          </li>
+          <li>
+            <strong>Wyślij link</strong> — kto dołączy, bierze zadanie do swojego planu, a wszyscy widzą, kto co robi.
+          </li>
+        </ol>
+        {form}
+      </div>
+    )
+  return (
+    <div className="panel-body social-home">
+      <ul className="social-list social-spaces">
+        {spaces.map((sp) => {
+          const free = sp.tasks.filter((t) => t.status === 'open').length
+          return (
+            <li key={sp.id}>
+              <button onClick={() => openThread({ spaceId: sp.id, peer: CHANNEL })}>
+                <span className="social-hash">
+                  <Hash width={16} height={16} />
+                </span>
+                <span className="social-name">
+                  {sp.name}
+                  <small>
+                    {people(sp.members.length)}
+                    {sp.tasks.length > 0 && ` · ${free ? `${free} do wzięcia` : 'wszystko rozdane'}`}
+                  </small>
+                </span>
+                <Badge n={sumUnread(sp)} />
+              </button>
+            </li>
+          )
+        })}
+      </ul>
+      <div className="social-new">
+        <h4>Nowa przestrzeń</h4>
+        {form}
+      </div>
+      <p className="hint">Nikt nie widzi Twojego planu. Inni widzą tylko to, co dzieje się w przestrzeni: zadania, kto je wziął i rozmowy.</p>
+    </div>
+  )
+}
+
+type Tab = 'tasks' | 'chat' | 'people'
+
+/** Jedna przestrzeń: zadania do wzięcia, wspólny czat i ludzie. */
+function SpaceView({ space, me, toast }: { space: Space; me: Person; toast: Props['toast'] }) {
+  const [tab, setTab] = useState<Tab>('tasks')
+  const run = (p: Promise<unknown>): Promise<unknown> => p.catch((e) => toast((e as Error).message))
+  const others = space.members.filter((m) => m.id !== me.id)
+  const dms = others.reduce((n, m) => n + (space.unread[m.id] ?? 0), 0)
+
+  useEffect(() => {
+    setChannelVisible(tab === 'chat')
+    return () => setChannelVisible(false)
+  }, [tab])
+
+  return (
+    <>
+      <nav className="social-tabs" role="tablist">
+        {(
+          [
+            ['tasks', 'Zadania', space.tasks.filter((t) => t.status === 'open').length, false],
+            ['chat', 'Czat', space.unread[CHANNEL] ?? 0, true],
+            ['people', 'Ludzie', dms, true],
+          ] as const
+        ).map(([id, label, n, alert]) => (
+          <button key={id} role="tab" aria-selected={tab === id} onClick={() => setTab(id)}>
+            {label}
+            {n > 0 && <span className={alert ? 'social-badge' : 'social-count'}>{n}</span>}
+          </button>
+        ))}
+        <button className="social-faces" onClick={() => setTab('people')} aria-label={`W przestrzeni: ${space.members.map((m) => m.name).join(', ')}`} title={space.members.map((m) => m.name).join(', ')}>
+          {space.members.slice(0, 4).map((m) => (
+            <Avatar key={m.id} user={m} size={24} />
+          ))}
+          {space.members.length > 4 && <small>+{space.members.length - 4}</small>}
+        </button>
+      </nav>
+      {tab === 'tasks' ? (
+        <div className="panel-body social-home">
+          <SpaceTasks space={space} me={me} run={run} toast={toast} />
+          {others.length === 0 && space.inviteCode && (
+            <div className="social-nudge">
+              <p>
+                <strong>Teraz zaproś ludzi.</strong> Kto otworzy link, zobaczy te zadania i weźmie je jednym kliknięciem.
+              </p>
+              <InviteLink space={space} run={run} toast={toast} />
+            </div>
+          )}
+        </div>
+      ) : tab === 'chat' ? (
+        <Thread view={{ spaceId: space.id, peer: CHANNEL }} me={me} peer={null} space={space} toast={toast} onOpenTasks={() => setTab('tasks')} />
+      ) : (
+        <People space={space} me={me} run={run} toast={toast} />
+      )}
+    </>
+  )
+}
+
+function InviteLink({ space, run, toast }: { space: Space; run: (p: Promise<unknown>) => Promise<unknown>; toast: Props['toast'] }) {
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(inviteUrl(space.inviteCode!))
+      toast('Link z zaproszeniem skopiowany.')
+    } catch {
+      toast('Nie udało się skopiować — zaznacz link ręcznie.')
+    }
+  }
+  return (
+    <div className="social-invite">
+      <input readOnly value={inviteUrl(space.inviteCode!)} onFocus={(e) => e.currentTarget.select()} aria-label="Link z zaproszeniem" />
+      <button className="btn" onClick={copy}>
+        <Copy width={16} height={16} /> Kopiuj link
+      </button>
+      <button className="iconbtn" onClick={() => run(resetInvite(space.id).then(() => toast('Stary link przestał działać.')))} aria-label="Wygeneruj nowy link" title="Nowy link — stary przestanie działać">
+        <Reset width={18} height={18} />
+      </button>
+    </div>
+  )
+}
+
+/** Kto jest w przestrzeni, zaproszenia i ustawienia. */
+function People({ space, me, run, toast }: { space: Space; me: Person; run: (p: Promise<unknown>) => Promise<unknown>; toast: Props['toast'] }) {
+  const mine = space.ownerId === me.id
+  const [name, setName] = useState(space.name)
+  const [confirm, setConfirm] = useState<Person | 'leave' | 'delete' | null>(null)
+  const doing = (id: number) => space.tasks.filter((t) => t.assigneeId === id && t.status === 'taken').length
+  return (
+    <div className="panel-body social-home">
+      {mine && space.inviteCode && (
+        <div className="social-nudge">
+          <p>
+            <strong>Zaproś do realizacji.</strong> Kto otworzy link i się zaloguje, zobaczy zadania i weźmie je do swojego planu jednym kliknięciem. Wszyscy widzą, kto co robi — bez dopytywania.
+          </p>
+          <InviteLink space={space} run={run} toast={toast} />
+        </div>
+      )}
+      <ul className="social-list">
+        {space.members.map((m) => {
+          const n = doing(m.id)
+          const self = m.id === me.id
+          return (
+            <li key={m.id}>
+              <button onClick={() => !self && openThread({ spaceId: space.id, peer: m.id })} disabled={self} title={self ? undefined : `Napisz do: ${m.name}`}>
+                <Avatar user={m} size={30} />
+                <span className="social-name">
+                  {m.name}
+                  <small>
+                    {[self && 'Ty', m.id === space.ownerId && 'właściciel', n > 0 && `robi: ${n}`].filter(Boolean).join(' · ')}
+                  </small>
+                </span>
+                <Badge n={space.unread[m.id]} />
+              </button>
+              {mine && !self && (
+                <button className="iconbtn iconbtn--sm social-remove" onClick={() => setConfirm(m)} aria-label={`Usuń z przestrzeni: ${m.name}`}>
+                  <Close width={14} height={14} />
+                </button>
+              )}
+            </li>
+          )
+        })}
+      </ul>
+      {mine ? (
+        <div className="social-new">
+          <h4>Ustawienia</h4>
+          <form
+            className="social-create"
+            onSubmit={(e) => {
+              e.preventDefault()
+              if (name.trim() && name.trim() !== space.name) run(renameSpace(space.id, name).then(() => toast('Zmieniono nazwę.')))
+            }}
+          >
+            <input className="input" value={name} onChange={(e) => setName(e.target.value)} maxLength={60} aria-label="Nazwa przestrzeni" />
+            <button className="btn btn--ghost" disabled={!name.trim() || name.trim() === space.name}>
+              Zmień
+            </button>
+          </form>
+          <button className="social-leave" onClick={() => setConfirm('delete')}>
+            Usuń przestrzeń
+          </button>
+        </div>
+      ) : (
+        <button className="social-leave" onClick={() => setConfirm('leave')}>
+          Opuść przestrzeń
+        </button>
+      )}
+
+      {confirm && (
+        <div className="sheet-backdrop confirm-backdrop" onClick={() => setConfirm(null)}>
+          <div className="confirm" role="alertdialog" aria-modal="true" onClick={(e) => e.stopPropagation()}>
+            <h3>{confirm === 'leave' ? 'Opuścić przestrzeń?' : confirm === 'delete' ? `Usunąć „${space.name}”?` : `Usunąć ${first(confirm.name)} z przestrzeni?`}</h3>
+            <p>
+              {confirm === 'leave'
+                ? 'Stracisz dostęp do zadań i rozmów. Wrócić można tylko z nowym zaproszeniem.'
+                : confirm === 'delete'
+                  ? 'Znikną zadania i rozmowy tej przestrzeni u wszystkich. Zadania już wzięte zostaną w planach osób, które je wzięły.'
+                  : 'Ta osoba straci dostęp do przestrzeni. Wzięte już zadania zostaną w jej planie.'}
+            </p>
+            <div className="btn-row">
+              <button className="btn btn--ghost" onClick={() => setConfirm(null)}>
+                Anuluj
+              </button>
+              <button
+                className="btn btn--danger"
+                onClick={() => {
+                  run(confirm === 'delete' ? deleteSpace(space.id) : removeMember(space.id, confirm === 'leave' ? me.id : confirm.id))
+                  setConfirm(null)
+                }}
+              >
+                {confirm === 'leave' ? 'Opuść' : 'Usuń'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
   )
 }
 
@@ -147,124 +409,6 @@ function Gate({ toast }: Props) {
         </button>
       )}
     </div>
-  )
-}
-
-function SpaceCard({ space, me, toast }: { space: Space; me: Person; toast: Props['toast'] }) {
-  const mine = space.ownerId === me.id
-  const others = space.members.filter((m) => m.id !== me.id)
-  const [editing, setEditing] = useState(false)
-  const [name, setName] = useState(space.name)
-  const [removing, setRemoving] = useState<Person | 'self' | null>(null)
-  const run = (p: Promise<unknown>): Promise<unknown> => p.catch((e) => toast((e as Error).message))
-
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(inviteUrl(space.inviteCode!))
-      toast('Link z zaproszeniem skopiowany.')
-    } catch {
-      toast('Nie udało się skopiować — zaznacz link ręcznie.')
-    }
-  }
-
-  return (
-    <section className="social-space">
-      <header>
-        {editing ? (
-          <form
-            onSubmit={(e) => {
-              e.preventDefault()
-              if (name.trim()) run(renameSpace(space.id, name))
-              setEditing(false)
-            }}
-          >
-            <input className="input" autoFocus value={name} onChange={(e) => setName(e.target.value)} onBlur={() => setEditing(false)} maxLength={60} aria-label="Nazwa przestrzeni" />
-          </form>
-        ) : (
-          <h3 onDoubleClick={() => mine && setEditing(true)} title={mine ? 'Kliknij dwukrotnie, aby zmienić nazwę' : undefined}>
-            {space.name}
-          </h3>
-        )}
-        {mine ? <span className="chip chip--accent">Twoja</span> : (
-          <button className="social-leave" onClick={() => setRemoving('self')}>
-            Opuść
-          </button>
-        )}
-      </header>
-
-      <SpaceTasks space={space} me={me} run={run} toast={toast} />
-
-      {mine && space.inviteCode && (
-        <p className="social-why">
-          <strong>Zaproś do realizacji.</strong> Kto otworzy link i się zaloguje, zobaczy zadania powyżej i weźmie je do swojego planu jednym kliknięciem. Ty widzisz, kto co robi i kiedy skończył — bez
-          dopytywania.
-        </p>
-      )}
-      {mine && space.inviteCode && (
-        <div className="social-invite">
-          <input readOnly value={inviteUrl(space.inviteCode)} onFocus={(e) => e.currentTarget.select()} aria-label="Link z zaproszeniem" />
-          <button className="btn" onClick={copy}>
-            <Copy width={16} height={16} /> Kopiuj link
-          </button>
-          <button className="iconbtn" onClick={() => run(resetInvite(space.id).then(() => toast('Stary link przestał działać.')))} aria-label="Wygeneruj nowy link" title="Nowy link — stary przestanie działać">
-            <Reset width={18} height={18} />
-          </button>
-        </div>
-      )}
-
-      <ul className="social-list">
-        <li>
-          <button onClick={() => openThread({ spaceId: space.id, peer: CHANNEL })}>
-            <span className="social-hash">
-              <Hash width={16} height={16} />
-            </span>
-            <span className="social-name">Wspólny kanał</span>
-            <Badge n={space.unread[CHANNEL]} />
-          </button>
-        </li>
-        {others.map((m) => (
-          <li key={m.id}>
-            <button onClick={() => openThread({ spaceId: space.id, peer: m.id })}>
-              <Avatar user={m} size={30} />
-              <span className="social-name">
-                {m.name}
-                {m.id === space.ownerId && <small> · właściciel</small>}
-              </span>
-              <Badge n={space.unread[m.id]} />
-            </button>
-            {mine && (
-              <button className="iconbtn iconbtn--sm social-remove" onClick={() => setRemoving(m)} aria-label={`Usuń z przestrzeni: ${m.name}`}>
-                <Close width={14} height={14} />
-              </button>
-            )}
-          </li>
-        ))}
-      </ul>
-      {mine && others.length === 0 && <p className="social-empty">Jeszcze nikogo tu nie ma. Dodaj zadania, wyślij link — kto dołączy, pojawi się tutaj.</p>}
-
-      {removing && (
-        <div className="sheet-backdrop confirm-backdrop" onClick={() => setRemoving(null)}>
-          <div className="confirm" role="alertdialog" aria-modal="true" onClick={(e) => e.stopPropagation()}>
-            <h3>{removing === 'self' ? 'Opuścić przestrzeń?' : `Usunąć ${first(removing.name)} z przestrzeni?`}</h3>
-            <p>{removing === 'self' ? `Stracisz dostęp do rozmów w „${space.name}”. Wrócić można tylko z nowym zaproszeniem.` : 'Ta osoba straci dostęp do rozmów. Przyjęte już zadania zostaną w jej planie.'}</p>
-            <div className="btn-row">
-              <button className="btn btn--ghost" onClick={() => setRemoving(null)}>
-                Anuluj
-              </button>
-              <button
-                className="btn btn--danger"
-                onClick={() => {
-                  run(removeMember(space.id, removing === 'self' ? me.id : removing.id))
-                  setRemoving(null)
-                }}
-              >
-                {removing === 'self' ? 'Opuść' : 'Usuń'}
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-    </section>
   )
 }
 
@@ -343,9 +487,46 @@ function SpaceTasks({ space, me, run, toast }: { space: Space; me: Person; run: 
   )
 }
 
+/** Treść wiadomości z podświetlonymi wzmiankami. */
+function Body({ m, space, meId, onOpenTasks }: { m: Message; space: Space; meId: number; onOpenTasks?: () => void }) {
+  const mentions = [...(m.mentions ?? [])].sort((a, b) => b.label.length - a.label.length)
+  if (!mentions.length) return <>{m.body}</>
+  const out: React.ReactNode[] = []
+  let rest = m.body
+  let k = 0
+  while (rest) {
+    let at = -1
+    let hit: Mention | null = null
+    for (const x of mentions) {
+      const i = rest.indexOf(`@${x.label}`)
+      if (i >= 0 && (at < 0 || i < at)) {
+        at = i
+        hit = x
+      }
+    }
+    if (!hit) break
+    if (at) out.push(rest.slice(0, at))
+    const task = hit.type === 'task' ? space.tasks.find((t) => t.id === hit!.id) : null
+    out.push(
+      hit.type === 'user' ? (
+        <span key={k++} className={`mention ${hit.id === meId ? 'mention--me' : ''}`}>
+          @{hit.label}
+        </span>
+      ) : (
+        <button key={k++} type="button" className={`mention mention--task ${task?.status === 'done' ? 'is-done' : ''}`} onClick={onOpenTasks} title={task ? { open: 'Czeka na chętnego', taken: 'W trakcie', done: 'Zrobione' }[task.status] : 'Zadanie usunięte'}>
+          <Check width={12} height={12} /> {hit.label}
+        </button>
+      ),
+    )
+    rest = rest.slice(at + hit.label.length + 1)
+  }
+  if (rest) out.push(rest)
+  return <>{out}</>
+}
+
 const Badge = ({ n }: { n?: number }) => (n ? <span className="social-badge">{n > 99 ? '99+' : n}</span> : null)
 
-function Thread({ view, me, peer, toast }: { view: ThreadRef; me: Person; peer: Person | null; toast: Props['toast'] }) {
+function Thread({ view, me, peer, space, toast, onOpenTasks }: { view: ThreadRef; me: Person; peer: Person | null; space: Space; toast: Props['toast']; onOpenTasks?: () => void }) {
   const s = useSocial()
   const list = messagesOf(s, view)
   const [text, setText] = useState('')
@@ -361,6 +542,37 @@ function Thread({ view, me, peer, toast }: { view: ThreadRef; me: Person; peer: 
 
   const parsed = proposing && text.trim() ? parseInput(text) : null
 
+  // wzmianki: „@” otwiera podpowiedzi osób i zadań z przestrzeni
+  const [picked, setPicked] = useState<Mention[]>([])
+  const [query, setQuery] = useState<string | null>(null)
+  const [active, setActive] = useState(0)
+  const track = (value: string, caret: number) => {
+    const m = proposing ? null : /(?:^|\s)@([^\s@]{0,30})$/.exec(value.slice(0, caret))
+    setQuery(m ? m[1].toLowerCase() : null)
+    setActive(0)
+  }
+  const options: Mention[] =
+    query === null
+      ? []
+      : [
+          ...space.members.filter((m) => m.id !== me.id && m.name.toLowerCase().includes(query)).map((m) => ({ type: 'user' as const, id: m.id, label: m.name })),
+          ...space.tasks.filter((x) => x.status !== 'done' && x.title.toLowerCase().includes(query)).map((x) => ({ type: 'task' as const, id: x.id, label: x.title })),
+        ].slice(0, 6)
+  const pick = (o: Mention) => {
+    const el = input.current
+    const caret = el?.selectionStart ?? text.length
+    const start = text.slice(0, caret).lastIndexOf('@')
+    const next = `${text.slice(0, start)}@${o.label} ${text.slice(caret)}`
+    setText(next)
+    setPicked((p) => [...p.filter((x) => !(x.type === o.type && x.id === o.id)), o])
+    setQuery(null)
+    requestAnimationFrame(() => {
+      el?.focus()
+      const pos = start + o.label.length + 2
+      el?.setSelectionRange(pos, pos)
+    })
+  }
+
   const submit = async () => {
     const value = text.trim()
     if (!value) return
@@ -370,7 +582,10 @@ function Thread({ view, me, peer, toast }: { view: ThreadRef; me: Person; peer: 
         const p = parseInput(value)
         await proposeTask(view, { title: p.title, date: date || null, time: date ? p.time : null, duration: p.duration })
         setProposing(false)
-      } else await sendText(view, value)
+      } else {
+        await sendText(view, value, picked)
+        setPicked([])
+      }
     } catch (e) {
       setText(value)
       toast((e as Error).message)
@@ -385,7 +600,7 @@ function Thread({ view, me, peer, toast }: { view: ThreadRef; me: Person; peer: 
           <img className="social-loading" src="./logo-loader.gif" alt="Wczytuję…" width={64} height={64} />
         ) : list.length === 0 ? (
           <p className="social-empty">
-            {peer ? `To początek rozmowy z ${first(peer.name)}. Napisz coś albo zaproponuj zadanie.` : 'Wspólny kanał widzą wszyscy w tej przestrzeni. Zadania proponuje się w rozmowie z konkretną osobą.'}
+            {peer ? `To początek rozmowy: ${first(peer.name)}. Napisz coś albo zaproponuj zadanie.` : 'Czat widzą wszyscy w przestrzeni. Wpisz @, żeby wywołać osobę albo konkretne zadanie.'}
           </p>
         ) : (
           list.map((m, i) => {
@@ -404,7 +619,7 @@ function Thread({ view, me, peer, toast }: { view: ThreadRef; me: Person; peer: 
                     <Proposal m={m} own={own} who={own ? (peer ? first(peer.name) : '') : first(sender?.name ?? '')} toast={toast} />
                   ) : (
                     <p className="msg-bubble" title={clock(m.createdAt)}>
-                      {m.body}
+                      <Body m={m} space={space} meId={me.id} onOpenTasks={onOpenTasks} />
                     </p>
                   )}
                 </div>
@@ -457,6 +672,19 @@ function Thread({ view, me, peer, toast }: { view: ThreadRef; me: Person; peer: 
             )}
           </div>
         )}
+        {options.length > 0 && (
+          <ul className="mention-menu" role="listbox" aria-label="Wzmianki">
+            {options.map((o, i) => (
+              <li key={`${o.type}${o.id}`} role="option" aria-selected={i === active}>
+                <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => pick(o)} onMouseEnter={() => setActive(i)}>
+                  {o.type === 'user' ? <Avatar user={space.members.find((m) => m.id === o.id)!} size={22} /> : <span className="mention-icon"><Check width={13} height={13} /></span>}
+                  <span className="mention-label">{o.label}</span>
+                  <small>{o.type === 'user' ? 'osoba' : 'zadanie'}</small>
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
         <div className="social-composer-row">
           {peer && (
             <button
@@ -473,8 +701,25 @@ function Thread({ view, me, peer, toast }: { view: ThreadRef; me: Person; peer: 
           <input
             ref={input}
             value={text}
-            onChange={(e) => setText(e.target.value)}
-            placeholder={proposing ? 'np. 13:00 60m Przygotuj ofertę' : 'Napisz wiadomość'}
+            onChange={(e) => {
+              setText(e.target.value)
+              track(e.target.value, e.target.selectionStart ?? e.target.value.length)
+            }}
+            onKeyDown={(e) => {
+              if (!options.length) return
+              if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+                e.preventDefault()
+                setActive((a) => (a + (e.key === 'ArrowDown' ? 1 : options.length - 1)) % options.length)
+              } else if (e.key === 'Enter' || e.key === 'Tab') {
+                e.preventDefault()
+                pick(options[active])
+              } else if (e.key === 'Escape') {
+                e.preventDefault()
+                setQuery(null)
+              }
+            }}
+            onBlur={() => setQuery(null)}
+            placeholder={proposing ? 'np. 13:00 60m Przygotuj ofertę' : 'Wiadomość · @ osoba lub zadanie'}
             aria-label={proposing ? 'Nazwa proponowanego zadania' : 'Wiadomość'}
             maxLength={proposing ? 300 : 4000}
             enterKeyHint="send"

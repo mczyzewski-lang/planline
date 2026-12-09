@@ -3310,3 +3310,247 @@ span.focus-round--sm {
 .social-why strong {
   color: var(--ink);
 }
+
+/* przestrzeń: zakładki, lista, tworzenie, wzmianki */
+.social-tabs {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.social-tabs [role='tab'] {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 14px;
+}
+.social-tabs [role='tab']:hover {
+  background: var(--surface);
+}
+.social-tabs [role='tab'][aria-selected='true'] {
+  background: var(--ink);
+  color: #fff;
+}
+.social-count {
+  color: inherit;
+  opacity: 0.7;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.social-faces {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  padding: 4px 4px 4px 10px;
+  border-radius: 999px;
+}
+.social-faces:hover {
+  background: var(--surface);
+}
+.social-faces > * {
+  margin-left: -6px;
+  box-shadow: 0 0 0 2px var(--bg);
+  border-radius: 50%;
+}
+.social-faces small {
+  margin-left: 4px;
+  box-shadow: none;
+  color: var(--muted);
+  font-weight: 600;
+}
+.social-spaces li > button:first-child {
+  min-height: 60px;
+}
+.social-name small {
+  display: block;
+  font-size: 12px;
+}
+.social-list button:disabled {
+  cursor: default;
+  opacity: 1;
+  background: none !important;
+}
+.social-create {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+}
+.social-create .input {
+  flex: 1;
+  min-width: 0;
+}
+.social-create .btn {
+  flex: none;
+}
+.social-new {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+}
+.social-new h4 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.social-first {
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  padding-top: 32px;
+}
+.social-first h3 {
+  margin: 4px 0 0;
+  font-size: 20px;
+  color: var(--ink);
+}
+.social-first p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.social-steps {
+  width: 100%;
+  margin: 4px 0 8px;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+  display: grid;
+  gap: 8px;
+  text-align: left;
+}
+.social-steps li {
+  counter-increment: step;
+  position: relative;
+  padding: 10px 12px 10px 46px;
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.social-steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 12px;
+  top: 10px;
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+}
+.social-steps strong {
+  color: var(--ink);
+}
+.social-nudge {
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--accent-soft);
+}
+.social-nudge > * {
+  min-width: 0;
+}
+.social-nudge p {
+  margin: 0;
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.social-nudge .social-invite input {
+  background: var(--bg);
+}
+.mention {
+  display: inline;
+  padding: 1px 5px;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+.msg--own .mention {
+  background: rgba(255, 255, 255, 0.22);
+  color: #fff;
+}
+.mention--me {
+  background: var(--star);
+  color: var(--ink);
+}
+.mention--task {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  vertical-align: baseline;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.mention--task.is-done {
+  text-decoration: line-through;
+  opacity: 0.75;
+}
+.social-composer {
+  position: relative;
+}
+.mention-menu {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% + 6px);
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border-radius: 14px;
+  background: var(--bg);
+  box-shadow: 0 0 0 1px var(--line), 0 12px 32px rgba(26, 28, 68, 0.16);
+  z-index: 2;
+}
+.mention-menu button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 8px;
+  border-radius: 9px;
+  text-align: left;
+  color: var(--text);
+}
+.mention-menu li[aria-selected='true'] button {
+  background: var(--surface);
+}
+.mention-menu .mention-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 550;
+}
+.mention-menu small {
+  color: var(--faint);
+  font-size: 12px;
+}
+.mention-icon {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+}

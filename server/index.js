@@ -70,6 +70,8 @@ create table if not exists space_tasks (
   created_at timestamptz not null default now()
 );
 create index if not exists space_tasks_space on space_tasks (space_id, id);
+alter table spaces drop constraint if exists spaces_owner_id_key;
+alter table messages add column if not exists mentions jsonb;
 create table if not exists reads (
   user_id bigint not null references users(id) on delete cascade,
   space_id bigint not null references spaces(id) on delete cascade,
@@ -105,13 +107,6 @@ async function signIn({ email, name, picture }) {
      returning id, email, name, picture`,
     [email, name, picture],
   )
-  // każdy ma własną przestrzeń — powstaje przy pierwszym logowaniu
-  const [space] = await q(
-    `insert into spaces (owner_id, name, invite_code) values ($1, $2, $3)
-     on conflict (owner_id) do nothing returning id`,
-    [user.id, `Przestrzeń: ${name.split(' ')[0]}`, code()],
-  )
-  if (space) await q('insert into members (space_id, user_id) values ($1, $2) on conflict do nothing', [space.id, user.id])
   const token = code(32)
   await q('insert into sessions (token, user_id) values ($1, $2)', [token, user.id])
   return { token, user }
@@ -152,6 +147,7 @@ const messageRow = (m) => ({
   body: m.body,
   task: m.task,
   status: m.status,
+  mentions: m.mentions ?? [],
   createdAt: m.created_at,
 })
 
@@ -283,6 +279,32 @@ api.post(
     const added = await q('insert into members (space_id, user_id) values ($1, $2) on conflict do nothing returning 1', [space.id, req.user.id])
     if (added.length) push(await memberIds(space.id), { type: 'refresh' })
     res.json({ spaceId: Number(space.id) })
+  }),
+)
+
+api.post(
+  '/spaces',
+  requireAuth,
+  wrap(async (req, res) => {
+    const name = String(req.body?.name ?? '').trim().slice(0, 60)
+    if (!name) throw fail(400, 'Podaj nazwę przestrzeni.')
+    const [{ n }] = await q('select count(*)::int as n from spaces where owner_id = $1', [req.user.id])
+    if (n >= 20) throw fail(400, 'Masz już 20 przestrzeni — usuń którąś, żeby dodać nową.')
+    const [space] = await q('insert into spaces (owner_id, name, invite_code) values ($1, $2, $3) returning id', [req.user.id, name, code()])
+    await q('insert into members (space_id, user_id) values ($1, $2)', [space.id, req.user.id])
+    res.json({ spaceId: Number(space.id) })
+  }),
+)
+
+api.delete(
+  '/spaces/:id',
+  requireAuth,
+  wrap(async (req, res) => {
+    const before = await memberIds(req.params.id)
+    const rows = await q('delete from spaces where id = $1 and owner_id = $2 returning id', [req.params.id, req.user.id])
+    if (!rows.length) throw fail(403, 'Tylko właściciel może usunąć przestrzeń.')
+    push(before, { type: 'refresh' })
+    res.json({ ok: true })
   }),
 )
 
@@ -424,10 +446,24 @@ api.post(
         duration: Number.isInteger(t.duration) && t.duration > 0 && t.duration <= 1440 ? t.duration : null,
       }
     } else if (!body) throw fail(400, 'Pusta wiadomość.')
+    // wzmianki @osoba / @zadanie — tylko ludzie i zadania z tej przestrzeni
+    const mentions = []
+    const raw = Array.isArray(req.body?.mentions) ? req.body.mentions.slice(0, 20) : []
+    if (kind === 'text' && raw.length) {
+      const users = new Set(await memberIds(req.params.id))
+      const tasks = new Set((await q('select id from space_tasks where space_id = $1', [req.params.id])).map((r) => Number(r.id)))
+      for (const m of raw) {
+        const id = Number(m?.id)
+        const label = String(m?.label ?? '').slice(0, 300)
+        if (!label || !body.includes(`@${label}`)) continue
+        if (m.type === 'user' && users.has(id)) mentions.push({ type: 'user', id, label })
+        else if (m.type === 'task' && tasks.has(id)) mentions.push({ type: 'task', id, label })
+      }
+    }
     const [row] = await q(
-      `insert into messages (space_id, sender_id, recipient_id, kind, body, task, status)
-       values ($1, $2, $3, $4, $5, $6, $7) returning *`,
-      [req.params.id, req.user.id, peer === PEER_CHANNEL ? null : peer, kind, body, task, kind === 'task' ? 'pending' : null],
+      `insert into messages (space_id, sender_id, recipient_id, kind, body, task, status, mentions)
+       values ($1, $2, $3, $4, $5, $6, $7, $8) returning *`,
+      [req.params.id, req.user.id, peer === PEER_CHANNEL ? null : peer, kind, body, task, kind === 'task' ? 'pending' : null, mentions.length ? JSON.stringify(mentions) : null],
     )
     const message = messageRow(row)
     push(await audience(message), { type: 'message', message })

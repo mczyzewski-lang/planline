@@ -43,6 +43,12 @@ export interface ProposedTask {
   time: string | null
   duration: number | null
 }
+/** Wzmianka w wiadomości: @osoba albo @zadanie z przestrzeni. */
+export interface Mention {
+  type: 'user' | 'task'
+  id: number
+  label: string
+}
 export type ProposalStatus = 'pending' | 'accepted' | 'declined' | 'done' | 'withdrawn'
 export interface Message {
   id: number
@@ -53,6 +59,7 @@ export interface Message {
   body: string
   task: ProposedTask | null
   status: ProposalStatus | null
+  mentions: Mention[]
   createdAt: string
 }
 
@@ -223,9 +230,8 @@ async function acceptInvite() {
   try {
     const { spaceId } = await api<{ spaceId: number }>('POST', '/spaces/join', { code })
     await refresh()
-    // lądujemy na liście przestrzeni — tam czekają zadania do wzięcia
-    void spaceId
-    set({ invite: null, open: true, view: null })
+    set({ invite: null })
+    openThread({ spaceId, peer: CHANNEL })
   } catch (e) {
     set({ invite: null })
     notify((e as Error).message)
@@ -238,7 +244,15 @@ const threadOf = (m: Message, me: number): ThreadRef => ({
   spaceId: m.spaceId,
   peer: m.recipientId === null ? CHANNEL : m.senderId === me ? m.recipientId : m.senderId,
 })
-const watching = (t: ThreadRef) => state.open && state.view !== null && key(state.view) === key(t) && document.visibilityState === 'visible'
+/** Czat przestrzeni jest widoczny tylko na swojej zakładce — dopiero wtedy wiadomości liczą się jako przeczytane. */
+let channelVisible = false
+export function setChannelVisible(v: boolean) {
+  channelVisible = v
+  const t = state.view
+  const list = t && state.threads[key(t)]
+  if (v && t && list?.length && watching(t)) markRead(t, list[list.length - 1].id)
+}
+const watching = (t: ThreadRef) => (t.peer !== CHANNEL || channelVisible) && state.open && state.view !== null && key(state.view) === key(t) && document.visibilityState === 'visible'
 
 function onEvent(ev: { type: string; message?: Message; action?: string; actorId?: number; task?: SpaceTask }) {
   if (ev.type === 'refresh') return void refresh().catch(() => {})
@@ -261,7 +275,12 @@ function onEvent(ev: { type: string; message?: Message; action?: string; actorId
     if (list && !list.some((x) => x.id === m.id)) set({ threads: { ...state.threads, [k]: [...list, m] } })
     if (m.senderId === state.me.id) return
     if (watching(t)) markRead(t, m.id)
-    else bumpUnread(t, 1)
+    else {
+      bumpUnread(t, 1)
+      if (m.mentions?.some((x) => x.type === 'user' && x.id === state.me!.id)) {
+        notify(`${person(m.spaceId, m.senderId)?.name.split(' ')[0] ?? 'Ktoś'} wspomina o Tobie: ${m.body.slice(0, 80)}`)
+      }
+    }
   } else if (ev.type === 'update') {
     if (list) set({ threads: { ...state.threads, [k]: list.map((x) => (x.id === m.id ? m : x)) } })
     // nadawca dowiaduje się, co stało się z jego propozycją
@@ -308,7 +327,7 @@ export const messagesOf = (s: SocialState, t: ThreadRef) => s.threads[key(t)]
 
 const post = (t: ThreadRef, body: object) => api<Message>('POST', `/spaces/${t.spaceId}/messages`, { peer: t.peer, ...body })
 
-export const sendText = (t: ThreadRef, body: string) => post(t, { body })
+export const sendText = (t: ThreadRef, body: string, mentions: Mention[] = []) => post(t, { body, mentions: mentions.filter((m) => body.includes(`@${m.label}`)) })
 export const proposeTask = (t: ThreadRef, task: ProposedTask) => post(t, { kind: 'task', task })
 
 /** Odpowiedź na propozycję. Przyjęcie dodaje zadanie do planu odbiorcy — lokalnie, jak każde inne. */
@@ -333,6 +352,16 @@ export async function actOnSpaceTask(t: SpaceTask, action: 'take' | 'release' | 
   await refresh()
 }
 
+export async function createSpace(name: string) {
+  const { spaceId } = await api<{ spaceId: number }>('POST', '/spaces', { name })
+  await refresh()
+  openThread({ spaceId, peer: CHANNEL })
+}
+export async function deleteSpace(id: number) {
+  await api('DELETE', `/spaces/${id}`)
+  if (state.view?.spaceId === id) set({ view: null })
+  await refresh()
+}
 export async function renameSpace(id: number, name: string) {
   await api('PATCH', `/spaces/${id}`, { name })
   await refresh()
