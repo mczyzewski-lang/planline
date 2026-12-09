@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { addDays, endTime, formatDuration, longDate, today, weekStart } from './dates'
 import { toggleDone, toggleStar } from './actions'
+import { openFocus } from './focus'
 import * as g from './google'
-import { Calendar, Check, ChevLeft, Clock, Close, Copy, External, Pin, Plus, Rollover, Star, Trash, Video } from './icons'
+import { Calendar, Check, ChevLeft, Clock, Close, Copy, External, Pin, Plus, Rollover, Star, Timer, Trash, Video } from './icons'
 import { deleteTask, moveTask, updateTask, useStore, type Task } from './store'
 
 const DURATIONS = [15, 30, 45, 60, 90, 120]
@@ -157,6 +158,12 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
             <small>{task.northStar ? 'Kluczowe zadanie tego tygodnia' : 'Oznacz jako kluczowe w tym tygodniu'}</small>
           </span>
         </button>
+
+        {!task.done && (
+          <button className="btn btn--ghost btn--block" onClick={() => openFocus(task.id)}>
+            <Timer width={18} height={18} /> Skup się na tym{task.duration ? ` · ${formatDuration(task.duration)}` : ''}
+          </button>
+        )}
 
         {task.rolledFrom && !task.done && (
           <p className="note note--warn">

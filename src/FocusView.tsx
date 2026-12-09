@@ -1,0 +1,282 @@
+import { useEffect, useRef, useState } from 'react'
+import { toggleDone } from './actions'
+import { formatDuration, today } from './dates'
+import {
+  addCustomStation,
+  embedUrl,
+  focusedToday,
+  formatClock,
+  isRunning,
+  minimizeFocus,
+  pauseTimer,
+  playStation,
+  removeCustomStation,
+  resetTimer,
+  secondsLeft,
+  setFocusTask,
+  setMinutes,
+  setMode,
+  setPlaying,
+  setVolume,
+  startTimer,
+  STATIONS,
+  stopFocus,
+  thumbUrl,
+  totalSeconds,
+  useFocus,
+} from './focus'
+import { Check, ChevDown, Close, Music, Pause, Play, Plus, Reset, Star } from './icons'
+import { tasksFor, useStore } from './store'
+
+const PRESETS = { focus: [25, 50, 90], break: [5, 10, 15] }
+const R = 150
+const C = 2 * Math.PI * R
+
+/** Pełnoekranowy tryb skupienia. Zwinięty zostaje w drzewie (ukryty), żeby muzyka grała dalej. */
+export function FocusView() {
+  const f = useFocus()
+  const { tasks } = useStore()
+  const frame = useRef<HTMLIFrameElement>(null)
+  const [link, setLink] = useState('')
+  const [adding, setAdding] = useState(false)
+  const [linkError, setLinkError] = useState(false)
+
+  const left = secondsLeft(f)
+  const total = totalSeconds(f)
+  const running = isRunning(f)
+  const task = tasks.find((t) => t.id === f.taskId) ?? null
+  const options = tasksFor(tasks, today()).filter((t) => !t.done || t.id === f.taskId)
+  const stations = [...STATIONS, ...f.custom]
+  const current = stations.find((s) => s.key === f.station) ?? null
+  const presets = PRESETS[f.mode]
+  const minutes = f.mode === 'focus' ? f.focusMin : f.breakMin
+
+  // Sterowanie odtwarzaczem YouTube przez postMessage (bez dociągania ich biblioteki).
+  const command = (func: string, args: unknown[] = []) =>
+    frame.current?.contentWindow?.postMessage(JSON.stringify({ event: 'command', func, args }), '*')
+  useEffect(() => {
+    command(f.playing ? 'playVideo' : 'pauseVideo')
+  }, [f.playing])
+  useEffect(() => {
+    command('setVolume', [f.volume])
+  }, [f.volume, f.station])
+
+  // Escape zwija widok do paska, zamiast zamykać cokolwiek pod spodem.
+  useEffect(() => {
+    if (!f.open) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      e.stopPropagation()
+      minimizeFocus()
+    }
+    document.addEventListener('keydown', onKey, true)
+    return () => document.removeEventListener('keydown', onKey, true)
+  }, [f.open])
+
+  const submitLink = () => {
+    if (addCustomStation(link, '')) {
+      setLink('')
+      setAdding(false)
+      setLinkError(false)
+    } else {
+      setLinkError(true)
+    }
+  }
+
+  return (
+    <div className={`focus ${f.open ? '' : 'focus--hidden'} focus--${f.mode}`} role="dialog" aria-label="Tryb skupienia" aria-hidden={!f.open}>
+      <header className="focus-bar">
+        <button className="focus-chip" onClick={minimizeFocus} title="Zwiń — minutnik i muzyka działają dalej">
+          <ChevDown width={18} height={18} /> Zwiń
+        </button>
+        <span className="focus-today">Dziś w skupieniu: {formatDuration(focusedToday(f))}</span>
+        <button className="focus-chip" onClick={stopFocus} title="Zakończ sesję i wyłącz muzykę">
+          <Close width={18} height={18} /> Zakończ
+        </button>
+      </header>
+
+      <div className="focus-body">
+        <section className="focus-timer">
+          <div className="focus-tabs" role="tablist">
+            {(['focus', 'break'] as const).map((m) => (
+              <button key={m} role="tab" aria-selected={f.mode === m} onClick={() => setMode(m)}>
+                {m === 'focus' ? 'Skupienie' : 'Przerwa'}
+              </button>
+            ))}
+          </div>
+
+          <div className="focus-ring">
+            <svg viewBox="0 0 320 320" aria-hidden="true">
+              <circle cx="160" cy="160" r={R} className="focus-ring-track" />
+              <circle
+                cx="160"
+                cy="160"
+                r={R}
+                className="focus-ring-progress"
+                strokeDasharray={C}
+                strokeDashoffset={C * (1 - left / total)}
+              />
+            </svg>
+            <div className="focus-clock" role="timer" aria-label={`Pozostało ${formatClock(left)}`}>
+              {formatClock(left)}
+            </div>
+          </div>
+
+          <div className="focus-controls">
+            <button className="focus-round focus-round--sm" onClick={resetTimer} aria-label="Zacznij od nowa">
+              <Reset />
+            </button>
+            <button
+              className="focus-round"
+              onClick={running ? pauseTimer : startTimer}
+              aria-label={running ? 'Wstrzymaj' : 'Start'}
+            >
+              {running ? <Pause width={30} height={30} /> : <Play width={30} height={30} />}
+            </button>
+            <span className="focus-round--sm" />
+          </div>
+
+          <div className="focus-pills" role="group" aria-label="Długość">
+            {presets.map((m) => (
+              <button key={m} aria-pressed={minutes === m} onClick={() => setMinutes(m)}>
+                {m} min
+              </button>
+            ))}
+            <label className={presets.includes(minutes) ? '' : 'is-on'}>
+              <input
+                type="number"
+                inputMode="numeric"
+                min={1}
+                max={180}
+                placeholder="inne"
+                value={presets.includes(minutes) ? '' : minutes}
+                onChange={(e) => Number(e.target.value) > 0 && setMinutes(Number(e.target.value))}
+                aria-label="Inna długość w minutach"
+              />
+              min
+            </label>
+          </div>
+
+          <div className="focus-task">
+            {task && (
+              <button
+                className="task-check"
+                role="checkbox"
+                aria-checked={task.done}
+                aria-label="Oznacz zadanie jako ukończone"
+                onClick={(e) => toggleDone(task, e.currentTarget)}
+              >
+                <span>{task.done && <Check width={14} height={14} />}</span>
+              </button>
+            )}
+            {task?.northStar && <Star filled width={16} height={16} className="focus-task-star" />}
+            <select value={f.taskId ?? ''} onChange={(e) => setFocusTask(e.target.value || null)} aria-label="Zadanie, na którym się skupiasz">
+              <option value="">Na czym się skupiasz?</option>
+              {task && !options.includes(task) && <option value={task.id}>{task.title}</option>}
+              {options.map((t) => (
+                <option key={t.id} value={t.id}>
+                  {t.time ? `${t.time} · ` : ''}
+                  {t.title}
+                </option>
+              ))}
+            </select>
+          </div>
+        </section>
+
+        <section className="focus-music" aria-label="Muzyka do koncentracji">
+          <header>
+            <Music width={18} height={18} />
+            <strong>Muzyka</strong>
+            {current && (
+              <>
+                <button className="focus-chip" onClick={() => setPlaying(!f.playing)}>
+                  {f.playing ? <Pause width={16} height={16} /> : <Play width={16} height={16} />}
+                  {f.playing ? 'Pauza' : 'Graj'}
+                </button>
+                <input
+                  type="range"
+                  min={0}
+                  max={100}
+                  value={f.volume}
+                  onChange={(e) => setVolume(Number(e.target.value))}
+                  aria-label="Głośność"
+                />
+              </>
+            )}
+          </header>
+
+          <ul className="focus-stations">
+            {stations.map((s) => {
+              const thumb = thumbUrl(s.key)
+              const custom = f.custom.some((c) => c.key === s.key)
+              return (
+                <li key={s.key} className={s.key === f.station ? 'is-on' : ''}>
+                  <button onClick={() => playStation(s.key)} aria-pressed={s.key === f.station}>
+                    <span className="focus-thumb">
+                      <Music />
+                      {thumb && <img src={thumb} alt="" loading="lazy" onError={(e) => (e.currentTarget.hidden = true)} />}
+                      {s.key === f.station && f.playing && <i className="focus-eq" aria-hidden="true" />}
+                    </span>
+                    <span className="focus-station-label">{s.label}</span>
+                  </button>
+                  {custom && (
+                    <button className="focus-station-remove" onClick={() => removeCustomStation(s.key)} aria-label={`Usuń: ${s.label}`}>
+                      <Close width={14} height={14} />
+                    </button>
+                  )}
+                </li>
+              )
+            })}
+            <li>
+              <button onClick={() => setAdding(true)} aria-label="Dodaj własną muzykę z YouTube">
+                <span className="focus-thumb focus-thumb--add">
+                  <Plus />
+                </span>
+                <span className="focus-station-label">Własny link</span>
+              </button>
+            </li>
+          </ul>
+
+          {adding && (
+            <form
+              className="focus-add"
+              onSubmit={(e) => {
+                e.preventDefault()
+                submitLink()
+              }}
+            >
+              <input
+                autoFocus
+                value={link}
+                onChange={(e) => {
+                  setLink(e.target.value)
+                  setLinkError(false)
+                }}
+                placeholder="Wklej link do filmu lub playlisty YouTube"
+                aria-label="Link YouTube"
+                aria-invalid={linkError}
+              />
+              <button type="submit" className="focus-chip">
+                Dodaj
+              </button>
+              {linkError && <small role="alert">To nie wygląda na link YouTube.</small>}
+            </form>
+          )}
+
+          {f.station && (
+            <div className="focus-player">
+              <iframe
+                ref={frame}
+                key={f.station}
+                src={embedUrl(f.station)}
+                title="Odtwarzacz YouTube"
+                allow="autoplay; encrypted-media"
+                onLoad={() => command('setVolume', [f.volume])}
+              />
+            </div>
+          )}
+        </section>
+      </div>
+    </div>
+  )
+}

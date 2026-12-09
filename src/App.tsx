@@ -4,9 +4,11 @@ import { Avatar } from './Avatar'
 import { signIn } from './auth'
 import { addDays, dayNum, monthLabel, today, weekDays, weekStart, weekdayShort, type ISODate } from './dates'
 import { DetailPanel } from './DetailPanel'
+import { formatClock, isRunning, openFocus, secondsLeft, useFocus } from './focus'
+import { FocusView } from './FocusView'
 import * as g from './google'
 import { preloadFx } from './fx'
-import { ChevLeft, ChevRight, Gear, Inbox, Logo, Rollover, Star } from './icons'
+import { ChevLeft, ChevRight, Gear, Inbox, Logo, Rollover, Star, Timer } from './icons'
 import { Login } from './Login'
 import { setNotifier } from './notify'
 import { QuickAdd } from './QuickAdd'
@@ -30,6 +32,7 @@ interface ToastState {
 
 export default function App() {
   const { tasks, settings } = useStore()
+  const focus = useFocus()
   const [now, setNow] = useState(today)
   const [week, setWeek] = useState(() => weekStart(today()))
   const [selected, setSelected] = useState<Selected>(today)
@@ -167,6 +170,15 @@ export default function App() {
               </button>
             )}
             {syncing && <Rollover className="spin" width={18} height={18} aria-label="Synchronizuję" />}
+            <button
+              className={`focusbtn ${focus.active ? 'is-active' : ''} ${isRunning(focus) ? 'is-running' : ''}`}
+              onClick={() => openFocus()}
+              aria-label={focus.active ? `Tryb skupienia, pozostało ${formatClock(secondsLeft(focus))}` : 'Tryb skupienia'}
+              title="Tryb skupienia"
+            >
+              <Timer width={18} height={18} />
+              <span>{focus.active ? formatClock(secondsLeft(focus)) : 'Fokus'}</span>
+            </button>
             <button className="iconbtn" onClick={() => setShowSettings(true)} aria-label="Ustawienia i konto">
               {settings.user ? <Avatar user={settings.user} /> : <Gear />}
             </button>
@@ -267,6 +279,8 @@ export default function App() {
           }}
         />
       )}
+
+      {focus.active && <FocusView />}
 
       {showSettings && (
         <SettingsSheet onClose={() => setShowSettings(false)} onSync={sync} syncing={syncing} toast={toast} />

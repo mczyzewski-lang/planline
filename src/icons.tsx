@@ -135,3 +135,37 @@ export const MeetLogo = ({ size = 18 }: { size?: number }) => (
     <path fill="#ffba00" d="M63.5 0h-43v20.5h29V36l20-16.570V6c0-3.315-2.685-6-6-6z" />
   </svg>
 )
+export const Timer = (p: P) => (
+  <I {...p}>
+    <circle cx="12" cy="13.5" r="7.5" />
+    <path d="M12 9.5v4l2.500 1.500M9.500 3h5M12 3v3" />
+  </I>
+)
+export const Play = (p: P) => (
+  <I {...p} fill="currentColor" stroke="none">
+    <path d="M8 5.200v13.600a1 1 0 0 0 1.500.900l11-6.800a1 1 0 0 0 0-1.800l-11-6.800A1 1 0 0 0 8 5.200z" />
+  </I>
+)
+export const Pause = (p: P) => (
+  <I {...p} fill="currentColor" stroke="none">
+    <rect x="6" y="5" width="4.500" height="14" rx="1.200" />
+    <rect x="13.500" y="5" width="4.500" height="14" rx="1.200" />
+  </I>
+)
+export const Reset = (p: P) => (
+  <I {...p}>
+    <path d="M4.500 12a7.500 7.500 0 1 0 2.300-5.400M4.500 4.500v4h4" />
+  </I>
+)
+export const ChevDown = (p: P) => (
+  <I {...p}>
+    <path d="M5 9l7 7 7-7" />
+  </I>
+)
+export const Music = (p: P) => (
+  <I {...p}>
+    <path d="M9 18V6l10-2v12" />
+    <circle cx="6.500" cy="18" r="2.500" />
+    <circle cx="16.500" cy="16" r="2.500" />
+  </I>
+)
