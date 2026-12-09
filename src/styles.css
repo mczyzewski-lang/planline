@@ -357,6 +357,27 @@ textarea::placeholder {
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
+.stars-plan {
+  margin-top: 10px;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.12);
+  flex: none;
+}
+.stars-plan:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+.stars-plan--cta {
+  background: var(--star);
+  color: var(--ink);
+}
+.stars-plan--cta:hover {
+  background: #ffdc66;
+}
 .stars-empty {
   margin: 6px 0 0;
   font-size: 14px;
@@ -2240,5 +2261,246 @@ span.focus-round--sm {
   }
   .topbar-right .iconbtn {
     width: 40px;
+  }
+}
+
+/* ——— warsztat North Star ——— */
+.ws {
+  max-width: 620px;
+  display: flex;
+  flex-direction: column;
+}
+.ws .sheet-head h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ws-star {
+  color: var(--star);
+}
+.ws-steps {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: flex;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--faint);
+}
+.ws-steps li {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-bottom: 8px;
+  border-bottom: 3px solid var(--line);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ws-steps b {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--surface);
+  font-size: 11px;
+}
+.ws-steps .is-on {
+  color: var(--ink);
+  border-color: var(--star);
+}
+.ws-steps .is-on b {
+  background: var(--ink);
+  color: #fff;
+}
+.ws-steps .is-done {
+  color: var(--muted);
+  border-color: var(--ink);
+}
+.ws-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px 0 8px;
+}
+.ws-body h3 {
+  margin: 0;
+  font-size: 19px;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+.ws-count {
+  margin-left: 6px;
+  color: var(--muted);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+.ws-goal {
+  resize: vertical;
+  font: inherit;
+  line-height: 1.45;
+}
+.ws-hints {
+  margin: 0;
+  padding: 12px 14px 12px 30px;
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.ws-goalline {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--warn-bg);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+.ws-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.ws-list > li {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.ws-row,
+.ws-pick {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.ws-row small,
+.ws-pick small {
+  flex: none;
+  width: 30px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.ws-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text);
+  text-align: left;
+}
+.ws-marks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 0 40px;
+}
+.ws-marks button {
+  min-height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.ws-marks button:hover {
+  background: var(--surface);
+}
+.ws-marks button[aria-pressed='true'] {
+  background: var(--ink);
+  color: #fff;
+  box-shadow: none;
+}
+.ws-list--pick > li {
+  padding: 0;
+}
+.ws-pick {
+  width: 100%;
+  min-height: 52px;
+  padding: 6px 4px;
+}
+.ws-pick:hover {
+  background: var(--surface);
+}
+.ws-box {
+  width: 26px;
+  height: 26px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 1.500px var(--faint);
+  color: var(--ink);
+}
+.ws-pick[aria-checked='true'] .ws-box {
+  background: var(--star);
+  box-shadow: none;
+}
+.ws-pick[aria-checked='true'] .ws-title {
+  font-weight: 650;
+  color: var(--ink);
+}
+.ws-score {
+  display: flex;
+  gap: 3px;
+  flex: none;
+}
+.ws-score i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--line);
+}
+.ws-score i.is-on {
+  background: var(--accent);
+}
+.ws-empty {
+  margin: 0;
+  padding: 18px 12px;
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--muted);
+  text-align: center;
+  font-size: 14px;
+}
+.ws-add {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--faint);
+}
+.ws-add input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  border: 0;
+  outline: 0;
+  background: none;
+}
+.ws-foot {
+  position: sticky;
+  bottom: calc(-24px - env(safe-area-inset-bottom));
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 12px 0 calc(8px + env(safe-area-inset-bottom));
+  background: var(--bg);
+}
+.ws-foot .btn--ghost {
+  margin-right: auto;
+}
+@media (min-width: 960px) {
+  .stars-plan {
+    margin: 0 0 0 auto;
+    min-height: 36px;
   }
 }

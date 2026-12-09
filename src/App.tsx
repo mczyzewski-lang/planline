@@ -5,6 +5,7 @@ import { Avatar } from './Avatar'
 import { signIn } from './auth'
 import { addDays, dayNum, monthLabel, today, weekDays, weekStart, weekdayShort, type ISODate } from './dates'
 import { DetailPanel } from './DetailPanel'
+import { StarWorkshop } from './StarWorkshop'
 import { formatClock, isRunning, openFocus, secondsLeft, setPeek, setPlaying, useFocus } from './focus'
 import { FocusView } from './FocusView'
 import * as g from './google'
@@ -38,6 +39,7 @@ export default function App() {
   const [week, setWeek] = useState(() => weekStart(today()))
   const [selected, setSelected] = useState<Selected>(today)
   const [openId, setOpenId] = useState<string | null>(null)
+  const [showWorkshop, setShowWorkshop] = useState(false)
   const [picked, setPicked] = useState<Set<string>>(() => new Set())
   const [showSettings, setShowSettings] = useState(false)
   const [syncing, setSyncing] = useState(false)
@@ -117,13 +119,14 @@ export default function App() {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return
+      if (showWorkshop) return
       if (showSettings) setShowSettings(false)
       else if (picked.size) setPicked(new Set())
       else setOpenId(null)
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [showSettings, picked])
+  }, [showSettings, showWorkshop, picked])
 
   const togglePick = useCallback((id: string) => {
     setPicked((prev) => {
@@ -263,8 +266,11 @@ export default function App() {
               ))}
             </div>
           ) : (
-            <p className="stars-empty">Wybierz zadania, które zdecydują o tym tygodniu — oznacz je w szczegółach zadania albo zacznij wpis od „*”.</p>
+            <p className="stars-empty">{settings.weekGoals[week] ? `Cel: ${settings.weekGoals[week]}` : 'Wybierz zadania, które zdecydują o tym tygodniu.'}</p>
           )}
+          <button className={`stars-plan ${stars.length ? '' : 'stars-plan--cta'}`} onClick={() => setShowWorkshop(true)}>
+            {stars.length ? 'Zmień' : 'Ustal North Star'}
+          </button>
         </section>
 
         <main
@@ -315,6 +321,7 @@ export default function App() {
 
       {focus.active && <FocusView />}
 
+      {showWorkshop && <StarWorkshop week={week} onClose={() => setShowWorkshop(false)} toast={toast} />}
       {showSettings && (
         <SettingsSheet onClose={() => setShowSettings(false)} onSync={sync} syncing={syncing} toast={toast} />
       )}

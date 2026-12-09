@@ -51,6 +51,8 @@ export interface Settings {
   skippedLogin: boolean
   /** Maksymalna liczba zadań North Star w jednym tygodniu. */
   maxNorthStars: number
+  /** Cel tygodnia z warsztatu North Star (klucz: poniedziałek tygodnia). */
+  weekGoals: Record<ISODate, string>
 }
 
 export interface State {
@@ -62,7 +64,7 @@ const KEY = 'planline:v1'
 
 const defaults: State = {
   tasks: [],
-  settings: { rollover: true, googleClientId: '', googleConnected: false, lastSync: null, user: null, skippedLogin: false, maxNorthStars: 3 },
+  settings: { rollover: true, googleClientId: '', googleConnected: false, lastSync: null, user: null, skippedLogin: false, maxNorthStars: 3, weekGoals: {} },
 }
 
 /** Każde konto ma własny zestaw zadań w tej przeglądarce; bez logowania — zestaw „guest”. */
@@ -322,6 +324,24 @@ export function toggleNorthStar(id: string): 'on' | 'off' | 'limit' {
   }
   updateTask(id, { northStar: !task.northStar })
   return task.northStar ? 'off' : 'on'
+}
+
+export function setWeekGoal(start: ISODate, goal: string) {
+  const weekGoals = { ...state.settings.weekGoals }
+  if (goal.trim()) weekGoals[start] = goal.trim()
+  else delete weekGoals[start]
+  updateSettings({ weekGoals })
+}
+
+/** Ustawia North Star tygodnia dokładnie na wskazane zadania (pozostałe w tym tygodniu tracą gwiazdkę). */
+export function setWeekStars(start: ISODate, ids: Set<string>) {
+  const end = addDays(start, 7)
+  set({
+    ...state,
+    tasks: state.tasks.map((t) =>
+      t.date && t.date >= start && t.date < end && t.northStar !== ids.has(t.id) ? { ...t, northStar: ids.has(t.id) } : t,
+    ),
+  })
 }
 
 // ——— selektory ———
