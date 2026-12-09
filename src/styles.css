@@ -1755,7 +1755,8 @@ a.meetlink:hover {
 }
 .focus-ring {
   position: relative;
-  width: min(74vw, 340px);
+  width: min(74vw, 340px, 40dvh);
+  min-width: 220px;
   aspect-ratio: 1;
 }
 .focus-ring svg {
@@ -1763,30 +1764,60 @@ a.meetlink:hover {
   height: 100%;
   transform: rotate(-90deg);
 }
+.focus-ring svg {
+  overflow: visible;
+}
 .focus-ring circle {
   fill: none;
-  stroke-width: 7;
+  stroke-width: 3;
   stroke-linecap: round;
+}
+.focus-ring .focus-ring-dot {
+  fill: #fff;
+  filter: drop-shadow(0 0 8px var(--star));
+  transition: cx 0.5s linear, cy 0.5s linear;
 }
 .focus-ring-track {
   stroke: rgba(255, 255, 255, 0.14);
 }
 .focus-ring-progress {
   stroke: var(--star);
+  filter: drop-shadow(0 0 10px rgba(255, 210, 63, 0.55));
   transition: stroke-dashoffset 0.5s linear;
 }
 .focus--break .focus-ring-progress {
   stroke: #6fe0a6;
+  filter: drop-shadow(0 0 10px rgba(111, 224, 166, 0.55));
+}
+.focus--break .focus-ring .focus-ring-dot {
+  filter: drop-shadow(0 0 8px #6fe0a6);
 }
 .focus-clock {
   position: absolute;
   inset: 0;
-  display: grid;
-  place-items: center;
-  font-size: clamp(56px, 19vw, 92px);
-  font-weight: 650;
-  letter-spacing: -0.03em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: clamp(56px, 19vw, 96px);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.04em;
   font-variant-numeric: tabular-nums;
+  text-shadow: 0 2px 30px rgba(10, 12, 40, 0.6);
+}
+.focus-clock small {
+  max-width: 62%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+  text-shadow: none;
 }
 .focus-controls {
   display: flex;
@@ -1862,7 +1893,10 @@ span.focus-round--sm {
   min-height: 52px;
   padding: 0 12px 0 4px;
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
 }
 .focus-task .task-check span {
   border-color: rgba(255, 255, 255, 0.6);
@@ -1894,12 +1928,43 @@ span.focus-round--sm {
   padding-left: 0;
 }
 
+.focus-sky {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+.focus--hidden .focus-sky {
+  display: none;
+}
+.focus-bar,
+.focus-body {
+  position: relative;
+  z-index: 1;
+}
+.focus-music-title {
+  margin-right: auto;
+  min-width: 0;
+  display: grid;
+}
+.focus-music-title small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 12px;
+}
 .focus-music {
   width: 100%;
   max-width: 420px;
   padding: 14px;
-  border-radius: 18px;
-  background: rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  background: rgba(16, 18, 52, 0.55);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1), 0 20px 60px rgba(5, 6, 30, 0.35);
+  -webkit-backdrop-filter: blur(18px) saturate(1.3);
+  backdrop-filter: blur(18px) saturate(1.3);
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -1919,7 +1984,7 @@ span.focus-round--sm {
 }
 .focus-stations {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
   gap: 10px;
 }
 .focus-stations li {
@@ -2059,34 +2124,70 @@ span.focus-round--sm {
   font-size: 13px;
   font-weight: 600;
 }
-.focus-end {
-  min-height: 40px;
-  padding: 0 14px;
-  border-radius: 999px;
-  color: rgba(255, 255, 255, 0.65);
-  font-size: 14px;
-  font-weight: 600;
-}
-.focus-end:hover {
-  color: #fff;
-  background: rgba(255, 255, 255, 0.12);
-}
 .focus :focus-visible {
   outline-color: var(--star);
 }
 @media (min-width: 960px) {
+  /* desktop: minutnik jest bohaterem, muzyka to dok na dole */
   .focus-body {
-    flex-direction: row;
-    justify-content: center;
-    align-items: center;
-    gap: 56px;
-    padding: 16px 40px 40px;
+    gap: 20px;
+    padding: 8px 32px 24px;
   }
   .focus-timer {
-    margin: 0;
+    gap: 16px;
   }
   .focus-music {
-    max-width: 400px;
+    max-width: 1080px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 18px;
+    padding: 12px;
+  }
+  .focus-music header {
+    order: 1;
+    width: 210px;
+    flex: none;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-content: center;
+  }
+  .focus-music header > svg {
+    display: none;
+  }
+  .focus-music-title {
+    width: 100%;
+  }
+  .focus-music header input[type='range'] {
+    flex: 1;
+    min-width: 0;
+  }
+  .focus-player {
+    order: 0;
+    width: 224px;
+    flex: none;
+  }
+  .focus-stations {
+    order: 2;
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding: 4px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
+  }
+  .focus-stations li {
+    flex: none;
+    width: 118px;
+  }
+  .focus-station-label {
+    -webkit-line-clamp: 1;
+  }
+  .focus-add {
+    order: 3;
+    width: 100%;
   }
   .focus-bar {
     padding: 16px 20px 0;

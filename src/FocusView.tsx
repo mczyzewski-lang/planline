@@ -27,7 +27,8 @@ import {
   totalSeconds,
   useFocus,
 } from './focus'
-import { Check, ChevDown, Close, Music, Pause, Play, Plus, Reset, Star } from './icons'
+import { Check, ChevDown, Close, Music, Pause, Play, Plus, Reset, Star, Stop } from './icons'
+import { mountSky, type SkyState } from './focusSky'
 import { tasksFor, useStore } from './store'
 
 const PRESETS = { focus: [25, 50, 90], break: [5, 10, 15] }
@@ -39,6 +40,8 @@ export function FocusView() {
   const f = useFocus()
   const { tasks } = useStore()
   const frame = useRef<HTMLIFrameElement>(null)
+  const sky = useRef<HTMLCanvasElement>(null)
+  const skyState = useRef<SkyState>({ running: false, mode: 'focus' })
   const [link, setLink] = useState('')
   const [adding, setAdding] = useState(false)
   const [linkError, setLinkError] = useState(false)
@@ -52,6 +55,21 @@ export function FocusView() {
   const current = stations.find((s) => s.key === f.station) ?? null
   const presets = PRESETS[f.mode]
   const minutes = f.mode === 'focus' ? f.focusMin : f.breakMin
+
+  skyState.current = { running, mode: f.mode }
+  // Tło renderuje się tylko, gdy widok jest otwarty.
+  useEffect(() => {
+    if (!f.open || !sky.current) return
+    let dispose: (() => void) | undefined
+    let gone = false
+    mountSky(sky.current, () => skyState.current)
+      .then((d) => (gone ? d() : (dispose = d)))
+      .catch(() => {})
+    return () => {
+      gone = true
+      dispose?.()
+    }
+  }, [f.open])
 
   // Sterowanie odtwarzaczem YouTube przez postMessage (bez dociągania ich biblioteki).
   const command = (func: string, args: unknown[] = []) =>
@@ -87,6 +105,7 @@ export function FocusView() {
 
   return (
     <div className={`focus ${f.open ? '' : 'focus--hidden'} focus--${f.mode}`} role="dialog" aria-label="Tryb skupienia" aria-hidden={!f.open}>
+      <canvas ref={sky} className="focus-sky" aria-hidden="true" />
       <header className="focus-bar">
         <span className="focus-today">Dziś w skupieniu: {formatDuration(focusedToday(f))}</span>
         <button className="focus-chip" onClick={minimizeFocus} title="Zwiń — minutnik i muzyka działają dalej">
@@ -115,9 +134,16 @@ export function FocusView() {
                 strokeDasharray={C}
                 strokeDashoffset={C * (1 - left / total)}
               />
+              <circle
+                className="focus-ring-dot"
+                cx={160 + R * Math.cos((2 * Math.PI * left) / total)}
+                cy={160 + R * Math.sin((2 * Math.PI * left) / total)}
+                r="6"
+              />
             </svg>
             <div className="focus-clock" role="timer" aria-label={`Pozostało ${formatClock(left)}`}>
-              {formatClock(left)}
+              <span>{formatClock(left)}</span>
+              <small>{task ? task.title : f.mode === 'focus' ? 'Skupienie' : 'Przerwa'}</small>
             </div>
           </div>
 
@@ -132,7 +158,9 @@ export function FocusView() {
             >
               {running ? <Pause width={30} height={30} /> : <Play width={30} height={30} />}
             </button>
-            <span className="focus-round--sm" />
+            <button className="focus-round focus-round--sm" onClick={stopFocus} aria-label="Zakończ sesję" title="Zakończ sesję — zatrzymuje minutnik i wyłącza muzykę">
+              <Stop />
+            </button>
           </div>
 
           <div className="focus-pills" role="group" aria-label="Długość">
@@ -181,15 +209,15 @@ export function FocusView() {
             </select>
           </div>
 
-          <button className="focus-end" onClick={stopFocus} title="Zatrzymuje minutnik i wyłącza muzykę">
-            Zakończ sesję
-          </button>
         </section>
 
         <section className="focus-music" aria-label="Muzyka do koncentracji">
           <header>
             <Music width={18} height={18} />
-            <strong>Muzyka</strong>
+            <div className="focus-music-title">
+              <strong>Muzyka</strong>
+              <small>{current ? current.label : 'Wybierz, co ma grać w tle'}</small>
+            </div>
             {current && (
               <>
                 <button className="focus-chip" onClick={() => setPlaying(!f.playing)}>

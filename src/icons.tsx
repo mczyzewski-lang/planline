@@ -152,6 +152,11 @@ export const Pause = (p: P) => (
     <rect x="13.500" y="5" width="4.500" height="14" rx="1.200" />
   </I>
 )
+export const Stop = (p: P) => (
+  <I {...p}>
+    <rect x="6.5" y="6.5" width="11" height="11" rx="2" fill="currentColor" stroke="none" />
+  </I>
+)
 export const Reset = (p: P) => (
   <I {...p}>
     <path d="M4.500 12a7.500 7.500 0 1 0 2.300-5.400M4.500 4.500v4h4" />
