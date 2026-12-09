@@ -526,12 +526,6 @@ textarea::placeholder {
 .task-join {
   color: var(--meet);
 }
-.task-starbtn[aria-pressed='true'] {
-  color: var(--star);
-}
-.task-starbtn:hover {
-  color: var(--ink);
-}
 .task--done .task-title {
   text-decoration: line-through;
   color: var(--faint);
@@ -569,9 +563,6 @@ textarea::placeholder {
 }
 .task--star .task-join {
   color: #9cc4ff;
-}
-.task--star .task-starbtn:hover {
-  color: #fff;
 }
 .task--star.task--done {
   opacity: 0.6;
@@ -1230,14 +1221,6 @@ textarea::placeholder {
     width: 26px;
   }
   /* gwiazdka widoczna dopiero przy najechaniu, ale miejsce ma zawsze — wiersz nie zmienia wysokości */
-  .task-starbtn {
-    opacity: 0;
-  }
-  .task:hover .task-starbtn,
-  .task:focus-within .task-starbtn,
-  .task-starbtn[aria-pressed='true'] {
-    opacity: 1;
-  }
   .task:hover:not(.task--star):not(.task--selected) {
     background: var(--surface);
   }
@@ -2007,5 +1990,121 @@ span.focus-round--sm {
   }
   .focus-bar {
     padding: 16px 20px 0;
+  }
+}
+
+/* ——— zaznaczanie wielu zadań ——— */
+.task {
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+.task-starmark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  color: var(--star);
+}
+.task--picked:not(.task--star) {
+  background: var(--accent-soft);
+}
+.task--star.task--picked {
+  box-shadow: 0 0 0 3px var(--accent-soft), 0 0 0 5px var(--accent);
+}
+.task-check--pick span {
+  border-radius: 7px;
+  border-color: var(--accent);
+}
+.task-check--pick[aria-checked='true'] span {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.task--star .task-check--pick span {
+  border-color: #fff;
+}
+.composer[hidden] {
+  display: none;
+}
+.bulk {
+  position: fixed;
+  left: 50%;
+  bottom: calc(14px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  max-width: calc(100vw - 16px);
+  padding: 6px;
+  border-radius: 16px;
+  background: var(--ink);
+  color: #fff;
+  box-shadow: 0 10px 36px rgba(27, 29, 77, 0.35);
+  animation: sheet-up 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.bulk-count {
+  padding: 0 12px 0 10px;
+  font-size: 14px;
+  white-space: nowrap;
+  color: #c9cbe6;
+}
+.bulk-count strong {
+  color: var(--star);
+}
+.bulk > button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 11px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.bulk > button:hover,
+.bulk > button[aria-expanded='true'] {
+  background: rgba(255, 255, 255, 0.14);
+}
+.bulk > .bulk-danger:hover {
+  background: var(--danger);
+}
+.bulk > .bulk-close {
+  padding: 0 10px;
+  color: #c9cbe6;
+}
+.bulk-menu {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% + 8px);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px;
+  border-radius: 16px;
+  background: var(--bg);
+  box-shadow: 0 10px 36px rgba(27, 29, 77, 0.25);
+}
+.bulk-menu .pill {
+  color: var(--text);
+  min-height: 40px;
+}
+.bulk-menu input[type='date'] {
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--text);
+  min-height: 36px;
+}
+@media (max-width: 520px) {
+  /* telefon: same ikony, żeby pasek zmieścił się w jednej linii */
+  .bulk > button span {
+    display: none;
+  }
+  .bulk-count {
+    padding: 0 8px;
   }
 }

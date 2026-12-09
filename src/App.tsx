@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { DayColumn } from './Board'
+import { BulkBar } from './BulkBar'
 import { Avatar } from './Avatar'
 import { signIn } from './auth'
 import { addDays, dayNum, monthLabel, today, weekDays, weekStart, weekdayShort, type ISODate } from './dates'
@@ -37,6 +38,7 @@ export default function App() {
   const [week, setWeek] = useState(() => weekStart(today()))
   const [selected, setSelected] = useState<Selected>(today)
   const [openId, setOpenId] = useState<string | null>(null)
+  const [picked, setPicked] = useState<Set<string>>(() => new Set())
   const [showSettings, setShowSettings] = useState(false)
   const [syncing, setSyncing] = useState(false)
   const [toastState, setToastState] = useState<ToastState | null>(null)
@@ -116,11 +118,22 @@ export default function App() {
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return
       if (showSettings) setShowSettings(false)
+      else if (picked.size) setPicked(new Set())
       else setOpenId(null)
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [showSettings])
+  }, [showSettings, picked])
+
+  const togglePick = useCallback((id: string) => {
+    setPicked((prev) => {
+      const next = new Set(prev)
+      if (!next.delete(id)) next.add(id)
+      return next
+    })
+  }, [])
+  const clearPicked = useCallback(() => setPicked(new Set()), [])
+  const pickedTasks = tasks.filter((t) => picked.has(t.id))
 
   const relogin = async () => {
     try {
@@ -138,6 +151,8 @@ export default function App() {
       date={date}
       tasks={tasks}
       selectedId={openId}
+      picked={picked}
+      onPick={togglePick}
       active={(date ?? 'later') === selected}
       onOpen={setOpenId}
     />
@@ -232,7 +247,7 @@ export default function App() {
               ))}
             </div>
           ) : (
-            <p className="stars-empty">Wybierz zadania, które zdecydują o tym tygodniu — oznacz je gwiazdką.</p>
+            <p className="stars-empty">Wybierz zadania, które zdecydują o tym tygodniu — oznacz je w szczegółach zadania albo zacznij wpis od „*”.</p>
           )}
         </section>
 
@@ -256,7 +271,7 @@ export default function App() {
           </div>
         </main>
 
-        <div className="composer">
+        <div className="composer" hidden={pickedTasks.length > 0}>
           <QuickAdd
             key={selected}
             date={selected === 'later' ? null : selected}
@@ -279,6 +294,8 @@ export default function App() {
           }}
         />
       )}
+
+      {pickedTasks.length > 0 && <BulkBar tasks={pickedTasks} onClear={clearPicked} toast={toast} />}
 
       {focus.active && <FocusView />}
 

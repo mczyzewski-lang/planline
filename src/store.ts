@@ -162,6 +162,37 @@ export function restoreTask(task: Task) {
   set({ ...state, tasks: [...state.tasks, task] })
 }
 
+// ——— akcje masowe ———
+
+/** Przenosi zadania na dzień; wydarzenia z Google zostają w swoim terminie. Zwraca liczbę przeniesionych. */
+export function moveTasks(ids: Iterable<string>, date: ISODate | null): number {
+  const set_ = new Set(ids)
+  let moved = 0
+  const tasks = state.tasks.map((t, i) => {
+    if (!set_.has(t.id) || t.gSynced) return t
+    moved++
+    return { ...t, date, time: date ? t.time : null, rolledFrom: undefined, order: Date.now() + i }
+  })
+  if (moved) set({ ...state, tasks })
+  return moved
+}
+
+export function setTasksDone(ids: Iterable<string>, done: boolean) {
+  const set_ = new Set(ids)
+  set({ ...state, tasks: state.tasks.map((t) => (set_.has(t.id) ? { ...t, done } : t)) })
+}
+
+export function deleteTasks(ids: Iterable<string>): Task[] {
+  const set_ = new Set(ids)
+  const removed = state.tasks.filter((t) => set_.has(t.id))
+  set({ ...state, tasks: state.tasks.filter((t) => !set_.has(t.id)) })
+  return removed
+}
+
+export function restoreTasks(tasks: Task[]) {
+  set({ ...state, tasks: [...state.tasks, ...tasks] })
+}
+
 export function updateSettings(patch: Partial<Settings>) {
   set({ ...state, settings: { ...state.settings, ...patch } })
   if (patch.rollover) runRollover()

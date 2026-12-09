@@ -17,6 +17,7 @@ npm test         # testy parsera szybkiego dodawania
 - **Szybkie dodawanie** `hh:mm XXm Nazwa`, np. `13:00 60m Call`. Także `45m Raport`, `9:30 1h30m Warsztat`, a `*` na początku oznacza North Star.
 - **North Star** — kluczowe zadania tygodnia, zebrane w pasku nad planem; limit na tydzień ustawiany w Ustawieniach, animacje (three.js) przy oznaczeniu i ukończeniu.
 - **Tryb skupienia** — minutnik skupienie/przerwa (przycisk „Fokus” w górnym pasku albo „Skup się na tym” w zadaniu) z muzyką z YouTube: gotowe stacje i własne linki. Zwinięty działa dalej jako licznik w pasku.
+- **Zaznaczanie wielu zadań** — Ctrl/⌘+klik (na telefonie przytrzymanie) i pasek akcji: ukończ, przenieś na dzień, usuń; zaznaczone zadania można też przeciągnąć razem.
 - **Szczegóły zadania** — panel z prawej (na telefonie pełny ekran): termin, czas trwania, podzadania, notatki.
 - **Przenoszenie nieukończonych zadań** na kolejny dzień (Ustawienia → Planowanie). Spotkania nie są przenoszone.
 - **Logowanie przez Google** — ekran powitalny z jednym przyciskiem (można też pracować bez logowania).

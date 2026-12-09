@@ -1,58 +1,126 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { dayMonth, dayNum, formatDuration, longDate, today, weekdayShort, type ISODate } from './dates'
-import { toggleDone, toggleStar } from './actions'
+import { toggleDone } from './actions'
 import { Check, Clock, MeetLogo, Rollover, Star, Video } from './icons'
 import { QuickAdd } from './QuickAdd'
-import { moveTask, plannedMinutes, tasksFor, type Task } from './store'
+import { moveTasks, plannedMinutes, tasksFor, type Task } from './store'
 
 interface ItemProps {
   task: Task
+  /** otwarte w panelu szczegółów */
   selected: boolean
+  /** zaznaczone do akcji masowej */
+  picked: boolean
+  /** trwa zaznaczanie — kliknięcia zaznaczają zamiast otwierać */
+  selecting: boolean
+  /** identyfikatory przeciągane razem z tym zadaniem */
+  dragIds: string[]
   onOpen: (id: string) => void
+  onPick: (id: string) => void
   showDate?: boolean
 }
 
-export function TaskItem({ task, selected, onOpen, showDate }: ItemProps) {
+const finePointer = matchMedia('(pointer: fine)').matches
+
+export function TaskItem({ task, selected, picked, selecting, dragIds, onOpen, onPick, showDate }: ItemProps) {
   const cls = [
     'task',
     task.northStar && 'task--star',
     task.done && 'task--done',
     task.kind === 'meet' && 'task--meet',
     selected && 'task--selected',
+    picked && 'task--picked',
+    selecting && 'task--selecting',
   ]
     .filter(Boolean)
     .join(' ')
   const checklistDone = task.checklist.filter((c) => c.done).length
 
+  // Telefon: przytrzymanie zaczyna zaznaczanie (odpowiednik Ctrl+klik).
+  const press = useRef<{ timer: number; x: number; y: number } | null>(null)
+  const longPressed = useRef(false)
+  const cancelPress = () => {
+    if (press.current) clearTimeout(press.current.timer)
+    press.current = null
+  }
+
+  const activate = (e: { ctrlKey: boolean; metaKey: boolean }) => {
+    if (longPressed.current) {
+      longPressed.current = false
+      return
+    }
+    if (selecting || e.ctrlKey || e.metaKey) onPick(task.id)
+    else onOpen(task.id)
+  }
+
   return (
     <li
       className={cls}
-      draggable={!task.gSynced}
+      draggable={finePointer && !task.gSynced}
       onDragStart={(e) => {
-        e.dataTransfer.setData('text/plain', task.id)
+        e.dataTransfer.setData('text/plain', (picked ? dragIds : [task.id]).join(','))
         e.dataTransfer.effectAllowed = 'move'
       }}
+      onPointerDown={(e) => {
+        if (e.pointerType !== 'touch' || selecting) return
+        longPressed.current = false
+        press.current = {
+          x: e.clientX,
+          y: e.clientY,
+          timer: window.setTimeout(() => {
+            longPressed.current = true
+            press.current = null
+            navigator.vibrate?.(10)
+            onPick(task.id)
+          }, 480),
+        }
+      }}
+      onPointerMove={(e) => {
+        const p = press.current
+        if (p && Math.hypot(e.clientX - p.x, e.clientY - p.y) > 10) cancelPress()
+      }}
+      onPointerUp={cancelPress}
+      onPointerCancel={cancelPress}
+      // macOS: Ctrl+klik to „prawy przycisk” — traktujemy go jak zaznaczenie
+      onContextMenu={(e) => {
+        if (e.ctrlKey || longPressed.current) {
+          e.preventDefault()
+          if (e.ctrlKey) onPick(task.id)
+        }
+      }}
     >
-      <button
-        className="task-check"
-        role="checkbox"
-        aria-checked={task.done}
-        aria-label={task.done ? 'Oznacz jako nieukończone' : 'Oznacz jako ukończone'}
-        onClick={(e) => toggleDone(task, e.currentTarget)}
-      >
-        <span>{task.done && <Check width={14} height={14} />}</span>
-      </button>
+      {selecting ? (
+        <button
+          className="task-check task-check--pick"
+          role="checkbox"
+          aria-checked={picked}
+          aria-label={`Zaznacz: ${task.title}`}
+          onClick={() => onPick(task.id)}
+        >
+          <span>{picked && <Check width={14} height={14} />}</span>
+        </button>
+      ) : (
+        <button
+          className="task-check"
+          role="checkbox"
+          aria-checked={task.done}
+          aria-label={task.done ? 'Oznacz jako nieukończone' : 'Oznacz jako ukończone'}
+          onClick={(e) => (e.ctrlKey || e.metaKey ? onPick(task.id) : toggleDone(task, e.currentTarget))}
+        >
+          <span>{task.done && <Check width={14} height={14} />}</span>
+        </button>
+      )}
       {/* div zamiast button: w środku siedzi link „Meet”, a przycisk nie może zawierać linku */}
       <div
         className="task-main"
         role="button"
         tabIndex={0}
         aria-label={`Otwórz: ${task.title}`}
-        onClick={() => onOpen(task.id)}
+        onClick={activate}
         onKeyDown={(e) => {
           if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) {
             e.preventDefault()
-            onOpen(task.id)
+            activate(e)
           }
         }}
       >
@@ -86,7 +154,7 @@ export function TaskItem({ task, selected, onOpen, showDate }: ItemProps) {
               rel="noreferrer"
               aria-label="Dołącz do spotkania"
               title="Dołącz do spotkania"
-              onClick={(e) => e.stopPropagation()}
+              onClick={(e) => (selecting || e.ctrlKey || e.metaKey ? e.preventDefault() : e.stopPropagation())}
             >
               {/meet\.google\.com/.test(task.meetLink) ? <MeetLogo /> : <Video width={18} height={18} />}
             </a>
@@ -96,15 +164,11 @@ export function TaskItem({ task, selected, onOpen, showDate }: ItemProps) {
             </span>
           ))}
       </div>
-      <button
-        className="task-action task-starbtn"
-        aria-pressed={task.northStar}
-        aria-label={task.northStar ? 'Usuń z North Star' : 'Oznacz jako North Star'}
-        title="North Star tygodnia"
-        onClick={(e) => toggleStar(task, e.currentTarget)}
-      >
-        <Star filled={task.northStar} width={18} height={18} />
-      </button>
+      {task.northStar && (
+        <span className="task-starmark" title="North Star tygodnia">
+          <Star filled width={15} height={15} />
+        </span>
+      )}
     </li>
   )
 }
@@ -113,11 +177,14 @@ interface ColumnProps {
   date: ISODate | null
   tasks: Task[]
   selectedId: string | null
+  picked: Set<string>
   active: boolean
   onOpen: (id: string) => void
+  onPick: (id: string) => void
 }
 
-export function DayColumn({ date, tasks, selectedId, active, onOpen }: ColumnProps) {
+export function DayColumn({ date, tasks, selectedId, picked, active, onOpen, onPick }: ColumnProps) {
+  const dragIds = [...picked]
   const [over, setOver] = useState(false)
   const items = tasksFor(tasks, date)
   const minutes = plannedMinutes(items)
@@ -139,8 +206,8 @@ export function DayColumn({ date, tasks, selectedId, active, onOpen }: ColumnPro
       onDrop={(e) => {
         e.preventDefault()
         setOver(false)
-        const id = e.dataTransfer.getData('text/plain')
-        if (id) moveTask(id, date)
+        const ids = e.dataTransfer.getData('text/plain')
+        if (ids) moveTasks(ids.split(','), date)
       }}
     >
       <header className="col-head">
@@ -160,7 +227,16 @@ export function DayColumn({ date, tasks, selectedId, active, onOpen }: ColumnPro
       </header>
       <ul className="col-list">
         {items.map((t) => (
-          <TaskItem key={t.id} task={t} selected={t.id === selectedId} onOpen={onOpen} />
+          <TaskItem
+            key={t.id}
+            task={t}
+            selected={t.id === selectedId}
+            picked={picked.has(t.id)}
+            selecting={picked.size > 0}
+            dragIds={dragIds}
+            onOpen={onOpen}
+            onPick={onPick}
+          />
         ))}
       </ul>
       {items.length === 0 && (
