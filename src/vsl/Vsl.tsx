@@ -6,7 +6,7 @@ import { mountScene, type Frame } from './scene3d'
 import { at, DURATION, PARAMS, SCENES, TYPES } from './script'
 import './vsl.css'
 
-const AUDIO = '/vsl/north-star.mp3'
+const AUDIO = '/vsl-media/north-star.mp3'
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`
 const BAR_COLORS = ['#5fae84', '#7397d6', '#c9a968', '#c97b5a']
 

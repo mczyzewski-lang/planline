@@ -611,7 +611,9 @@ app.use('/api', api)
 
 // ——— aplikacja ———
 if (existsSync(DIST)) {
-  app.use(express.static(DIST, { index: false, maxAge: '1h', setHeaders: (res, file) => {
+  // adresy stron bez końcowego ukośnika — inaczej względne ścieżki do plików aplikacji wskazują w złe miejsce
+  app.get(/^\/[^.]+\/$/, (req, res, next) => (req.path.startsWith('/api/') ? next() : res.redirect(301, req.path.slice(0, -1) + req.url.slice(req.path.length))))
+  app.use(express.static(DIST, { index: false, redirect: false, maxAge: '1h', setHeaders: (res, file) => {
       if (file.includes(`${path.sep}assets${path.sep}`)) res.setHeader('Cache-Control', 'public, max-age=31536000, immutable')
       else if (/(sw\.js|manifest\.webmanifest)$/.test(file)) res.setHeader('Cache-Control', 'no-cache')
     } }))

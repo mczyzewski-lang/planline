@@ -1,6 +1,6 @@
 /**
  * Scenariusz filmu /vsl: dziewięć scen, każda z początkiem na wspólnej ścieżce lektora
- * (public/vsl/north-star.mp3) i napisami z czasem liczonym od początku sceny.
+ * (public/vsl-media/north-star.mp3) i napisami z czasem liczonym od początku sceny.
  */
 export interface Scene {
   id: 'hook' | 'problem' | 'me' | 'types' | 'research' | 'companies' | 'method' | 'system' | 'cta'
