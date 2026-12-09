@@ -29,6 +29,7 @@ import {
   useFocus,
 } from './focus'
 import { Check, ChevDown, Close, Music, Pause, Play, Plus, Reset, Star, Stop } from './icons'
+import { mountRing, type RingState } from './focusRing'
 import { mountSky, THEMES, type SkyState } from './focusSky'
 import { tasksFor, useStore } from './store'
 
@@ -42,6 +43,9 @@ export function FocusView() {
   const { tasks } = useStore()
   const frame = useRef<HTMLIFrameElement>(null)
   const sky = useRef<HTMLCanvasElement>(null)
+  const ring = useRef<HTMLCanvasElement>(null)
+  const ringState = useRef<RingState>({ elapsed: 0, running: false, mode: 'focus' })
+  const [ring3d, setRing3d] = useState(false)
   const skyState = useRef<SkyState>({ running: false, mode: 'focus', theme: 'sky' })
   const [link, setLink] = useState('')
   const [adding, setAdding] = useState(false)
@@ -58,6 +62,26 @@ export function FocusView() {
   const minutes = f.mode === 'focus' ? f.focusMin : f.breakMin
 
   skyState.current = { running, mode: f.mode, theme: f.scene }
+  ringState.current = { elapsed: total ? 1 - left / total : 0, running, mode: f.mode }
+  // Tarcza 3D — tylko przy otwartym widoku; bez WebGL albo przy ograniczonym ruchu zostaje płaski pierścień.
+  useEffect(() => {
+    if (!f.open || !ring.current || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    let dispose: (() => void) | undefined
+    let gone = false
+    mountRing(ring.current, () => ringState.current)
+      .then((d) => {
+        if (gone) return d()
+        dispose = d
+        setRing3d(true)
+      })
+      .catch(() => {})
+    return () => {
+      gone = true
+      dispose?.()
+      setRing3d(false)
+    }
+  }, [f.open])
+
   // Tło renderuje się tylko, gdy widok jest otwarty.
   useEffect(() => {
     if (!f.open || !sky.current) return
@@ -137,7 +161,8 @@ export function FocusView() {
             ))}
           </div>
 
-          <div className="focus-ring">
+          <div className={`focus-ring ${ring3d ? 'focus-ring--3d' : ''}`}>
+            <canvas ref={ring} className="focus-ring-gl" aria-hidden="true" />
             <svg viewBox="0 0 320 320" aria-hidden="true">
               <circle cx="160" cy="160" r={R} className="focus-ring-track" />
               <circle

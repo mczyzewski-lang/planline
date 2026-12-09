@@ -1725,6 +1725,24 @@ a.meetlink:hover {
 .focus-ring svg {
   overflow: visible;
 }
+.focus-ring-gl {
+  position: absolute;
+  inset: -20%;
+  width: 140%;
+  height: 140%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.focus-ring--3d .focus-ring-gl {
+  opacity: 1;
+}
+.focus-ring--3d svg {
+  visibility: hidden;
+}
+.focus-ring--3d .focus-clock {
+  font-size: clamp(52px, 17vw, 82px);
+}
 .focus-ring circle {
   fill: none;
   stroke-width: 3;
