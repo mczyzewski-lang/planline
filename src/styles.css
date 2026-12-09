@@ -487,42 +487,15 @@ textarea::placeholder {
 .task--selected {
   background: var(--accent-soft);
 }
-/* North Star: granat + żółty */
-.task--star {
-  margin: 6px 0;
-  background: var(--ink);
-  border-bottom: 0;
-  border-radius: var(--radius);
-  color: var(--star);
-  font-weight: 600;
-}
-.task--star .task-check span {
-  border-color: rgba(255, 255, 255, 0.55);
-}
-.task--star .task-check[aria-checked='true'] span {
-  border-color: var(--ok);
-}
-.task--star .chip {
-  background: rgba(255, 255, 255, 0.14);
-  color: #fff;
-  box-shadow: none;
-}
-.task--star .task-sub,
-.task--star .task-rolled,
-.task--star .task-meeticon {
-  color: #c9cbe6;
-}
-.task--star .task-join {
-  color: #9cc4ff;
-}
-.task--star.task--done {
-  opacity: 0.6;
+/* North Star: mocniejszy tekst i gwiazda 3D — bez tła */
+.task--star .task-title {
+  color: var(--ink);
+  font-weight: 700;
+  letter-spacing: -0.01em;
 }
 .task--star.task--done .task-title {
-  color: var(--star);
-}
-.task--star.task--selected {
-  box-shadow: 0 0 0 3px var(--accent-soft), 0 0 0 4px var(--accent);
+  color: var(--muted);
+  font-weight: 600;
 }
 
 /* szybkie dodawanie */
@@ -1172,7 +1145,7 @@ textarea::placeholder {
     width: 26px;
   }
   /* gwiazdka widoczna dopiero przy najechaniu, ale miejsce ma zawsze — wiersz nie zmienia wysokości */
-  .task:hover:not(.task--star):not(.task--selected) {
+  .task:hover:not(.task--selected) {
     background: var(--surface);
   }
   .quickadd--inline {
@@ -1393,10 +1366,6 @@ textarea::placeholder {
 .task--done .timechip {
   opacity: 0.5;
 }
-.task--star .timechip {
-  background: rgba(255, 255, 255, 0.16);
-  color: #fff;
-}
 
 /* ——— link do spotkania ——— */
 .task-main {
@@ -1420,9 +1389,6 @@ a.meetlink:hover {
 }
 .meetlink--off {
   color: var(--faint);
-}
-.task--star .meetlink:not(:has(svg[viewBox='0 0 87.5 72'])) {
-  color: #c9cbe6;
 }
 
 @media (min-width: 960px) {
@@ -2225,17 +2191,30 @@ span.focus-round--sm {
   user-select: none;
 }
 .task-starmark {
+  position: relative;
   display: grid;
   place-items: center;
   flex: none;
   width: 28px;
+  height: 28px;
   color: var(--star);
 }
-.task--picked:not(.task--star) {
-  background: var(--accent-soft);
+.star3d {
+  position: absolute;
+  inset: 0;
+  width: 28px;
+  height: 28px;
+  opacity: 0;
+  pointer-events: none;
 }
-.task--star.task--picked {
-  box-shadow: 0 0 0 3px var(--accent-soft), 0 0 0 5px var(--accent);
+.star3d.is-ready {
+  opacity: 1;
+}
+.task-starmark:has(.star3d.is-ready) svg {
+  visibility: hidden;
+}
+.task--picked {
+  background: var(--accent-soft);
 }
 .task-check--pick span {
   border-radius: 7px;
@@ -2244,9 +2223,6 @@ span.focus-round--sm {
 .task-check--pick[aria-checked='true'] span {
   background: var(--accent);
   border-color: var(--accent);
-}
-.task--star .task-check--pick span {
-  border-color: #fff;
 }
 .composer[hidden] {
   display: none;

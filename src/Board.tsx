@@ -1,6 +1,7 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { dayMonth, dayNum, formatDuration, longDate, today, weekdayShort, type ISODate } from './dates'
 import { toggleDone } from './actions'
+import { mountStar } from './star3d'
 import { Check, Clock, MeetLogo, Rollover, Star, Video } from './icons'
 import { QuickAdd } from './QuickAdd'
 import { moveTasks, plannedMinutes, tasksFor, type Task } from './store'
@@ -18,6 +19,12 @@ interface ItemProps {
   onOpen: (id: string) => void
   onPick: (id: string) => void
   showDate?: boolean
+}
+
+function Star3D() {
+  const ref = useRef<HTMLCanvasElement>(null)
+  useEffect(() => (ref.current ? mountStar(ref.current) : undefined), [])
+  return <canvas ref={ref} className="star3d" aria-hidden="true" />
 }
 
 const finePointer = matchMedia('(pointer: fine)').matches
@@ -167,6 +174,7 @@ export function TaskItem({ task, selected, picked, selecting, dragIds, onOpen, o
       {task.northStar && (
         <span className="task-starmark" title="North Star tygodnia">
           <Star filled width={15} height={15} />
+          <Star3D />
         </span>
       )}
     </li>

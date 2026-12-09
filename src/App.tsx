@@ -195,7 +195,16 @@ export default function App() {
 
   return (
     <div className={`app ${openTask || social.open ? 'app--panel' : ''}`}>
-      <div className="main">
+      <div
+        className="main"
+        onClick={(e) => {
+          // klik w puste miejsce planu (bez akcji) chowa panel boczny
+          if (!openId && !social.open) return
+          if ((e.target as HTMLElement).closest('button, a, input, textarea, select, label, summary, .task, .quickadd, [role="button"], [role="checkbox"], [role="menu"], [role="dialog"]')) return
+          setOpenId(null)
+          closeSocial()
+        }}
+      >
         <header className="topbar">
           <a className="brand" href="./" aria-label="Planline">
             <img className="brand-full" src="./logo-full.svg" alt="" height={28} />
