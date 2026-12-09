@@ -393,11 +393,6 @@ export default function App() {
         <StarsSheet
           onClose={() => setShowStars(false)}
           onOpenTask={setOpenId}
-          onPlan={(w) => {
-            setShowStars(false)
-            setWeek(w)
-            setShowWorkshop(true)
-          }}
         />
       )}
       {showWorkshop && <StarWorkshop week={week} onClose={() => setShowWorkshop(false)} toast={toast} />}

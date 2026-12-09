@@ -7,8 +7,6 @@ import { setMainGoal, sortTasks, useStore, type Task } from './store'
 interface Props {
   onClose: () => void
   onOpenTask: (id: string) => void
-  /** otwiera wybór kluczowych zadań dla wskazanego tygodnia */
-  onPlan: (week: ISODate) => void
 }
 
 const fmtBy = (d: ISODate) => new Intl.DateTimeFormat('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(`${d}T12:00:00`))
@@ -30,21 +28,26 @@ function GoalForm({ initial, onDone, onCancel }: { initial: { text: string; by: 
         onDone()
       }}
     >
-      <label>
-        <span>1. Co chcesz osiągnąć?</span>
-        <small>Wynik, nie czynność — „Uruchomić sprzedaż DUO”, nie „pracować nad DUO”.</small>
-        <input className="input" value={result} onChange={(e) => setResult(e.target.value)} maxLength={140} placeholder="np. Uruchomić sprzedaż DUO" autoFocus />
-      </label>
-      <label>
-        <span>2. Po czym poznasz, że się udało?</span>
-        <small>Liczba albo fakt, który da się sprawdzić. Możesz pominąć.</small>
-        <input className="input" value={measure} onChange={(e) => setMeasure(e.target.value)} maxLength={90} placeholder="np. 10 płacących klientów" />
-      </label>
-      <label>
-        <span>3. Do kiedy?</span>
-        <small>Termin trzyma cel w ryzach. Możesz pominąć.</small>
-        <input className="input" type="date" value={by} min={today()} onChange={(e) => setBy(e.target.value)} />
-      </label>
+      <div className="goalform-card">
+        <label>
+          <span>
+            <b>1</b> Co chcesz osiągnąć?
+          </span>
+          <input value={result} onChange={(e) => setResult(e.target.value)} maxLength={140} placeholder="np. Uruchomić sprzedaż DUO" enterKeyHint="next" />
+        </label>
+        <label>
+          <span>
+            <b>2</b> Po czym poznasz, że się udało? <i>opcjonalnie</i>
+          </span>
+          <input value={measure} onChange={(e) => setMeasure(e.target.value)} maxLength={90} placeholder="np. 10 płacących klientów" enterKeyHint="done" />
+        </label>
+        <label>
+          <span>
+            <b>3</b> Do kiedy? <i>opcjonalnie</i>
+          </span>
+          <input type="date" className={by ? '' : 'is-empty'} value={by} min={today()} onChange={(e) => setBy(e.target.value)} />
+        </label>
+      </div>
       {text && (
         <p className="goalform-preview">
           <Star filled width={14} height={14} /> {text}
@@ -77,7 +80,7 @@ const ABOUT = (
 )
 
 /** North Star: główny cel, wyjaśnienie idei i matryca kluczowych zadań, które do niego prowadzą. */
-export function StarsSheet({ onClose, onOpenTask, onPlan }: Props) {
+export function StarsSheet({ onClose, onOpenTask }: Props) {
   const { tasks, settings } = useStore()
   const goal = settings.mainGoal?.text ? settings.mainGoal : null
   const [editing, setEditing] = useState(false)
@@ -219,11 +222,8 @@ export function StarsSheet({ onClose, onOpenTask, onPlan }: Props) {
                 ))}
               </ul>
             ) : (
-              <p className="sheet-text">W tym tygodniu nie ma jeszcze zadań, które prowadzą do celu.</p>
+              <p className="sheet-text">W tym tygodniu nie ma jeszcze zadań, które prowadzą do celu. Otwórz zadanie i oznacz je jako North Star.</p>
             )}
-            <button className="btn btn--ghost" onClick={() => onPlan(picked)}>
-              {pickedTasks.length ? 'Zmień kluczowe zadania' : 'Wybierz kluczowe zadania'}
-            </button>
           </section>
         )}
       </div>

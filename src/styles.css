@@ -4264,17 +4264,81 @@ button.origin:hover {
   display: grid;
   gap: 14px;
 }
-.goalform label {
-  display: grid;
-  gap: 4px;
+.goalform-card {
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--bg);
 }
-.goalform label > span {
+.goalform-card label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+}
+.goalform-card label:last-child {
+  border-bottom: 0;
+}
+.goalform-card label:focus-within {
+  background: var(--accent-soft);
+}
+.goalform-card label > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   color: var(--ink);
+  font-size: 14px;
   font-weight: 600;
 }
-.goalform label > small {
-  color: var(--muted);
-  font-size: 13px;
+.goalform-card b {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+  font-size: 12px;
+}
+.goalform-card i {
+  margin-left: auto;
+  color: var(--faint);
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 500;
+}
+.goalform-card input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  min-height: 36px;
+  margin: 0;
+  padding: 4px 0 0 28px;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 16px;
+  text-align: left;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.goalform-card input::placeholder {
+  color: var(--faint);
+}
+.goalform-card input[type='date']::-webkit-date-and-time-value {
+  text-align: left;
+}
+.goalform-card input[type='date'].is-empty {
+  color: var(--faint);
+}
+.starsheet {
+  overflow-x: hidden;
 }
 .goalform-preview {
   margin: 0;
