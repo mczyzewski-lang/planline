@@ -53,6 +53,8 @@ export interface Settings {
   maxNorthStars: number
   /** Cel tygodnia z warsztatu North Star (klucz: poniedziałek tygodnia). */
   weekGoals: Record<ISODate, string>
+  /** Wydarzenia Google usunięte w Planline — synchronizacja ich nie przywraca. */
+  hiddenEvents: string[]
 }
 
 export interface State {
@@ -64,7 +66,7 @@ const KEY = 'planline:v1'
 
 const defaults: State = {
   tasks: [],
-  settings: { rollover: true, googleClientId: '', googleConnected: false, lastSync: null, user: null, skippedLogin: false, maxNorthStars: 3, weekGoals: {} },
+  settings: { rollover: true, googleClientId: '', googleConnected: false, lastSync: null, user: null, skippedLogin: false, maxNorthStars: 3, weekGoals: {}, hiddenEvents: [] },
 }
 
 /** Każde konto ma własny zestaw zadań w tej przeglądarce; bez logowania — zestaw „guest”. */
@@ -155,13 +157,11 @@ export function moveTask(id: string, date: ISODate | null) {
 }
 
 export function deleteTask(id: string): Task | undefined {
-  const task = state.tasks.find((t) => t.id === id)
-  set({ ...state, tasks: state.tasks.filter((t) => t.id !== id) })
-  return task
+  return deleteTasks([id])[0]
 }
 
 export function restoreTask(task: Task) {
-  set({ ...state, tasks: [...state.tasks, task] })
+  restoreTasks([task])
 }
 
 // ——— akcje masowe ———
@@ -187,12 +187,17 @@ export function setTasksDone(ids: Iterable<string>, done: boolean) {
 export function deleteTasks(ids: Iterable<string>): Task[] {
   const set_ = new Set(ids)
   const removed = state.tasks.filter((t) => set_.has(t.id))
-  set({ ...state, tasks: state.tasks.filter((t) => !set_.has(t.id)) })
+  // usunięte wydarzenia z Google zapamiętujemy, żeby kolejna synchronizacja ich nie przywróciła
+  const hide = removed.filter((t) => t.gSynced && t.gEventId).map((t) => t.gEventId!)
+  const hiddenEvents = hide.length ? [...state.settings.hiddenEvents, ...hide].slice(-1000) : state.settings.hiddenEvents
+  set({ settings: { ...state.settings, hiddenEvents }, tasks: state.tasks.filter((t) => !set_.has(t.id)) })
   return removed
 }
 
 export function restoreTasks(tasks: Task[]) {
-  set({ ...state, tasks: [...state.tasks, ...tasks] })
+  const back = new Set(tasks.map((t) => t.gEventId))
+  const hiddenEvents = state.settings.hiddenEvents.filter((id) => !back.has(id))
+  set({ settings: { ...state.settings, hiddenEvents }, tasks: [...state.tasks, ...tasks] })
 }
 
 export function updateSettings(patch: Partial<Settings>) {
@@ -260,8 +265,9 @@ export function mergeGoogleEvents(from: ISODate, to: ISODate, events: GoogleEven
       tasks.push(t) // poza synchronizowanym zakresem — nie ruszamy
     }
   }
+  const hidden = new Set(state.settings.hiddenEvents)
   for (const e of events) {
-    if (known.has(e.id)) continue
+    if (known.has(e.id) || hidden.has(e.id)) continue
     tasks.push({
       id: uid(),
       title: e.title,

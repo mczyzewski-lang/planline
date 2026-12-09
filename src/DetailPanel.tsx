@@ -405,7 +405,7 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
             <p id="confirm-text">
               <strong>{task.title}</strong>
               {locked
-                ? ' zniknie z Planline, ale zostanie w Kalendarzu Google i wróci przy następnej synchronizacji. Aby usunąć je na stałe, zrób to w Kalendarzu.'
+                ? ' zniknie z Planline na stałe, ale zostanie w Kalendarzu Google.'
                 : task.gEventId
                   ? ' zostanie usunięte z Planline. Wydarzenie w Kalendarzu Google pozostanie.'
                   : ' zostanie usunięte razem z notatkami i podzadaniami.'}
