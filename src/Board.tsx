@@ -21,7 +21,7 @@ interface ItemProps {
   showDate?: boolean
 }
 
-function Star3D() {
+export function Star3D() {
   const ref = useRef<HTMLCanvasElement>(null)
   useEffect(() => (ref.current ? mountStar(ref.current) : undefined), [])
   return <canvas ref={ref} className="star3d" aria-hidden="true" />
