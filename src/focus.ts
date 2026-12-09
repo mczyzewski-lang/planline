@@ -37,9 +37,11 @@ export interface FocusState {
 }
 
 export const STATIONS: Station[] = [
-  { key: 'v:jfKfPfyJRdk', label: 'Lofi — radio na żywo' },
-  { key: 'v:4xDzrJKXOOY', label: 'Synthwave — radio na żywo' },
-  { key: 'v:lTRiuFIWV54', label: 'Lofi — sesja nocna' },
+  { key: 'v:RG2IK8oRZNA', label: 'Muzyka do pracy 1' },
+  { key: 'v:LKrsUP3-nBo', label: 'Muzyka do pracy 2' },
+  { key: 'v:UDTmUzu05BE', label: 'Muzyka do pracy 3' },
+  { key: 'v:_4kHxtiuML0', label: 'Muzyka do pracy 4' },
+  { key: 'v:F5lPywAN5cw', label: 'Muzyka do pracy 5' },
 ]
 
 const KEY = 'planline:focus'
@@ -64,7 +66,10 @@ function load(): FocusState {
   try {
     const saved = JSON.parse(localStorage.getItem(KEY) ?? '{}')
     // po przeładowaniu strony minutnik biegnie dalej, ale muzyka wymaga kliknięcia (autoodtwarzanie)
-    return { ...base, ...saved, open: false, playing: false, now: Date.now() }
+    const next: FocusState = { ...base, ...saved, open: false, playing: false, now: Date.now() }
+    // stacja zapisana przed zmianą listy mogła zniknąć
+    if (next.station && ![...STATIONS, ...next.custom].some((s) => s.key === next.station)) next.station = null
+    return next
   } catch {
     return base
   }
