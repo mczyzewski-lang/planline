@@ -58,6 +58,13 @@ export function SettingsSheet({ onClose, onSync, syncing, toast }: Props) {
               onChange={(e) => updateSettings({ rollover: e.target.checked })}
             />
           </label>
+          <label className="switch-row">
+            <span>
+              <strong>Dźwięki</strong>
+              <small>Krótki sygnał przy oznaczeniu North Star i ukończeniu zadania.</small>
+            </span>
+            <input type="checkbox" role="switch" className="switch" checked={settings.sounds !== false} onChange={(e) => updateSettings({ sounds: e.target.checked })} />
+          </label>
         </section>
 
         <section className="sheet-section">

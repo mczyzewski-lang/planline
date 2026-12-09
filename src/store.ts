@@ -54,6 +54,8 @@ export interface Settings {
   user: User | null
   /** Użytkownik wybrał pracę bez logowania — nie pokazujemy ekranu powitalnego. */
   skippedLogin: boolean
+  /** Dźwięki przy oznaczeniu North Star i ukończeniu zadania (domyślnie włączone). */
+  sounds?: boolean
   /** Maksymalna liczba zadań North Star w jednym tygodniu. */
   maxNorthStars: number
   /** Cel tygodnia z warsztatu North Star (klucz: poniedziałek tygodnia). */
