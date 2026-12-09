@@ -1,7 +1,10 @@
 import { useState } from 'react'
+import { Avatar } from './Avatar'
+import { builtInClientId, clientId, signIn, signOut } from './auth'
 import * as g from './google'
+import { GoogleG } from './Login'
 import { Close } from './icons'
-import { removeGoogleEvents, updateSettings, useStore } from './store'
+import { updateSettings, useStore } from './store'
 
 interface Props {
   onClose: () => void
@@ -16,11 +19,9 @@ export function SettingsSheet({ onClose, onSync, syncing, toast }: Props) {
   const live = settings.googleConnected && g.hasToken()
 
   const connect = async () => {
-    if (!settings.googleClientId.trim()) return toast('Wklej najpierw Client ID.')
     setBusy(true)
     try {
-      await g.connect(settings.googleClientId.trim())
-      updateSettings({ googleConnected: true })
+      await signIn()
       await onSync()
     } catch (e) {
       toast((e as Error).message)
@@ -60,59 +61,74 @@ export function SettingsSheet({ onClose, onSync, syncing, toast }: Props) {
         </section>
 
         <section className="sheet-section">
-          <h3>Kalendarz Google</h3>
-          <p className="sheet-text">
-            Pobiera spotkania z linkami Meet i salami, a z zadania pozwala utworzyć spotkanie z Google Meet. Dane
-            idą bezpośrednio między tą przeglądarką a Google.
-          </p>
-          <label className="field field--stack">
-            <span className="field-label">OAuth Client ID</span>
-            <input
-              className="input"
-              placeholder="1234567890-abc.apps.googleusercontent.com"
-              value={settings.googleClientId}
-              onChange={(e) => updateSettings({ googleClientId: e.target.value })}
-              autoComplete="off"
-              spellCheck={false}
-            />
-            <small className="hint">
-              Google Cloud Console → APIs &amp; Services → Credentials → OAuth client ID (Web application). W
-              „Authorized JavaScript origins” dodaj adres: <code>{location.origin}</code>. Włącz też Google Calendar
-              API.
-            </small>
-          </label>
-
-          {live ? (
+          <h3>Konto Google</h3>
+          {settings.user ? (
             <>
-              <p className="status status--ok">
-                Połączono
-                {settings.lastSync &&
-                  ` · ostatnia synchronizacja ${new Date(settings.lastSync).toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' })}`}
-              </p>
+              <div className="account">
+                <Avatar user={settings.user} size={44} />
+                <span>
+                  <strong>{settings.user.name}</strong>
+                  <small>{settings.user.email}</small>
+                </span>
+              </div>
+              {live ? (
+                <p className="status status--ok">
+                  Kalendarz połączony
+                  {settings.lastSync &&
+                    ` · synchronizacja ${new Date(settings.lastSync).toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' })}`}
+                </p>
+              ) : (
+                <p className="status status--warn">Sesja Google wygasła — zaloguj się ponownie, aby odświeżyć kalendarz.</p>
+              )}
               <div className="btn-row">
-                <button className="btn" onClick={onSync} disabled={syncing}>
-                  {syncing ? 'Synchronizuję…' : 'Synchronizuj teraz'}
-                </button>
+                {live ? (
+                  <button className="btn" onClick={onSync} disabled={syncing}>
+                    {syncing ? 'Synchronizuję…' : 'Synchronizuj teraz'}
+                  </button>
+                ) : (
+                  <button className="btn btn--google" onClick={connect} disabled={busy}>
+                    <GoogleG /> {busy ? 'Logowanie…' : 'Zaloguj ponownie'}
+                  </button>
+                )}
                 <button
                   className="btn btn--ghost"
                   onClick={() => {
-                    g.disconnect()
-                    removeGoogleEvents()
-                    toast('Rozłączono Kalendarz Google.')
+                    signOut()
+                    toast('Wylogowano. Spotkania z kalendarza zostały ukryte.')
                   }}
                 >
-                  Rozłącz
+                  Wyloguj
                 </button>
               </div>
             </>
           ) : (
             <>
-              {settings.googleConnected && <p className="status status--warn">Sesja Google wygasła — połącz ponownie.</p>}
-              <button className="btn" onClick={connect} disabled={busy}>
-                {busy ? 'Łączę…' : settings.googleConnected ? 'Połącz ponownie' : 'Połącz z Google'}
+              <p className="sheet-text">
+                Zaloguj się, aby widzieć spotkania z linkami Meet i salami oraz tworzyć spotkania z zadań. Dane idą
+                bezpośrednio między tą przeglądarką a Google.
+              </p>
+              {!builtInClientId && (
+                <label className="field field--stack">
+                  <span className="field-label">OAuth Client ID</span>
+                  <input
+                    className="input"
+                    placeholder="1234567890-abc.apps.googleusercontent.com"
+                    value={settings.googleClientId}
+                    onChange={(e) => updateSettings({ googleClientId: e.target.value })}
+                    autoComplete="off"
+                    spellCheck={false}
+                  />
+                </label>
+              )}
+              <button className="btn btn--google" onClick={connect} disabled={busy || !clientId()}>
+                <GoogleG /> {busy ? 'Logowanie…' : 'Zaloguj się przez Google'}
               </button>
             </>
           )}
+          <small className="hint">
+            Adres tej aplikacji musi być dodany w Google Cloud Console → Klienty → Autoryzowane źródła JavaScript:{' '}
+            <code>{location.origin}</code>
+          </small>
         </section>
 
         <section className="sheet-section">

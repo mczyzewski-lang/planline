@@ -33,11 +33,21 @@ export interface Task {
   gSynced?: boolean
 }
 
+export interface User {
+  name: string
+  email: string
+  picture?: string
+}
+
 export interface Settings {
   rollover: boolean
   googleClientId: string
   googleConnected: boolean
   lastSync: number | null
+  /** Zalogowane konto Google. */
+  user: User | null
+  /** Użytkownik wybrał pracę bez logowania — nie pokazujemy ekranu powitalnego. */
+  skippedLogin: boolean
 }
 
 export interface State {
@@ -49,7 +59,7 @@ const KEY = 'planline:v1'
 
 const defaults: State = {
   tasks: [],
-  settings: { rollover: true, googleClientId: '', googleConnected: false, lastSync: null },
+  settings: { rollover: true, googleClientId: '', googleConnected: false, lastSync: null, user: null, skippedLogin: false },
 }
 
 function load(): State {
@@ -226,7 +236,7 @@ export function mergeGoogleEvents(from: ISODate, to: ISODate, events: GoogleEven
 export function removeGoogleEvents() {
   set({
     tasks: state.tasks.filter((t) => !t.gSynced),
-    settings: { ...state.settings, googleConnected: false, lastSync: null },
+    settings: { ...state.settings, googleConnected: false, lastSync: null, user: null },
   })
 }
 

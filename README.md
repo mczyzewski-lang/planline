@@ -18,15 +18,18 @@ npm test         # testy parsera szybkiego dodawania
 - **North Star** — kluczowe zadania tygodnia, zebrane w pasku nad planem.
 - **Szczegóły zadania** — panel z prawej (na telefonie pełny ekran): termin, czas trwania, podzadania, notatki.
 - **Przenoszenie nieukończonych zadań** na kolejny dzień (Ustawienia → Planowanie). Spotkania nie są przenoszone.
+- **Logowanie przez Google** — ekran powitalny z jednym przyciskiem (można też pracować bez logowania).
 - **Kalendarz Google** — pobiera spotkania (link Meet, sala, uczestnicy) i tworzy spotkanie z Meet z zadania.
 
-## Kalendarz Google — konfiguracja
+## Logowanie przez Google — konfiguracja
 
-Integracja działa w całości w przeglądarce, bez backendu. Potrzebny jest własny OAuth Client ID:
+Logowanie i kalendarz działają w całości w przeglądarce, bez backendu. Jedno okno zgody daje profil (imię, e-mail, zdjęcie) i dostęp do kalendarza. Potrzebny jest własny OAuth Client ID:
 
 1. [Google Cloud Console](https://console.cloud.google.com/) → nowy projekt → włącz **Google Calendar API**.
-2. **OAuth consent screen** → dodaj swój adres jako test user (lub opublikuj aplikację).
-3. **Credentials → Create credentials → OAuth client ID → Web application**; w *Authorized JavaScript origins* dodaj adres aplikacji (np. `http://localhost:5173`).
-4. Wklej Client ID w Planline → Ustawienia → Kalendarz Google → **Połącz z Google**.
+2. **OAuth consent screen** → typ *Internal* (Google Workspace) albo *External* z Twoim adresem na liście test users.
+3. **Credentials → Create credentials → OAuth client ID → Web application**; w *Authorized JavaScript origins* dodaj **każdy** adres, pod którym działa aplikacja (np. `http://localhost:5173` i adres produkcyjny) — bez ukośnika na końcu.
+4. Podaj Client ID aplikacji na jeden z dwóch sposobów:
+   - zmienna środowiskowa **`VITE_GOOGLE_CLIENT_ID`** ustawiona przy budowaniu (np. w Variables na hostingu) — wtedy nikt nie musi niczego wklejać,
+   - albo pole *OAuth Client ID* na ekranie logowania / w Ustawieniach.
 
-Zakres uprawnień: `calendar.events`. Token dostępu żyje ok. godziny i jest trzymany tylko w sessionStorage — po wygaśnięciu aplikacja poprosi o ponowne połączenie.
+Zakresy: `openid email profile calendar.events`. Token dostępu żyje ok. godziny i jest trzymany tylko w sessionStorage — po wygaśnięciu aplikacja poprosi o ponowne zalogowanie jednym kliknięciem. Zadania pozostają w localStorage przeglądarki; logowanie nie synchronizuje ich między urządzeniami.

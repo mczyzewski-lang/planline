@@ -1,9 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { DayColumn } from './Board'
+import { Avatar } from './Avatar'
+import { signIn } from './auth'
 import { addDays, dayNum, monthLabel, today, weekDays, weekStart, weekdayShort, type ISODate } from './dates'
 import { DetailPanel } from './DetailPanel'
 import * as g from './google'
 import { ChevLeft, ChevRight, Gear, Inbox, Logo, Rollover, Star } from './icons'
+import { Login } from './Login'
 import { QuickAdd } from './QuickAdd'
 import { SettingsSheet } from './SettingsSheet'
 import {
@@ -108,6 +111,16 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKey)
   }, [showSettings])
 
+  const relogin = async () => {
+    try {
+      await signIn()
+    } catch (e) {
+      toast((e as Error).message)
+    }
+  }
+
+  if (!settings.user && !settings.skippedLogin) return <Login />
+
   const col = (date: ISODate | null) => (
     <DayColumn
       key={date ?? 'later'}
@@ -141,13 +154,13 @@ export default function App() {
           </nav>
           <div className="topbar-right">
             {needsReconnect && (
-              <button className="chip chip--warn" onClick={() => setShowSettings(true)}>
-                Połącz ponownie Kalendarz
+              <button className="chip chip--warn" onClick={relogin}>
+                Zaloguj ponownie
               </button>
             )}
             {syncing && <Rollover className="spin" width={18} height={18} aria-label="Synchronizuję" />}
-            <button className="iconbtn" onClick={() => setShowSettings(true)} aria-label="Ustawienia">
-              <Gear />
+            <button className="iconbtn" onClick={() => setShowSettings(true)} aria-label="Ustawienia i konto">
+              {settings.user ? <Avatar user={settings.user} /> : <Gear />}
             </button>
           </div>
         </header>

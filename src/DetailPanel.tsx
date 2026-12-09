@@ -40,7 +40,7 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
 
   const createMeet = async () => {
     if (!settings.googleConnected || !g.hasToken()) {
-      toast('Najpierw połącz Kalendarz Google.')
+      toast('Najpierw zaloguj się przez Google.')
       onOpenSettings()
       return
     }

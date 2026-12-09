@@ -1,12 +1,12 @@
 import { addDays, toISO, toRFC3339, endTime, type ISODate } from './dates'
-import type { GoogleEvent, Task } from './store'
+import type { GoogleEvent, Task, User } from './store'
 
 /**
  * Integracja z Kalendarzem Google w całości po stronie przeglądarki
  * (Google Identity Services + Calendar REST API) — bez własnego backendu.
  * Wymaga OAuth Client ID typu „Web application” wpisanego w ustawieniach.
  */
-const SCOPE = 'https://www.googleapis.com/auth/calendar.events'
+const SCOPE = 'openid email profile https://www.googleapis.com/auth/calendar.events'
 const API = 'https://www.googleapis.com/calendar/v3/calendars/primary/events'
 const TOKEN_KEY = 'planline:gtoken'
 
@@ -45,8 +45,11 @@ function storedToken(): string | null {
 
 export const hasToken = () => storedToken() !== null
 
-/** Otwiera okno zgody Google. Musi być wywołane z kliknięcia użytkownika (popup). */
-export async function connect(clientId: string): Promise<void> {
+/**
+ * Logowanie kontem Google: jedno okno zgody daje profil (imię, e-mail, zdjęcie) i dostęp do kalendarza.
+ * Musi być wywołane z kliknięcia użytkownika (popup). `hint` pomija wybór konta przy ponownym logowaniu.
+ */
+export async function connect(clientId: string, hint?: string): Promise<User> {
   await loadGis()
   await new Promise<void>((resolve, reject) => {
     const client = google.accounts.oauth2.initTokenClient({
@@ -59,10 +62,20 @@ export async function connect(clientId: string): Promise<void> {
         resolve()
       },
       error_callback: (e: any) =>
-        reject(new Error(e?.type === 'popup_closed' ? 'Zamknięto okno logowania.' : 'Logowanie Google nie powiodło się.')),
+        reject(
+          new Error(
+            e?.type === 'popup_closed'
+              ? 'Okno logowania zostało zamknięte.'
+              : e?.type === 'popup_failed_to_open'
+                ? 'Przeglądarka zablokowała okno logowania — zezwól na wyskakujące okna.'
+                : 'Logowanie Google nie powiodło się.',
+          ),
+        ),
     })
-    client.requestAccessToken({ prompt: '' })
+    client.requestAccessToken({ prompt: '', hint })
   })
+  const info = await call('https://www.googleapis.com/oauth2/v3/userinfo')
+  return { name: info.name || info.email, email: info.email, picture: info.picture }
 }
 
 export function disconnect() {
