@@ -47,6 +47,14 @@ export interface User {
   picture?: string
 }
 
+export interface MainGoal {
+  text: string
+  /** termin, jeśli cel go ma */
+  by: ISODate | null
+  /** czas zmiany — do synchronizacji między urządzeniami */
+  u: number
+}
+
 export interface Settings {
   rollover: boolean
   googleClientId: string
@@ -62,6 +70,8 @@ export interface Settings {
   maxNorthStars: number
   /** Cel tygodnia z warsztatu North Star (klucz: poniedziałek tygodnia). */
   weekGoals: Record<ISODate, string>
+  /** North Star: jeden główny cel, do którego prowadzą kluczowe zadania. */
+  mainGoal?: MainGoal | null
   /** Wydarzenia Google usunięte w Planline — synchronizacja ich nie przywraca. */
   hiddenEvents: string[]
 }
@@ -159,13 +169,13 @@ function set(next: State, synced = false) {
 }
 
 /** Wynik scalenia z serwerem: zastępuje zadania bez oznaczania ich jako zmienione tutaj. */
-export function applySynced(tasks: Task[], nextDeleted: Record<string, number>) {
+export function applySynced(tasks: Task[], nextDeleted: Record<string, number>, mainGoal: MainGoal | null = state.settings.mainGoal ?? null) {
   const kept = new Set(tasks.map((t) => t.id))
   // wydarzenie Google usunięte na innym urządzeniu — tutaj kalendarz też nie może go przywrócić
   const hide = state.tasks.filter((t) => t.gSynced && t.gEventId && !kept.has(t.id) && nextDeleted[t.id]).map((t) => t.gEventId!)
   const hiddenEvents = hide.length ? [...state.settings.hiddenEvents, ...hide].slice(-1000) : state.settings.hiddenEvents
   deleted = nextDeleted
-  set({ tasks, settings: { ...state.settings, hiddenEvents } }, true)
+  set({ tasks, settings: { ...state.settings, hiddenEvents, mainGoal } }, true)
 }
 
 const subscribe = (l: () => void) => {
@@ -421,6 +431,11 @@ export function toggleNorthStar(id: string): 'on' | 'off' | 'limit' {
   }
   updateTask(id, { northStar: !task.northStar })
   return task.northStar ? 'off' : 'on'
+}
+
+/** Ustawia główny cel (North Star); pusty tekst go usuwa. */
+export function setMainGoal(text: string, by: ISODate | null) {
+  updateSettings({ mainGoal: { text: text.trim().slice(0, 240), by: text.trim() ? by : null, u: Date.now() } })
 }
 
 export function setWeekGoal(start: ISODate, goal: string) {

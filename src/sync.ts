@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react'
 import { api, onPlanChange, socialState, subscribeSocial } from './social'
-import { applySynced, getDeleted, getState, subscribeStore, type Task } from './store'
+import { applySynced, getDeleted, getState, subscribeStore, type MainGoal, type Task } from './store'
 
 /**
  * Synchronizacja planu między urządzeniami jednego konta.
@@ -10,6 +10,7 @@ import { applySynced, getDeleted, getState, subscribeStore, type Task } from './
 export interface Plan {
   tasks: Task[]
   deleted: Record<string, number>
+  goal?: MainGoal | null
 }
 
 const KEEP_DELETED = 90 * 24 * 3600 * 1000
@@ -42,11 +43,14 @@ export function mergePlans(local: Plan, remote: Plan, now = Date.now()): Plan {
     byId.delete(keepOther ? t.id : other.id)
     if (!keepOther) byEvent.set(t.gEventId, t)
   }
-  return { tasks: [...byId.values()], deleted }
+  const lg = local.goal ?? null
+  const rg = remote.goal ?? null
+  const goal = !rg ? lg : !lg ? rg : (lg.u ?? 0) >= (rg.u ?? 0) ? lg : rg
+  return { tasks: [...byId.values()], deleted, goal }
 }
 
 const canon = (p: Plan) =>
-  JSON.stringify([[...p.tasks].sort((a, b) => a.id.localeCompare(b.id)), Object.entries(p.deleted).sort(([a], [b]) => a.localeCompare(b))])
+  JSON.stringify([[...p.tasks].sort((a, b) => a.id.localeCompare(b.id)), Object.entries(p.deleted).sort(([a], [b]) => a.localeCompare(b)), p.goal ? [p.goal.text, p.goal.by, p.goal.u] : null])
 
 export type SyncStatus = { state: 'off'; reason: 'guest' | 'session' | 'account' | 'server' } | { state: 'syncing' | 'ok' | 'error'; at: number | null }
 let status: SyncStatus = { state: 'off', reason: 'guest' }
@@ -99,20 +103,20 @@ export async function syncNow() {
     for (let attempt = 0; attempt < 4; attempt++) {
       const remote = await api<Plan & { version: number }>('GET', '/plan')
       if (!allowed()) return
-      const local: Plan = { tasks: getState().tasks, deleted: getDeleted() }
+      const local: Plan = { tasks: getState().tasks, deleted: getDeleted(), goal: getState().settings.mainGoal ?? null }
       const merged = mergePlans(local, remote)
       const key = canon(merged)
       if (key !== canon(local)) {
         applying = true
         try {
-          applySynced(merged.tasks, merged.deleted)
+          applySynced(merged.tasks, merged.deleted, merged.goal ?? null)
         } finally {
           applying = false
         }
       }
       if (key === canon(remote)) return void (ok = true)
       try {
-        await api('PUT', '/plan', { base: remote.version, tasks: merged.tasks, deleted: merged.deleted })
+        await api('PUT', '/plan', { base: remote.version, tasks: merged.tasks, deleted: merged.deleted, goal: merged.goal ?? null })
         return void (ok = true)
       } catch (e) {
         // ktoś zapisał w międzyczasie — pobieramy i scalamy jeszcze raz
@@ -150,10 +154,13 @@ export function initSync() {
     ready = now
   })
   let seen = getState().tasks
+  let seenGoal = getState().settings.mainGoal
   subscribeStore(() => {
     const tasks = getState().tasks
-    if (tasks === seen) return
+    const goal = getState().settings.mainGoal
+    if (tasks === seen && goal === seenGoal) return
     seen = tasks
+    seenGoal = goal
     if (!applying) schedule(500)
   })
   onPlanChange(() => schedule(0))

@@ -9,7 +9,7 @@ import { SocialPanel } from './SocialPanel'
 import { initSync } from './sync'
 import { closeSocial, initSocial, openSocial, totalUnread, trackProposals, useSocial } from './social'
 import { StarWorkshop } from './StarWorkshop'
-import { StarsSheet, starsFrom } from './StarsSheet'
+import { StarsSheet } from './StarsSheet'
 import { formatClock, isRunning, openFocus, secondsLeft, setPeek, setPlaying, useFocus } from './focus'
 import { FocusView } from './FocusView'
 import * as g from './google'
@@ -299,19 +299,18 @@ export default function App() {
         </nav>
 
         <section className="stars" aria-label="North Star tygodnia">
-          {/* telefon: jeden pasek zamiast przewijanych kafelków — szczegóły po dotknięciu */}
+          {/* telefon: sam pasek z głównym celem — wyjaśnienie i droga do celu po dotknięciu */}
           <button className="starsbar" onClick={() => setShowStars(true)}>
             <Star filled width={16} height={16} />
             <strong>North Star</strong>
-            <span className="starsbar-text">{settings.weekGoals[week] || stars.find((t) => !t.done)?.title || (stars.length ? 'Wszystko zrobione' : 'Ustal, co jest kluczowe')}</span>
-            <span className="starsbar-count" title="W tym tygodniu / razem z kolejnymi">
-              {stars.length}/{starsFrom(tasks, week).all.length}
-            </span>
+            <span className="starsbar-text">{settings.mainGoal?.text || 'Nazwij swój główny cel'}</span>
             <ChevRight width={16} height={16} />
           </button>
           <div className="stars-head">
             <Star filled width={16} height={16} />
-            <strong>North Star</strong>
+            <button className="stars-title" onClick={() => setShowStars(true)} title={settings.mainGoal?.text ? `Główny cel: ${settings.mainGoal.text}` : 'Czym jest North Star? Nazwij swój główny cel'}>
+              North Star
+            </button>
             <span className="stars-count" title={`Ukończone: ${starsDone} z ${stars.length} · limit tygodnia: ${settings.maxNorthStars}`}>
               {stars.length}/{settings.maxNorthStars}
             </span>
@@ -392,11 +391,11 @@ export default function App() {
       {social.open && <SocialPanel toast={toast} />}
       {showStars && (
         <StarsSheet
-          week={week}
           onClose={() => setShowStars(false)}
           onOpenTask={setOpenId}
-          onPlan={() => {
+          onPlan={(w) => {
             setShowStars(false)
+            setWeek(w)
             setShowWorkshop(true)
           }}
         />

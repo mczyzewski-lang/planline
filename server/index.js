@@ -563,7 +563,7 @@ api.get(
   requireAuth,
   wrap(async (req, res) => {
     const [row] = await q('select version, data from plans where user_id = $1', [req.user.id])
-    res.json({ version: Number(row?.version ?? 0), tasks: row?.data?.tasks ?? [], deleted: row?.data?.deleted ?? {} })
+    res.json({ version: Number(row?.version ?? 0), tasks: row?.data?.tasks ?? [], deleted: row?.data?.deleted ?? {}, goal: row?.data?.goal ?? null })
   }),
 )
 
@@ -576,7 +576,9 @@ api.put(
     const deleted = req.body?.deleted
     if (!Array.isArray(tasks) || tasks.length > 20000 || !deleted || typeof deleted !== 'object' || Array.isArray(deleted)) throw fail(400, 'Nieprawidłowy plan.')
     if (tasks.some((t) => !t || typeof t !== 'object' || typeof t.id !== 'string')) throw fail(400, 'Nieprawidłowy plan.')
-    const data = JSON.stringify({ tasks, deleted })
+    const g = req.body?.goal
+    const goal = g && typeof g === 'object' && typeof g.text === 'string' ? { text: g.text.slice(0, 240), by: typeof g.by === 'string' ? g.by.slice(0, 10) : null, u: Number(g.u) || 0 } : null
+    const data = JSON.stringify({ tasks, deleted, goal })
     const rows = base
       ? await q('update plans set data = $2, version = version + 1, updated_at = now() where user_id = $1 and version = $3 returning version', [req.user.id, data, base])
       : await q('insert into plans (user_id, version, data) values ($1, 1, $2) on conflict (user_id) do nothing returning version', [req.user.id, data])
