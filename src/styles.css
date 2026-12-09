@@ -1159,8 +1159,10 @@ textarea::placeholder {
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 22px;
-    padding: 12px 20px 48px;
-    align-items: start;
+    padding: 12px 20px 16px;
+    /* kolumny sięgają dołu ekranu — cała ich wysokość reaguje na kursor i upuszczanie zadań */
+    align-items: stretch;
+    min-height: calc(100dvh - 136px);
   }
   .col,
   .col--active {
@@ -1174,6 +1176,7 @@ textarea::placeholder {
   .col-stack {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
     gap: 28px;
   }
   .col-head {
