@@ -24,7 +24,8 @@ export interface SpaceTask {
   title: string
   time: string | null
   duration: number | null
-  status: 'open' | 'taken' | 'done'
+  /** offered = przypisane komuś, czeka na jego akceptację */
+  status: 'open' | 'offered' | 'taken' | 'done'
   notes: string
 }
 export interface Space {
@@ -267,8 +268,12 @@ function onEvent(ev: { type: string; message?: Message; action?: string; actorId
     // autor dowiaduje się, kto wziął i kto skończył jego zadanie
     if (t && state.me && ev.actorId !== state.me.id && t.authorId === state.me.id) {
       const who = person(t.spaceId, ev.actorId ?? null)?.name.split(' ')[0] ?? 'Ktoś'
-      const what = { take: 'bierze', release: 'oddaje' }[ev.action as string]
+      const what = { take: 'bierze', release: 'oddaje', accept: 'przyjmuje', decline: 'nie bierze' }[ev.action as string]
       if (what) notify(`${who} ${what}: ${t.title}`, () => openSpace(t.spaceId, 'tasks'))
+    }
+    if (t && state.me && ev.actorId !== state.me.id && ev.action === 'assign' && t.assigneeId === state.me.id) {
+      const who = person(t.spaceId, ev.actorId ?? null)?.name.split(' ')[0] ?? 'Ktoś'
+      notify(`${who} przypisuje Ci zadanie: ${t.title}`, () => openSpace(t.spaceId, 'tasks'))
     }
     // ukończone zadanie widzą wszyscy w przestrzeni
     if (t && state.me && ev.actorId !== state.me.id && ev.action === 'done') {
@@ -322,7 +327,9 @@ function markRead(t: ThreadRef, lastId: number) {
 // ——— akcje ———
 
 export const person = (spaceId: number, id: number | null) => state.spaces.find((s) => s.id === spaceId)?.members.find((m) => m.id === id)
-export const totalUnread = (s: SocialState) => s.spaces.reduce((sum, sp) => sum + Object.values(sp.unread).reduce((a, b) => a + b, 0), 0)
+export const offeredToMe = (sp: Space, meId: number | undefined) => sp.tasks.filter((t) => t.status === 'offered' && t.assigneeId === meId).length
+/** Licznik na przycisku przestrzeni: nieprzeczytane wiadomości i zadania czekające na moją akceptację. */
+export const totalUnread = (s: SocialState) => s.spaces.reduce((sum, sp) => sum + Object.values(sp.unread).reduce((a, b) => a + b, 0) + offeredToMe(sp, s.me?.id), 0)
 
 export const openSocial = () => set({ open: true })
 export const setSpaceTab = (tab: SpaceTab) => set({ tab })
@@ -365,13 +372,17 @@ export async function addSpaceTask(spaceId: number, task: { title: string; time:
   await refresh()
 }
 /** Wzięcie zadania dodaje je do planu biorącego — lokalnie, na dziś. */
-export async function actOnSpaceTask(t: SpaceTask, action: 'take' | 'release' | 'delete', date?: ISODate | null) {
+export async function assignSpaceTask(t: SpaceTask, assigneeId: number) {
+  await api('POST', `/space-tasks/${t.id}`, { action: 'assign', assigneeId })
+  await refresh()
+}
+export async function actOnSpaceTask(t: SpaceTask, action: 'take' | 'accept' | 'decline' | 'unassign' | 'release' | 'delete', date?: ISODate | null) {
   const updated = await api<SpaceTask>('POST', `/space-tasks/${t.id}`, { action })
   let localId: string | null = null
-  if (action === 'take') {
+  if (action === 'take' || action === 'accept') {
     localId = addProposedTask({ title: updated.title, date: date ?? null, time: updated.time, duration: updated.duration, notes: updated.notes, spaceTaskId: t.id, proposedBy: state.spaces.find((s) => s.id === t.spaceId)?.name ?? '' })
     spaceReported.set(t.id, false)
-  } else spaceReported.delete(t.id)
+  } else if (action === 'release' || action === 'delete') spaceReported.delete(t.id)
   await refresh()
   return localId
 }

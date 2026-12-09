@@ -409,7 +409,11 @@ api.patch(
 )
 
 const TASK_ACTIONS = {
-  take: { set: "status = 'taken', assignee_id = $2", where: "status = 'open'" },
+  take: { set: "status = 'taken', assignee_id = $2", where: "(status = 'open' or (status = 'offered' and assignee_id = $2))" },
+  accept: { set: "status = 'taken'", where: "status = 'offered' and assignee_id = $2" },
+  decline: { set: "status = 'open', assignee_id = null", where: "status = 'offered' and assignee_id = $2" },
+  // cofnąć przypisanie może każdy w przestrzeni, dopóki nie zostało przyjęte
+  unassign: { set: "status = 'open', assignee_id = null", where: "status = 'offered' and $2 = $2" },
   release: { set: "status = 'open', assignee_id = null", where: "status in ('taken', 'done') and assignee_id = $2" },
   done: { set: "status = 'done'", where: "status = 'taken' and assignee_id = $2" },
   undone: { set: "status = 'taken'", where: "status = 'done' and assignee_id = $2" },
@@ -428,6 +432,15 @@ api.post(
       if (me !== Number(task.author_id) && me !== Number(task.owner_id)) throw fail(403, 'Usunąć może autor zadania albo właściciel przestrzeni.')
       await q('delete from space_tasks where id = $1', [task.id])
       row = task
+    } else if (action === 'assign') {
+      // przypisanie czeka na akceptację wskazanej osoby
+      const to = Number(req.body?.assigneeId)
+      if (!to || to === me) throw fail(400, 'Wskaż inną osobę z przestrzeni.')
+      await requireMember(task.space_id, to).catch(() => {
+        throw fail(400, 'Tej osoby nie ma w przestrzeni.')
+      })
+      ;[row] = await q("update space_tasks set status = 'offered', assignee_id = $2 where id = $1 and status in ('open', 'offered') returning *", [task.id, to])
+      if (!row) throw fail(409, 'To zadanie ktoś już robi.')
     } else {
       const rule = TASK_ACTIONS[action]
       if (!rule) throw fail(400, 'Nieznana akcja.')

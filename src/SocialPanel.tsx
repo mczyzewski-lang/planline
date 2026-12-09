@@ -8,6 +8,8 @@ import { parseInput } from './parse'
 import {
   CHANNEL,
   actOnSpaceTask,
+  assignSpaceTask,
+  offeredToMe,
   addSpaceTask,
   closeSocial,
   inviteTitle,
@@ -120,10 +122,11 @@ export function SocialPanel({ toast }: Props) {
 }
 
 const people = (n: number) => (n === 1 ? 'tylko Ty' : n < 5 ? `${n} osoby` : `${n} osób`)
-const sumUnread = (sp: Space) => Object.values(sp.unread).reduce((a, b) => a + b, 0)
+const sumUnread = (sp: Space, meId?: number) => Object.values(sp.unread).reduce((a, b) => a + b, 0) + offeredToMe(sp, meId)
 
 /** Lista przestrzeni i tworzenie nowej. */
 function Home({ spaces, toast }: { spaces: Space[]; toast: Props['toast'] }) {
+  const meId = useSocial().me?.id
   const [name, setName] = useState('')
   const [busy, setBusy] = useState(false)
   const [adding, setAdding] = useState(false)
@@ -187,7 +190,7 @@ function Home({ spaces, toast }: { spaces: Space[]; toast: Props['toast'] }) {
                     {sp.tasks.length > 0 && ` · ${free ? `${free} do wzięcia` : 'wszystko rozdane'}`}
                   </small>
                 </span>
-                <Badge n={sumUnread(sp)} />
+                <Badge n={sumUnread(sp, meId)} />
               </button>
             </li>
           )
@@ -311,12 +314,9 @@ function SpaceView({ space, me, toast }: { space: Space; me: Person; toast: Prop
             <SpaceTasks space={space} me={me} run={run} toast={toast} onOpen={setTaskId} />
           )}
           {!detail && others.length === 0 && space.inviteCode && (
-            <div className="social-nudge">
-              <p>
-                <strong>Teraz zaproś ludzi.</strong> Kto otworzy link, zobaczy te zadania i weźmie je jednym kliknięciem.
-              </p>
-              <InviteLink space={space} run={run} toast={toast} />
-            </div>
+            <ul className="social-list">
+              <InviteRow space={space} toast={toast} />
+            </ul>
           )}
         </div>
       ) : tab === 'chat' ? (
@@ -330,7 +330,7 @@ function SpaceView({ space, me, toast }: { space: Space; me: Person; toast: Prop
       <nav className="social-tabs" role="tablist">
         {(
           [
-            ['tasks', 'Zadania', ListCheck, space.tasks.filter((t) => t.status === 'open').length, false],
+            ['tasks', 'Zadania', ListCheck, offeredToMe(space, me.id) || space.tasks.filter((t) => t.status === 'open').length, offeredToMe(space, me.id) > 0],
             ['chat', 'Czat', Chat, space.unread[CHANNEL] ?? 0, true],
             ['people', 'Ludzie', Users, dms, true],
           ] as const
@@ -345,6 +345,32 @@ function SpaceView({ space, me, toast }: { space: Space; me: Person; toast: Prop
         ))}
       </nav>
     </>
+  )
+}
+
+/** Jeden wiersz zamiast ramki: kliknięcie kopiuje link z zaproszeniem. */
+function InviteRow({ space, toast }: { space: Space; toast: Props['toast'] }) {
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(inviteUrl(space.inviteCode!))
+      toast('Link skopiowany — wyślij go osobom, które mają dołączyć.')
+    } catch {
+      toast('Nie udało się skopiować — link znajdziesz w ustawieniach przestrzeni.')
+    }
+  }
+  return (
+    <li className="social-add">
+      <button onClick={copy}>
+        <span className="social-hash social-hash--add">
+          <Plus width={16} height={16} />
+        </span>
+        <span className="social-name">
+          Zaproś osoby
+          <small>Kopiuje link. Kto dołączy, widzi zadania i bierze je jednym kliknięciem.</small>
+        </span>
+        <Copy width={16} height={16} />
+      </button>
+    </li>
   )
 }
 
@@ -378,14 +404,6 @@ function People({ space, me, run, toast }: { space: Space; me: Person; run: (p: 
   const doing = (id: number) => space.tasks.filter((t) => t.assigneeId === id && t.status === 'taken').length
   return (
     <div className="panel-body social-home">
-      {mine && space.inviteCode && (
-        <div className="social-nudge">
-          <p>
-            <strong>Zaproś do realizacji.</strong> Kto otworzy link i się zaloguje, zobaczy zadania i weźmie je do swojego planu jednym kliknięciem. Wszyscy widzą, kto co robi — bez dopytywania.
-          </p>
-          <InviteLink space={space} run={run} toast={toast} />
-        </div>
-      )}
       <ul className="social-list">
         {space.members.map((m) => {
           const n = doing(m.id)
@@ -410,10 +428,11 @@ function People({ space, me, run, toast }: { space: Space; me: Person; run: (p: 
             </li>
           )
         })}
+        {mine && space.inviteCode && <InviteRow space={space} toast={toast} />}
       </ul>
       {mine ? (
-        <div className="social-new">
-          <h4>Ustawienia</h4>
+        <details className="social-settings">
+          <summary>Ustawienia przestrzeni</summary>
           <IconPicker space={space} run={run} toast={toast} />
           <form
             className="social-create"
@@ -427,12 +446,13 @@ function People({ space, me, run, toast }: { space: Space; me: Person; run: (p: 
               Zmień
             </button>
           </form>
+          {space.inviteCode && <InviteLink space={space} run={run} toast={toast} />}
           <button className="social-leave" onClick={() => setConfirm('delete')}>
             Usuń przestrzeń
           </button>
-        </div>
+        </details>
       ) : (
-        <button className="social-leave" onClick={() => setConfirm('leave')}>
+        <button className="social-leave social-settings" onClick={() => setConfirm('leave')}>
           Opuść przestrzeń
         </button>
       )}
@@ -514,10 +534,10 @@ function Gate({ toast }: Props) {
 }
 
 /** „Biorę”: zadanie przelatuje z panelu do dzisiejszej kolumny planu. */
-function take(t: SpaceTask, from: Element | null, run: (p: Promise<unknown>) => Promise<unknown>, toast: Props['toast']) {
+function take(t: SpaceTask, from: Element | null, run: (p: Promise<unknown>) => Promise<unknown>, toast: Props['toast'], action: 'take' | 'accept' = 'take') {
   const src = from?.getBoundingClientRect()
   run(
-    actOnSpaceTask(t, 'take', today()).then((localId) => {
+    actOnSpaceTask(t, action, today()).then((localId) => {
       toast('Dodano do planu: dziś.')
       if (!localId) return
       requestAnimationFrame(() => {
@@ -586,7 +606,7 @@ function SpaceTaskDetail({ task, space, me, run, toast, onBack }: { task: SpaceT
         {task.duration && <span className="chip chip--accent">{formatDuration(task.duration)}</span>}
         <small className="stask-who">
           {who && <Avatar user={who} size={16} />}
-          {task.status === 'open' ? 'Czeka na chętnego' : `${own ? 'Ty' : who ? first(who.name) : 'Ktoś'} · ${task.status === 'done' ? 'zrobione' : 'w trakcie'}`}
+          {task.status === 'open' ? 'Czeka na chętnego' : `${own ? 'Ty' : who ? first(who.name) : 'Ktoś'} · ${task.status === 'done' ? 'zrobione' : task.status === 'offered' ? 'czeka na akceptację' : 'w trakcie'}`}
         </small>
       </div>
       <label className="stask-field">
@@ -596,11 +616,45 @@ function SpaceTaskDetail({ task, space, me, run, toast, onBack }: { task: SpaceT
       <small className="hint">
         Dodane przez: {author ? author.name : 'byłego członka'}. Opis widzą wszyscy w przestrzeni{task.status !== 'open' ? '; w planie osoby, która wzięła zadanie, zostaje wersja z chwili wzięcia' : ''}.
       </small>
+      {(task.status === 'open' || (task.status === 'offered' && !own)) && space.members.length > 1 && (
+        <div className="stask-field">
+          <span>Przypisz do</span>
+          <div className="stask-assign">
+            {space.members
+              .filter((m) => m.id !== me.id)
+              .map((m) => (
+                <button
+                  key={m.id}
+                  type="button"
+                  className="pill"
+                  aria-pressed={task.assigneeId === m.id}
+                  onClick={() => {
+                    save()
+                    run(task.assigneeId === m.id ? actOnSpaceTask(task, 'unassign') : assignSpaceTask(task, m.id).then(() => toast(`${first(m.name)} dostanie prośbę o przyjęcie zadania.`)))
+                  }}
+                >
+                  <Avatar user={m} size={20} /> {first(m.name)}
+                </button>
+              ))}
+          </div>
+          {task.status === 'offered' && <small className="hint">Zadanie trafi do planu tej osoby, gdy je przyjmie. Kliknij ponownie, żeby cofnąć.</small>}
+        </div>
+      )}
       <div className="btn-row">
         {task.status === 'open' && (
           <button className="btn" onClick={() => { save(); take(task, row.current, run, toast) }}>
             <Check width={16} height={16} /> Biorę
           </button>
+        )}
+        {task.status === 'offered' && own && (
+          <>
+            <button className="btn" onClick={() => take(task, row.current, run, toast, 'accept')}>
+              <Check width={16} height={16} /> Przyjmij
+            </button>
+            <button className="btn btn--ghost" onClick={() => run(actOnSpaceTask(task, 'decline'))}>
+              Odrzuć
+            </button>
+          </>
         )}
         {task.status === 'taken' && own && (
           <button className="btn btn--ghost" onClick={() => run(actOnSpaceTask(task, 'release').then(() => toast('Zadanie wróciło do puli. Usuń je ze swojego planu, jeśli chcesz.')))}>
@@ -621,7 +675,8 @@ function SpaceTaskDetail({ task, space, me, run, toast, onBack }: { task: SpaceT
 function SpaceTasks({ space, me, run, toast, onOpen }: { space: Space; me: Person; run: (p: Promise<unknown>) => Promise<unknown>; toast: Props['toast']; onOpen: (id: number) => void }) {
   const [text, setText] = useState('')
   const mine = space.ownerId === me.id
-  const open = space.tasks.filter((t) => t.status !== 'done')
+  const forMe = (t: SpaceTask) => Number(t.status === 'offered' && t.assigneeId === me.id)
+  const open = space.tasks.filter((t) => t.status !== 'done').sort((a, b) => forMe(b) - forMe(a))
   const done = space.tasks.filter((t) => t.status === 'done')
   const add = (e: React.FormEvent) => {
     e.preventDefault()
@@ -634,7 +689,7 @@ function SpaceTasks({ space, me, run, toast, onOpen }: { space: Space; me: Perso
     const who = t.assigneeId ? space.members.find((m) => m.id === t.assigneeId) : null
     const own = t.assigneeId === me.id
     return (
-      <li key={t.id} className={`stask stask--${t.status}`}>
+      <li key={t.id} className={`stask stask--${t.status} ${t.status === 'offered' && own ? 'stask--mine' : ''}`}>
         <div className="stask-main" role="button" tabIndex={0} onClick={() => onOpen(t.id)} onKeyDown={(e) => e.key === 'Enter' && onOpen(t.id)} title="Otwórz zadanie">
           <span className="stask-title">{t.title}</span>
           {t.notes && <span className="stask-notes">{t.notes}</span>}
@@ -647,6 +702,11 @@ function SpaceTasks({ space, me, run, toast, onOpen }: { space: Space; me: Perso
             {t.duration && <span className="chip chip--accent">{formatDuration(t.duration)}</span>}
             {t.status === 'open' ? (
               <small>czeka na chętnego</small>
+            ) : t.status === 'offered' ? (
+              <small className="stask-who stask-who--offered">
+                {who && <Avatar user={who} size={16} />}
+                {own ? 'Przypisane Tobie — przyjmujesz?' : `${who ? first(who.name) : 'Ktoś'} · czeka na akceptację`}
+              </small>
             ) : (
               <small className="stask-who">
                 {who && <Avatar user={who} size={16} />}
@@ -659,6 +719,16 @@ function SpaceTasks({ space, me, run, toast, onOpen }: { space: Space; me: Perso
           <button className="btn stask-take" onClick={(e) => take(t, e.currentTarget.closest('li'), run, toast)}>
             Biorę
           </button>
+        )}
+        {t.status === 'offered' && own && (
+          <>
+            <button className="btn stask-take" onClick={(e) => take(t, e.currentTarget.closest('li'), run, toast, 'accept')}>
+              Przyjmij
+            </button>
+            <button className="proposal-link" onClick={() => run(actOnSpaceTask(t, 'decline'))}>
+              Odrzuć
+            </button>
+          </>
         )}
         {t.status === 'taken' && own && (
           <button className="proposal-link" onClick={() => run(actOnSpaceTask(t, 'release').then(() => toast('Zadanie wróciło do puli. Usuń je ze swojego planu, jeśli chcesz.')))}>
@@ -748,7 +818,7 @@ function Body({ m, space, meId, onOpenTasks }: { m: Message; space: Space; meId:
           @{hit.label}
         </span>
       ) : (
-        <button key={k++} type="button" className={`mention mention--task ${task?.status === 'done' ? 'is-done' : ''}`} onClick={() => onOpenTasks?.(task?.id)} title={task ? { open: 'Czeka na chętnego', taken: 'W trakcie', done: 'Zrobione' }[task.status] : 'Zadanie usunięte'}>
+        <button key={k++} type="button" className={`mention mention--task ${task?.status === 'done' ? 'is-done' : ''}`} onClick={() => onOpenTasks?.(task?.id)} title={task ? { open: 'Czeka na chętnego', offered: 'Czeka na akceptację', taken: 'W trakcie', done: 'Zrobione' }[task.status] : 'Zadanie usunięte'}>
           <Check width={12} height={12} /> {hit.label}
         </button>
       ),
