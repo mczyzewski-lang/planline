@@ -309,6 +309,13 @@ textarea::placeholder {
   height: 5px;
   border-radius: 50%;
 }
+.strip-stars {
+  display: flex;
+  gap: 1px;
+  height: 5px;
+  align-items: center;
+  color: var(--star);
+}
 .strip-day i.has {
   background: var(--faint);
 }
@@ -598,6 +605,15 @@ textarea::placeholder {
 }
 @keyframes slide-in {
   from {
+    transform: translateX(100%);
+  }
+}
+.panel--leaving {
+  animation: slide-out 0.2s cubic-bezier(0.4, 0, 1, 1) forwards;
+  pointer-events: none;
+}
+@keyframes slide-out {
+  to {
     transform: translateX(100%);
   }
 }
@@ -4121,30 +4137,48 @@ button.origin:hover {
     display: none;
   }
   .col-goal {
+    position: relative;
     display: flex;
     align-items: center;
-    gap: 6px;
-    max-width: 100%;
-    min-height: 32px;
-    margin: -6px 0 4px;
-    padding: 0 4px;
-    color: var(--muted);
+    justify-content: center;
+    gap: 4px;
+    width: 100%;
+    min-height: 44px;
+    margin-top: 4px;
+    padding: 0 8px 6px;
     font-size: 14px;
-    text-align: left;
+    font-weight: 650;
+    letter-spacing: -0.01em;
   }
-  .col-goal > svg:first-child {
-    flex: none;
-    color: var(--star);
+  .col-goal::after {
+    content: '';
+    position: absolute;
+    left: 30%;
+    right: 30%;
+    bottom: 0;
+    height: 1px;
+    background: var(--line);
+  }
+  .col-goal .task-starmark {
+    width: 24px;
+    height: 24px;
   }
   .col-goal > svg:last-child {
     flex: none;
-    opacity: 0.6;
+    color: var(--faint);
   }
-  .col-goal span {
+  .col-goal-text {
     min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+    background: linear-gradient(105deg, var(--ink) 30%, #a16207 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .col-head {
+    padding-top: 10px;
   }
 }
 .starsheet .sheet-head h2 {

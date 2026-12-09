@@ -87,6 +87,8 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
     }
   }
 
+  // telefon: „Wróć” wysuwa panel w prawo, dopiero potem go zamyka
+  const [leaving, setLeaving] = useState(false)
   const addItem = () => {
     const text = newItem.trim()
     if (!text) return
@@ -95,9 +97,9 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
   }
 
   return (
-    <aside className="panel" aria-label="Szczegóły zadania">
+    <aside className={`panel ${leaving ? 'panel--leaving' : ''}`} aria-label="Szczegóły zadania" onAnimationEnd={(e) => leaving && e.target === e.currentTarget && onClose()}>
       <header className="panel-bar">
-        <button className="iconbtn panel-back" onClick={onClose} aria-label="Wróć">
+        <button className="iconbtn panel-back" onClick={() => (matchMedia('(prefers-reduced-motion: reduce)').matches ? onClose() : setLeaving(true))} aria-label="Wróć">
           <ChevLeft />
         </button>
         <div className="segmented" role="radiogroup" aria-label="Rodzaj">

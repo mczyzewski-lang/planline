@@ -224,6 +224,14 @@ export function DayColumn({ date, tasks, selectedId, picked, picking, active, on
         if (ids) moveTasks(ids.split(','), date)
       }}
     >
+      <button className="col-goal" onClick={onGoal} aria-label={goal ? `North Star: ${goal}` : 'North Star: nazwij swój główny cel'}>
+        <span className="task-starmark">
+          <Star filled width={15} height={15} />
+          {active && <Star3D />}
+        </span>
+        <span className="col-goal-text">{goal || 'Nazwij swój główny cel'}</span>
+        <ChevRight width={14} height={14} />
+      </button>
       <header className="col-head">
         {date ? (
           <>
@@ -239,11 +247,6 @@ export function DayColumn({ date, tasks, selectedId, picked, picking, active, on
           {minutes > 0 && <span className="chip chip--total">{formatDuration(minutes)}</span>}
         </span>
       </header>
-      <button className="col-goal" onClick={onGoal} aria-label={goal ? `North Star: ${goal}` : 'North Star: nazwij swój główny cel'}>
-        <Star filled width={14} height={14} />
-        <span>{goal || 'Nazwij swój główny cel'}</span>
-        <ChevRight width={14} height={14} />
-      </button>
       <ul className="col-list">
         {items.map((t) => (
           <TaskItem

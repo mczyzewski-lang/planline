@@ -273,7 +273,9 @@ export default function App() {
 
         <nav className="strip" aria-label="Dni tygodnia">
           {days.map((d) => {
-            const left = tasksFor(tasks, d).filter((t) => !t.done).length
+            const dayTasks = tasksFor(tasks, d)
+            const left = dayTasks.filter((t) => !t.done).length
+            const starCount = Math.min(3, dayTasks.filter((t) => t.northStar).length)
             return (
               <button
                 key={d}
@@ -283,7 +285,15 @@ export default function App() {
               >
                 <small>{weekdayShort(d)}</small>
                 <strong>{dayNum(d)}</strong>
-                <i className={left ? 'has' : ''} />
+                {starCount ? (
+                  <span className="strip-stars" aria-label={`North Star: ${starCount}`}>
+                    {Array.from({ length: starCount }, (_, n) => (
+                      <Star key={n} filled width={9} height={9} />
+                    ))}
+                  </span>
+                ) : (
+                  <i className={left ? 'has' : ''} />
+                )}
               </button>
             )
           })}
