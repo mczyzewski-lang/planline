@@ -136,6 +136,8 @@ function connectSocket() {
   ws.onopen = () => {
     // po przerwie w połączeniu mogły przyjść wiadomości — odświeżamy stan
     if (retry) refresh().then(() => state.view && loadThread(state.view))
+    // plan też mógł się zmienić na innym urządzeniu, gdy nie było połączenia
+    if (retry) planHandler?.()
     retry = 0
   }
   ws.onmessage = (e) => {

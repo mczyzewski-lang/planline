@@ -121,10 +121,12 @@ export function initSync() {
     const tasks = getState().tasks
     if (tasks === seen) return
     seen = tasks
-    if (!applying) schedule(1200)
+    if (!applying) schedule(500)
   })
   onPlanChange(() => schedule(0))
   document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && schedule(0))
   window.addEventListener('online', () => schedule(0))
+  // zabezpieczenie, gdyby powiadomienie na żywo nie dotarło
+  setInterval(() => document.visibilityState === 'visible' && schedule(0), 60_000)
   schedule(0)
 }
