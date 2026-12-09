@@ -1,11 +1,21 @@
-import { StrictMode } from 'react'
+import { lazy, StrictMode, Suspense } from 'react'
 import { createRoot } from 'react-dom/client'
 import App from './App'
 import './styles.css'
 
+// /vsl to osobna strona (film o metodzie North Star) — ładuje się tylko tam
+const Vsl = lazy(() => import('./vsl/Vsl'))
+const isVsl = /^\/vsl\/?$/i.test(location.pathname)
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App />
+    {isVsl ? (
+      <Suspense fallback={null}>
+        <Vsl />
+      </Suspense>
+    ) : (
+      <App />
+    )}
   </StrictMode>,
 )
 

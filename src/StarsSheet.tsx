@@ -19,7 +19,7 @@ const fmtBy = (d: ISODate) =>
   }).format(new Date(`${d}T12:00:00`))
 
 /** Trzy pytania, z których Planline składa nazwę celu. */
-function GoalForm({ initial, onDone, onCancel }: { initial: { text: string; by: ISODate | null } | null; onDone: () => void; onCancel?: () => void }) {
+export function GoalForm({ initial, onDone, onCancel, submitLabel, examples }: { initial: { text: string; by: ISODate | null } | null; onDone: () => void; onCancel?: () => void; submitLabel?: string; examples?: [string, string][] }) {
   // zapisany cel to „wynik — miara”; przy edycji rozdzielamy go z powrotem na dwa pola
   const [savedResult, ...savedMeasure] = (initial?.text ?? '').split(' — ')
   const [result, setResult] = useState(savedResult)
@@ -37,6 +37,24 @@ function GoalForm({ initial, onDone, onCancel }: { initial: { text: string; by: 
         onDone()
       }}
     >
+      {examples && (
+        <div className="goalform-examples">
+          <span>Przykłady:</span>
+          {examples.map(([r, m]) => (
+            <button
+              key={r}
+              type="button"
+              className="pill"
+              onClick={() => {
+                setResult(r)
+                setMeasure(m)
+              }}
+            >
+              {r}
+            </button>
+          ))}
+        </div>
+      )}
       <div className="goalform-card">
         <label>
           <span>
@@ -70,7 +88,7 @@ function GoalForm({ initial, onDone, onCancel }: { initial: { text: string; by: 
           </button>
         )}
         <button className="btn" disabled={!text}>
-          {initial?.text ? 'Zapisz cel' : 'Ustaw North Star'}
+          {submitLabel ?? (initial?.text ? 'Zapisz cel' : 'Ustaw North Star')}
         </button>
       </div>
     </form>
