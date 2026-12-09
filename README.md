@@ -45,9 +45,9 @@ Zakresy: `openid email profile calendar.events`. Token dostępu żyje ok. godzin
 
 ## Przestrzenie (rozmowy i propozycje zadań)
 
-Każdy zalogowany użytkownik ma własną przestrzeń i link z zaproszeniem (`?join=KOD`). Kto wejdzie z linku i się zaloguje, dołącza do przestrzeni: dostaje wspólny kanał oraz rozmowy 1:1, w których każdy może każdemu zaproponować zadanie. Przyjęta propozycja trafia do lokalnego planu odbiorcy, a nadawca widzi tylko jej status (czeka / przyjęte / zrobione / odrzucone).
+Każdy zalogowany użytkownik ma własną przestrzeń i link z zaproszeniem (`?join=KOD`). W przestrzeni wypisuje się **zadania do wzięcia**: kto dołączy z linku, bierze zadanie do swojego planu jednym kliknięciem („Biorę”), a pozostali widzą, kto je robi i kiedy skończył. Kto wejdzie z linku i się zaloguje, dołącza do przestrzeni: dostaje wspólny kanał oraz rozmowy 1:1, w których każdy może każdemu zaproponować zadanie. Przyjęta propozycja trafia do lokalnego planu odbiorcy, a nadawca widzi tylko jej status (czeka / przyjęte / zrobione / odrzucone).
 
-**Prywatność:** serwer przechowuje wyłącznie konta, członkostwa, wiadomości i propozycje. Plany i zadania użytkowników nigdy nie opuszczają przeglądarki.
+**Prywatność:** serwer przechowuje wyłącznie konta, członkostwa, wiadomości, propozycje i zadania wystawione w przestrzeni. Plany i zadania użytkowników nigdy nie opuszczają przeglądarki.
 
 Serwer (`server/index.js`, Express + WebSocket + Postgres) sam zakłada tabele przy starcie. Zmienne środowiskowe:
 

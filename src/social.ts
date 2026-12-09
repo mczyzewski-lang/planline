@@ -15,7 +15,19 @@ export interface Person {
   email: string
   picture: string | null
 }
+/** Zadanie wystawione w przestrzeni — każdy może je wziąć do swojego planu. */
+export interface SpaceTask {
+  id: number
+  spaceId: number
+  authorId: number
+  assigneeId: number | null
+  title: string
+  time: string | null
+  duration: number | null
+  status: 'open' | 'taken' | 'done'
+}
 export interface Space {
+  tasks: SpaceTask[]
   id: number
   name: string
   ownerId: number
@@ -61,7 +73,7 @@ interface SocialState {
   open: boolean
   view: ThreadRef | null
   /** zaproszenie z linku, które czeka na zalogowanie */
-  invite: { code: string; name?: string; owner?: string } | null
+  invite: { code: string; name?: string; owner?: string; tasks?: number } | null
 }
 
 const SESSION = 'planline:session'
@@ -187,7 +199,7 @@ export async function initSocial() {
   const pending = sessionStorage.getItem(INVITE)
   if (pending) {
     set({ invite: { code: pending }, open: true })
-    api<{ name: string; owner: string }>('GET', `/invites/${encodeURIComponent(pending)}`)
+    api<{ name: string; owner: string; tasks: number }>('GET', `/invites/${encodeURIComponent(pending)}`)
       .then((info) => state.invite?.code === pending && set({ invite: { code: pending, ...info } }))
       .catch(() => {})
   }
@@ -211,8 +223,9 @@ async function acceptInvite() {
   try {
     const { spaceId } = await api<{ spaceId: number }>('POST', '/spaces/join', { code })
     await refresh()
-    set({ invite: null, open: true })
-    openThread({ spaceId, peer: CHANNEL })
+    // lądujemy na liście przestrzeni — tam czekają zadania do wzięcia
+    void spaceId
+    set({ invite: null, open: true, view: null })
   } catch (e) {
     set({ invite: null })
     notify((e as Error).message)
@@ -227,8 +240,18 @@ const threadOf = (m: Message, me: number): ThreadRef => ({
 })
 const watching = (t: ThreadRef) => state.open && state.view !== null && key(state.view) === key(t) && document.visibilityState === 'visible'
 
-function onEvent(ev: { type: string; message?: Message }) {
+function onEvent(ev: { type: string; message?: Message; action?: string; actorId?: number; task?: SpaceTask }) {
   if (ev.type === 'refresh') return void refresh().catch(() => {})
+  if (ev.type === 'spacetask') {
+    const t = ev.task
+    // autor dowiaduje się, kto wziął i kto skończył jego zadanie
+    if (t && state.me && ev.actorId !== state.me.id && t.authorId === state.me.id) {
+      const who = person(t.spaceId, ev.actorId ?? null)?.name.split(' ')[0] ?? 'Ktoś'
+      const what = { take: 'bierze', done: 'ma zrobione', release: 'oddaje' }[ev.action as string]
+      if (what) notify(`${who} ${what}: ${t.title}`)
+    }
+    return void refresh().catch(() => {})
+  }
   const m = ev.message
   if (!m || !state.me) return
   const t = threadOf(m, state.me.id)
@@ -296,6 +319,20 @@ export async function respond(m: Message, action: 'accept' | 'decline' | 'withdr
   }
 }
 
+export async function addSpaceTask(spaceId: number, task: { title: string; time: string | null; duration: number | null }) {
+  await api('POST', `/spaces/${spaceId}/tasks`, task)
+  await refresh()
+}
+/** Wzięcie zadania dodaje je do planu biorącego — lokalnie, na dziś. */
+export async function actOnSpaceTask(t: SpaceTask, action: 'take' | 'release' | 'delete', date?: ISODate | null) {
+  const updated = await api<SpaceTask>('POST', `/space-tasks/${t.id}`, { action })
+  if (action === 'take') {
+    addProposedTask({ title: updated.title, date: date ?? null, time: updated.time, duration: updated.duration, spaceTaskId: t.id, proposedBy: state.spaces.find((s) => s.id === t.spaceId)?.name ?? '' })
+    spaceReported.set(t.id, false)
+  } else spaceReported.delete(t.id)
+  await refresh()
+}
+
 export async function renameSpace(id: number, name: string) {
   await api('PATCH', `/spaces/${id}`, { name })
   await refresh()
@@ -314,9 +351,17 @@ export const inviteUrl = (code: string) => `${location.origin}${location.pathnam
 // ——— ukończenie przyjętego zadania wraca do proponującego ———
 
 const reported = new Map<number, boolean>()
+const spaceReported = new Map<number, boolean>()
 subscribeStore(() => {
   if (state.status !== 'ready') return
   for (const t of getState().tasks) {
+    if (t.spaceTaskId) {
+      const before = spaceReported.get(t.spaceTaskId)
+      spaceReported.set(t.spaceTaskId, t.done)
+      if (before !== undefined && before !== t.done) {
+        api('POST', `/space-tasks/${t.spaceTaskId}`, { action: t.done ? 'done' : 'undone' }).catch(() => {})
+      }
+    }
     if (!t.proposalId) continue
     const before = reported.get(t.proposalId)
     reported.set(t.proposalId, t.done)
@@ -327,7 +372,10 @@ subscribeStore(() => {
 })
 /** Zapamiętuje stan zadań z propozycji, żeby wychwycić późniejsze zmiany. */
 export function trackProposals() {
-  for (const t of getState().tasks) if (t.proposalId) reported.set(t.proposalId, t.done)
+  for (const t of getState().tasks) {
+    if (t.proposalId) reported.set(t.proposalId, t.done)
+    if (t.spaceTaskId) spaceReported.set(t.spaceTaskId, t.done)
+  }
 }
 
 // po powrocie do karty oznaczamy otwartą rozmowę jako przeczytaną
@@ -337,4 +385,11 @@ if (typeof document !== 'undefined') {
     const list = v && state.threads[key(v)]
     if (v && list?.length && watching(v)) markRead(v, list[list.length - 1].id)
   })
+}
+
+const plTasks = (n: number) => (n === 1 ? '1 zadania' : `${n} zadań`)
+/** Nagłówek zaproszenia — z liczbą zadań, które czekają na chętnych. */
+export const inviteTitle = (i: { owner?: string; tasks?: number }) => {
+  const who = i.owner ? i.owner.split(' ')[0] : 'Ktoś'
+  return i.tasks ? `${who} zaprasza Cię do realizacji ${plTasks(i.tasks)}` : `${who} zaprasza Cię do swojej przestrzeni`
 }

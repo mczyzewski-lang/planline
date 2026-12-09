@@ -34,6 +34,8 @@ export interface Task {
   gSynced?: boolean
   /** Zadanie przyjęte z propozycji w przestrzeni — id propozycji i kto ją wysłał. */
   proposalId?: number
+  /** zadanie wzięte z listy przestrzeni */
+  spaceTaskId?: number
   proposedBy?: string
 }
 
@@ -149,8 +151,9 @@ export function addTask(raw: string, date: ISODate | null): Task | null {
 }
 
 /** Zadanie przyjęte z propozycji innej osoby. */
-export function addProposedTask(p: { title: string; date: ISODate | null; time: string | null; duration: number | null; proposalId: number; proposedBy: string }) {
-  if (state.tasks.some((t) => t.proposalId === p.proposalId)) return
+export function addProposedTask(p: { title: string; date: ISODate | null; time: string | null; duration: number | null; proposalId?: number; spaceTaskId?: number; proposedBy: string }) {
+  if (p.proposalId && state.tasks.some((t) => t.proposalId === p.proposalId)) return
+  if (p.spaceTaskId && state.tasks.some((t) => t.spaceTaskId === p.spaceTaskId)) return
   const task: Task = {
     id: uid(),
     title: p.title,
@@ -164,6 +167,7 @@ export function addProposedTask(p: { title: string; date: ISODate | null; time: 
     checklist: [],
     order: Date.now(),
     proposalId: p.proposalId,
+    spaceTaskId: p.spaceTaskId,
     proposedBy: p.proposedBy,
   }
   set({ ...state, tasks: [...state.tasks, task] })

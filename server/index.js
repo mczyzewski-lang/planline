@@ -58,6 +58,18 @@ create table if not exists messages (
   created_at timestamptz not null default now()
 );
 create index if not exists messages_thread on messages (space_id, id);
+create table if not exists space_tasks (
+  id bigserial primary key,
+  space_id bigint not null references spaces(id) on delete cascade,
+  author_id bigint not null references users(id) on delete cascade,
+  assignee_id bigint references users(id) on delete set null,
+  title text not null,
+  time text,
+  duration int,
+  status text not null default 'open',
+  created_at timestamptz not null default now()
+);
+create index if not exists space_tasks_space on space_tasks (space_id, id);
 create table if not exists reads (
   user_id bigint not null references users(id) on delete cascade,
   space_id bigint not null references spaces(id) on delete cascade,
@@ -143,6 +155,17 @@ const messageRow = (m) => ({
   createdAt: m.created_at,
 })
 
+const taskRow = (t) => ({
+  id: Number(t.id),
+  spaceId: Number(t.space_id),
+  authorId: Number(t.author_id),
+  assigneeId: t.assignee_id === null ? null : Number(t.assignee_id),
+  title: t.title,
+  time: t.time,
+  duration: t.duration,
+  status: t.status,
+})
+
 async function overview(userId) {
   const spaces = await q(
     `select s.id, s.name, s.owner_id, s.invite_code from spaces s
@@ -171,7 +194,9 @@ async function overview(userId) {
         [userId, ids],
       )
     : []
+  const tasks = ids.length ? await q('select * from space_tasks where space_id = any($1) order by id', [ids]) : []
   return spaces.map((s) => ({
+    tasks: tasks.filter((t) => t.space_id === s.id).map(taskRow),
     id: Number(s.id),
     name: s.name,
     ownerId: Number(s.owner_id),
@@ -238,7 +263,12 @@ api.get(
 api.get(
   '/invites/:code',
   wrap(async (req, res) => {
-    const [s] = await q('select s.name, u.name as owner from spaces s join users u on u.id = s.owner_id where s.invite_code = $1', [req.params.code])
+    const [s] = await q(
+      `select s.name, u.name as owner,
+         (select count(*)::int from space_tasks t where t.space_id = s.id and t.status = 'open') as tasks
+       from spaces s join users u on u.id = s.owner_id where s.invite_code = $1`,
+      [req.params.code],
+    )
     if (!s) throw fail(404, 'To zaproszenie jest już nieaktualne.')
     res.json(s)
   }),
@@ -294,6 +324,61 @@ api.delete(
     await q('delete from members where space_id = $1 and user_id = $2', [req.params.id, target])
     push(before, { type: 'refresh' })
     res.json({ ok: true })
+  }),
+)
+
+// ——— zadania przestrzeni: każdy może dodać, każdy może wziąć ———
+
+api.post(
+  '/spaces/:id/tasks',
+  requireAuth,
+  wrap(async (req, res) => {
+    await requireMember(req.params.id, req.user.id)
+    const t = req.body ?? {}
+    const title = String(t.title ?? '').trim().slice(0, 300)
+    if (!title) throw fail(400, 'Podaj nazwę zadania.')
+    const [{ n }] = await q('select count(*)::int as n from space_tasks where space_id = $1', [req.params.id])
+    if (n >= 200) throw fail(400, 'Ta przestrzeń ma już bardzo dużo zadań — usuń stare.')
+    const [row] = await q('insert into space_tasks (space_id, author_id, title, time, duration) values ($1, $2, $3, $4, $5) returning *', [
+      req.params.id,
+      req.user.id,
+      title,
+      /^\d{2}:\d{2}$/.test(t.time) ? t.time : null,
+      Number.isInteger(t.duration) && t.duration > 0 && t.duration <= 1440 ? t.duration : null,
+    ])
+    push(await memberIds(req.params.id), { type: 'spacetask', action: 'add', actorId: Number(req.user.id), task: taskRow(row) })
+    res.json(taskRow(row))
+  }),
+)
+
+const TASK_ACTIONS = {
+  take: { set: "status = 'taken', assignee_id = $2", where: "status = 'open'" },
+  release: { set: "status = 'open', assignee_id = null", where: "status in ('taken', 'done') and assignee_id = $2" },
+  done: { set: "status = 'done'", where: "status = 'taken' and assignee_id = $2" },
+  undone: { set: "status = 'taken'", where: "status = 'done' and assignee_id = $2" },
+}
+api.post(
+  '/space-tasks/:id',
+  requireAuth,
+  wrap(async (req, res) => {
+    const [task] = await q('select t.*, s.owner_id from space_tasks t join spaces s on s.id = t.space_id where t.id = $1', [req.params.id])
+    if (!task) throw fail(404, 'Tego zadania już nie ma.')
+    await requireMember(task.space_id, req.user.id)
+    const action = req.body?.action
+    const me = Number(req.user.id)
+    let row
+    if (action === 'delete') {
+      if (me !== Number(task.author_id) && me !== Number(task.owner_id)) throw fail(403, 'Usunąć może autor zadania albo właściciel przestrzeni.')
+      await q('delete from space_tasks where id = $1', [task.id])
+      row = task
+    } else {
+      const rule = TASK_ACTIONS[action]
+      if (!rule) throw fail(400, 'Nieznana akcja.')
+      ;[row] = await q(`update space_tasks set ${rule.set} where id = $1 and ${rule.where} returning *`, [task.id, me])
+      if (!row) throw fail(409, action === 'take' ? 'Ktoś już wziął to zadanie.' : 'To zadanie ma już inny status.')
+    }
+    push(await memberIds(task.space_id), { type: 'spacetask', action, actorId: me, task: taskRow(row) })
+    res.json(taskRow(row))
   }),
 )
 

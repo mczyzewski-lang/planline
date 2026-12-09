@@ -7,7 +7,10 @@ import { ArrowUp, Calendar, Chat, Check, ChevLeft, Clock, Close, Copy, Hash, Plu
 import { parseInput } from './parse'
 import {
   CHANNEL,
+  actOnSpaceTask,
+  addSpaceTask,
   closeSocial,
+  inviteTitle,
   closeThread,
   connectSocial,
   inviteUrl,
@@ -24,6 +27,7 @@ import {
   type Message,
   type Person,
   type Space,
+  type SpaceTask,
   type ThreadRef,
 } from './social'
 
@@ -90,11 +94,11 @@ export function SocialPanel({ toast }: Props) {
         <Thread key={`${s.view!.spaceId}:${s.view!.peer}`} view={s.view!} me={s.me!} peer={peer ?? null} toast={toast} />
       ) : (
         <div className="panel-body social-home">
-          {s.spaces.map((sp) => (
+          {[...s.spaces].sort((a, b) => Number(b.tasks.some((t) => t.status === 'open')) - Number(a.tasks.some((t) => t.status === 'open'))).map((sp) => (
             <SpaceCard key={sp.id} space={sp} me={s.me!} toast={toast} />
           ))}
           <p className="hint">
-            Nikt nie widzi Twojego planu. Inni widzą tylko rozmowę z Tobą i status zadań, które sami Ci zaproponowali.
+            Nikt nie widzi Twojego planu. Inni widzą tylko rozmowy z Tobą i status zadań, które wziąłeś z przestrzeni albo dostałeś w propozycji.
           </p>
         </div>
       )}
@@ -124,13 +128,13 @@ function Gate({ toast }: Props) {
       </span>
       {s.invite ? (
         <>
-          <h3>{s.invite.owner ? `${first(s.invite.owner)} zaprasza Cię do swojej przestrzeni` : 'Masz zaproszenie do przestrzeni'}</h3>
-          <p>Zaloguj się, żeby dołączyć: będziecie mogli rozmawiać i proponować sobie zadania. Twojego planu nikt nie zobaczy.</p>
+          <h3>{inviteTitle(s.invite)}</h3>
+          <p>Zaloguj się, żeby dołączyć: weźmiesz zadania do swojego planu jednym kliknięciem i pogadacie o szczegółach. Twojego planu nikt nie zobaczy.</p>
         </>
       ) : (
         <>
-          <h3>Rozmawiaj i proponuj zadania</h3>
-          <p>Zaproś ludzi linkiem do swojej przestrzeni. Każdy może zaproponować zadanie każdemu — a plan każdego zostaje prywatny.</p>
+          <h3>Oddawaj zadania jednym linkiem</h3>
+          <p>Wypisz w przestrzeni zadania do zrobienia i wyślij link. Kto dołączy, bierze zadanie do swojego planu — a Ty widzisz, kto co robi i kiedy skończył. Plan każdego zostaje prywatny.</p>
         </>
       )}
       {s.status === 'unavailable' ? (
@@ -152,7 +156,7 @@ function SpaceCard({ space, me, toast }: { space: Space; me: Person; toast: Prop
   const [editing, setEditing] = useState(false)
   const [name, setName] = useState(space.name)
   const [removing, setRemoving] = useState<Person | 'self' | null>(null)
-  const run = (p: Promise<unknown>) => p.catch((e) => toast((e as Error).message))
+  const run = (p: Promise<unknown>): Promise<unknown> => p.catch((e) => toast((e as Error).message))
 
   const copy = async () => {
     try {
@@ -188,6 +192,14 @@ function SpaceCard({ space, me, toast }: { space: Space; me: Person; toast: Prop
         )}
       </header>
 
+      <SpaceTasks space={space} me={me} run={run} toast={toast} />
+
+      {mine && space.inviteCode && (
+        <p className="social-why">
+          <strong>Zaproś do realizacji.</strong> Kto otworzy link i się zaloguje, zobaczy zadania powyżej i weźmie je do swojego planu jednym kliknięciem. Ty widzisz, kto co robi i kiedy skończył — bez
+          dopytywania.
+        </p>
+      )}
       {mine && space.inviteCode && (
         <div className="social-invite">
           <input readOnly value={inviteUrl(space.inviteCode)} onFocus={(e) => e.currentTarget.select()} aria-label="Link z zaproszeniem" />
@@ -228,7 +240,7 @@ function SpaceCard({ space, me, toast }: { space: Space; me: Person; toast: Prop
           </li>
         ))}
       </ul>
-      {mine && others.length === 0 && <p className="social-empty">Jeszcze nikogo tu nie ma. Wyślij komuś link powyżej — po zalogowaniu od razu pojawi się na tej liście.</p>}
+      {mine && others.length === 0 && <p className="social-empty">Jeszcze nikogo tu nie ma. Dodaj zadania, wyślij link — kto dołączy, pojawi się tutaj.</p>}
 
       {removing && (
         <div className="sheet-backdrop confirm-backdrop" onClick={() => setRemoving(null)}>
@@ -253,6 +265,81 @@ function SpaceCard({ space, me, toast }: { space: Space; me: Person; toast: Prop
         </div>
       )}
     </section>
+  )
+}
+
+/** Zadania wystawione w przestrzeni: każdy może dodać i każdy może wziąć. */
+function SpaceTasks({ space, me, run, toast }: { space: Space; me: Person; run: (p: Promise<unknown>) => Promise<unknown>; toast: Props['toast'] }) {
+  const [text, setText] = useState('')
+  const mine = space.ownerId === me.id
+  const open = space.tasks.filter((t) => t.status !== 'done')
+  const done = space.tasks.filter((t) => t.status === 'done')
+  const add = (e: React.FormEvent) => {
+    e.preventDefault()
+    const p = parseInput(text)
+    if (!p.title) return
+    setText('')
+    run(addSpaceTask(space.id, { title: p.title, time: p.time, duration: p.duration }))
+  }
+  const row = (t: SpaceTask) => {
+    const who = t.assigneeId ? space.members.find((m) => m.id === t.assigneeId) : null
+    const own = t.assigneeId === me.id
+    return (
+      <li key={t.id} className={`stask stask--${t.status}`}>
+        <div className="stask-main">
+          <span className="stask-title">{t.title}</span>
+          <span className="stask-meta">
+            {t.time && (
+              <span className="chip chip--accent">
+                <Clock width={12} height={12} /> {t.time}
+              </span>
+            )}
+            {t.duration && <span className="chip chip--accent">{formatDuration(t.duration)}</span>}
+            {t.status === 'open' ? (
+              <small>czeka na chętnego</small>
+            ) : (
+              <small className="stask-who">
+                {who && <Avatar user={who} size={16} />}
+                {own ? (t.status === 'done' ? 'Zrobione przez Ciebie' : 'W Twoim planie') : `${who ? first(who.name) : 'Ktoś'} · ${t.status === 'done' ? 'zrobione' : 'w trakcie'}`}
+              </small>
+            )}
+          </span>
+        </div>
+        {t.status === 'open' && (
+          <button className="btn stask-take" onClick={() => run(actOnSpaceTask(t, 'take', today()).then(() => toast('Dodano do planu: dziś.')))}>
+            Biorę
+          </button>
+        )}
+        {t.status === 'taken' && own && (
+          <button className="proposal-link" onClick={() => run(actOnSpaceTask(t, 'release').then(() => toast('Zadanie wróciło do puli. Usuń je ze swojego planu, jeśli chcesz.')))}>
+            Oddaj
+          </button>
+        )}
+        {t.status === 'done' && <Check width={18} height={18} className="stask-check" />}
+        {(t.authorId === me.id || mine) && (
+          <button className="iconbtn iconbtn--sm social-remove" onClick={() => run(actOnSpaceTask(t, 'delete'))} aria-label={`Usuń zadanie: ${t.title}`}>
+            <Close width={14} height={14} />
+          </button>
+        )}
+      </li>
+    )
+  }
+  return (
+    <div className="stasks">
+      <h4>
+        Zadania do wzięcia {space.tasks.length > 0 && <small>{done.length}/{space.tasks.length} zrobione</small>}
+      </h4>
+      {space.tasks.length > 0 && <ul>{[...open, ...done].map(row)}</ul>}
+      <form className="stasks-add" onSubmit={add}>
+        <Plus width={16} height={16} />
+        <input value={text} onChange={(e) => setText(e.target.value)} placeholder={space.tasks.length ? 'Dodaj zadanie' : 'Dodaj pierwsze zadanie'} maxLength={300} enterKeyHint="done" aria-label="Nowe zadanie w przestrzeni" />
+        {text.trim() && (
+          <button className="iconbtn iconbtn--sm" aria-label="Dodaj">
+            <ArrowUp width={16} height={16} />
+          </button>
+        )}
+      </form>
+    </div>
   )
 }
 
