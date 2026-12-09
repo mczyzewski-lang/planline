@@ -95,45 +95,21 @@ export function GoalForm({ initial, onDone, onCancel, submitLabel, examples }: {
   )
 }
 
-/** Gwiazda przy celu: co kilka sekund potrząsa się, odlatuje i wraca z innej strony. */
+/** Gwiazda przy celu: zostaje na miejscu i co kilka sekund lekko się potrząsa. */
 function GoalStar() {
   const ref = useRef<HTMLSpanElement>(null)
   useEffect(() => {
     const el = ref.current
     if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    let timer: ReturnType<typeof setTimeout>
     let anim: Animation | undefined
-    let alive = true
-    const away = () => {
-      const a = Math.random() * Math.PI * 2
-      return `translate(${Math.cos(a) * 260}px, ${Math.sin(a) * 200}px)`
+    const shake = () => {
+      anim = el.animate([0, -16, 14, -12, 10, -6, 0].map((r) => ({ transform: `rotate(${r}deg) scale(${r ? 1.12 : 1})` })), { duration: 650, easing: 'ease-in-out' })
     }
-    const run = async () => {
-      try {
-        anim = el.animate([0, -16, 14, -12, 10, -6, 0].map((r) => ({ transform: `rotate(${r}deg) scale(${r ? 1.12 : 1})` })), { duration: 650, easing: 'ease-in-out' })
-        await anim.finished
-        anim = el.animate([{ transform: 'none', opacity: 1 }, { transform: `${away()} scale(0.25) rotate(200deg)`, opacity: 0 }], { duration: 520, easing: 'cubic-bezier(0.5, 0, 0.9, 0.4)', fill: 'forwards' })
-        await anim.finished
-        anim = el.animate(
-          [
-            { transform: `${away()} scale(3.2) rotate(-240deg)`, opacity: 0 },
-            { opacity: 1, offset: 0.15 },
-            { transform: 'scale(0.8)', opacity: 1, offset: 0.86 },
-            { transform: 'none', opacity: 1 },
-          ],
-          { duration: 900, easing: 'cubic-bezier(0.25, 0.7, 0.3, 1)', fill: 'forwards' },
-        )
-        await anim.finished
-        anim.cancel()
-      } catch {
-        return // przerwane przy zamknięciu arkusza
-      }
-      if (alive) timer = setTimeout(run, 4200)
-    }
-    timer = setTimeout(run, 1400)
+    const first = setTimeout(shake, 1400)
+    const loop = setInterval(shake, 5000)
     return () => {
-      alive = false
-      clearTimeout(timer)
+      clearTimeout(first)
+      clearInterval(loop)
       anim?.cancel()
     }
   }, [])
