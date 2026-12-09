@@ -129,3 +129,49 @@ export function mountStar(canvas: HTMLCanvasElement) {
     items.delete(it)
   }
 }
+
+/**
+ * Gwiazda wlatuje z losowego brzegu ekranu — duża, w obrocie — i ląduje na swoim miejscu przy zadaniu.
+ * Zwraca funkcję przerywającą lot.
+ */
+export function flyStar(target: HTMLElement, delay = 0): () => void {
+  const r = target.getBoundingClientRect()
+  if (reduced() || !r.width || r.bottom < 0 || r.top > innerHeight) return () => {}
+  const ghost = target.cloneNode(true) as HTMLElement
+  Object.assign(ghost.style, { position: 'fixed', left: `${r.left}px`, top: `${r.top}px`, width: `${r.width}px`, height: `${r.height}px`, zIndex: '200', pointerEvents: 'none', margin: '0' })
+  const canvas = ghost.querySelector('canvas')
+  canvas?.classList.remove('is-ready')
+  const unmount = canvas ? mountStar(canvas) : () => {}
+  document.body.append(ghost)
+  target.style.visibility = 'hidden'
+
+  // losowy punkt tuż za jednym z czterech brzegów ekranu
+  const side = Math.floor(Math.random() * 4)
+  const along = 0.1 + Math.random() * 0.8
+  const x = side === 0 ? -60 : side === 1 ? innerWidth + 60 : along * innerWidth
+  const y = side === 2 ? -60 : side === 3 ? innerHeight + 60 : along * innerHeight
+  const dx = x - (r.left + r.width / 2)
+  const dy = y - (r.top + r.height / 2)
+  const turn = (Math.random() < 0.5 ? -1 : 1) * (220 + Math.random() * 200)
+  const big = 4.5 + Math.random() * 2
+  const anim = ghost.animate(
+    [
+      { transform: `translate(${dx}px, ${dy}px) scale(${big}) rotate(${turn}deg)`, opacity: 0 },
+      { opacity: 1, offset: 0.12 },
+      { transform: 'translate(0, 0) scale(0.75) rotate(0deg)', opacity: 1, offset: 0.86 },
+      { transform: 'none', opacity: 1 },
+    ],
+    { duration: 1000, delay, easing: 'cubic-bezier(0.25, 0.7, 0.3, 1)', fill: 'backwards' },
+  )
+  let over = false
+  const end = () => {
+    if (over) return
+    over = true
+    ghost.remove()
+    unmount()
+    target.style.visibility = ''
+  }
+  anim.onfinish = end
+  anim.oncancel = end
+  return () => anim.cancel()
+}

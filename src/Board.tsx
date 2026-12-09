@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { dayMonth, dayNum, formatDuration, longDate, today, weekdayShort, type ISODate } from './dates'
 import { toggleDone } from './actions'
-import { mountStar } from './star3d'
+import { flyStar, mountStar } from './star3d'
 import { Check, ChevRight, Clock, MeetLogo, Rollover, Star, Video } from './icons'
 import { QuickAdd } from './QuickAdd'
 import { moveTasks, plannedMinutes, tasksFor, type Task } from './store'
@@ -207,8 +207,24 @@ export function DayColumn({ date, tasks, selectedId, picked, picking, active, on
   const left = items.filter((t) => !t.done).length
   const isToday = date === today()
 
+  // telefon: po wejściu w dzień gwiazdy kluczowych zadań wlatują jedna po drugiej
+  const root = useRef<HTMLElement>(null)
+  useEffect(() => {
+    if (!active || !matchMedia('(max-width: 959px)').matches) return
+    let stop: (() => void)[] = []
+    const frame = requestAnimationFrame(() => {
+      const marks = root.current?.querySelectorAll<HTMLElement>('.task--star:not(.task--done) .task-starmark') ?? []
+      stop = [...marks].map((el, n) => flyStar(el, 120 + n * 180))
+    })
+    return () => {
+      cancelAnimationFrame(frame)
+      stop.forEach((s) => s())
+    }
+  }, [active])
+
   return (
     <section
+      ref={root}
       className={`col ${active ? 'col--active' : ''} ${isToday ? 'col--today' : ''} ${over ? 'col--over' : ''}`}
       aria-label={date ? longDate(date) : 'Później'}
       onDragOver={(e) => {
