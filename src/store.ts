@@ -153,9 +153,9 @@ export function addTask(raw: string, date: ISODate | null): Task | null {
 }
 
 /** Zadanie przyjęte z propozycji innej osoby. */
-export function addProposedTask(p: { title: string; date: ISODate | null; time: string | null; duration: number | null; proposalId?: number; spaceTaskId?: number; proposedBy: string }) {
-  if (p.proposalId && state.tasks.some((t) => t.proposalId === p.proposalId)) return
-  if (p.spaceTaskId && state.tasks.some((t) => t.spaceTaskId === p.spaceTaskId)) return
+export function addProposedTask(p: { title: string; date: ISODate | null; time: string | null; duration: number | null; proposalId?: number; spaceTaskId?: number; proposedBy: string; notes?: string }): string | null {
+  if (p.proposalId && state.tasks.some((t) => t.proposalId === p.proposalId)) return null
+  if (p.spaceTaskId && state.tasks.some((t) => t.spaceTaskId === p.spaceTaskId)) return null
   const task: Task = {
     id: uid(),
     title: p.title,
@@ -165,7 +165,7 @@ export function addProposedTask(p: { title: string; date: ISODate | null; time: 
     done: false,
     northStar: false,
     kind: 'task',
-    notes: '',
+    notes: p.notes ?? '',
     checklist: [],
     order: Date.now(),
     proposalId: p.proposalId,
@@ -173,6 +173,7 @@ export function addProposedTask(p: { title: string; date: ISODate | null; time: 
     proposedBy: p.proposedBy,
   }
   set({ ...state, tasks: [...state.tasks, task] })
+  return task.id
 }
 
 export function updateTask(id: string, patch: Partial<Task>) {

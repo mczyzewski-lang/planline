@@ -14,6 +14,8 @@ import {
   closeThread,
   createSpace,
   deleteSpace,
+  editSpaceTask,
+  setSpaceTab,
   setChannelVisible,
   connectSocial,
   inviteUrl,
@@ -203,7 +205,13 @@ type Tab = 'tasks' | 'chat' | 'people'
 
 /** Jedna przestrzeń: zadania do wzięcia, wspólny czat i ludzie. */
 function SpaceView({ space, me, toast }: { space: Space; me: Person; toast: Props['toast'] }) {
-  const [tab, setTab] = useState<Tab>('tasks')
+  const tab: Tab = useSocial().tab
+  const [taskId, setTaskId] = useState<number | null>(null)
+  const setTab = (t: Tab) => {
+    setTaskId(null)
+    setSpaceTab(t)
+  }
+  const detail = taskId ? space.tasks.find((t) => t.id === taskId) : null
   const run = (p: Promise<unknown>): Promise<unknown> => p.catch((e) => toast((e as Error).message))
   const others = space.members.filter((m) => m.id !== me.id)
   const dms = others.reduce((n, m) => n + (space.unread[m.id] ?? 0), 0)
@@ -217,8 +225,12 @@ function SpaceView({ space, me, toast }: { space: Space; me: Person; toast: Prop
     <>
       {tab === 'tasks' ? (
         <div className="panel-body social-home">
-          <SpaceTasks space={space} me={me} run={run} toast={toast} />
-          {others.length === 0 && space.inviteCode && (
+          {detail ? (
+            <SpaceTaskDetail key={detail.id} task={detail} space={space} me={me} run={run} toast={toast} onBack={() => setTaskId(null)} />
+          ) : (
+            <SpaceTasks space={space} me={me} run={run} toast={toast} onOpen={setTaskId} />
+          )}
+          {!detail && others.length === 0 && space.inviteCode && (
             <div className="social-nudge">
               <p>
                 <strong>Teraz zaproś ludzi.</strong> Kto otworzy link, zobaczy te zadania i weźmie je jednym kliknięciem.
@@ -228,7 +240,10 @@ function SpaceView({ space, me, toast }: { space: Space; me: Person; toast: Prop
           )}
         </div>
       ) : tab === 'chat' ? (
-        <Thread view={{ spaceId: space.id, peer: CHANNEL }} me={me} peer={null} space={space} toast={toast} onOpenTasks={() => setTab('tasks')} />
+        <Thread view={{ spaceId: space.id, peer: CHANNEL }} me={me} peer={null} space={space} toast={toast} onOpenTasks={(id) => {
+          setTab('tasks')
+          if (id && space.tasks.some((t) => t.id === id)) setTaskId(id)
+        }} />
       ) : (
         <People space={space} me={me} run={run} toast={toast} />
       )}
@@ -417,8 +432,112 @@ function Gate({ toast }: Props) {
   )
 }
 
+/** „Biorę”: zadanie przelatuje z panelu do dzisiejszej kolumny planu. */
+function take(t: SpaceTask, from: Element | null, run: (p: Promise<unknown>) => Promise<unknown>, toast: Props['toast']) {
+  const src = from?.getBoundingClientRect()
+  run(
+    actOnSpaceTask(t, 'take', today()).then((localId) => {
+      toast('Dodano do planu: dziś.')
+      if (!localId) return
+      requestAnimationFrame(() => {
+        const target = document.querySelector<HTMLElement>(`[data-task-id="${localId}"]`)
+        const dst = target?.getBoundingClientRect()
+        if (!target || !dst?.width) return
+        const land = () => {
+          target.classList.add('task--landed')
+          setTimeout(() => target.classList.remove('task--landed'), 1800)
+        }
+        // lot ma sens tylko, gdy plan widać obok panelu
+        if (!src || !matchMedia('(min-width: 960px)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return land()
+        const ghost = document.createElement('div')
+        ghost.className = 'fly-task'
+        ghost.textContent = t.title
+        Object.assign(ghost.style, { left: `${src.left}px`, top: `${src.top}px`, width: `${src.width}px` })
+        document.body.appendChild(ghost)
+        target.style.visibility = 'hidden'
+        const dx = dst.left - src.left
+        const dy = dst.top - src.top
+        ghost
+          .animate(
+            [
+              { transform: 'translate(0, 0) scale(1)', width: `${src.width}px` },
+              { transform: `translate(${dx * 0.5}px, ${dy * 0.5 - 60}px) scale(1.04)`, width: `${(src.width + dst.width) / 2}px`, offset: 0.5 },
+              { transform: `translate(${dx}px, ${dy}px) scale(1)`, width: `${dst.width}px` },
+            ],
+            { duration: 650, easing: 'cubic-bezier(0.3, 0, 0.2, 1)' },
+          )
+          .finished.finally(() => {
+            ghost.remove()
+            target.style.visibility = ''
+            land()
+          })
+      })
+    }),
+  )
+}
+
+/** Szczegóły zadania w przestrzeni: nazwa, opis, kto robi. */
+function SpaceTaskDetail({ task, space, me, run, toast, onBack }: { task: SpaceTask; space: Space; me: Person; run: (p: Promise<unknown>) => Promise<unknown>; toast: Props['toast']; onBack: () => void }) {
+  const [title, setTitle] = useState(task.title)
+  const [notes, setNotes] = useState(task.notes)
+  const who = task.assigneeId ? space.members.find((m) => m.id === task.assigneeId) : null
+  const author = space.members.find((m) => m.id === task.authorId)
+  const own = task.assigneeId === me.id
+  const save = () => {
+    const patch: { title?: string; notes?: string } = {}
+    if (title.trim() && title.trim() !== task.title) patch.title = title.trim()
+    if (notes !== task.notes) patch.notes = notes
+    if (Object.keys(patch).length) run(editSpaceTask(task, patch))
+  }
+  const row = useRef<HTMLDivElement>(null)
+  return (
+    <div className="stask-detail" ref={row}>
+      <button className="stask-back" onClick={onBack}>
+        <ChevLeft width={16} height={16} /> Wszystkie zadania
+      </button>
+      <textarea className="stask-detail-title" rows={1} value={title} onChange={(e) => setTitle(e.target.value.replace(/\n/g, ' '))} onBlur={save} maxLength={300} aria-label="Nazwa zadania" />
+      <div className="stask-meta">
+        {task.time && (
+          <span className="chip chip--accent">
+            <Clock width={12} height={12} /> {task.time}
+          </span>
+        )}
+        {task.duration && <span className="chip chip--accent">{formatDuration(task.duration)}</span>}
+        <small className="stask-who">
+          {who && <Avatar user={who} size={16} />}
+          {task.status === 'open' ? 'Czeka na chętnego' : `${own ? 'Ty' : who ? first(who.name) : 'Ktoś'} · ${task.status === 'done' ? 'zrobione' : 'w trakcie'}`}
+        </small>
+      </div>
+      <label className="stask-field">
+        <span>Opis</span>
+        <textarea className="input notes" value={notes} onChange={(e) => setNotes(e.target.value)} onBlur={save} rows={6} maxLength={4000} placeholder="Co dokładnie trzeba zrobić, linki, kontekst…" />
+      </label>
+      <small className="hint">
+        Dodane przez: {author ? author.name : 'byłego członka'}. Opis widzą wszyscy w przestrzeni{task.status !== 'open' ? '; w planie osoby, która wzięła zadanie, zostaje wersja z chwili wzięcia' : ''}.
+      </small>
+      <div className="btn-row">
+        {task.status === 'open' && (
+          <button className="btn" onClick={() => { save(); take(task, row.current, run, toast) }}>
+            <Check width={16} height={16} /> Biorę
+          </button>
+        )}
+        {task.status === 'taken' && own && (
+          <button className="btn btn--ghost" onClick={() => run(actOnSpaceTask(task, 'release').then(() => toast('Zadanie wróciło do puli. Usuń je ze swojego planu, jeśli chcesz.')))}>
+            Oddaj
+          </button>
+        )}
+        {(task.authorId === me.id || space.ownerId === me.id) && (
+          <button className="btn btn--ghost stask-delete" onClick={() => run(actOnSpaceTask(task, 'delete').then(onBack))}>
+            <Trash width={16} height={16} /> Usuń
+          </button>
+        )}
+      </div>
+    </div>
+  )
+}
+
 /** Zadania wystawione w przestrzeni: każdy może dodać i każdy może wziąć. */
-function SpaceTasks({ space, me, run, toast }: { space: Space; me: Person; run: (p: Promise<unknown>) => Promise<unknown>; toast: Props['toast'] }) {
+function SpaceTasks({ space, me, run, toast, onOpen }: { space: Space; me: Person; run: (p: Promise<unknown>) => Promise<unknown>; toast: Props['toast']; onOpen: (id: number) => void }) {
   const [text, setText] = useState('')
   const mine = space.ownerId === me.id
   const open = space.tasks.filter((t) => t.status !== 'done')
@@ -435,8 +554,9 @@ function SpaceTasks({ space, me, run, toast }: { space: Space; me: Person; run: 
     const own = t.assigneeId === me.id
     return (
       <li key={t.id} className={`stask stask--${t.status}`}>
-        <div className="stask-main">
+        <div className="stask-main" role="button" tabIndex={0} onClick={() => onOpen(t.id)} onKeyDown={(e) => e.key === 'Enter' && onOpen(t.id)} title="Otwórz zadanie">
           <span className="stask-title">{t.title}</span>
+          {t.notes && <span className="stask-notes">{t.notes}</span>}
           <span className="stask-meta">
             {t.time && (
               <span className="chip chip--accent">
@@ -455,7 +575,7 @@ function SpaceTasks({ space, me, run, toast }: { space: Space; me: Person; run: 
           </span>
         </div>
         {t.status === 'open' && (
-          <button className="btn stask-take" onClick={() => run(actOnSpaceTask(t, 'take', today()).then(() => toast('Dodano do planu: dziś.')))}>
+          <button className="btn stask-take" onClick={(e) => take(t, e.currentTarget.closest('li'), run, toast)}>
             Biorę
           </button>
         )}
@@ -493,7 +613,7 @@ function SpaceTasks({ space, me, run, toast }: { space: Space; me: Person; run: 
 }
 
 /** Treść wiadomości z podświetlonymi wzmiankami. */
-function Body({ m, space, meId, onOpenTasks }: { m: Message; space: Space; meId: number; onOpenTasks?: () => void }) {
+function Body({ m, space, meId, onOpenTasks }: { m: Message; space: Space; meId: number; onOpenTasks?: (taskId?: number) => void }) {
   const mentions = [...(m.mentions ?? [])].sort((a, b) => b.label.length - a.label.length)
   if (!mentions.length) return <>{m.body}</>
   const out: React.ReactNode[] = []
@@ -518,7 +638,7 @@ function Body({ m, space, meId, onOpenTasks }: { m: Message; space: Space; meId:
           @{hit.label}
         </span>
       ) : (
-        <button key={k++} type="button" className={`mention mention--task ${task?.status === 'done' ? 'is-done' : ''}`} onClick={onOpenTasks} title={task ? { open: 'Czeka na chętnego', taken: 'W trakcie', done: 'Zrobione' }[task.status] : 'Zadanie usunięte'}>
+        <button key={k++} type="button" className={`mention mention--task ${task?.status === 'done' ? 'is-done' : ''}`} onClick={() => onOpenTasks?.(task?.id)} title={task ? { open: 'Czeka na chętnego', taken: 'W trakcie', done: 'Zrobione' }[task.status] : 'Zadanie usunięte'}>
           <Check width={12} height={12} /> {hit.label}
         </button>
       ),
@@ -531,7 +651,7 @@ function Body({ m, space, meId, onOpenTasks }: { m: Message; space: Space; meId:
 
 const Badge = ({ n }: { n?: number }) => (n ? <span className="social-badge">{n > 99 ? '99+' : n}</span> : null)
 
-function Thread({ view, me, peer, space, toast, onOpenTasks }: { view: ThreadRef; me: Person; peer: Person | null; space: Space; toast: Props['toast']; onOpenTasks?: () => void }) {
+function Thread({ view, me, peer, space, toast, onOpenTasks }: { view: ThreadRef; me: Person; peer: Person | null; space: Space; toast: Props['toast']; onOpenTasks?: (taskId?: number) => void }) {
   const s = useSocial()
   const list = messagesOf(s, view)
   const [text, setText] = useState('')

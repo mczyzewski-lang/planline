@@ -1,7 +1,9 @@
 /** Mała szyna komunikatów: logika może pokazać toast bez znajomości komponentów. */
-let handler: (msg: string) => void = () => {}
+type Handler = (msg: string, undo?: () => void, open?: () => void) => void
+let handler: Handler = () => {}
 
-export const setNotifier = (h: (msg: string) => void) => {
+export const setNotifier = (h: Handler) => {
   handler = h
 }
-export const notify = (msg: string) => handler(msg)
+/** open — akcja pod przyciskiem „Otwórz” (np. przejście do rozmowy). */
+export const notify = (msg: string, open?: () => void) => handler(msg, undefined, open)

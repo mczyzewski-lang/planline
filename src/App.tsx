@@ -32,6 +32,7 @@ type Selected = ISODate | 'later'
 interface ToastState {
   msg: string
   undo?: () => void
+  open?: () => void
 }
 
 export default function App() {
@@ -62,10 +63,10 @@ export default function App() {
   const toastTimer = useRef<number>(undefined)
   const touch = useRef<{ x: number; y: number } | null>(null)
 
-  const toast = useCallback((msg: string, undo?: () => void) => {
-    setToastState({ msg, undo })
+  const toast = useCallback((msg: string, undo?: () => void, open?: () => void) => {
+    setToastState({ msg, undo, open })
     clearTimeout(toastTimer.current)
-    toastTimer.current = window.setTimeout(() => setToastState(null), undo ? 6000 : 3500)
+    toastTimer.current = window.setTimeout(() => setToastState(null), undo || open ? 6000 : 3500)
   }, [])
 
   useEffect(() => {
@@ -383,6 +384,16 @@ export default function App() {
       {toastState && (
         <div className="toast" role="status">
           <span>{toastState.msg}</span>
+          {toastState.open && (
+            <button
+              onClick={() => {
+                toastState.open!()
+                setToastState(null)
+              }}
+            >
+              Otwórz
+            </button>
+          )}
           {toastState.undo && (
             <button
               onClick={() => {

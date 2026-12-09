@@ -72,6 +72,7 @@ create table if not exists space_tasks (
 create index if not exists space_tasks_space on space_tasks (space_id, id);
 alter table spaces drop constraint if exists spaces_owner_id_key;
 alter table messages add column if not exists mentions jsonb;
+alter table space_tasks add column if not exists notes text not null default '';
 create table if not exists reads (
   user_id bigint not null references users(id) on delete cascade,
   space_id bigint not null references spaces(id) on delete cascade,
@@ -160,6 +161,7 @@ const taskRow = (t) => ({
   time: t.time,
   duration: t.duration,
   status: t.status,
+  notes: t.notes ?? '',
 })
 
 async function overview(userId) {
@@ -369,6 +371,24 @@ api.post(
       Number.isInteger(t.duration) && t.duration > 0 && t.duration <= 1440 ? t.duration : null,
     ])
     push(await memberIds(req.params.id), { type: 'spacetask', action: 'add', actorId: Number(req.user.id), task: taskRow(row) })
+    res.json(taskRow(row))
+  }),
+)
+
+// opis i nazwę może poprawić każdy w przestrzeni
+api.patch(
+  '/space-tasks/:id',
+  requireAuth,
+  wrap(async (req, res) => {
+    const [task] = await q('select * from space_tasks where id = $1', [req.params.id])
+    if (!task) throw fail(404, 'Tego zadania już nie ma.')
+    await requireMember(task.space_id, req.user.id)
+    const b = req.body ?? {}
+    const title = typeof b.title === 'string' ? b.title.trim().slice(0, 300) : task.title
+    if (!title) throw fail(400, 'Podaj nazwę zadania.')
+    const notes = typeof b.notes === 'string' ? b.notes.slice(0, 4000) : task.notes
+    const [row] = await q('update space_tasks set title = $2, notes = $3 where id = $1 returning *', [task.id, title, notes])
+    push(await memberIds(task.space_id), { type: 'spacetask', action: 'edit', actorId: Number(req.user.id), task: taskRow(row) })
     res.json(taskRow(row))
   }),
 )

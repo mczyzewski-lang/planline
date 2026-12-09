@@ -63,6 +63,7 @@ export function TaskItem({ task, selected, picked, selecting, dragIds, onOpen, o
   return (
     <li
       className={cls}
+      data-task-id={task.id}
       draggable={finePointer && !task.gSynced}
       onDragStart={(e) => {
         e.dataTransfer.setData('text/plain', (picked ? dragIds : [task.id]).join(','))

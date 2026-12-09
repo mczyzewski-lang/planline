@@ -25,6 +25,7 @@ export interface SpaceTask {
   time: string | null
   duration: number | null
   status: 'open' | 'taken' | 'done'
+  notes: string
 }
 export interface Space {
   tasks: SpaceTask[]
@@ -71,6 +72,7 @@ export interface ThreadRef {
 }
 const key = (t: ThreadRef) => `${t.spaceId}:${t.peer}`
 
+export type SpaceTab = 'tasks' | 'chat' | 'people'
 interface SocialState {
   /** off: brak sesji · loading · ready · unavailable: serwer bez bazy */
   status: 'off' | 'loading' | 'ready' | 'unavailable'
@@ -78,6 +80,8 @@ interface SocialState {
   spaces: Space[]
   threads: Record<string, Message[]>
   open: boolean
+  /** zakładka otwartej przestrzeni */
+  tab: SpaceTab
   view: ThreadRef | null
   /** zaproszenie z linku, które czeka na zalogowanie */
   invite: { code: string; name?: string; owner?: string; tasks?: number } | null
@@ -86,7 +90,7 @@ interface SocialState {
 const SESSION = 'planline:session'
 const INVITE = 'planline:invite'
 
-let state: SocialState = { status: 'off', me: null, spaces: [], threads: {}, open: false, view: null, invite: null }
+let state: SocialState = { status: 'off', me: null, spaces: [], threads: {}, open: false, tab: 'tasks', view: null, invite: null }
 const listeners = new Set<() => void>()
 const set = (patch: Partial<SocialState>) => {
   state = { ...state, ...patch }
@@ -261,8 +265,13 @@ function onEvent(ev: { type: string; message?: Message; action?: string; actorId
     // autor dowiaduje się, kto wziął i kto skończył jego zadanie
     if (t && state.me && ev.actorId !== state.me.id && t.authorId === state.me.id) {
       const who = person(t.spaceId, ev.actorId ?? null)?.name.split(' ')[0] ?? 'Ktoś'
-      const what = { take: 'bierze', done: 'ma zrobione', release: 'oddaje' }[ev.action as string]
-      if (what) notify(`${who} ${what}: ${t.title}`)
+      const what = { take: 'bierze', release: 'oddaje' }[ev.action as string]
+      if (what) notify(`${who} ${what}: ${t.title}`, () => openSpace(t.spaceId, 'tasks'))
+    }
+    // ukończone zadanie widzą wszyscy w przestrzeni
+    if (t && state.me && ev.actorId !== state.me.id && ev.action === 'done') {
+      const who = person(t.spaceId, ev.actorId ?? null)?.name.split(' ')[0] ?? 'Ktoś'
+      notify(`✓ ${who} ma zrobione: ${t.title}`, () => openSpace(t.spaceId, 'tasks'))
     }
     return void refresh().catch(() => {})
   }
@@ -277,9 +286,14 @@ function onEvent(ev: { type: string; message?: Message; action?: string; actorId
     if (watching(t)) markRead(t, m.id)
     else {
       bumpUnread(t, 1)
-      if (m.mentions?.some((x) => x.type === 'user' && x.id === state.me!.id)) {
-        notify(`${person(m.spaceId, m.senderId)?.name.split(' ')[0] ?? 'Ktoś'} wspomina o Tobie: ${m.body.slice(0, 80)}`)
-      }
+      // nowa wiadomość pokazuje się w głównym widoku, z przejściem do rozmowy
+      const who = person(m.spaceId, m.senderId)?.name.split(' ')[0] ?? 'Ktoś'
+      const mentioned = m.mentions?.some((x) => x.type === 'user' && x.id === state.me!.id)
+      const where = state.spaces.find((s) => s.id === m.spaceId)?.name
+      const text = m.kind === 'task' ? `proponuje Ci zadanie: ${m.task?.title ?? ''}` : m.body.length > 80 ? `${m.body.slice(0, 80)}…` : m.body
+      notify(mentioned ? `${who} wspomina o Tobie: ${text}` : t.peer === CHANNEL && where ? `${who} w „${where}”: ${text}` : `${who}: ${text}`, () =>
+        t.peer === CHANNEL ? openSpace(t.spaceId, 'chat') : openThread(t),
+      )
     }
   } else if (ev.type === 'update') {
     if (list) set({ threads: { ...state.threads, [k]: list.map((x) => (x.id === m.id ? m : x)) } })
@@ -309,6 +323,12 @@ export const person = (spaceId: number, id: number | null) => state.spaces.find(
 export const totalUnread = (s: SocialState) => s.spaces.reduce((sum, sp) => sum + Object.values(sp.unread).reduce((a, b) => a + b, 0), 0)
 
 export const openSocial = () => set({ open: true })
+export const setSpaceTab = (tab: SpaceTab) => set({ tab })
+/** Otwiera przestrzeń na wybranej zakładce — np. z powiadomienia. */
+export const openSpace = (spaceId: number, tab: SpaceTab) => {
+  set({ tab })
+  openThread({ spaceId, peer: CHANNEL })
+}
 export const closeSocial = () => set({ open: false })
 export const closeThread = () => set({ view: null })
 
@@ -345,10 +365,16 @@ export async function addSpaceTask(spaceId: number, task: { title: string; time:
 /** Wzięcie zadania dodaje je do planu biorącego — lokalnie, na dziś. */
 export async function actOnSpaceTask(t: SpaceTask, action: 'take' | 'release' | 'delete', date?: ISODate | null) {
   const updated = await api<SpaceTask>('POST', `/space-tasks/${t.id}`, { action })
+  let localId: string | null = null
   if (action === 'take') {
-    addProposedTask({ title: updated.title, date: date ?? null, time: updated.time, duration: updated.duration, spaceTaskId: t.id, proposedBy: state.spaces.find((s) => s.id === t.spaceId)?.name ?? '' })
+    localId = addProposedTask({ title: updated.title, date: date ?? null, time: updated.time, duration: updated.duration, notes: updated.notes, spaceTaskId: t.id, proposedBy: state.spaces.find((s) => s.id === t.spaceId)?.name ?? '' })
     spaceReported.set(t.id, false)
   } else spaceReported.delete(t.id)
+  await refresh()
+  return localId
+}
+export async function editSpaceTask(t: SpaceTask, patch: { title?: string; notes?: string }) {
+  await api('PATCH', `/space-tasks/${t.id}`, patch)
   await refresh()
 }
 
