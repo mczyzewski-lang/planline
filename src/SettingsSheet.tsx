@@ -4,7 +4,9 @@ import { builtInClientId, clientId, signIn, signOut } from './auth'
 import * as g from './google'
 import { GoogleG } from './Login'
 import { Close } from './icons'
+import { install, useInstall } from './install'
 import { updateSettings, useStore } from './store'
+import { syncNow, useSyncStatus } from './sync'
 
 interface Props {
   onClose: () => void
@@ -17,6 +19,22 @@ export function SettingsSheet({ onClose, onSync, syncing, toast }: Props) {
   const { settings } = useStore()
   const [busy, setBusy] = useState(false)
   const live = settings.googleConnected && g.hasToken()
+  const sync = useSyncStatus()
+  const installMode = useInstall()
+  const hhmm = (at: number | null) => (at ? new Date(at).toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' }) : null)
+  const syncText =
+    sync.state === 'off'
+      ? {
+          guest: 'Wyłączona — zaloguj się przez Google, żeby mieć te same zadania na telefonie i komputerze.',
+          session: 'Wyłączona na tym urządzeniu — zaloguj się ponownie, żeby połączyć je z kontem.',
+          account: 'Wyłączona — to urządzenie jest połączone z innym kontem. Wyloguj się i zaloguj ponownie.',
+          server: 'Niedostępna — serwer nie ma skonfigurowanej bazy danych.',
+        }[sync.reason]
+      : sync.state === 'error'
+        ? `Nie udało się połączyć z serwerem${hhmm(sync.at) ? ` (ostatnio: ${hhmm(sync.at)})` : ''}. Spróbuję ponownie przy następnej zmianie.`
+        : sync.state === 'syncing'
+          ? 'Synchronizuję…'
+          : `Działa — ostatnio ${hhmm(sync.at)}. Zmiany pojawiają się na innych urządzeniach po chwili.`
 
   const connect = async () => {
     setBusy(true)
@@ -65,6 +83,46 @@ export function SettingsSheet({ onClose, onSync, syncing, toast }: Props) {
             </span>
             <input type="checkbox" role="switch" className="switch" checked={settings.sounds !== false} onChange={(e) => updateSettings({ sounds: e.target.checked })} />
           </label>
+        </section>
+
+        <section className="sheet-section">
+          <h3>Urządzenia</h3>
+          <div className="switch-row">
+            <span>
+              <strong>
+                <span className={`syncdot syncdot--${sync.state}`} /> Synchronizacja zadań
+              </strong>
+              <small>{syncText}</small>
+            </span>
+            {sync.state === 'off' && (sync.reason === 'session' || sync.reason === 'guest') ? (
+              <button className="btn btn--ghost" onClick={connect} disabled={busy || !clientId()}>
+                Zaloguj
+              </button>
+            ) : sync.state !== 'off' ? (
+              <button className="btn btn--ghost" onClick={() => syncNow()} disabled={sync.state === 'syncing'}>
+                Odśwież
+              </button>
+            ) : null}
+          </div>
+          <div className="switch-row">
+            <span>
+              <strong>Aplikacja na ekranie</strong>
+              <small>
+                {installMode === 'installed'
+                  ? 'Planline jest zainstalowany na tym urządzeniu.'
+                  : installMode === 'ios'
+                    ? 'W Safari dotknij „Udostępnij”, a potem „Do ekranu początkowego”.'
+                    : installMode === 'prompt'
+                      ? 'Otwiera się jak zwykła aplikacja — z własną ikoną, bez paska przeglądarki.'
+                      : 'W menu przeglądarki wybierz „Zainstaluj aplikację” albo „Dodaj do ekranu głównego”.'}
+              </small>
+            </span>
+            {installMode === 'prompt' && (
+              <button className="btn" onClick={() => install().then((ok) => ok && toast('Planline zainstalowany.'))}>
+                Zainstaluj
+              </button>
+            )}
+          </div>
         </section>
 
         <section className="sheet-section">

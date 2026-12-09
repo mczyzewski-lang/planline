@@ -4065,3 +4065,31 @@ button.origin:hover {
   flex: none;
   align-self: center;
 }
+
+/* stan synchronizacji w ustawieniach */
+.syncdot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 4px;
+  border-radius: 50%;
+  background: var(--faint);
+  vertical-align: 1px;
+}
+.syncdot--ok {
+  background: var(--ok);
+}
+.syncdot--syncing {
+  background: var(--star);
+}
+.syncdot--error {
+  background: var(--danger);
+}
+.switch-row > .btn {
+  flex: none;
+}
+.switch-row strong:has(.syncdot) {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}

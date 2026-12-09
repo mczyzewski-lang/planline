@@ -1,3 +1,4 @@
+import { useSyncExternalStore } from 'react'
 import { api, onPlanChange, socialState, subscribeSocial } from './social'
 import { applySynced, getDeleted, getState, subscribeStore, type Task } from './store'
 
@@ -47,25 +48,53 @@ export function mergePlans(local: Plan, remote: Plan, now = Date.now()): Plan {
 const canon = (p: Plan) =>
   JSON.stringify([[...p.tasks].sort((a, b) => a.id.localeCompare(b.id)), Object.entries(p.deleted).sort(([a], [b]) => a.localeCompare(b))])
 
+export type SyncStatus = { state: 'off'; reason: 'guest' | 'session' | 'account' | 'server' } | { state: 'syncing' | 'ok' | 'error'; at: number | null }
+let status: SyncStatus = { state: 'off', reason: 'guest' }
+const statusListeners = new Set<() => void>()
+function setStatus(next: SyncStatus) {
+  if (JSON.stringify(next) === JSON.stringify(status)) return
+  status = next
+  statusListeners.forEach((l) => l())
+}
+export const useSyncStatus = () =>
+  useSyncExternalStore(
+    (l) => {
+      statusListeners.add(l)
+      return () => statusListeners.delete(l)
+    },
+    () => status,
+  )
+let lastOk: number | null = null
+
 let busy = false
 let again = false
 let applying = false
 let timer: ReturnType<typeof setTimeout> | undefined
 
+const sameMail = (a?: string | null, b?: string | null) => !!a && !!b && a.trim().toLowerCase() === b.trim().toLowerCase()
+
 /** Plan synchronizujemy tylko wtedy, gdy sesja serwera należy do tego samego konta co lokalny plan. */
-function allowed() {
+function blocked(): 'guest' | 'session' | 'account' | 'server' | null {
   const s = socialState()
-  if (s.status !== 'ready' || !s.me) return false
-  return import.meta.env.DEV || s.me.email === getState().settings.user?.email
+  const user = getState().settings.user
+  if (s.status === 'unavailable') return 'server'
+  if (s.status !== 'ready' || !s.me) return user || import.meta.env.DEV ? 'session' : 'guest'
+  if (import.meta.env.DEV) return null
+  if (!user) return 'guest'
+  return sameMail(s.me.email, user.email) ? null : 'account'
 }
+const allowed = () => blocked() === null
 
 export async function syncNow() {
-  if (!allowed()) return
+  const why = blocked()
+  if (why) return setStatus({ state: 'off', reason: why })
   if (busy) {
     again = true
     return
   }
   busy = true
+  let ok = false
+  setStatus({ state: 'syncing', at: lastOk })
   try {
     for (let attempt = 0; attempt < 4; attempt++) {
       const remote = await api<Plan & { version: number }>('GET', '/plan')
@@ -81,10 +110,10 @@ export async function syncNow() {
           applying = false
         }
       }
-      if (key === canon(remote)) return
+      if (key === canon(remote)) return void (ok = true)
       try {
         await api('PUT', '/plan', { base: remote.version, tasks: merged.tasks, deleted: merged.deleted })
-        return
+        return void (ok = true)
       } catch (e) {
         // ktoś zapisał w międzyczasie — pobieramy i scalamy jeszcze raz
         if ((e as { status?: number }).status !== 409) throw e
@@ -94,6 +123,9 @@ export async function syncNow() {
     /* brak sieci lub serwera — spróbujemy przy następnej zmianie */
   } finally {
     busy = false
+    if (ok) lastOk = Date.now()
+    const why = blocked()
+    setStatus(why ? { state: 'off', reason: why } : { state: ok ? 'ok' : 'error', at: lastOk })
     if (again) {
       again = false
       schedule(300)
@@ -114,6 +146,7 @@ export function initSync() {
   subscribeSocial(() => {
     const now = allowed()
     if (now && !ready) schedule(0)
+    else if (!now) setStatus({ state: 'off', reason: blocked()! })
     ready = now
   })
   let seen = getState().tasks
