@@ -17,7 +17,7 @@ export function BulkBar({ tasks, onClear, toast }: Props) {
   const [confirming, setConfirming] = useState(false)
   const ids = tasks.map((t) => t.id)
   const n = tasks.length
-  const allDone = tasks.every((t) => t.done)
+  const allDone = n > 0 && tasks.every((t) => t.done)
   const locked = tasks.filter((t) => t.gSynced).length
   const now = today()
 
@@ -40,7 +40,7 @@ export function BulkBar({ tasks, onClear, toast }: Props) {
 
   return (
     <>
-      <div className="bulk" role="toolbar" aria-label="Akcje dla zaznaczonych zadań">
+      <div className={`bulk ${n ? '' : 'bulk--idle'}`} role="toolbar" aria-label="Akcje dla zaznaczonych zadań">
         {menu && (
           <div className="bulk-menu" role="menu">
             {moves.map(([label, d]) => (
@@ -55,9 +55,16 @@ export function BulkBar({ tasks, onClear, toast }: Props) {
           </div>
         )}
         <span className="bulk-count">
-          <strong>{n}</strong> {plural(n)}
+          {n ? (
+            <>
+              <strong>{n}</strong> {plural(n)}
+            </>
+          ) : (
+            'Kliknij zadania, aby je zaznaczyć'
+          )}
         </span>
         <button
+          disabled={!n}
           onClick={() => {
             setTasksDone(ids, !allDone)
             onClear()
@@ -65,15 +72,17 @@ export function BulkBar({ tasks, onClear, toast }: Props) {
         >
           <Check width={18} height={18} /> <span>{allDone ? 'Cofnij ukończenie' : 'Ukończ'}</span>
         </button>
-        <button aria-expanded={menu} aria-haspopup="menu" onClick={() => setMenu(!menu)}>
+        <button disabled={!n} aria-expanded={menu} aria-haspopup="menu" onClick={() => setMenu(!menu)}>
           <Calendar width={18} height={18} /> <span>Przenieś</span>
         </button>
-        <button className="bulk-danger" onClick={() => setConfirming(true)}>
+        <button className="bulk-danger" disabled={!n} onClick={() => setConfirming(true)}>
           <Trash width={18} height={18} /> <span>Usuń</span>
         </button>
-        <button className="bulk-close" onClick={onClear} aria-label="Anuluj zaznaczenie">
-          <Close width={18} height={18} />
-        </button>
+        {n > 0 && (
+          <button className="bulk-close" onClick={onClear} aria-label="Anuluj zaznaczenie">
+            <Close width={18} height={18} />
+          </button>
+        )}
       </div>
 
       {confirming && (

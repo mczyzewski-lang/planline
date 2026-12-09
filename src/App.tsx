@@ -342,7 +342,7 @@ export default function App() {
         />
       )}
 
-      {pickedTasks.length > 0 && <BulkBar tasks={pickedTasks} onClear={clearPicked} toast={toast} />}
+      {(pickedTasks.length > 0 || modKey) && <BulkBar tasks={pickedTasks} onClear={clearPicked} toast={toast} />}
 
       {focus.active && <FocusView />}
 

@@ -2268,6 +2268,14 @@ span.focus-round--sm {
   box-shadow: 0 10px 36px rgba(27, 29, 77, 0.35);
   animation: sheet-up 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
+.bulk > button:disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+.bulk--idle {
+  pointer-events: none;
+  animation: fade 0.15s;
+}
 .bulk-count {
   padding: 0 12px 0 10px;
   font-size: 14px;
