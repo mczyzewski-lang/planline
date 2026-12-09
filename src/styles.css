@@ -493,6 +493,14 @@ textarea::placeholder {
   font-weight: 700;
   letter-spacing: -0.01em;
 }
+.task--star:not(.task--done) .task-title > span {
+  background: linear-gradient(105deg, var(--ink) 30%, #a16207 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
 .task--star.task--done .task-title {
   color: var(--muted);
   font-weight: 600;

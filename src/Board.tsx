@@ -141,7 +141,7 @@ export function TaskItem({ task, selected, picked, selecting, dragIds, onOpen, o
           </span>
         )}
         <span className="task-title" title={task.title}>
-          {task.title}
+          {task.northStar ? <span>{task.title}</span> : task.title}
         </span>
         {task.checklist.length > 0 && (
           <span className="task-sub">
