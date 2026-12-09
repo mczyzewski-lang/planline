@@ -5,6 +5,8 @@ export interface RingState {
   elapsed: number
   running: boolean
   mode: 'focus' | 'break'
+  /** czas do pokazania, np. „24:59” */
+  text: string
 }
 
 const ARC_VERT = /* glsl */ `
@@ -45,6 +47,37 @@ void main() {
 
 const COLORS: Record<'focus' | 'break', [number, number, number]> = { focus: [1.0, 0.82, 0.25], break: [0.44, 0.88, 0.65] }
 const R = 1.5
+
+type Pt = [number, number]
+/** Łuk jako gęsta łamana; kąty w stopniach, 0° = w prawo, dodatnie przeciwnie do wskazówek. */
+const arc = (cx: number, cy: number, rx: number, ry: number, from: number, to: number): Pt[] => {
+  const n = Math.max(6, Math.ceil(Math.abs(to - from) / 9))
+  return Array.from({ length: n + 1 }, (_, i) => {
+    const a = ((from + ((to - from) * i) / n) * Math.PI) / 180
+    return [cx + Math.cos(a) * rx, cy + Math.sin(a) * ry] as Pt
+  })
+}
+const flip = (strokes: Pt[][]): Pt[][] => strokes.map((s) => s.map(([x, y]) => [1 - x, 1.6 - y] as Pt))
+const SIX: Pt[][] = [[...arc(0.98, 0.5, 0.88, 1.1, 92, 172), ...arc(0.5, 0.48, 0.4, 0.44, 160, -200)]]
+/** Cyfry rysowane jedną kreską (jak neon) w polu 1 × 1.6. */
+const GLYPHS: Record<string, Pt[][]> = {
+  '0': [arc(0.5, 0.8, 0.4, 0.76, 90, 450)],
+  '1': [[[0.22, 1.24], [0.58, 1.56], [0.58, 0.04]]],
+  '2': [[...arc(0.5, 1.16, 0.4, 0.4, 165, -42), [0.1, 0.04], [0.92, 0.04]]],
+  '3': [[...arc(0.46, 1.19, 0.38, 0.37, 150, -90), ...arc(0.46, 0.43, 0.42, 0.39, 90, -150)]],
+  '4': [[[0.72, 0.04], [0.72, 1.56], [0.06, 0.5], [0.96, 0.5]]],
+  '5': [[[0.86, 1.56], [0.22, 1.56], [0.15, 0.9], ...arc(0.47, 0.5, 0.44, 0.46, 122, -150)]],
+  '6': SIX,
+  '7': [[[0.06, 1.56], [0.94, 1.56], [0.4, 0.04]]],
+  '8': [arc(0.5, 1.2, 0.34, 0.36, -90, 270), arc(0.5, 0.44, 0.4, 0.4, 90, 450)],
+  '9': flip(SIX),
+}
+const sharp = (a: Pt, b: Pt, c: Pt) => {
+  const [ux, uy, vx, vy] = [b[0] - a[0], b[1] - a[1], c[0] - b[0], c[1] - b[1]]
+  return (ux * vx + uy * vy) / (Math.hypot(ux, uy) * Math.hypot(vx, vy) || 1) < 0.8
+}
+const GLYPH_SCALE = 0.42
+const ADVANCE = 1.28
 
 /** Montuje tarczę na płótnie; zwraca funkcję sprzątającą. Rzuca, gdy WebGL jest niedostępny. */
 export async function mountRing(canvas: HTMLCanvasElement, getState: () => RingState): Promise<() => void> {
@@ -151,6 +184,82 @@ export async function mountRing(canvas: HTMLCanvasElement, getState: () => RingS
   dial.add(sparks)
   for (let i = 0; i < N; i++) sparkPos[i * 3 + 2] = 99 // poza kadrem, dopóki się nie narodzą
 
+  // czas: cyfry z rurek, oświetlone m.in. przez orbitującą gwiazdę
+  class Polyline extends THREE.Curve<InstanceType<typeof THREE.Vector3>> {
+    private lens: number[] = [0]
+    constructor(private pts: Pt[]) {
+      super()
+      for (let i = 1; i < pts.length; i++) this.lens.push(this.lens[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]))
+    }
+    getPoint(u: number, out = new THREE.Vector3()) {
+      const d = u * this.lens[this.lens.length - 1]
+      let i = 1
+      while (i < this.lens.length - 1 && this.lens[i] < d) i++
+      const k = (d - this.lens[i - 1]) / (this.lens[i] - this.lens[i - 1] || 1)
+      const [a, b] = [this.pts[i - 1], this.pts[i]]
+      return out.set(a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, 0)
+    }
+  }
+  const TUBE = 0.085
+  const ball = new THREE.SphereGeometry(TUBE, 14, 10)
+  const digitMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.28, metalness: 0.15, emissive: 0x6f74b8, emissiveIntensity: 0.55 })
+  const glyphCache = new Map<string, InstanceType<typeof THREE.Group>>()
+  const owned: { dispose(): void }[] = [ball, digitMat]
+  const glyph = (ch: string) => {
+    let g = glyphCache.get(ch)
+    if (!g) {
+      g = new THREE.Group()
+      if (ch === ':') {
+        for (const y of [0.5, 1.1]) {
+          const dot = new THREE.Mesh(ball, digitMat)
+          dot.position.set(0.5, y, 0)
+          dot.scale.setScalar(1.35)
+          g.add(dot)
+        }
+      }
+      for (const stroke of GLYPHS[ch] ?? []) {
+        const geo = new THREE.TubeGeometry(new Polyline(stroke), Math.max(24, stroke.length * 3), TUBE, 12, false)
+        owned.push(geo)
+        g.add(new THREE.Mesh(geo, digitMat))
+        // zaokrąglone końce i łączenia kresek
+        const corners = stroke.length <= 6 ? stroke : [stroke[0], stroke[stroke.length - 1], ...stroke.filter((p, i) => i > 0 && i < stroke.length - 1 && sharp(stroke[i - 1], p, stroke[i + 1]))]
+        for (const [x, y] of corners) {
+          const cap = new THREE.Mesh(ball, digitMat)
+          cap.position.set(x, y, 0)
+          g.add(cap)
+        }
+      }
+      glyphCache.set(ch, g)
+    }
+    return g.clone()
+  }
+  const clock = new THREE.Group()
+  dial.add(clock)
+  let shownText = ''
+  const setText = (text: string) => {
+    shownText = text
+    clock.clear()
+    const widths = [...text].map((c) => (c === ':' ? 0.62 : ADVANCE))
+    const total = widths.reduce((a, b) => a + b, 0)
+    // dłuższy czas (np. 120:00) zmniejszamy, żeby mieścił się w tarczy
+    const scale = GLYPH_SCALE * Math.min(1, 5.74 / total)
+    let x = -total / 2
+    ;[...text].forEach((c, i) => {
+      const g = glyph(c)
+      g.position.x = x + (widths[i] - 1) / 2
+      x += widths[i]
+      clock.add(g)
+    })
+    clock.scale.setScalar(scale)
+    clock.position.set(0, -0.8 * scale + 0.12, 0.05)
+  }
+  scene.add(new THREE.AmbientLight(0xbfc6ff, 0.9))
+  const key = new THREE.DirectionalLight(0xffffff, 1.6)
+  key.position.set(-2, 3, 5)
+  scene.add(key)
+  const starLight = new THREE.PointLight(0xffd23f, 6, 6, 1.6)
+  dial.add(starLight)
+
   const resize = () => {
     const s = canvas.clientWidth || 300
     renderer.setSize(s, s, false)
@@ -189,6 +298,9 @@ export async function mountRing(canvas: HTMLCanvasElement, getState: () => RingS
     const a = elapsed.value * Math.PI * 2
     const sx = Math.sin(a) * R
     const sy = Math.cos(a) * R
+    if (s.text !== shownText) setText(s.text)
+    starLight.position.set(sx * 0.82, sy * 0.82, 0.7)
+    starLight.color.copy(color)
     star.position.set(sx, sy, 0)
     core.position.set(sx, sy, 0)
     star.scale.setScalar(0.62 + 0.08 * Math.sin(t * 3) * speed)
@@ -235,6 +347,7 @@ export async function mountRing(canvas: HTMLCanvasElement, getState: () => RingS
     ;[track.geometry, arcGeo, glowGeo, tickGeo, gyroGeo, core.geometry, sparkGeo].forEach((x) => x.dispose())
     ;[track.material, arc.material, glow.material, tickMat, gyroMat, spriteMat, core.material, sparkMat].forEach((x) => (x as { dispose(): void }).dispose())
     haloTex.dispose()
+    owned.forEach((x) => x.dispose())
     renderer.dispose()
   }
 }

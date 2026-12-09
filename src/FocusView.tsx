@@ -44,7 +44,7 @@ export function FocusView() {
   const frame = useRef<HTMLIFrameElement>(null)
   const sky = useRef<HTMLCanvasElement>(null)
   const ring = useRef<HTMLCanvasElement>(null)
-  const ringState = useRef<RingState>({ elapsed: 0, running: false, mode: 'focus' })
+  const ringState = useRef<RingState>({ elapsed: 0, running: false, mode: 'focus', text: '' })
   const [ring3d, setRing3d] = useState(false)
   const skyState = useRef<SkyState>({ running: false, mode: 'focus', theme: 'sky' })
   const [link, setLink] = useState('')
@@ -62,7 +62,7 @@ export function FocusView() {
   const minutes = f.mode === 'focus' ? f.focusMin : f.breakMin
 
   skyState.current = { running, mode: f.mode, theme: f.scene }
-  ringState.current = { elapsed: total ? 1 - left / total : 0, running, mode: f.mode }
+  ringState.current = { elapsed: total ? 1 - left / total : 0, running, mode: f.mode, text: formatClock(left) }
   // Tarcza 3D — tylko przy otwartym widoku; bez WebGL albo przy ograniczonym ruchu zostaje płaski pierścień.
   useEffect(() => {
     if (!f.open || !ring.current || matchMedia('(prefers-reduced-motion: reduce)').matches) return

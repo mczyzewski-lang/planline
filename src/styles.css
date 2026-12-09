@@ -1740,8 +1740,12 @@ a.meetlink:hover {
 .focus-ring--3d svg {
   visibility: hidden;
 }
-.focus-ring--3d .focus-clock {
-  font-size: clamp(52px, 17vw, 82px);
+/* w 3D cyfry rysuje three.js — tekst zostaje dla czytników i trzyma miejsce pod podpis */
+.focus-ring--3d .focus-clock span {
+  visibility: hidden;
+}
+.focus-ring--3d .focus-clock small {
+  margin-top: 14px;
 }
 .focus-ring circle {
   fill: none;
@@ -1800,24 +1804,69 @@ a.meetlink:hover {
   align-items: center;
   gap: 18px;
 }
+.focus-controls {
+  perspective: 600px;
+}
+/* przyciski jak fizyczne klawisze: mają grubość, światło od góry i wciskają się w głąb */
 .focus-round {
+  --depth: 9px;
+  --side: #b9bedf;
+  position: relative;
   width: 72px;
   height: 72px;
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: #fff;
   color: var(--ink);
-  transition: transform 0.12s;
+  background: radial-gradient(circle at 35% 25%, #fff 0 30%, #e9ebfa 70%, #d3d7f0 100%);
+  box-shadow:
+    0 1px 0 var(--side),
+    0 calc(var(--depth) * 0.5) 0 var(--side),
+    0 var(--depth) 0 var(--side),
+    0 calc(var(--depth) + 10px) 22px rgba(5, 6, 30, 0.45),
+    inset 0 2px 1px rgba(255, 255, 255, 0.9),
+    inset 0 -3px 6px rgba(27, 29, 77, 0.16);
+  transform: rotateX(22deg) translateY(0);
+  transition: transform 0.09s ease-out, box-shadow 0.09s ease-out;
+}
+.focus-round:hover {
+  transform: rotateX(22deg) translateY(-2px);
 }
 .focus-round:active {
-  transform: scale(0.94);
+  transform: rotateX(22deg) translateY(calc(var(--depth) - 2px));
+  box-shadow:
+    0 1px 0 var(--side),
+    0 2px 0 var(--side),
+    0 2px 0 var(--side),
+    0 6px 10px rgba(5, 6, 30, 0.4),
+    inset 0 2px 1px rgba(255, 255, 255, 0.9),
+    inset 0 -3px 6px rgba(27, 29, 77, 0.16);
 }
 .focus-round--sm {
-  width: 44px;
-  height: 44px;
-  background: rgba(255, 255, 255, 0.12);
+  --depth: 6px;
+  --side: rgba(20, 22, 66, 0.85);
+  width: 46px;
+  height: 46px;
   color: #fff;
+  background: radial-gradient(circle at 35% 25%, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.16) 60%, rgba(255, 255, 255, 0.1));
+  box-shadow:
+    0 1px 0 var(--side),
+    0 calc(var(--depth) * 0.5) 0 var(--side),
+    0 var(--depth) 0 var(--side),
+    0 calc(var(--depth) + 8px) 16px rgba(5, 6, 30, 0.4),
+    inset 0 1px 1px rgba(255, 255, 255, 0.5),
+    inset 0 -2px 5px rgba(5, 6, 30, 0.25);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.focus-round--sm:active {
+  box-shadow:
+    0 1px 0 var(--side),
+    0 2px 0 var(--side),
+    0 2px 0 var(--side),
+    0 5px 8px rgba(5, 6, 30, 0.4),
+    inset 0 1px 1px rgba(255, 255, 255, 0.5),
+    inset 0 -2px 5px rgba(5, 6, 30, 0.25);
 }
 span.focus-round--sm {
   background: none;
