@@ -3,7 +3,7 @@ import { Avatar } from './Avatar'
 import { signIn } from './auth'
 import { addDays, dayMonth, formatDuration, today, weekdayShort, type ISODate } from './dates'
 import { GoogleG } from './Login'
-import { ArrowUp, Calendar, Chat, Check, ChevLeft, Clock, Close, Copy, Hash, Plus, Reset, Trash } from './icons'
+import { ArrowUp, Calendar, Chat, Check, ChevLeft, Clock, Close, Copy, Hash, ListCheck, Plus, Reset, Trash, Users } from './icons'
 import { parseInput } from './parse'
 import {
   CHANNEL,
@@ -90,6 +90,14 @@ export function SocialPanel({ toast }: Props) {
           </div>
         )}
         <span className="panel-bar-spacer" />
+        {inSpace && (
+          <span className="social-faces" title={space!.members.map((m) => m.name).join(', ')}>
+            {space!.members.slice(0, 4).map((m) => (
+              <Avatar key={m.id} user={m} size={24} />
+            ))}
+            {space!.members.length > 4 && <small>+{space!.members.length - 4}</small>}
+          </span>
+        )}
         <button className="iconbtn" onClick={closeSocial} aria-label="Zamknij">
           <Close />
         </button>
@@ -207,26 +215,6 @@ function SpaceView({ space, me, toast }: { space: Space; me: Person; toast: Prop
 
   return (
     <>
-      <nav className="social-tabs" role="tablist">
-        {(
-          [
-            ['tasks', 'Zadania', space.tasks.filter((t) => t.status === 'open').length, false],
-            ['chat', 'Czat', space.unread[CHANNEL] ?? 0, true],
-            ['people', 'Ludzie', dms, true],
-          ] as const
-        ).map(([id, label, n, alert]) => (
-          <button key={id} role="tab" aria-selected={tab === id} onClick={() => setTab(id)}>
-            {label}
-            {n > 0 && <span className={alert ? 'social-badge' : 'social-count'}>{n}</span>}
-          </button>
-        ))}
-        <button className="social-faces" onClick={() => setTab('people')} aria-label={`W przestrzeni: ${space.members.map((m) => m.name).join(', ')}`} title={space.members.map((m) => m.name).join(', ')}>
-          {space.members.slice(0, 4).map((m) => (
-            <Avatar key={m.id} user={m} size={24} />
-          ))}
-          {space.members.length > 4 && <small>+{space.members.length - 4}</small>}
-        </button>
-      </nav>
       {tab === 'tasks' ? (
         <div className="panel-body social-home">
           <SpaceTasks space={space} me={me} run={run} toast={toast} />
@@ -244,6 +232,23 @@ function SpaceView({ space, me, toast }: { space: Space; me: Person; toast: Prop
       ) : (
         <People space={space} me={me} run={run} toast={toast} />
       )}
+      <nav className="social-tabs" role="tablist">
+        {(
+          [
+            ['tasks', 'Zadania', ListCheck, space.tasks.filter((t) => t.status === 'open').length, false],
+            ['chat', 'Czat', Chat, space.unread[CHANNEL] ?? 0, true],
+            ['people', 'Ludzie', Users, dms, true],
+          ] as const
+        ).map(([id, label, Icon, n, alert]) => (
+          <button key={id} role="tab" aria-selected={tab === id} onClick={() => setTab(id)}>
+            <span className="social-tab-icon">
+              <Icon width={22} height={22} />
+              {n > 0 && <span className={alert ? 'social-badge' : 'social-count'}>{n}</span>}
+            </span>
+            {label}
+          </button>
+        ))}
+      </nav>
     </>
   )
 }
@@ -566,11 +571,13 @@ function Thread({ view, me, peer, space, toast, onOpenTasks }: { view: ThreadRef
     setText(next)
     setPicked((p) => [...p.filter((x) => !(x.type === o.type && x.id === o.id)), o])
     setQuery(null)
-    requestAnimationFrame(() => {
-      el?.focus()
-      const pos = start + o.label.length + 2
-      el?.setSelectionRange(pos, pos)
-    })
+    el?.focus()
+    // kursor sam ląduje na końcu; poprawiamy go tylko przy wzmiance wstawionej w środek tekstu
+    if (text.slice(caret))
+      requestAnimationFrame(() => {
+        const pos = start + o.label.length + 2
+        el?.setSelectionRange(pos, pos)
+      })
   }
 
   const submit = async () => {

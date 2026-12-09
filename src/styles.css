@@ -3314,45 +3314,66 @@ span.focus-round--sm {
 /* przestrzeń: zakładki, lista, tworzenie, wzmianki */
 .social-tabs {
   flex: none;
-  display: flex;
-  align-items: center;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
   gap: 4px;
-  padding: 8px 12px;
-  border-bottom: 1px solid var(--line);
+  padding: 6px 12px calc(6px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  background: var(--bg);
 }
 .social-tabs [role='tab'] {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 36px;
-  padding: 0 12px;
-  border-radius: 999px;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  min-height: 52px;
+  padding: 6px 0 4px;
+  border-radius: 12px;
   color: var(--muted);
   font-weight: 600;
-  font-size: 14px;
+  font-size: 12px;
 }
 .social-tabs [role='tab']:hover {
   background: var(--surface);
 }
 .social-tabs [role='tab'][aria-selected='true'] {
-  background: var(--ink);
-  color: #fff;
+  color: var(--accent);
+}
+.social-tab-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 26px;
+  border-radius: 999px;
+  transition: background 0.15s;
+}
+.social-tabs [role='tab'][aria-selected='true'] .social-tab-icon {
+  background: var(--accent-soft);
+}
+.social-tab-icon .social-badge,
+.social-tab-icon .social-count {
+  position: absolute;
+  top: -5px;
+  left: 28px;
+  box-shadow: 0 0 0 2px var(--bg);
 }
 .social-count {
-  color: inherit;
-  opacity: 0.7;
-  font-size: 12px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  display: inline-grid;
+  place-items: center;
+  background: var(--ink);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
 .social-faces {
-  margin-left: auto;
   display: flex;
   align-items: center;
-  padding: 4px 4px 4px 10px;
-  border-radius: 999px;
-}
-.social-faces:hover {
-  background: var(--surface);
+  padding: 0 4px 0 10px;
 }
 .social-faces > * {
   margin-left: -6px;
@@ -3553,4 +3574,8 @@ span.focus-round--sm {
   border-radius: 50%;
   background: var(--accent-soft);
   color: var(--accent);
+}
+
+.social-composer:has(+ .social-tabs) {
+  margin-bottom: 10px;
 }
