@@ -612,6 +612,35 @@ function SpaceTasks({ space, me, run, toast, onOpen }: { space: Space; me: Perso
   )
 }
 
+/** Tekst pola wiadomości z wyróżnionymi wzmiankami (ta sama szerokość znaków co w polu). */
+function highlight(text: string, mentions: Mention[]) {
+  const sorted = [...mentions].sort((a, b) => b.label.length - a.label.length)
+  const out: React.ReactNode[] = []
+  let rest = text
+  let k = 0
+  while (rest && sorted.length) {
+    let at = -1
+    let hit: Mention | null = null
+    for (const x of sorted) {
+      const i = rest.indexOf(`@${x.label}`)
+      if (i >= 0 && (at < 0 || i < at)) {
+        at = i
+        hit = x
+      }
+    }
+    if (!hit) break
+    if (at) out.push(rest.slice(0, at))
+    out.push(
+      <mark key={k++} className={`hl hl--${hit.type}`}>
+        @{hit.label}
+      </mark>,
+    )
+    rest = rest.slice(at + hit.label.length + 1)
+  }
+  if (rest) out.push(rest)
+  return out
+}
+
 /** Treść wiadomości z podświetlonymi wzmiankami. */
 function Body({ m, space, meId, onOpenTasks }: { m: Message; space: Space; meId: number; onOpenTasks?: (taskId?: number) => void }) {
   const mentions = [...(m.mentions ?? [])].sort((a, b) => b.label.length - a.label.length)
@@ -658,12 +687,20 @@ function Thread({ view, me, peer, space, toast, onOpenTasks }: { view: ThreadRef
   const [proposing, setProposing] = useState(false)
   const [date, setDate] = useState<ISODate | ''>(today())
   const end = useRef<HTMLDivElement>(null)
-  const input = useRef<HTMLInputElement>(null)
+  const input = useRef<HTMLTextAreaElement>(null)
+  const backdrop = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     end.current?.scrollIntoView({ block: 'end' })
   }, [list?.length])
   useEffect(() => input.current?.focus(), [proposing])
+  // pole rośnie razem z tekstem (do kilku linii)
+  useEffect(() => {
+    const el = input.current
+    if (!el) return
+    el.style.height = 'auto'
+    el.style.height = `${Math.min(el.scrollHeight, 168)}px`
+  }, [text])
 
   const parsed = proposing && text.trim() ? parseInput(text) : null
 
@@ -825,15 +862,30 @@ function Thread({ view, me, peer, space, toast, onOpenTasks }: { view: ThreadRef
               {proposing ? <Close /> : <Check />}
             </button>
           )}
-          <input
+          <div className={`composer-field ${peer ? '' : 'composer-field--first'}`}>
+          <div className="composer-backdrop" ref={backdrop} aria-hidden="true">
+            {highlight(text, proposing ? [] : picked)}
+            {'\n'}
+          </div>
+          <textarea
             ref={input}
+            rows={2}
             value={text}
             onChange={(e) => {
-              setText(e.target.value)
-              track(e.target.value, e.target.selectionStart ?? e.target.value.length)
+              const v = proposing ? e.target.value.replace(/\n/g, ' ') : e.target.value
+              setText(v)
+              track(v, e.target.selectionStart ?? v.length)
             }}
+            onScroll={(e) => backdrop.current && (backdrop.current.scrollTop = e.currentTarget.scrollTop)}
             onKeyDown={(e) => {
-              if (!options.length) return
+              if (!options.length) {
+                // Enter wysyła, Shift+Enter robi nową linię
+                if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
+                  e.preventDefault()
+                  submit()
+                }
+                return
+              }
               if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
                 e.preventDefault()
                 setActive((a) => (a + (e.key === 'ArrowDown' ? 1 : options.length - 1)) % options.length)
@@ -852,6 +904,7 @@ function Thread({ view, me, peer, space, toast, onOpenTasks }: { view: ThreadRef
             enterKeyHint="send"
             autoComplete="off"
           />
+          </div>
           <button type="submit" className="quickadd-send" disabled={!text.trim()} aria-label={proposing ? 'Wyślij propozycję' : 'Wyślij'}>
             <ArrowUp />
           </button>

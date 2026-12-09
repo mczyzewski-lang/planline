@@ -3141,7 +3141,7 @@ span.focus-round--sm {
 }
 .social-composer-row {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   gap: 4px;
   padding: 4px 6px 4px 4px;
 }
@@ -3672,4 +3672,65 @@ span.focus-round--sm {
     box-shadow: 0 0 0 2px transparent;
     border-radius: 10px;
   }
+}
+
+/* pole wiadomości: kilka linii, wzmianki wyróżnione w trakcie pisania */
+.composer-field {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+.composer-field textarea,
+.composer-backdrop {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 10px 8px;
+  border: 0;
+  font: inherit;
+  line-height: 1.45;
+  letter-spacing: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+.composer-field--first textarea,
+.composer-field--first .composer-backdrop {
+  padding-left: 12px;
+}
+.composer-field textarea {
+  position: relative;
+  min-height: 64px;
+  max-height: 168px;
+  resize: none;
+  outline: 0;
+  background: none;
+  color: transparent;
+  caret-color: var(--text);
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.composer-field textarea::-webkit-scrollbar {
+  display: none;
+}
+.composer-field textarea::placeholder {
+  color: var(--faint);
+}
+.composer-backdrop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  color: var(--text);
+  pointer-events: none;
+}
+.hl {
+  border-radius: 5px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+.hl--task {
+  background: #fff3c4;
+  color: #7a5200;
+  box-shadow: 0 0 0 2px #fff3c4;
 }
