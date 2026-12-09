@@ -9,6 +9,7 @@ import { SocialPanel } from './SocialPanel'
 import { initSync } from './sync'
 import { closeSocial, initSocial, openSocial, totalUnread, trackProposals, useSocial } from './social'
 import { StarWorkshop } from './StarWorkshop'
+import { StarsSheet, starsFrom } from './StarsSheet'
 import { formatClock, isRunning, openFocus, secondsLeft, setPeek, setPlaying, useFocus } from './focus'
 import { FocusView } from './FocusView'
 import * as g from './google'
@@ -44,6 +45,7 @@ export default function App() {
   const [selected, setSelected] = useState<Selected>(today)
   const [openId, setOpenId] = useState<string | null>(null)
   const [showWorkshop, setShowWorkshop] = useState(false)
+  const [showStars, setShowStars] = useState(false)
   const social = useSocial()
   const unread = totalUnread(social)
   useEffect(() => {
@@ -297,6 +299,16 @@ export default function App() {
         </nav>
 
         <section className="stars" aria-label="North Star tygodnia">
+          {/* telefon: jeden pasek zamiast przewijanych kafelków — szczegóły po dotknięciu */}
+          <button className="starsbar" onClick={() => setShowStars(true)}>
+            <Star filled width={16} height={16} />
+            <strong>North Star</strong>
+            <span className="starsbar-text">{settings.weekGoals[week] || stars.find((t) => !t.done)?.title || (stars.length ? 'Wszystko zrobione' : 'Ustal, co jest kluczowe')}</span>
+            <span className="starsbar-count" title="W tym tygodniu / razem z kolejnymi">
+              {stars.length}/{starsFrom(tasks, week).all.length}
+            </span>
+            <ChevRight width={16} height={16} />
+          </button>
           <div className="stars-head">
             <Star filled width={16} height={16} />
             <strong>North Star</strong>
@@ -378,6 +390,17 @@ export default function App() {
       {focus.active && <FocusView />}
 
       {social.open && <SocialPanel toast={toast} />}
+      {showStars && (
+        <StarsSheet
+          week={week}
+          onClose={() => setShowStars(false)}
+          onOpenTask={setOpenId}
+          onPlan={() => {
+            setShowStars(false)
+            setShowWorkshop(true)
+          }}
+        />
+      )}
       {showWorkshop && <StarWorkshop week={week} onClose={() => setShowWorkshop(false)} toast={toast} />}
       {showSettings && (
         <SettingsSheet onClose={() => setShowSettings(false)} onSync={sync} syncing={syncing} toast={toast} />
