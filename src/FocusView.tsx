@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { toggleDone } from './actions'
 import { formatDuration, today } from './dates'
 import {
@@ -102,6 +102,8 @@ export function FocusView() {
   useEffect(() => {
     command(f.playing ? 'playVideo' : 'pauseVideo')
   }, [f.playing])
+  // Adres liczony raz na stację: po odświeżeniu strony muzyka jest wstrzymana i odtwarzacz nie może ruszyć sam.
+  const src = useMemo(() => (f.station ? embedUrl(f.station, f.playing) : ''), [f.station])
   useEffect(() => {
     command('setVolume', [f.volume])
   }, [f.volume, f.station])
@@ -343,10 +345,13 @@ export function FocusView() {
               <iframe
                 ref={frame}
                 key={f.station}
-                src={embedUrl(f.station)}
+                src={src}
                 title="Odtwarzacz YouTube"
                 allow="autoplay; encrypted-media"
-                onLoad={() => command('setVolume', [f.volume])}
+                onLoad={() => {
+                  command('setVolume', [f.volume])
+                  command(f.playing ? 'playVideo' : 'pauseVideo')
+                }}
               />
               <div className="focus-player-cap">
                 <Music width={14} height={14} /> {current?.label ?? 'Muzyka'}

@@ -219,9 +219,9 @@ export const removeCustomStation = (key: string) =>
     ...(state.station === key ? { station: null, playing: false } : {}),
   })
 
-export const embedUrl = (key: string) => {
+export const embedUrl = (key: string, autoplay = true) => {
   const [kind, id] = [key.slice(0, 1), key.slice(2)]
-  const params = `autoplay=1&enablejsapi=1&playsinline=1&rel=0&origin=${encodeURIComponent(location.origin)}`
+  const params = `autoplay=${autoplay ? 1 : 0}&enablejsapi=1&playsinline=1&rel=0&origin=${encodeURIComponent(location.origin)}`
   return kind === 'l'
     ? `https://www.youtube-nocookie.com/embed/videoseries?list=${id}&${params}`
     : `https://www.youtube-nocookie.com/embed/${id}?${params}`
