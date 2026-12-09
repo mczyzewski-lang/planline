@@ -195,9 +195,11 @@ interface ColumnProps {
   /** nazwa głównego celu (North Star) — na telefonie linia pod nagłówkiem dnia */
   goal: string
   onGoal: () => void
+  /** właśnie zmieniono tydzień — gwiazda przy celu odlatuje i wraca */
+  starFly?: boolean
 }
 
-export function DayColumn({ date, tasks, selectedId, picked, picking, active, onOpen, onPick, goal, onGoal }: ColumnProps) {
+export function DayColumn({ date, tasks, selectedId, picked, picking, active, onOpen, onPick, goal, onGoal, starFly }: ColumnProps) {
   const dragIds = [...picked]
   const [over, setOver] = useState(false)
   const items = tasksFor(tasks, date)
@@ -225,7 +227,7 @@ export function DayColumn({ date, tasks, selectedId, picked, picking, active, on
       }}
     >
       <button className="col-goal" onClick={onGoal} aria-label={goal ? `North Star: ${goal}` : 'North Star: nazwij swój główny cel'}>
-        <span className="task-starmark">
+        <span className={`task-starmark ${starFly ? 'is-flying' : ''}`}>
           <Star filled width={15} height={15} />
           {active && <Star3D />}
         </span>

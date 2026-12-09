@@ -49,8 +49,19 @@ export function mergePlans(local: Plan, remote: Plan, now = Date.now()): Plan {
   return { tasks: [...byId.values()], deleted, goal }
 }
 
-const canon = (p: Plan) =>
-  JSON.stringify([[...p.tasks].sort((a, b) => a.id.localeCompare(b.id)), Object.entries(p.deleted).sort(([a], [b]) => a.localeCompare(b)), p.goal ? [p.goal.text, p.goal.by, p.goal.u] : null])
+/** JSON z kluczami w stałej kolejności — serwer (jsonb) oddaje je posortowane inaczej niż zapisaliśmy. */
+const stable = (v: unknown): string =>
+  Array.isArray(v)
+    ? `[${v.map(stable).join(',')}]`
+    : v && typeof v === 'object'
+      ? `{${Object.keys(v)
+          .filter((k) => (v as Record<string, unknown>)[k] !== undefined)
+          .sort()
+          .map((k) => `${JSON.stringify(k)}:${stable((v as Record<string, unknown>)[k])}`)
+          .join(',')}}`
+      : JSON.stringify(v ?? null)
+export const canon = (p: Plan) =>
+  stable([[...p.tasks].sort((a, b) => a.id.localeCompare(b.id)), Object.entries(p.deleted).sort(([a], [b]) => a.localeCompare(b)), p.goal ? [p.goal.text, p.goal.by, p.goal.u] : null])
 
 export type SyncStatus = { state: 'off'; reason: 'guest' | 'session' | 'account' | 'server' } | { state: 'syncing' | 'ok' | 'error'; at: number | null }
 let status: SyncStatus = { state: 'off', reason: 'guest' }

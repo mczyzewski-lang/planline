@@ -43,6 +43,15 @@ export default function App() {
   const [now, setNow] = useState(today)
   const [week, setWeek] = useState(() => weekStart(today()))
   const [selected, setSelected] = useState<Selected>(today)
+  // zmiana tygodnia: gwiazda przy celu odlatuje i wraca
+  const [starFly, setStarFly] = useState(false)
+  const firstWeek = useRef(true)
+  useEffect(() => {
+    if (firstWeek.current) return void (firstWeek.current = false)
+    setStarFly(true)
+    const t = setTimeout(() => setStarFly(false), 950)
+    return () => clearTimeout(t)
+  }, [week])
   const [openId, setOpenId] = useState<string | null>(null)
   const [showWorkshop, setShowWorkshop] = useState(false)
   const [showStars, setShowStars] = useState(false)
@@ -197,6 +206,7 @@ export default function App() {
       onOpen={setOpenId}
       goal={settings.mainGoal?.text || ''}
       onGoal={() => setShowStars(true)}
+      starFly={starFly}
     />
   )
 

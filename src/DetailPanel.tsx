@@ -1,109 +1,156 @@
-import { useEffect, useRef, useState } from 'react'
-import { addDays, endTime, formatDuration, longDate, today, weekStart } from './dates'
-import { toggleDone, toggleStar } from './actions'
-import { openFocus } from './focus'
-import * as g from './google'
-import { Calendar, Check, ChevLeft, Clock, Close, Copy, External, Pin, Plus, Rollover, Star, Timer, Trash, Video } from './icons'
-import { SpaceOrigin } from './SocialPanel'
-import { deleteTask, moveTask, updateTask, useStore, type Task } from './store'
+import { useEffect, useRef, useState } from "react";
+import {
+  addDays,
+  endTime,
+  formatDuration,
+  longDate,
+  today,
+  weekStart,
+} from "./dates";
+import { toggleDone, toggleStar } from "./actions";
+import { openFocus } from "./focus";
+import * as g from "./google";
+import {
+  Calendar,
+  Check,
+  ChevLeft,
+  Clock,
+  Close,
+  Copy,
+  External,
+  Pin,
+  Plus,
+  Rollover,
+  Star,
+  Timer,
+  Trash,
+  Video,
+} from "./icons";
+import { SpaceOrigin } from "./SocialPanel";
+import { deleteTask, moveTask, updateTask, useStore, type Task } from "./store";
 
-const DURATIONS = [15, 30, 45, 60, 90, 120]
+const DURATIONS = [15, 30, 45, 60, 90, 120];
 
 interface Props {
-  task: Task
-  onClose: () => void
-  onDeleted: (task: Task) => void
-  onOpenSettings: () => void
-  toast: (msg: string) => void
+  task: Task;
+  onClose: () => void;
+  onDeleted: (task: Task) => void;
+  onOpenSettings: () => void;
+  toast: (msg: string) => void;
 }
 
-export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }: Props) {
-  const { settings } = useStore()
-  const [creating, setCreating] = useState(false)
-  const [newItem, setNewItem] = useState('')
-  const [confirming, setConfirming] = useState(false)
-  const titleRef = useRef<HTMLTextAreaElement>(null)
-  const locked = !!task.gSynced
-  const patch = (p: Partial<Task>) => updateTask(task.id, p)
+export function DetailPanel({
+  task,
+  onClose,
+  onDeleted,
+  onOpenSettings,
+  toast,
+}: Props) {
+  const { settings } = useStore();
+  const [creating, setCreating] = useState(false);
+  const [newItem, setNewItem] = useState("");
+  const [confirming, setConfirming] = useState(false);
+  const titleRef = useRef<HTMLTextAreaElement>(null);
+  const locked = !!task.gSynced;
+  const patch = (p: Partial<Task>) => updateTask(task.id, p);
 
   // Escape zamyka najpierw pytanie o usunięcie, a nie cały panel.
   useEffect(() => {
-    if (!confirming) return
+    if (!confirming) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key !== 'Escape') return
-      e.stopPropagation()
-      setConfirming(false)
-    }
-    document.addEventListener('keydown', onKey, true)
-    return () => document.removeEventListener('keydown', onKey, true)
-  }, [confirming])
+      if (e.key !== "Escape") return;
+      e.stopPropagation();
+      setConfirming(false);
+    };
+    document.addEventListener("keydown", onKey, true);
+    return () => document.removeEventListener("keydown", onKey, true);
+  }, [confirming]);
 
   // Tytuł rośnie razem z treścią.
   useEffect(() => {
-    const el = titleRef.current
-    if (!el) return
-    el.style.height = 'auto'
-    el.style.height = `${el.scrollHeight}px`
-  }, [task.title, task.id])
+    const el = titleRef.current;
+    if (!el) return;
+    el.style.height = "auto";
+    el.style.height = `${el.scrollHeight}px`;
+  }, [task.title, task.id]);
 
-  const now = today()
+  const now = today();
   const moves: [string, string | null][] = [
-    ['Dziś', now],
-    ['Jutro', addDays(now, 1)],
-    ['Za tydzień', addDays(weekStart(now), 7)],
-    ['Później', null],
-  ]
+    ["Dziś", now],
+    ["Jutro", addDays(now, 1)],
+    ["Za tydzień", addDays(weekStart(now), 7)],
+    ["Później", null],
+  ];
 
   const createMeet = async () => {
     if (!settings.googleConnected || !g.hasToken()) {
-      toast('Najpierw zaloguj się przez Google.')
-      onOpenSettings()
-      return
+      toast("Najpierw zaloguj się przez Google.");
+      onOpenSettings();
+      return;
     }
-    setCreating(true)
+    setCreating(true);
     try {
-      const ev = await g.createMeet(task)
+      const ev = await g.createMeet(task);
       patch({
-        kind: 'meet',
+        kind: "meet",
         duration: task.duration ?? 30,
         meetLink: ev.meetLink,
         gEventId: ev.id,
         gHtmlLink: ev.htmlLink,
-      })
-      toast('Spotkanie utworzone w Kalendarzu Google.')
+      });
+      toast("Spotkanie utworzone w Kalendarzu Google.");
     } catch (e) {
-      toast((e as Error).message)
+      toast((e as Error).message);
     } finally {
-      setCreating(false)
+      setCreating(false);
     }
-  }
+  };
 
   const copyLink = async () => {
     try {
-      await navigator.clipboard.writeText(task.meetLink!)
-      toast('Link skopiowany.')
+      await navigator.clipboard.writeText(task.meetLink!);
+      toast("Link skopiowany.");
     } catch {
-      toast('Nie udało się skopiować linku.')
+      toast("Nie udało się skopiować linku.");
     }
-  }
+  };
 
   // telefon: „Wróć” wysuwa panel w prawo, dopiero potem go zamyka
-  const [leaving, setLeaving] = useState(false)
+  const [leaving, setLeaving] = useState(false);
   const addItem = () => {
-    const text = newItem.trim()
-    if (!text) return
-    patch({ checklist: [...task.checklist, { id: `${Date.now()}`, text, done: false }] })
-    setNewItem('')
-  }
+    const text = newItem.trim();
+    if (!text) return;
+    patch({
+      checklist: [
+        ...task.checklist,
+        { id: `${Date.now()}`, text, done: false },
+      ],
+    });
+    setNewItem("");
+  };
 
   return (
-    <aside className={`panel ${leaving ? 'panel--leaving' : ''}`} aria-label="Szczegóły zadania" onAnimationEnd={(e) => leaving && e.target === e.currentTarget && onClose()}>
+    <aside
+      className={`panel ${leaving ? "panel--leaving" : ""}`}
+      aria-label="Szczegóły zadania"
+      onAnimationEnd={(e) =>
+        leaving && e.target === e.currentTarget && onClose()
+      }
+    >
       <header className="panel-bar">
-        <button className="iconbtn panel-back" onClick={() => (matchMedia('(prefers-reduced-motion: reduce)').matches ? onClose() : setLeaving(true))} aria-label="Wróć">
+        <button
+          className="iconbtn panel-back"
+          onClick={() =>
+            matchMedia("(prefers-reduced-motion: reduce)").matches
+              ? onClose()
+              : setLeaving(true)
+          }
+          aria-label="Wróć"
+        >
           <ChevLeft />
         </button>
         <div className="segmented" role="radiogroup" aria-label="Rodzaj">
-          {(['task', 'meet'] as const).map((k) => (
+          {(["task", "meet"] as const).map((k) => (
             <button
               key={k}
               role="radio"
@@ -111,7 +158,7 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
               disabled={locked}
               onClick={() => patch({ kind: k })}
             >
-              {k === 'task' ? 'Zadanie' : 'Spotkanie'}
+              {k === "task" ? "Zadanie" : "Spotkanie"}
             </button>
           ))}
         </div>
@@ -124,7 +171,11 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
         >
           <Trash />
         </button>
-        <button className="iconbtn panel-close" onClick={onClose} aria-label="Zamknij">
+        <button
+          className="iconbtn panel-close"
+          onClick={onClose}
+          aria-label="Zamknij"
+        >
           <Close />
         </button>
       </header>
@@ -132,7 +183,7 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
       <div className="panel-body">
         <div className="panel-title">
           <button
-            className={`task-check task-check--lg ${task.done ? 'is-done' : ''}`}
+            className={`task-check task-check--lg ${task.done ? "is-done" : ""}`}
             role="checkbox"
             aria-checked={task.done}
             aria-label="Ukończone"
@@ -146,73 +197,108 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
             value={task.title}
             readOnly={locked}
             aria-label="Nazwa"
-            onChange={(e) => patch({ title: e.target.value.replace(/\n/g, ' ') })}
+            onChange={(e) =>
+              patch({ title: e.target.value.replace(/\n/g, " ") })
+            }
           />
         </div>
 
-        {task.spaceTaskId && <SpaceOrigin part="badge" spaceTaskId={task.spaceTaskId} fallback={task.proposedBy} toast={toast} />}
+        {task.spaceTaskId && (
+          <SpaceOrigin
+            part="badge"
+            spaceTaskId={task.spaceTaskId}
+            fallback={task.proposedBy}
+            toast={toast}
+          />
+        )}
 
         <button
-          className={`nsbtn ${task.northStar ? 'is-on' : ''}`}
+          className={`nsbtn ${task.northStar ? "is-on" : ""}`}
           aria-pressed={task.northStar}
-          onClick={(e) => toggleStar(task, e.currentTarget.querySelector('svg'))}
+          onClick={(e) =>
+            toggleStar(task, e.currentTarget.querySelector("svg"))
+          }
         >
           <Star filled={task.northStar} width={18} height={18} />
           <span>
             <strong>North Star</strong>
-            <small>{task.northStar ? 'Kluczowe zadanie tego tygodnia' : 'Oznacz jako kluczowe w tym tygodniu'}</small>
+            <small>
+              {task.northStar
+                ? "Kluczowe zadanie tego tygodnia"
+                : "Oznacz jako kluczowe w tym tygodniu"}
+            </small>
           </span>
         </button>
 
         {!task.done && (
-          <button className="btn btn--ghost btn--block" onClick={() => openFocus(task.id)}>
-            <Timer width={18} height={18} /> Skup się na tym{task.duration ? ` · ${formatDuration(task.duration)}` : ''}
+          <button
+            className="btn btn--ghost btn--block"
+            onClick={() => openFocus(task.id)}
+          >
+            <Timer width={18} height={18} /> Skup się na tym
+            {task.duration ? ` · ${formatDuration(task.duration)}` : ""}
           </button>
         )}
 
         {task.rolledFrom && !task.done && (
           <p className="note note--warn">
-            <Rollover width={16} height={16} /> Przeniesione automatycznie z: {longDate(task.rolledFrom)}
+            <Rollover width={16} height={16} /> Przeniesione automatycznie z:{" "}
+            {longDate(task.rolledFrom)}
           </p>
         )}
 
-        <section className="field-group">
-          <label className="field">
-            <span className="field-label">
-              <Calendar width={18} height={18} /> Dzień
-            </span>
-            <input
-              type="date"
-              value={task.date ?? ''}
-              disabled={locked}
-              onChange={(e) => moveTask(task.id, e.target.value || null)}
-            />
-          </label>
-          {!locked && (
-            <div className="pills" role="group" aria-label="Szybka zmiana dnia">
-              {moves.map(([label, d]) => (
-                <button key={label} className="pill" aria-pressed={task.date === d} onClick={() => moveTask(task.id, d)}>
-                  {label}
-                </button>
-              ))}
-            </div>
-          )}
-          <label className="field">
+        <section className="field-group when">
+          <div className="when-block">
+            <label className="field">
+              <span className="field-label">
+                <Calendar width={18} height={18} /> Dzień
+              </span>
+              <input
+                type="date"
+                value={task.date ?? ""}
+                disabled={locked}
+                onChange={(e) => moveTask(task.id, e.target.value || null)}
+              />
+            </label>
+            {!locked && (
+              <div
+                className="pills"
+                role="group"
+                aria-label="Szybka zmiana dnia"
+              >
+                {moves.map(([label, d]) => (
+                  <button
+                    key={label}
+                    className="pill"
+                    aria-pressed={task.date === d}
+                    onClick={() => moveTask(task.id, d)}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+          <label className="field when-block">
             <span className="field-label">
               <Clock width={18} height={18} /> Godzina
             </span>
             <span className="field-value">
-              {task.time && task.duration && <small>do {endTime(task.time, task.duration)}</small>}
+              {task.time && task.duration && (
+                <small>do {endTime(task.time, task.duration)}</small>
+              )}
               <input
                 type="time"
-                value={task.time ?? ''}
+                value={task.time ?? ""}
                 disabled={locked || !task.date}
                 onChange={(e) => patch({ time: e.target.value || null })}
               />
             </span>
           </label>
-          <div className="field field--stack">
-            <span className="field-label">Czas trwania</span>
+          <div className="field field--stack when-block">
+            <span className="field-label">
+              <Timer width={18} height={18} /> Czas trwania
+            </span>
             <div className="pills">
               {DURATIONS.map((d) => (
                 <button
@@ -220,7 +306,9 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
                   className="pill"
                   disabled={locked}
                   aria-pressed={task.duration === d}
-                  onClick={() => patch({ duration: task.duration === d ? null : d })}
+                  onClick={() =>
+                    patch({ duration: task.duration === d ? null : d })
+                  }
                 >
                   {formatDuration(d)}
                 </button>
@@ -233,8 +321,19 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
                   max={1440}
                   placeholder="inne"
                   disabled={locked}
-                  value={task.duration && !DURATIONS.includes(task.duration) ? task.duration : ''}
-                  onChange={(e) => patch({ duration: Number(e.target.value) > 0 ? Math.min(1440, Number(e.target.value)) : null })}
+                  value={
+                    task.duration && !DURATIONS.includes(task.duration)
+                      ? task.duration
+                      : ""
+                  }
+                  onChange={(e) =>
+                    patch({
+                      duration:
+                        Number(e.target.value) > 0
+                          ? Math.min(1440, Number(e.target.value))
+                          : null,
+                    })
+                  }
                   aria-label="Inny czas trwania w minutach"
                 />
                 min
@@ -245,7 +344,8 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
 
         {locked && (
           <p className="note">
-            Wydarzenie z Kalendarza Google — nazwę i termin zmienisz w Kalendarzu.{' '}
+            Wydarzenie z Kalendarza Google — nazwę i termin zmienisz w
+            Kalendarzu.{" "}
             {task.gHtmlLink && (
               <a href={task.gHtmlLink} target="_blank" rel="noreferrer">
                 Otwórz <External width={13} height={13} />
@@ -255,7 +355,7 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
         )}
 
         {/* ——— Spotkanie ——— */}
-        {task.kind === 'meet' ? (
+        {task.kind === "meet" ? (
           <section className="field-group">
             <div className="field field--stack">
               <span className="field-label">
@@ -263,28 +363,46 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
               </span>
               {task.meetLink ? (
                 <div className="meet-row">
-                  <a className="btn btn--meet" href={task.meetLink} target="_blank" rel="noreferrer">
+                  <a
+                    className="btn btn--meet"
+                    href={task.meetLink}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
                     <Video width={18} height={18} /> Dołącz do spotkania
                   </a>
-                  <button className="iconbtn" onClick={copyLink} aria-label="Kopiuj link">
+                  <button
+                    className="iconbtn"
+                    onClick={copyLink}
+                    aria-label="Kopiuj link"
+                  >
                     <Copy />
                   </button>
                 </div>
               ) : (
-                <button className="btn btn--meet" onClick={createMeet} disabled={creating || !task.date || !task.time}>
-                  <Video width={18} height={18} /> {creating ? 'Tworzę…' : 'Utwórz Google Meet'}
+                <button
+                  className="btn btn--meet"
+                  onClick={createMeet}
+                  disabled={creating || !task.date || !task.time}
+                >
+                  <Video width={18} height={18} />{" "}
+                  {creating ? "Tworzę…" : "Utwórz Google Meet"}
                 </button>
               )}
               {!task.meetLink && (!task.date || !task.time) && (
-                <small className="hint">Ustaw dzień i godzinę, aby utworzyć spotkanie w Kalendarzu.</small>
+                <small className="hint">
+                  Ustaw dzień i godzinę, aby utworzyć spotkanie w Kalendarzu.
+                </small>
               )}
               {!locked && (
                 <input
                   type="url"
                   className="input"
                   placeholder="lub wklej link (Meet, Zoom, Teams…)"
-                  value={task.meetLink ?? ''}
-                  onChange={(e) => patch({ meetLink: e.target.value.trim() || undefined })}
+                  value={task.meetLink ?? ""}
+                  onChange={(e) =>
+                    patch({ meetLink: e.target.value.trim() || undefined })
+                  }
                   aria-label="Link do spotkania"
                 />
               )}
@@ -296,7 +414,7 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
               <input
                 className="input"
                 placeholder="np. Sala Kopernik"
-                value={task.room ?? ''}
+                value={task.room ?? ""}
                 readOnly={locked}
                 onChange={(e) => patch({ room: e.target.value || undefined })}
               />
@@ -309,7 +427,9 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
             )}
             {!!task.attendees?.length && (
               <div className="field field--stack">
-                <span className="field-label">Uczestnicy ({task.attendees.length})</span>
+                <span className="field-label">
+                  Uczestnicy ({task.attendees.length})
+                </span>
                 <div className="people">
                   {task.attendees.map((a) => (
                     <span key={a} className="chip">
@@ -324,10 +444,16 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
           <button
             className="btn btn--ghost btn--block"
             disabled={creating}
-            onClick={() => (task.date && task.time ? createMeet() : patch({ kind: 'meet' }))}
+            onClick={() =>
+              task.date && task.time ? createMeet() : patch({ kind: "meet" })
+            }
           >
             <Video width={18} height={18} />
-            {creating ? 'Tworzę spotkanie…' : task.date && task.time ? 'Utwórz z tego Google Meet' : 'Zamień w spotkanie'}
+            {creating
+              ? "Tworzę spotkanie…"
+              : task.date && task.time
+                ? "Utwórz z tego Google Meet"
+                : "Zamień w spotkanie"}
           </button>
         )}
 
@@ -336,14 +462,18 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
           <span className="field-label field-label--head">Podzadania</span>
           <ul className="checklist">
             {task.checklist.map((c) => (
-              <li key={c.id} className={c.done ? 'is-done' : ''}>
+              <li key={c.id} className={c.done ? "is-done" : ""}>
                 <button
                   className="task-check"
                   role="checkbox"
                   aria-checked={c.done}
                   aria-label={c.text}
                   onClick={() =>
-                    patch({ checklist: task.checklist.map((x) => (x.id === c.id ? { ...x, done: !x.done } : x)) })
+                    patch({
+                      checklist: task.checklist.map((x) =>
+                        x.id === c.id ? { ...x, done: !x.done } : x,
+                      ),
+                    })
                   }
                 >
                   <span>{c.done && <Check width={14} height={14} />}</span>
@@ -352,13 +482,21 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
                   value={c.text}
                   aria-label="Podzadanie"
                   onChange={(e) =>
-                    patch({ checklist: task.checklist.map((x) => (x.id === c.id ? { ...x, text: e.target.value } : x)) })
+                    patch({
+                      checklist: task.checklist.map((x) =>
+                        x.id === c.id ? { ...x, text: e.target.value } : x,
+                      ),
+                    })
                   }
                 />
                 <button
                   className="iconbtn iconbtn--sm"
                   aria-label={`Usuń podzadanie: ${c.text}`}
-                  onClick={() => patch({ checklist: task.checklist.filter((x) => x.id !== c.id) })}
+                  onClick={() =>
+                    patch({
+                      checklist: task.checklist.filter((x) => x.id !== c.id),
+                    })
+                  }
                 >
                   <Close width={16} height={16} />
                 </button>
@@ -368,8 +506,8 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
           <form
             className="checklist-add"
             onSubmit={(e) => {
-              e.preventDefault()
-              addItem()
+              e.preventDefault();
+              addItem();
             }}
           >
             <Plus width={18} height={18} />
@@ -397,12 +535,19 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
         </section>
         {task.spaceTaskId && (
           <section className="field-group">
-            <SpaceOrigin part="comments" spaceTaskId={task.spaceTaskId} toast={toast} />
+            <SpaceOrigin
+              part="comments"
+              spaceTaskId={task.spaceTaskId}
+              toast={toast}
+            />
           </section>
         )}
       </div>
       {confirming && (
-        <div className="sheet-backdrop confirm-backdrop" onClick={() => setConfirming(false)}>
+        <div
+          className="sheet-backdrop confirm-backdrop"
+          onClick={() => setConfirming(false)}
+        >
           <div
             className="confirm"
             role="alertdialog"
@@ -411,24 +556,30 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
             aria-describedby="confirm-text"
             onClick={(e) => e.stopPropagation()}
           >
-            <h2 id="confirm-title">Usunąć {task.kind === 'meet' ? 'spotkanie' : 'zadanie'}?</h2>
+            <h2 id="confirm-title">
+              Usunąć {task.kind === "meet" ? "spotkanie" : "zadanie"}?
+            </h2>
             <p id="confirm-text">
               <strong>{task.title}</strong>
               {locked
-                ? ' zniknie z Planline na stałe, ale zostanie w Kalendarzu Google.'
+                ? " zniknie z Planline na stałe, ale zostanie w Kalendarzu Google."
                 : task.gEventId
-                  ? ' zostanie usunięte z Planline. Wydarzenie w Kalendarzu Google pozostanie.'
-                  : ' zostanie usunięte razem z notatkami i podzadaniami.'}
+                  ? " zostanie usunięte z Planline. Wydarzenie w Kalendarzu Google pozostanie."
+                  : " zostanie usunięte razem z notatkami i podzadaniami."}
             </p>
             <div className="confirm-actions">
-              <button className="btn btn--ghost" autoFocus onClick={() => setConfirming(false)}>
+              <button
+                className="btn btn--ghost"
+                autoFocus
+                onClick={() => setConfirming(false)}
+              >
                 Anuluj
               </button>
               <button
                 className="btn btn--danger"
                 onClick={() => {
-                  const removed = deleteTask(task.id)
-                  if (removed) onDeleted(removed)
+                  const removed = deleteTask(task.id);
+                  if (removed) onDeleted(removed);
                 }}
               >
                 Usuń
@@ -438,5 +589,5 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
         </div>
       )}
     </aside>
-  )
+  );
 }
