@@ -2688,6 +2688,11 @@ span.focus-round--sm {
   border-color: var(--accent);
   background: var(--accent-soft);
 }
+.stars-slot span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 .stars-slot svg {
   flex: none;
 }

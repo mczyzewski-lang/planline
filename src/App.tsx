@@ -291,7 +291,8 @@ export default function App() {
             ))}
             {Array.from({ length: Math.max(0, settings.maxNorthStars - stars.length) }, (_, i) => (
               <button key={i} className="stars-slot" onClick={() => setShowWorkshop(true)}>
-                <Plus width={14} height={14} /> Kluczowe zadanie tygodnia
+                <Plus width={14} height={14} />
+                <span>Kluczowe zadanie tygodnia</span>
               </button>
             ))}
           </div>
