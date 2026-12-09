@@ -1,0 +1,259 @@
+import { useSyncExternalStore } from 'react'
+import { addDays, today, weekStart, type ISODate } from './dates'
+import { parseInput } from './parse'
+
+export interface ChecklistItem {
+  id: string
+  text: string
+  done: boolean
+}
+
+export interface Task {
+  id: string
+  title: string
+  /** null = „Później” (bez daty) */
+  date: ISODate | null
+  time: string | null
+  duration: number | null
+  done: boolean
+  northStar: boolean
+  kind: 'task' | 'meet'
+  notes: string
+  checklist: ChecklistItem[]
+  order: number
+  /** Pierwotny dzień zadania, jeśli zostało automatycznie przeniesione. */
+  rolledFrom?: ISODate
+  meetLink?: string
+  room?: string
+  organizer?: string
+  attendees?: string[]
+  gEventId?: string
+  gHtmlLink?: string
+  /** Wydarzenie pobrane z Google — tytuł i termin są tylko do odczytu. */
+  gSynced?: boolean
+}
+
+export interface Settings {
+  rollover: boolean
+  googleClientId: string
+  googleConnected: boolean
+  lastSync: number | null
+}
+
+export interface State {
+  tasks: Task[]
+  settings: Settings
+}
+
+const KEY = 'planline:v1'
+
+const defaults: State = {
+  tasks: [],
+  settings: { rollover: true, googleClientId: '', googleConnected: false, lastSync: null },
+}
+
+function load(): State {
+  try {
+    const raw = localStorage.getItem(KEY)
+    if (!raw) return defaults
+    const data = JSON.parse(raw)
+    return { tasks: data.tasks ?? [], settings: { ...defaults.settings, ...data.settings } }
+  } catch {
+    return defaults
+  }
+}
+
+let state = load()
+const listeners = new Set<() => void>()
+
+function set(next: State) {
+  state = next
+  try {
+    localStorage.setItem(KEY, JSON.stringify(state))
+  } catch {
+    /* brak miejsca / tryb prywatny — działamy dalej w pamięci */
+  }
+  listeners.forEach((l) => l())
+}
+
+const subscribe = (l: () => void) => {
+  listeners.add(l)
+  return () => listeners.delete(l)
+}
+
+export const useStore = () => useSyncExternalStore(subscribe, () => state)
+export const getState = () => state
+
+const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36)
+
+export function addTask(raw: string, date: ISODate | null): Task | null {
+  const p = parseInput(raw)
+  if (!p.title) return null
+  const task: Task = {
+    id: uid(),
+    title: p.title,
+    date,
+    time: date ? p.time : null,
+    duration: p.duration,
+    done: false,
+    northStar: p.northStar,
+    kind: 'task',
+    notes: '',
+    checklist: [],
+    order: Date.now(),
+  }
+  set({ ...state, tasks: [...state.tasks, task] })
+  return task
+}
+
+export function updateTask(id: string, patch: Partial<Task>) {
+  set({ ...state, tasks: state.tasks.map((t) => (t.id === id ? { ...t, ...patch } : t)) })
+}
+
+/** Ręczna zmiana dnia — zadanie przestaje być oznaczone jako „przeniesione”. */
+export function moveTask(id: string, date: ISODate | null) {
+  set({
+    ...state,
+    tasks: state.tasks.map((t) =>
+      t.id === id
+        ? { ...t, date, time: date ? t.time : null, rolledFrom: undefined, order: Date.now() }
+        : t,
+    ),
+  })
+}
+
+export function deleteTask(id: string): Task | undefined {
+  const task = state.tasks.find((t) => t.id === id)
+  set({ ...state, tasks: state.tasks.filter((t) => t.id !== id) })
+  return task
+}
+
+export function restoreTask(task: Task) {
+  set({ ...state, tasks: [...state.tasks, task] })
+}
+
+export function updateSettings(patch: Partial<Settings>) {
+  set({ ...state, settings: { ...state.settings, ...patch } })
+  if (patch.rollover) runRollover()
+}
+
+/**
+ * Nieukończone zadania z minionych dni przeskakują na dziś.
+ * Spotkania zostają w swoim dniu — spotkanie, które minęło, nie „przechodzi” na jutro.
+ */
+export function runRollover() {
+  if (!state.settings.rollover) return
+  const now = today()
+  let changed = false
+  const tasks = state.tasks.map((t) => {
+    if (t.kind !== 'task' || t.done || !t.date || t.date >= now) return t
+    changed = true
+    return { ...t, date: now, time: null, rolledFrom: t.rolledFrom ?? t.date }
+  })
+  if (changed) set({ ...state, tasks })
+}
+
+export interface GoogleEvent {
+  id: string
+  title: string
+  date: ISODate
+  time: string | null
+  duration: number | null
+  meetLink?: string
+  room?: string
+  organizer?: string
+  attendees: string[]
+  htmlLink?: string
+}
+
+/** Scala wydarzenia z Google dla zakresu [from, to): dodaje nowe, odświeża istniejące, usuwa odwołane. */
+export function mergeGoogleEvents(from: ISODate, to: ISODate, events: GoogleEvent[]) {
+  const byId = new Map(events.map((e) => [e.id, e]))
+  const known = new Set<string>()
+  const tasks: Task[] = []
+  for (const t of state.tasks) {
+    if (!t.gEventId) {
+      tasks.push(t)
+      continue
+    }
+    known.add(t.gEventId)
+    const e = byId.get(t.gEventId)
+    if (!t.gSynced) {
+      tasks.push(t) // Meet utworzony z zadania — właścicielem jest zadanie
+    } else if (e) {
+      tasks.push({
+        ...t,
+        title: e.title,
+        date: e.date,
+        time: e.time,
+        duration: e.duration,
+        meetLink: e.meetLink,
+        room: e.room,
+        organizer: e.organizer,
+        attendees: e.attendees,
+        gHtmlLink: e.htmlLink,
+      })
+    } else if (!t.date || t.date < from || t.date >= to) {
+      tasks.push(t) // poza synchronizowanym zakresem — nie ruszamy
+    }
+  }
+  for (const e of events) {
+    if (known.has(e.id)) continue
+    tasks.push({
+      id: uid(),
+      title: e.title,
+      date: e.date,
+      time: e.time,
+      duration: e.duration,
+      done: false,
+      northStar: false,
+      kind: 'meet',
+      notes: '',
+      checklist: [],
+      order: Date.now(),
+      meetLink: e.meetLink,
+      room: e.room,
+      organizer: e.organizer,
+      attendees: e.attendees,
+      gEventId: e.id,
+      gHtmlLink: e.htmlLink,
+      gSynced: true,
+    })
+  }
+  set({ tasks, settings: { ...state.settings, lastSync: Date.now() } })
+}
+
+export function removeGoogleEvents() {
+  set({
+    tasks: state.tasks.filter((t) => !t.gSynced),
+    settings: { ...state.settings, googleConnected: false, lastSync: null },
+  })
+}
+
+// ——— selektory ———
+
+/** Z godziną na górze (chronologicznie), potem reszta: North Star, dalej kolejność dodania. */
+export function sortTasks(tasks: Task[]): Task[] {
+  return [...tasks].sort((a, b) => {
+    if (a.time && b.time) return a.time.localeCompare(b.time) || a.order - b.order
+    if (a.time) return -1
+    if (b.time) return 1
+    if (a.northStar !== b.northStar) return a.northStar ? -1 : 1
+    return a.order - b.order
+  })
+}
+
+export const tasksFor = (tasks: Task[], date: ISODate | null) =>
+  sortTasks(tasks.filter((t) => t.date === date))
+
+export const northStarsOfWeek = (tasks: Task[], start: ISODate) => {
+  const end = addDays(start, 7)
+  return sortTasks(tasks.filter((t) => t.northStar && t.date && t.date >= start && t.date < end)).sort(
+    (a, b) => a.date!.localeCompare(b.date!),
+  )
+}
+
+export const plannedMinutes = (tasks: Task[]) =>
+  tasks.reduce((sum, t) => sum + (t.done ? 0 : (t.duration ?? 0)), 0)
+
+export const isThisWeek = (date: ISODate) => weekStart(date) === weekStart(today())

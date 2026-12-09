@@ -1,0 +1,273 @@
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { DayColumn } from './Board'
+import { addDays, dayNum, monthLabel, today, weekDays, weekStart, weekdayShort, type ISODate } from './dates'
+import { DetailPanel } from './DetailPanel'
+import * as g from './google'
+import { ChevLeft, ChevRight, Gear, Inbox, Logo, Rollover, Star } from './icons'
+import { QuickAdd } from './QuickAdd'
+import { SettingsSheet } from './SettingsSheet'
+import {
+  mergeGoogleEvents,
+  northStarsOfWeek,
+  restoreTask,
+  runRollover,
+  tasksFor,
+  useStore,
+  type Task,
+} from './store'
+
+type Selected = ISODate | 'later'
+
+interface ToastState {
+  msg: string
+  undo?: () => void
+}
+
+export default function App() {
+  const { tasks, settings } = useStore()
+  const [now, setNow] = useState(today)
+  const [week, setWeek] = useState(() => weekStart(today()))
+  const [selected, setSelected] = useState<Selected>(today)
+  const [openId, setOpenId] = useState<string | null>(null)
+  const [showSettings, setShowSettings] = useState(false)
+  const [syncing, setSyncing] = useState(false)
+  const [toastState, setToastState] = useState<ToastState | null>(null)
+  const toastTimer = useRef<number>(undefined)
+  const touch = useRef<{ x: number; y: number } | null>(null)
+
+  const toast = useCallback((msg: string, undo?: () => void) => {
+    setToastState({ msg, undo })
+    clearTimeout(toastTimer.current)
+    toastTimer.current = window.setTimeout(() => setToastState(null), undo ? 6000 : 3500)
+  }, [])
+
+  // Zmiana dnia (północ, powrót do karty): przenieś zaległe zadania.
+  useEffect(() => {
+    const tick = () => {
+      setNow(today())
+      runRollover()
+    }
+    tick()
+    const id = setInterval(tick, 60_000)
+    document.addEventListener('visibilitychange', tick)
+    return () => {
+      clearInterval(id)
+      document.removeEventListener('visibilitychange', tick)
+    }
+  }, [])
+
+  const sync = useCallback(async () => {
+    if (!g.hasToken()) return
+    setSyncing(true)
+    try {
+      const to = addDays(week, 7)
+      mergeGoogleEvents(week, to, await g.listEvents(week, to))
+    } catch (e) {
+      toast((e as Error).message)
+    } finally {
+      setSyncing(false)
+    }
+  }, [week, toast])
+
+  useEffect(() => {
+    if (!settings.googleConnected) return
+    sync()
+    const id = setInterval(sync, 5 * 60_000)
+    return () => clearInterval(id)
+  }, [settings.googleConnected, sync])
+
+  const days = weekDays(week)
+  const openTask = tasks.find((t) => t.id === openId) ?? null
+  const stars = northStarsOfWeek(tasks, week)
+  const starsDone = stars.filter((t) => t.done).length
+  const needsReconnect = settings.googleConnected && !g.hasToken()
+
+  const goWeek = (delta: number) => {
+    const next = addDays(week, delta * 7)
+    setWeek(next)
+    if (selected !== 'later') setSelected(addDays(selected, delta * 7))
+  }
+  const goToday = () => {
+    setWeek(weekStart(now))
+    setSelected(now)
+  }
+  const stepDay = (delta: number) => {
+    if (selected === 'later') return
+    const next = addDays(selected, delta)
+    setSelected(next)
+    setWeek(weekStart(next))
+  }
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      if (showSettings) setShowSettings(false)
+      else setOpenId(null)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [showSettings])
+
+  const col = (date: ISODate | null) => (
+    <DayColumn
+      key={date ?? 'later'}
+      date={date}
+      tasks={tasks}
+      selectedId={openId}
+      active={(date ?? 'later') === selected}
+      onOpen={setOpenId}
+    />
+  )
+
+  return (
+    <div className={`app ${openTask ? 'app--panel' : ''}`}>
+      <div className="main">
+        <header className="topbar">
+          <a className="brand" href="./" aria-label="Planline">
+            <Logo size={30} />
+            <span>Planline</span>
+          </a>
+          <nav className="weeknav" aria-label="Nawigacja po tygodniach">
+            <button className="iconbtn" onClick={() => goWeek(-1)} aria-label="Poprzedni tydzień">
+              <ChevLeft />
+            </button>
+            <button className="btn btn--ghost weeknav-today" onClick={goToday}>
+              Dziś
+            </button>
+            <button className="iconbtn" onClick={() => goWeek(1)} aria-label="Następny tydzień">
+              <ChevRight />
+            </button>
+            <span className="weeknav-label">{monthLabel(days[3])}</span>
+          </nav>
+          <div className="topbar-right">
+            {needsReconnect && (
+              <button className="chip chip--warn" onClick={() => setShowSettings(true)}>
+                Połącz ponownie Kalendarz
+              </button>
+            )}
+            {syncing && <Rollover className="spin" width={18} height={18} aria-label="Synchronizuję" />}
+            <button className="iconbtn" onClick={() => setShowSettings(true)} aria-label="Ustawienia">
+              <Gear />
+            </button>
+          </div>
+        </header>
+
+        <nav className="strip" aria-label="Dni tygodnia">
+          {days.map((d) => {
+            const left = tasksFor(tasks, d).filter((t) => !t.done).length
+            return (
+              <button
+                key={d}
+                className={`strip-day ${d === selected ? 'is-active' : ''} ${d === now ? 'is-today' : ''}`}
+                aria-current={d === selected ? 'date' : undefined}
+                onClick={() => setSelected(d)}
+              >
+                <small>{weekdayShort(d)}</small>
+                <strong>{dayNum(d)}</strong>
+                <i className={left ? 'has' : ''} />
+              </button>
+            )
+          })}
+          <button
+            className={`strip-day strip-later ${selected === 'later' ? 'is-active' : ''}`}
+            onClick={() => setSelected('later')}
+            aria-label="Później"
+          >
+            <small>później</small>
+            <strong>
+              <Inbox width={20} height={20} />
+            </strong>
+            <i className={tasksFor(tasks, null).some((t) => !t.done) ? 'has' : ''} />
+          </button>
+        </nav>
+
+        <section className="stars" aria-label="North Star tygodnia">
+          <div className="stars-head">
+            <Star filled width={16} height={16} />
+            <strong>North Star</strong>
+            {stars.length > 0 && (
+              <span className="stars-count">
+                {starsDone}/{stars.length}
+              </span>
+            )}
+          </div>
+          {stars.length ? (
+            <div className="stars-list">
+              {stars.map((t) => (
+                <button key={t.id} className={`stars-item ${t.done ? 'is-done' : ''}`} onClick={() => setOpenId(t.id)}>
+                  <small>{weekdayShort(t.date!)}</small>
+                  <span>{t.title}</span>
+                </button>
+              ))}
+            </div>
+          ) : (
+            <p className="stars-empty">Wybierz 1–3 zadania, które zdecydują o tym tygodniu — oznacz je gwiazdką.</p>
+          )}
+        </section>
+
+        <main
+          className="board"
+          onTouchStart={(e) => (touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY })}
+          onTouchEnd={(e) => {
+            const s = touch.current
+            touch.current = null
+            if (!s) return
+            const dx = e.changedTouches[0].clientX - s.x
+            const dy = e.changedTouches[0].clientY - s.y
+            if (Math.abs(dx) > 70 && Math.abs(dy) < 40) stepDay(dx < 0 ? 1 : -1)
+          }}
+        >
+          {days.slice(0, 5).map(col)}
+          <div className="col-stack">
+            {col(days[5])}
+            {col(days[6])}
+            {col(null)}
+          </div>
+        </main>
+
+        <div className="composer">
+          <QuickAdd
+            key={selected}
+            date={selected === 'later' ? null : selected}
+            variant="bar"
+            placeholder="Dodaj zadanie · np. 13:00 60m Call"
+          />
+        </div>
+      </div>
+
+      {openTask && (
+        <DetailPanel
+          key={openTask.id}
+          task={openTask}
+          onClose={() => setOpenId(null)}
+          onOpenSettings={() => setShowSettings(true)}
+          toast={toast}
+          onDeleted={(t: Task) => {
+            setOpenId(null)
+            toast('Usunięto zadanie.', () => restoreTask(t))
+          }}
+        />
+      )}
+
+      {showSettings && (
+        <SettingsSheet onClose={() => setShowSettings(false)} onSync={sync} syncing={syncing} toast={toast} />
+      )}
+
+      {toastState && (
+        <div className="toast" role="status">
+          <span>{toastState.msg}</span>
+          {toastState.undo && (
+            <button
+              onClick={() => {
+                toastState.undo!()
+                setToastState(null)
+              }}
+            >
+              Cofnij
+            </button>
+          )}
+        </div>
+      )}
+    </div>
+  )
+}
