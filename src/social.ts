@@ -28,6 +28,8 @@ export interface SpaceTask {
   notes: string
 }
 export interface Space {
+  /** emoji albo data URL małej grafiki; null = domyślny znak */
+  icon: string | null
   tasks: SpaceTask[]
   id: number
   name: string
@@ -386,6 +388,10 @@ export async function createSpace(name: string) {
 export async function deleteSpace(id: number) {
   await api('DELETE', `/spaces/${id}`)
   if (state.view?.spaceId === id) set({ view: null })
+  await refresh()
+}
+export async function setSpaceIcon(id: number, icon: string | null) {
+  await api('PATCH', `/spaces/${id}`, { icon })
   await refresh()
 }
 export async function renameSpace(id: number, name: string) {

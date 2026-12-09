@@ -3393,7 +3393,7 @@ span.focus-round--sm {
   display: block;
   font-size: 12px;
 }
-.social-list button:disabled {
+.social-list li > button:first-child:disabled {
   cursor: default;
   opacity: 1;
   background: none !important;
@@ -3733,4 +3733,64 @@ span.focus-round--sm {
   background: #fff3c4;
   color: #7a5200;
   box-shadow: 0 0 0 2px #fff3c4;
+}
+
+/* ikona przestrzeni i dodawanie przestrzeni na liście */
+.social-hash {
+  line-height: 1;
+}
+.social-hash--img {
+  object-fit: cover;
+  padding: 0;
+}
+.social-hash--add {
+  background: none;
+  box-shadow: inset 0 0 0 1.500px var(--line);
+  color: var(--accent);
+}
+.social-add .social-name {
+  color: var(--accent);
+  font-weight: 600;
+}
+.social-add .social-create {
+  padding: 8px 6px;
+}
+.social-foot {
+  margin-top: auto;
+  padding-top: 16px;
+}
+.icon-picker {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+}
+.icon-picker > .social-hash {
+  flex: none;
+}
+.icon-picker-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.icon-picker-grid button {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  font-size: 19px;
+  line-height: 1;
+}
+.icon-picker-grid button:hover {
+  background: var(--surface);
+}
+.icon-picker-grid button[aria-pressed='true'] {
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1.500px var(--accent);
+}
+.icon-picker-grid .icon-picker-text {
+  width: auto;
+  padding: 0 10px;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
 }

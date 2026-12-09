@@ -25,6 +25,7 @@ import {
   proposeTask,
   removeMember,
   renameSpace,
+  setSpaceIcon,
   resetInvite,
   respond,
   sendText,
@@ -80,7 +81,7 @@ export function SocialPanel({ toast }: Props) {
             <button className="iconbtn" onClick={() => (inDm ? openThread({ spaceId: space!.id, peer: CHANNEL }) : closeThread())} aria-label={inDm ? 'Wróć do przestrzeni' : 'Wróć do listy przestrzeni'}>
               <ChevLeft />
             </button>
-            {peer ? <Avatar user={peer} size={30} /> : <span className="social-hash"><Hash width={16} height={16} /></span>}
+            {peer ? <Avatar user={peer} size={30} /> : <SpaceIcon space={space!} />}
             <div className="social-title">
               <strong>{peer ? peer.name : space!.name}</strong>
               <small>{peer ? space!.name : people(space!.members.length)}</small>
@@ -125,6 +126,7 @@ const sumUnread = (sp: Space) => Object.values(sp.unread).reduce((a, b) => a + b
 function Home({ spaces, toast }: { spaces: Space[]; toast: Props['toast'] }) {
   const [name, setName] = useState('')
   const [busy, setBusy] = useState(false)
+  const [adding, setAdding] = useState(false)
   const create = async (e: React.FormEvent) => {
     e.preventDefault()
     if (!name.trim() || busy) return
@@ -132,6 +134,7 @@ function Home({ spaces, toast }: { spaces: Space[]; toast: Props['toast'] }) {
     try {
       await createSpace(name)
       setName('')
+      setAdding(false)
     } catch (err) {
       toast((err as Error).message)
     } finally {
@@ -176,9 +179,7 @@ function Home({ spaces, toast }: { spaces: Space[]; toast: Props['toast'] }) {
           return (
             <li key={sp.id}>
               <button onClick={() => openThread({ spaceId: sp.id, peer: CHANNEL })}>
-                <span className="social-hash">
-                  <Hash width={16} height={16} />
-                </span>
+                <SpaceIcon space={sp} size={40} />
                 <span className="social-name">
                   {sp.name}
                   <small>
@@ -191,12 +192,91 @@ function Home({ spaces, toast }: { spaces: Space[]; toast: Props['toast'] }) {
             </li>
           )
         })}
+        <li className="social-add">
+          {adding ? (
+            <form
+              className="social-create"
+              onSubmit={create}
+              onKeyDown={(e) => {
+                if (e.key !== 'Escape') return
+                e.preventDefault()
+                setAdding(false)
+              }}
+            >
+              <input className="input" autoFocus value={name} onChange={(e) => setName(e.target.value)} onBlur={() => !name.trim() && setAdding(false)} placeholder="Nazwa, np. Remont biura" maxLength={60} aria-label="Nazwa nowej przestrzeni" />
+              <button className="btn" disabled={!name.trim() || busy}>
+                Utwórz
+              </button>
+            </form>
+          ) : (
+            <button onClick={() => setAdding(true)}>
+              <span className="social-hash social-hash--add" style={{ width: 40, height: 40 }}>
+                <Plus width={18} height={18} />
+              </span>
+              <span className="social-name">Nowa przestrzeń</span>
+            </button>
+          )}
+        </li>
       </ul>
-      <div className="social-new">
-        <h4>Nowa przestrzeń</h4>
-        {form}
+      <p className="hint social-foot">Nikt nie widzi Twojego planu. Inni widzą tylko to, co dzieje się w przestrzeni: zadania, kto je wziął i rozmowy.</p>
+    </div>
+  )
+}
+
+/** Znak przestrzeni: wybrane emoji, własna grafika albo domyślny „#”. */
+function SpaceIcon({ space, size = 30 }: { space: Space; size?: number }) {
+  const style = { width: size, height: size, fontSize: size * 0.55 }
+  if (space.icon?.startsWith('data:image/')) return <img className="social-hash social-hash--img" src={space.icon} alt="" style={style} />
+  return (
+    <span className="social-hash" style={style}>
+      {space.icon || <Hash width={size * 0.53} height={size * 0.53} />}
+    </span>
+  )
+}
+
+const EMOJI = ['🚀', '🎯', '💼', '🏠', '🛠️', '📣', '🎨', '📚', '💡', '🌱', '🏋️', '✈️', '🎉', '❤️']
+
+/** Zmniejsza wgraną grafikę do kwadratu 96 px — tyle wystarcza na ikonę. */
+async function toIcon(file: File): Promise<string> {
+  const bmp = await createImageBitmap(file)
+  const side = Math.min(bmp.width, bmp.height)
+  const c = document.createElement('canvas')
+  c.width = c.height = 96
+  c.getContext('2d')!.drawImage(bmp, (bmp.width - side) / 2, (bmp.height - side) / 2, side, side, 0, 0, 96, 96)
+  return c.toDataURL('image/webp', 0.85).startsWith('data:image/webp') ? c.toDataURL('image/webp', 0.85) : c.toDataURL('image/jpeg', 0.85)
+}
+
+function IconPicker({ space, run, toast }: { space: Space; run: (p: Promise<unknown>) => Promise<unknown>; toast: Props['toast'] }) {
+  const file = useRef<HTMLInputElement>(null)
+  return (
+    <div className="icon-picker">
+      <SpaceIcon space={space} size={48} />
+      <div className="icon-picker-grid" role="group" aria-label="Ikona przestrzeni">
+        {EMOJI.map((e) => (
+          <button key={e} type="button" aria-pressed={space.icon === e} onClick={() => run(setSpaceIcon(space.id, e))}>
+            {e}
+          </button>
+        ))}
+        <button type="button" className="icon-picker-text" onClick={() => file.current?.click()}>
+          Wgraj grafikę
+        </button>
+        {space.icon && (
+          <button type="button" className="icon-picker-text" onClick={() => run(setSpaceIcon(space.id, null))}>
+            Domyślna
+          </button>
+        )}
       </div>
-      <p className="hint">Nikt nie widzi Twojego planu. Inni widzą tylko to, co dzieje się w przestrzeni: zadania, kto je wziął i rozmowy.</p>
+      <input
+        ref={file}
+        type="file"
+        accept="image/*"
+        hidden
+        onChange={(e) => {
+          const f = e.target.files?.[0]
+          e.target.value = ''
+          if (f) run(toIcon(f).then((icon) => setSpaceIcon(space.id, icon)).catch(() => toast('Nie udało się wczytać tej grafiki.')))
+        }}
+      />
     </div>
   )
 }
@@ -334,6 +414,7 @@ function People({ space, me, run, toast }: { space: Space; me: Person; run: (p: 
       {mine ? (
         <div className="social-new">
           <h4>Ustawienia</h4>
+          <IconPicker space={space} run={run} toast={toast} />
           <form
             className="social-create"
             onSubmit={(e) => {

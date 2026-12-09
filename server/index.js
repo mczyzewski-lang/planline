@@ -72,6 +72,7 @@ create table if not exists space_tasks (
 create index if not exists space_tasks_space on space_tasks (space_id, id);
 alter table spaces drop constraint if exists spaces_owner_id_key;
 alter table messages add column if not exists mentions jsonb;
+alter table spaces add column if not exists icon text;
 alter table space_tasks add column if not exists notes text not null default '';
 create table if not exists reads (
   user_id bigint not null references users(id) on delete cascade,
@@ -166,7 +167,7 @@ const taskRow = (t) => ({
 
 async function overview(userId) {
   const spaces = await q(
-    `select s.id, s.name, s.owner_id, s.invite_code from spaces s
+    `select s.id, s.name, s.icon, s.owner_id, s.invite_code from spaces s
      join members m on m.space_id = s.id where m.user_id = $1 order by (s.owner_id = $1) desc, s.id`,
     [userId],
   )
@@ -197,6 +198,7 @@ async function overview(userId) {
     tasks: tasks.filter((t) => t.space_id === s.id).map(taskRow),
     id: Number(s.id),
     name: s.name,
+    icon: s.icon,
     ownerId: Number(s.owner_id),
     // link z zaproszeniem zna tylko właściciel
     inviteCode: Number(s.owner_id) === Number(userId) ? s.invite_code : null,
@@ -218,7 +220,7 @@ const audience = async (m) => (m.recipientId === null ? memberIds(m.spaceId) : [
 // ——— API ———
 
 const app = express()
-app.use(express.json({ limit: '32kb' }))
+app.use(express.json({ limit: '96kb' }))
 const api = express.Router()
 
 api.use((_req, _res, next) => (pool ? next() : next(fail(503, 'Przestrzenie nie są jeszcze skonfigurowane (brak bazy danych).'))))
@@ -314,10 +316,23 @@ api.patch(
   '/spaces/:id',
   requireAuth,
   wrap(async (req, res) => {
-    const name = String(req.body?.name ?? '').trim().slice(0, 60)
-    if (!name) throw fail(400, 'Podaj nazwę.')
-    const rows = await q('update spaces set name = $1 where id = $2 and owner_id = $3 returning id', [name, req.params.id, req.user.id])
-    if (!rows.length) throw fail(403, 'Tylko właściciel może zmienić nazwę.')
+    const b = req.body ?? {}
+    const name = typeof b.name === 'string' ? b.name.trim().slice(0, 60) : null
+    if (name === '') throw fail(400, 'Podaj nazwę.')
+    // ikona: emoji albo mała grafika (data URL), null = domyślny znak
+    let icon
+    if (b.icon === null) icon = null
+    else if (typeof b.icon === 'string') {
+      const ok = /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(b.icon) ? b.icon.length <= 60000 : b.icon.length <= 16 && !/[<>&"']/.test(b.icon)
+      if (!ok || !b.icon) throw fail(400, 'Ta grafika jest za duża albo w nieobsługiwanym formacie.')
+      icon = b.icon
+    }
+    const rows = await q(
+      `update spaces set name = coalesce($1, name), icon = case when $4 then $5 else icon end
+       where id = $2 and owner_id = $3 returning id`,
+      [name, req.params.id, req.user.id, icon !== undefined, icon ?? null],
+    )
+    if (!rows.length) throw fail(403, 'Tylko właściciel może zmieniać przestrzeń.')
     push(await memberIds(req.params.id), { type: 'refresh' })
     res.json({ ok: true })
   }),
