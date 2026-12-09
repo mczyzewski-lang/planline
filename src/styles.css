@@ -1332,6 +1332,10 @@ textarea::placeholder {
 
 /* szeroki ekran: panel nie zasłania tygodnia, tylko go zwęża */
 @media (min-width: 1280px) {
+  /* treść zwęża się w tym samym tempie, w jakim wysuwa się panel */
+  .main {
+    transition: margin-right 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
   .app--panel .main {
     margin-right: var(--panel-w);
   }
