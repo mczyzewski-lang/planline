@@ -1042,9 +1042,15 @@ function Body({ m, space, meId, onOpenTasks }: { m: Message; space: Space; meId:
     const task = hit.type === 'task' ? space.tasks.find((t) => t.id === hit!.id) : null
     out.push(
       hit.type === 'user' ? (
-        <span key={k++} className={`mention ${hit.id === meId ? 'mention--me' : ''}`}>
-          @{hit.label}
-        </span>
+        (() => {
+          const who = space.members.find((p) => p.id === hit!.id)
+          return (
+            <span key={k++} className={`mention ${who ? 'mention--user' : ''} ${hit.id === meId ? 'mention--me' : ''}`}>
+              {who ? <Avatar user={who} size={16} /> : '@'}
+              {hit.label}
+            </span>
+          )
+        })()
       ) : (
         <button key={k++} type="button" className={`mention mention--task ${task?.status === 'done' ? 'is-done' : ''}`} onClick={() => onOpenTasks?.(task?.id)} title={task ? { open: 'Czeka na chętnego', offered: 'Czeka na akceptację', taken: 'W trakcie', done: 'Zrobione' }[task.status] : 'Zadanie usunięte'}>
           <Check width={12} height={12} /> {hit.label}

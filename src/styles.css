@@ -4049,3 +4049,19 @@ button.origin:hover {
   background: var(--surface);
   color: var(--faint);
 }
+
+/* oznaczenie osoby z awatarem */
+.mention--user {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 7px 1px 2px;
+  border-radius: 999px;
+  vertical-align: middle;
+  line-height: 1.25;
+  margin-top: -2px;
+}
+.mention--user > :first-child {
+  flex: none;
+  align-self: center;
+}
