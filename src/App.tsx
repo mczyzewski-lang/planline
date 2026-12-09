@@ -5,11 +5,11 @@ import { Avatar } from './Avatar'
 import { signIn } from './auth'
 import { addDays, dayNum, monthLabel, today, weekDays, weekStart, weekdayShort, type ISODate } from './dates'
 import { DetailPanel } from './DetailPanel'
-import { formatClock, isRunning, openFocus, secondsLeft, useFocus } from './focus'
+import { formatClock, isRunning, openFocus, secondsLeft, setPlaying, useFocus } from './focus'
 import { FocusView } from './FocusView'
 import * as g from './google'
 import { preloadFx } from './fx'
-import { ChevLeft, ChevRight, Gear, Inbox, Logo, Rollover, Star, Timer } from './icons'
+import { ChevLeft, ChevRight, Gear, Inbox, Logo, Music, Pause, Play, Rollover, Star, Timer } from './icons'
 import { Login } from './Login'
 import { setNotifier } from './notify'
 import { QuickAdd } from './QuickAdd'
@@ -194,6 +194,17 @@ export default function App() {
               <Timer width={18} height={18} />
               <span>{focus.active ? formatClock(secondsLeft(focus)) : 'Fokus'}</span>
             </button>
+            {focus.active && focus.station && (
+              <button
+                className={`musicbtn ${focus.playing ? 'is-playing' : ''}`}
+                onClick={() => setPlaying(!focus.playing)}
+                aria-label={focus.playing ? 'Wstrzymaj muzykę' : 'Włącz muzykę'}
+                title={focus.playing ? 'Wstrzymaj muzykę' : 'Włącz muzykę'}
+              >
+                <Music className="musicbtn-note" width={16} height={16} />
+                {focus.playing ? <Pause width={16} height={16} /> : <Play width={16} height={16} />}
+              </button>
+            )}
             <button className="iconbtn" onClick={() => setShowSettings(true)} aria-label="Ustawienia i konto">
               {settings.user ? <Avatar user={settings.user} /> : <Gear />}
             </button>

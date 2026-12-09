@@ -2108,3 +2108,38 @@ span.focus-round--sm {
     padding: 0 8px;
   }
 }
+
+/* ——— muzyka: play/pauza obok licznika skupienia ——— */
+.musicbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 36px;
+  min-width: 36px;
+  padding: 0 10px;
+  border-radius: 999px;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--line);
+  flex: none;
+}
+.musicbtn:hover {
+  background: var(--surface);
+}
+.musicbtn.is-playing {
+  background: var(--accent-soft);
+  color: var(--accent);
+  box-shadow: none;
+}
+@media (max-width: 430px) {
+  .musicbtn {
+    padding: 0;
+  }
+  .musicbtn-note,
+  .focusbtn.is-active svg {
+    display: none;
+  }
+  .topbar-right {
+    gap: 2px;
+  }
+}
