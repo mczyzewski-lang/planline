@@ -239,18 +239,138 @@ function SpaceIcon({ space, size = 30 }: { space: Space; size?: number }) {
 
 const EMOJI = ['🚀', '🎯', '💼', '🏠', '🛠️', '📣', '🎨', '📚', '💡', '🌱', '🏋️', '✈️', '🎉', '❤️']
 
-/** Zmniejsza wgraną grafikę do kwadratu 96 px — tyle wystarcza na ikonę. */
-async function toIcon(file: File): Promise<string> {
-  const bmp = await createImageBitmap(file)
-  const side = Math.min(bmp.width, bmp.height)
-  const c = document.createElement('canvas')
-  c.width = c.height = 96
-  c.getContext('2d')!.drawImage(bmp, (bmp.width - side) / 2, (bmp.height - side) / 2, side, side, 0, 0, 96, 96)
-  return c.toDataURL('image/webp', 0.85).startsWith('data:image/webp') ? c.toDataURL('image/webp', 0.85) : c.toDataURL('image/jpeg', 0.85)
+const CROP = 240
+
+/** Kadrowanie wgranej grafiki: przesuwanie palcem lub myszą, powiększanie suwakiem, kółkiem albo szczypnięciem. */
+function Cropper({ file, onDone, onCancel, onError }: { file: File; onDone: (icon: string) => void; onCancel: () => void; onError: () => void }) {
+  const [bmp, setBmp] = useState<ImageBitmap | null>(null)
+  const [url, setUrl] = useState('')
+  const [zoom, setZoom] = useState(1)
+  const [pos, setPos] = useState({ x: 0, y: 0 })
+  const pointers = useRef(new Map<number, { x: number; y: number }>())
+  const fail = useRef(onError)
+  fail.current = onError
+
+  useEffect(() => {
+    let alive = true
+    const u = URL.createObjectURL(file)
+    setUrl(u)
+    createImageBitmap(file).then(
+      (b) => alive && setBmp(b),
+      () => alive && fail.current(),
+    )
+    return () => {
+      alive = false
+      URL.revokeObjectURL(u)
+    }
+  }, [file])
+
+  useEffect(() => {
+    const key = (e: KeyboardEvent) => e.key === 'Escape' && onCancel()
+    window.addEventListener('keydown', key)
+    return () => window.removeEventListener('keydown', key)
+  }, [onCancel])
+
+  const scale = bmp ? (CROP / Math.min(bmp.width, bmp.height)) * zoom : 1
+  const clamp = (p: { x: number; y: number }, sc = scale) => {
+    if (!bmp) return p
+    const mx = Math.max(0, (bmp.width * sc - CROP) / 2)
+    const my = Math.max(0, (bmp.height * sc - CROP) / 2)
+    return { x: Math.min(mx, Math.max(-mx, p.x)), y: Math.min(my, Math.max(-my, p.y)) }
+  }
+  const zoomTo = (z: number) => {
+    if (!bmp) return
+    const nz = Math.min(4, Math.max(1, z))
+    const k = nz / zoom
+    setZoom(nz)
+    setPos((p) => clamp({ x: p.x * k, y: p.y * k }, (CROP / Math.min(bmp.width, bmp.height)) * nz))
+  }
+
+  const save = () => {
+    if (!bmp) return
+    const c = document.createElement('canvas')
+    c.width = c.height = 96
+    const side = CROP / scale
+    const sx = bmp.width / 2 - pos.x / scale - side / 2
+    const sy = bmp.height / 2 - pos.y / scale - side / 2
+    const ctx = c.getContext('2d')!
+    ctx.imageSmoothingQuality = 'high'
+    ctx.drawImage(bmp, sx, sy, side, side, 0, 0, 96, 96)
+    const webp = c.toDataURL('image/webp', 0.85)
+    onDone(webp.startsWith('data:image/webp') ? webp : c.toDataURL('image/jpeg', 0.85))
+  }
+
+  return (
+    <div className="sheet-backdrop confirm-backdrop" onClick={onCancel}>
+      <div className="confirm cropper" role="dialog" aria-modal="true" aria-label="Kadrowanie grafiki" onClick={(e) => e.stopPropagation()}>
+        <h3>Wykadruj grafikę</h3>
+        <div
+          className="cropper-stage"
+          style={{ width: CROP, height: CROP }}
+          onPointerDown={(e) => {
+            e.currentTarget.setPointerCapture(e.pointerId)
+            pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY })
+          }}
+          onPointerMove={(e) => {
+            const prev = pointers.current.get(e.pointerId)
+            if (!prev) return
+            const cur = { x: e.clientX, y: e.clientY }
+            if (pointers.current.size === 2) {
+              const other = [...pointers.current.entries()].find(([id]) => id !== e.pointerId)![1]
+              const before = Math.hypot(prev.x - other.x, prev.y - other.y)
+              const after = Math.hypot(cur.x - other.x, cur.y - other.y)
+              if (before > 0) zoomTo(zoom * (after / before))
+            } else {
+              setPos((p) => clamp({ x: p.x + cur.x - prev.x, y: p.y + cur.y - prev.y }))
+            }
+            pointers.current.set(e.pointerId, cur)
+          }}
+          onPointerUp={(e) => pointers.current.delete(e.pointerId)}
+          onPointerCancel={(e) => pointers.current.delete(e.pointerId)}
+          onWheel={(e) => zoomTo(zoom * (e.deltaY < 0 ? 1.08 : 1 / 1.08))}
+        >
+          {bmp && url && (
+            <img
+              src={url}
+              alt=""
+              draggable={false}
+              style={{
+                width: bmp.width * scale,
+                height: bmp.height * scale,
+                left: CROP / 2 - (bmp.width * scale) / 2 + pos.x,
+                top: CROP / 2 - (bmp.height * scale) / 2 + pos.y,
+              }}
+            />
+          )}
+          <span className="cropper-ring" aria-hidden="true" />
+        </div>
+        <input
+          className="cropper-zoom"
+          type="range"
+          min={1}
+          max={4}
+          step={0.01}
+          value={zoom}
+          aria-label="Powiększenie"
+          onChange={(e) => zoomTo(Number(e.target.value))}
+        />
+        <p>Przesuń grafikę, żeby ustawić kadr. Suwak ją powiększa.</p>
+        <div className="btn-row">
+          <button className="btn btn--ghost" onClick={onCancel}>
+            Anuluj
+          </button>
+          <button className="btn" disabled={!bmp} onClick={save}>
+            Zapisz
+          </button>
+        </div>
+      </div>
+    </div>
+  )
 }
 
 function IconPicker({ space, run, toast }: { space: Space; run: (p: Promise<unknown>) => Promise<unknown>; toast: Props['toast'] }) {
   const file = useRef<HTMLInputElement>(null)
+  const [crop, setCrop] = useState<File | null>(null)
   return (
     <div className="icon-picker">
       <SpaceIcon space={space} size={48} />
@@ -277,9 +397,23 @@ function IconPicker({ space, run, toast }: { space: Space; run: (p: Promise<unkn
         onChange={(e) => {
           const f = e.target.files?.[0]
           e.target.value = ''
-          if (f) run(toIcon(f).then((icon) => setSpaceIcon(space.id, icon)).catch(() => toast('Nie udało się wczytać tej grafiki.')))
+          if (f) setCrop(f)
         }}
       />
+      {crop && (
+        <Cropper
+          file={crop}
+          onCancel={() => setCrop(null)}
+          onError={() => {
+            setCrop(null)
+            toast('Nie udało się wczytać tej grafiki.')
+          }}
+          onDone={(icon) => {
+            setCrop(null)
+            run(setSpaceIcon(space.id, icon))
+          }}
+        />
+      )}
     </div>
   )
 }

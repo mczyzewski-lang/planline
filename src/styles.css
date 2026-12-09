@@ -3863,3 +3863,56 @@ button.social-settings {
   border-bottom-color: transparent;
   background: #fff8dd;
 }
+
+/* kadrowanie grafiki przestrzeni */
+.cropper {
+  max-width: 300px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+.cropper h3 {
+  margin: 0;
+  align-self: flex-start;
+}
+.cropper p {
+  margin: 0;
+  font-size: 13px;
+  text-align: center;
+}
+.cropper .btn-row {
+  width: 100%;
+}
+.cropper-stage {
+  position: relative;
+  max-width: 100%;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--surface);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.cropper-stage:active {
+  cursor: grabbing;
+}
+.cropper-stage img {
+  position: absolute;
+  max-width: none;
+  pointer-events: none;
+}
+.cropper-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: 0 0 0 200px rgba(255, 255, 255, 0.55), inset 0 0 0 2px var(--accent);
+  pointer-events: none;
+}
+.cropper-zoom {
+  width: 100%;
+  accent-color: var(--accent);
+}
+.cropper .btn-row .btn {
+  flex: 1;
+}
