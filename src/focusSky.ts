@@ -1,11 +1,20 @@
-/** Tło trybu skupienia: powoli płynąca mgławica, gwiazdy i Gwiazda Polarna (three.js, ładowane leniwie). */
+/** Tła trybu skupienia (three.js, ładowane leniwie): niebo z Gwiazdą Polarną, zorza, fale i miękkie światła. */
+
+export type SkyTheme = 'sky' | 'aurora' | 'waves' | 'orbs'
+export const THEMES: { key: SkyTheme; label: string }[] = [
+  { key: 'sky', label: 'Nocne niebo' },
+  { key: 'aurora', label: 'Zorza' },
+  { key: 'waves', label: 'Fale o zmierzchu' },
+  { key: 'orbs', label: 'Miękkie światła' },
+]
 
 export interface SkyState {
   running: boolean
   mode: 'focus' | 'break'
+  theme: SkyTheme
 }
 
-const NEBULA = /* glsl */ `
+const NOISE = /* glsl */ `
 precision highp float;
 uniform float uTime;
 uniform vec2 uRes;
@@ -21,7 +30,66 @@ float fbm(vec2 p) {
   float v = 0.0, a = 0.5;
   for (int i = 0; i < 5; i++) { v += a * noise(p); p = p * 2.03 + vec2(1.7, 9.2); a *= 0.5; }
   return v;
-}
+}`
+
+const AURORA = /* glsl */ `
+void main() {
+  vec2 uv = gl_FragCoord.xy / uRes;
+  vec2 p = (gl_FragCoord.xy - 0.5 * uRes) / uRes.y;
+  vec3 col = mix(vec3(0.012, 0.02, 0.07), vec3(0.03, 0.05, 0.13), uv.y);
+  for (int i = 0; i < 3; i++) {
+    float fi = float(i);
+    float x = p.x * (1.1 + fi * 0.35) + fi * 3.1;
+    float wave = fbm(vec2(x * 1.1 + uTime * 0.07 * (1.0 + fi * 0.3), fi * 7.0 + uTime * 0.03));
+    float d = p.y - (-0.12 + fi * 0.14 + (wave - 0.5) * 0.55);
+    float band = exp(-max(d, 0.0) * 4.2) * smoothstep(-0.05, 0.03, d);
+    float rays = 0.55 + 0.45 * noise(vec2(x * 16.0 + uTime * 0.25, fi * 3.0 + uTime * 0.05));
+    col += mix(uA, uB, fi / 2.0) * band * rays * 0.6;
+  }
+  col += (hash(gl_FragCoord.xy + uTime) - 0.5) * 0.012;
+  gl_FragColor = vec4(col, 1.0);
+}`
+
+const WAVES = /* glsl */ `
+void main() {
+  vec2 uv = gl_FragCoord.xy / uRes;
+  float aspect = uRes.x / uRes.y;
+  vec3 col = mix(uB, uA, smoothstep(0.3, 1.0, uv.y));
+  float sd = length((uv - vec2(0.5, 0.47)) * vec2(aspect, 1.0));
+  col += vec3(1.0, 0.72, 0.42) * (exp(-sd * 5.0) * 0.55 + smoothstep(0.075, 0.07, sd) * 0.5);
+  for (int i = 0; i < 6; i++) {
+    float fi = float(i);
+    float amp = 0.01 + fi * 0.006;
+    float sp = 0.5 + fi * 0.22;
+    float x = uv.x * aspect;
+    float y = 0.45 - fi * 0.075 + amp * sin(x * (3.2 + fi * 0.9) + uTime * sp + fi * 1.9) + amp * 0.5 * sin(x * (7.0 + fi) - uTime * sp * 0.7);
+    float m = smoothstep(y + 0.003, y - 0.003, uv.y);
+    vec3 wc = mix(mix(uB, uA, 0.6), uA * 0.35, fi / 5.0);
+    wc += vec3(1.0, 0.72, 0.42) * 0.10 * exp(-abs(uv.x - 0.5) * 6.0) * (1.0 - fi / 6.0);
+    col = mix(col, wc, m);
+  }
+  col += (hash(gl_FragCoord.xy + uTime) - 0.5) * 0.012;
+  gl_FragColor = vec4(col, 1.0);
+}`
+
+const ORBS = /* glsl */ `
+void main() {
+  vec2 p = (gl_FragCoord.xy - 0.5 * uRes) / uRes.y;
+  float aspect = uRes.x / uRes.y;
+  vec3 col = vec3(0.035, 0.035, 0.12);
+  for (int i = 0; i < 6; i++) {
+    float fi = float(i);
+    vec2 c = vec2(sin(uTime * 0.16 * (1.0 + fi * 0.23) + fi * 2.4) * 0.5 * aspect, cos(uTime * 0.13 * (1.0 + fi * 0.31) + fi * 1.3) * 0.42);
+    float r = 0.30 + 0.09 * sin(fi * 5.0);
+    float d = length(p - c);
+    col += mix(uA, uB, fract(fi * 0.37)) * exp(-d * d / (r * r)) * 0.42;
+  }
+  col *= 1.0 - 0.3 * dot(p, p);
+  col += (hash(gl_FragCoord.xy + uTime) - 0.5) * 0.014;
+  gl_FragColor = vec4(col, 1.0);
+}`
+
+const NEBULA = /* glsl */ `
 void main() {
   vec2 p = (gl_FragCoord.xy - 0.5 * uRes) / uRes.y;
   float t = uTime * 0.035;
@@ -84,10 +152,15 @@ void main() {
   gl_FragColor = vec4(mix(uColor, vec3(1.0), core), a);
 }`
 
-const PALETTE = {
-  focus: { a: [0.3, 0.27, 0.95], b: [0.2, 0.62, 0.95], pole: [1.0, 0.85, 0.3] },
-  break: { a: [0.08, 0.55, 0.5], b: [0.3, 0.5, 0.95], pole: [0.55, 1.0, 0.75] },
+type RGB = [number, number, number]
+const PALETTE: Record<SkyTheme, Record<'focus' | 'break', { a: RGB; b: RGB }>> = {
+  sky: { focus: { a: [0.3, 0.27, 0.95], b: [0.2, 0.62, 0.95] }, break: { a: [0.08, 0.55, 0.5], b: [0.3, 0.5, 0.95] } },
+  aurora: { focus: { a: [0.1, 0.85, 0.5], b: [0.5, 0.3, 0.95] }, break: { a: [0.15, 0.7, 0.85], b: [0.85, 0.35, 0.7] } },
+  waves: { focus: { a: [0.07, 0.08, 0.3], b: [0.62, 0.32, 0.55] }, break: { a: [0.04, 0.16, 0.24], b: [0.3, 0.6, 0.58] } },
+  orbs: { focus: { a: [0.36, 0.3, 0.95], b: [0.95, 0.45, 0.6] }, break: { a: [0.1, 0.6, 0.55], b: [0.35, 0.5, 0.95] } },
 }
+const POLE: Record<'focus' | 'break', RGB> = { focus: [1.0, 0.85, 0.3], break: [0.55, 1.0, 0.75] }
+const SHADERS: Record<SkyTheme, string> = { sky: NEBULA, aurora: AURORA, waves: WAVES, orbs: ORBS }
 
 /** Uruchamia tło na podanym płótnie; zwraca funkcję sprzątającą. */
 export async function mountSky(canvas: HTMLCanvasElement, getState: () => SkyState): Promise<() => void> {
@@ -101,21 +174,24 @@ export async function mountSky(canvas: HTMLCanvasElement, getState: () => SkySta
   const time = { value: 0 }
   const pxU = { value: px }
   const res = { value: new THREE.Vector2(1, 1) }
-  const colA = { value: new THREE.Vector3(...PALETTE.focus.a) }
-  const colB = { value: new THREE.Vector3(...PALETTE.focus.b) }
-  const colPole = { value: new THREE.Vector3(...PALETTE.focus.pole) }
+  const colA = { value: new THREE.Vector3(...PALETTE.sky.focus.a) }
+  const colB = { value: new THREE.Vector3(...PALETTE.sky.focus.b) }
+  const colPole = { value: new THREE.Vector3(...POLE.focus) }
   const drift = { value: 0 }
 
-  const nebula = new THREE.Mesh(
-    new THREE.PlaneGeometry(2, 2),
-    new THREE.ShaderMaterial({
-      uniforms: { uTime: time, uRes: res, uA: colA, uB: colB },
-      vertexShader: 'void main(){gl_Position=vec4(position.xy,0.0,1.0);}',
-      fragmentShader: NEBULA,
-      depthTest: false,
-      depthWrite: false,
-    }),
-  )
+  const materials = Object.fromEntries(
+    (Object.keys(SHADERS) as SkyTheme[]).map((k) => [
+      k,
+      new THREE.ShaderMaterial({
+        uniforms: { uTime: time, uRes: res, uA: colA, uB: colB },
+        vertexShader: 'void main(){gl_Position=vec4(position.xy,0.0,1.0);}',
+        fragmentShader: NOISE + SHADERS[k],
+        depthTest: false,
+        depthWrite: false,
+      }),
+    ]),
+  ) as Record<SkyTheme, InstanceType<typeof THREE.ShaderMaterial>>
+  const nebula = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), materials.sky)
   nebula.frustumCulled = false
   nebula.renderOrder = 0
   scene.add(nebula)
@@ -175,24 +251,35 @@ export async function mountSky(canvas: HTMLCanvasElement, getState: () => SkySta
   const tA = new THREE.Vector3()
   const tB = new THREE.Vector3()
   const tP = new THREE.Vector3()
-  let speed = 0.2
+  let speed = 0
   let last = performance.now()
   let raf = 0
+  let drawn = ''
   const frame = (now: number) => {
+    raf = requestAnimationFrame(frame)
     const dt = Math.min(0.05, (now - last) / 1000)
     last = now
     const s = getState()
-    // gdy minutnik biegnie, niebo płynie żywiej; w pauzie prawie stoi
-    speed += ((s.running ? 1 : 0.2) - speed) * Math.min(1, dt * 1.5)
-    time.value += dt * (0.4 + speed * 0.6)
+    const key = `${s.theme}:${s.mode}`
+    // przy ograniczonym ruchu rysujemy tylko po zmianie tła lub trybu
+    if (still && key === drawn) return
+    if (nebula.material !== materials[s.theme]) {
+      nebula.material = materials[s.theme]
+      stars.visible = s.theme === 'sky' || s.theme === 'aurora'
+      pole.visible = s.theme === 'sky'
+    }
+    // tło płynie tylko wtedy, gdy minutnik biegnie; po pauzie łagodnie się zatrzymuje
+    speed += ((s.running && !still ? 1 : 0) - speed) * Math.min(1, dt * 1.8)
+    if (speed < 0.01 && !s.running) speed = 0
+    time.value += dt * speed
     drift.value += dt * 0.012 * speed
-    const pal = PALETTE[s.mode]
-    const k = Math.min(1, dt * 2)
-    colA.value.lerp(tA.set(pal.a[0], pal.a[1], pal.a[2]), k)
-    colB.value.lerp(tB.set(pal.b[0], pal.b[1], pal.b[2]), k)
-    colPole.value.lerp(tP.set(pal.pole[0], pal.pole[1], pal.pole[2]), k)
+    const pal = PALETTE[s.theme][s.mode]
+    const k = still || !drawn ? 1 : Math.min(1, dt * 2)
+    colA.value.lerp(tA.set(...pal.a), k)
+    colB.value.lerp(tB.set(...pal.b), k)
+    colPole.value.lerp(tP.set(...POLE[s.mode]), k)
     renderer.render(scene, camera)
-    if (!still) raf = requestAnimationFrame(frame)
+    drawn = key
   }
   raf = requestAnimationFrame(frame)
 
@@ -202,7 +289,8 @@ export async function mountSky(canvas: HTMLCanvasElement, getState: () => SkySta
     starGeo.dispose()
     poleGeo.dispose()
     nebula.geometry.dispose()
-    ;[nebula, stars, pole].forEach((o) => (o.material as { dispose(): void }).dispose())
+    ;[stars, pole].forEach((o) => (o.material as { dispose(): void }).dispose())
+    Object.values(materials).forEach((m) => m.dispose())
     renderer.dispose()
   }
 }

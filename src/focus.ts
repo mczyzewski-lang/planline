@@ -1,3 +1,4 @@
+import type { SkyTheme } from './focusSky'
 import { useSyncExternalStore } from 'react'
 import { today, type ISODate } from './dates'
 import { notify } from './notify'
@@ -33,6 +34,8 @@ export interface FocusState {
   playing: boolean
   volume: number
   custom: Station[]
+  /** tło widoku skupienia */
+  scene: SkyTheme
   now: number
   /** podgląd odtwarzacza przy przycisku muzyki (gdy widok jest zwinięty) */
   peek: { top: number; right: number } | null
@@ -63,6 +66,7 @@ function load(): FocusState {
     playing: false,
     volume: 60,
     custom: [],
+    scene: 'sky',
     now: Date.now(),
     peek: null,
   }
@@ -183,6 +187,7 @@ export function setPeek(anchor: HTMLElement | null) {
   set({ peek: { top: Math.round(r.bottom + 8), right: Math.max(8, Math.round(window.innerWidth - r.right)) } })
 }
 export const keepPeek = () => clearTimeout(peekTimer)
+export const setScene = (scene: SkyTheme) => set({ scene })
 export const setPlaying = (playing: boolean) => set({ playing })
 export const setVolume = (volume: number) => set({ volume })
 

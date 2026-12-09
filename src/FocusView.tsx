@@ -17,6 +17,7 @@ import {
   setMinutes,
   setMode,
   setPlaying,
+  setScene,
   setVolume,
   startTimer,
   STATIONS,
@@ -28,7 +29,7 @@ import {
   useFocus,
 } from './focus'
 import { Check, ChevDown, Close, Music, Pause, Play, Plus, Reset, Star, Stop } from './icons'
-import { mountSky, type SkyState } from './focusSky'
+import { mountSky, THEMES, type SkyState } from './focusSky'
 import { tasksFor, useStore } from './store'
 
 const PRESETS = { focus: [25, 50, 90], break: [5, 10, 15] }
@@ -41,7 +42,7 @@ export function FocusView() {
   const { tasks } = useStore()
   const frame = useRef<HTMLIFrameElement>(null)
   const sky = useRef<HTMLCanvasElement>(null)
-  const skyState = useRef<SkyState>({ running: false, mode: 'focus' })
+  const skyState = useRef<SkyState>({ running: false, mode: 'focus', theme: 'sky' })
   const [link, setLink] = useState('')
   const [adding, setAdding] = useState(false)
   const [linkError, setLinkError] = useState(false)
@@ -56,7 +57,7 @@ export function FocusView() {
   const presets = PRESETS[f.mode]
   const minutes = f.mode === 'focus' ? f.focusMin : f.breakMin
 
-  skyState.current = { running, mode: f.mode }
+  skyState.current = { running, mode: f.mode, theme: f.scene }
   // Tło renderuje się tylko, gdy widok jest otwarty.
   useEffect(() => {
     if (!f.open || !sky.current) return
@@ -108,6 +109,19 @@ export function FocusView() {
       <canvas ref={sky} className="focus-sky" aria-hidden="true" />
       <header className="focus-bar">
         <span className="focus-today">Dziś w skupieniu: {formatDuration(focusedToday(f))}</span>
+        <div className="focus-scenes" role="radiogroup" aria-label="Tło">
+          {THEMES.map((t) => (
+            <button
+              key={t.key}
+              role="radio"
+              aria-checked={f.scene === t.key}
+              aria-label={t.label}
+              title={t.label}
+              className={`focus-scene focus-scene--${t.key}`}
+              onClick={() => setScene(t.key)}
+            />
+          ))}
+        </div>
         <button className="focus-chip" onClick={minimizeFocus} title="Zwiń — minutnik i muzyka działają dalej">
           <ChevDown width={18} height={18} /> Zwiń
         </button>

@@ -1710,7 +1710,44 @@ a.meetlink:hover {
 .focus-chip:hover {
   background: rgba(255, 255, 255, 0.2);
 }
+.focus-scenes {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+  padding: 6px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+}
+.focus-scene {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+  transition: transform 0.12s;
+}
+.focus-scene:hover {
+  transform: scale(1.1);
+}
+.focus-scene[aria-checked='true'] {
+  box-shadow: 0 0 0 2px #14153a, 0 0 0 4px #fff;
+}
+.focus-scene--sky {
+  background: radial-gradient(circle at 30% 30%, #ffd23f 0 9%, transparent 11%), radial-gradient(circle at 60% 60%, #4d46f2, #0c0e33);
+}
+.focus-scene--aurora {
+  background: linear-gradient(180deg, #7c4df0 0%, #1fd88a 55%, #071226 85%);
+}
+.focus-scene--waves {
+  background: linear-gradient(180deg, #1b1f5c 0%, #a85a92 48%, #ffb86b 52%, #1a2158 56%, #0b0e2e 100%);
+}
+.focus-scene--orbs {
+  background: radial-gradient(circle at 30% 35%, #f2739a, transparent 55%), radial-gradient(circle at 70% 65%, #5b4df2, transparent 60%), #0c0d2e;
+}
 .focus-today {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   font-size: 13px;
   color: rgba(255, 255, 255, 0.7);
   text-align: center;
