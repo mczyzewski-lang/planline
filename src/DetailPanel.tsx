@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { addDays, endTime, formatDuration, longDate, today, weekStart } from './dates'
+import { toggleDone, toggleStar } from './actions'
 import * as g from './google'
 import { Calendar, Check, ChevLeft, Clock, Close, Copy, External, Pin, Plus, Rollover, Star, Trash, Video } from './icons'
 import { deleteTask, moveTask, updateTask, useStore, type Task } from './store'
@@ -121,7 +122,7 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
             role="checkbox"
             aria-checked={task.done}
             aria-label="Ukończone"
-            onClick={() => patch({ done: !task.done })}
+            onClick={(e) => toggleDone(task, e.currentTarget)}
           >
             <span>{task.done && <Check width={18} height={18} />}</span>
           </button>
@@ -138,7 +139,7 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
         <button
           className={`nsbtn ${task.northStar ? 'is-on' : ''}`}
           aria-pressed={task.northStar}
-          onClick={() => patch({ northStar: !task.northStar })}
+          onClick={(e) => toggleStar(task, e.currentTarget.querySelector('svg'))}
         >
           <Star filled={task.northStar} width={18} height={18} />
           <span>

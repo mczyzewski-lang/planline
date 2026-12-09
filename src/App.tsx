@@ -5,8 +5,10 @@ import { signIn } from './auth'
 import { addDays, dayNum, monthLabel, today, weekDays, weekStart, weekdayShort, type ISODate } from './dates'
 import { DetailPanel } from './DetailPanel'
 import * as g from './google'
+import { preloadFx } from './fx'
 import { ChevLeft, ChevRight, Gear, Inbox, Logo, Rollover, Star } from './icons'
 import { Login } from './Login'
+import { setNotifier } from './notify'
 import { QuickAdd } from './QuickAdd'
 import { SettingsSheet } from './SettingsSheet'
 import {
@@ -43,6 +45,12 @@ export default function App() {
     clearTimeout(toastTimer.current)
     toastTimer.current = window.setTimeout(() => setToastState(null), undo ? 6000 : 3500)
   }, [])
+
+  useEffect(() => {
+    setNotifier(toast)
+    const idle = window.requestIdleCallback ?? ((f: () => void) => setTimeout(f, 1500))
+    idle(() => void preloadFx().catch(() => {}))
+  }, [toast])
 
   // Zmiana dnia (północ, powrót do karty): przenieś zaległe zadania.
   useEffect(() => {
@@ -198,11 +206,9 @@ export default function App() {
           <div className="stars-head">
             <Star filled width={16} height={16} />
             <strong>North Star</strong>
-            {stars.length > 0 && (
-              <span className="stars-count">
-                {starsDone}/{stars.length}
-              </span>
-            )}
+            <span className="stars-count" title={`Ukończone: ${starsDone} z ${stars.length} · limit tygodnia: ${settings.maxNorthStars}`}>
+              {stars.length}/{settings.maxNorthStars}
+            </span>
           </div>
           {stars.length ? (
             <div className="stars-list">
@@ -214,7 +220,7 @@ export default function App() {
               ))}
             </div>
           ) : (
-            <p className="stars-empty">Wybierz 1–3 zadania, które zdecydują o tym tygodniu — oznacz je gwiazdką.</p>
+            <p className="stars-empty">Wybierz zadania, które zdecydują o tym tygodniu — oznacz je gwiazdką.</p>
           )}
         </section>
 

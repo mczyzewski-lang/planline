@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from 'react'
 import { addDays, today, weekStart, type ISODate } from './dates'
+import { notify } from './notify'
 import { parseInput } from './parse'
 
 export interface ChecklistItem {
@@ -48,6 +49,8 @@ export interface Settings {
   user: User | null
   /** Użytkownik wybrał pracę bez logowania — nie pokazujemy ekranu powitalnego. */
   skippedLogin: boolean
+  /** Maksymalna liczba zadań North Star w jednym tygodniu. */
+  maxNorthStars: number
 }
 
 export interface State {
@@ -59,15 +62,27 @@ const KEY = 'planline:v1'
 
 const defaults: State = {
   tasks: [],
-  settings: { rollover: true, googleClientId: '', googleConnected: false, lastSync: null, user: null, skippedLogin: false },
+  settings: { rollover: true, googleClientId: '', googleConnected: false, lastSync: null, user: null, skippedLogin: false, maxNorthStars: 3 },
+}
+
+/** Każde konto ma własny zestaw zadań w tej przeglądarce; bez logowania — zestaw „guest”. */
+const tasksKey = (email?: string | null) => `planline:tasks:${email ?? 'guest'}`
+
+function readTasks(email?: string | null): Task[] | null {
+  try {
+    const raw = localStorage.getItem(tasksKey(email))
+    return raw ? JSON.parse(raw) : null
+  } catch {
+    return null
+  }
 }
 
 function load(): State {
   try {
-    const raw = localStorage.getItem(KEY)
-    if (!raw) return defaults
-    const data = JSON.parse(raw)
-    return { tasks: data.tasks ?? [], settings: { ...defaults.settings, ...data.settings } }
+    const data = JSON.parse(localStorage.getItem(KEY) ?? '{}')
+    const settings: Settings = { ...defaults.settings, ...data.settings }
+    // data.tasks — starszy format, w którym zadania leżały razem z ustawieniami
+    return { tasks: readTasks(settings.user?.email) ?? data.tasks ?? [], settings }
   } catch {
     return defaults
   }
@@ -79,7 +94,8 @@ const listeners = new Set<() => void>()
 function set(next: State) {
   state = next
   try {
-    localStorage.setItem(KEY, JSON.stringify(state))
+    localStorage.setItem(KEY, JSON.stringify({ settings: state.settings }))
+    localStorage.setItem(tasksKey(state.settings.user?.email), JSON.stringify(state.tasks))
   } catch {
     /* brak miejsca / tryb prywatny — działamy dalej w pamięci */
   }
@@ -99,6 +115,10 @@ const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(
 export function addTask(raw: string, date: ISODate | null): Task | null {
   const p = parseInput(raw)
   if (!p.title) return null
+  if (p.northStar && starLimitReached(date)) {
+    p.northStar = false
+    notify(limitMessage())
+  }
   const task: Task = {
     id: uid(),
     title: p.title,
@@ -233,11 +253,44 @@ export function mergeGoogleEvents(from: ISODate, to: ISODate, events: GoogleEven
   set({ tasks, settings: { ...state.settings, lastSync: Date.now() } })
 }
 
-export function removeGoogleEvents() {
+/**
+ * Przełącza konto: wczytuje zadania tego użytkownika. Przy pierwszym logowaniu
+ * zadania dodane bez logowania przechodzą na konto, żeby nic nie zniknęło.
+ */
+export function setUser(user: User | null) {
+  const wasGuest = !state.settings.user
+  let tasks = readTasks(user?.email) ?? []
+  if (user && wasGuest && tasks.length === 0 && state.tasks.length > 0) {
+    tasks = state.tasks
+    localStorage.removeItem(tasksKey(null))
+  }
   set({
-    tasks: state.tasks.filter((t) => !t.gSynced),
-    settings: { ...state.settings, googleConnected: false, lastSync: null, user: null },
+    tasks,
+    settings: { ...state.settings, user, googleConnected: !!user, lastSync: user ? state.settings.lastSync : null },
   })
+  runRollover()
+}
+
+// ——— North Star ———
+
+const limitMessage = () =>
+  `Limit North Star na ten tydzień: ${state.settings.maxNorthStars}. Zdejmij gwiazdkę z innego zadania albo zmień limit w Ustawieniach.`
+
+/** Czy tydzień, w którym leży `date`, ma już komplet North Star. Zadania bez daty nie wliczają się. */
+export function starLimitReached(date: ISODate | null): boolean {
+  if (!date) return false
+  return northStarsOfWeek(state.tasks, weekStart(date)).length >= state.settings.maxNorthStars
+}
+
+export function toggleNorthStar(id: string): 'on' | 'off' | 'limit' {
+  const task = state.tasks.find((t) => t.id === id)
+  if (!task) return 'off'
+  if (!task.northStar && starLimitReached(task.date)) {
+    notify(limitMessage())
+    return 'limit'
+  }
+  updateTask(id, { northStar: !task.northStar })
+  return task.northStar ? 'off' : 'on'
 }
 
 // ——— selektory ———

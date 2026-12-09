@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import { dayMonth, dayNum, formatDuration, longDate, today, weekdayShort, type ISODate } from './dates'
-import { Check, Rollover, Star, Video } from './icons'
+import { toggleDone, toggleStar } from './actions'
+import { Check, Rollover, Star } from './icons'
 import { QuickAdd } from './QuickAdd'
-import { moveTask, plannedMinutes, tasksFor, updateTask, type Task } from './store'
+import { moveTask, plannedMinutes, tasksFor, type Task } from './store'
 
 interface ItemProps {
   task: Task
@@ -37,14 +38,49 @@ export function TaskItem({ task, selected, onOpen, showDate }: ItemProps) {
         role="checkbox"
         aria-checked={task.done}
         aria-label={task.done ? 'Oznacz jako nieukończone' : 'Oznacz jako ukończone'}
-        onClick={() => updateTask(task.id, { done: !task.done })}
+        onClick={(e) => toggleDone(task, e.currentTarget)}
       >
         <span>{task.done && <Check width={14} height={14} />}</span>
       </button>
-      <button className="task-main" onClick={() => onOpen(task.id)} aria-label={`Otwórz: ${task.title}`}>
+      {/* div zamiast button: w środku siedzi link „Meet”, a przycisk nie może zawierać linku */}
+      <div
+        className="task-main"
+        role="button"
+        tabIndex={0}
+        aria-label={`Otwórz: ${task.title}`}
+        onClick={() => onOpen(task.id)}
+        onKeyDown={(e) => {
+          if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) {
+            e.preventDefault()
+            onOpen(task.id)
+          }
+        }}
+      >
         {showDate && task.date && <span className="chip">{dayMonth(task.date)}</span>}
-        {task.time && <span className="chip chip--time">{task.time}</span>}
-        {task.duration && <span className="chip">{formatDuration(task.duration)}</span>}
+        {(task.time || task.duration) && (
+          <span className="timechip">
+            {task.time && <b>{task.time}</b>}
+            {task.duration && <i>{formatDuration(task.duration)}</i>}
+          </span>
+        )}
+        {task.kind === 'meet' &&
+          (task.meetLink ? (
+            <a
+              className="meetpill"
+              href={task.meetLink}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Dołącz do spotkania"
+              title="Dołącz do spotkania"
+              onClick={(e) => e.stopPropagation()}
+            >
+              Meet
+            </a>
+          ) : (
+            <span className="meetpill meetpill--off" title="Spotkanie bez linku">
+              Meet
+            </span>
+          ))}
         <span className="task-title">{task.title}</span>
         {task.checklist.length > 0 && (
           <span className="task-sub">
@@ -56,30 +92,13 @@ export function TaskItem({ task, selected, onOpen, showDate }: ItemProps) {
             <Rollover width={13} height={13} />
           </span>
         )}
-      </button>
-      {task.kind === 'meet' &&
-        (task.meetLink ? (
-          <a
-            className="task-action task-join"
-            href={task.meetLink}
-            target="_blank"
-            rel="noreferrer"
-            aria-label="Dołącz do spotkania"
-            title="Dołącz do spotkania"
-          >
-            <Video width={18} height={18} />
-          </a>
-        ) : (
-          <span className="task-action task-meeticon" title="Spotkanie">
-            <Video width={18} height={18} />
-          </span>
-        ))}
+      </div>
       <button
         className="task-action task-starbtn"
         aria-pressed={task.northStar}
         aria-label={task.northStar ? 'Usuń z North Star' : 'Oznacz jako North Star'}
         title="North Star tygodnia"
-        onClick={() => updateTask(task.id, { northStar: !task.northStar })}
+        onClick={(e) => toggleStar(task, e.currentTarget)}
       >
         <Star filled={task.northStar} width={18} height={18} />
       </button>

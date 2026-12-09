@@ -61,6 +61,33 @@ export function SettingsSheet({ onClose, onSync, syncing, toast }: Props) {
         </section>
 
         <section className="sheet-section">
+          <h3>North Star</h3>
+          <div className="switch-row">
+            <span>
+              <strong>Limit na tydzień</strong>
+              <small>Ile zadań najwyżej może być North Star w jednym tygodniu. Mniej znaczy wyraźniejszy priorytet.</small>
+            </span>
+            <div className="stepper" role="group" aria-label="Limit North Star na tydzień">
+              <button
+                aria-label="Mniej"
+                disabled={settings.maxNorthStars <= 1}
+                onClick={() => updateSettings({ maxNorthStars: settings.maxNorthStars - 1 })}
+              >
+                −
+              </button>
+              <output aria-live="polite">{settings.maxNorthStars}</output>
+              <button
+                aria-label="Więcej"
+                disabled={settings.maxNorthStars >= 7}
+                onClick={() => updateSettings({ maxNorthStars: settings.maxNorthStars + 1 })}
+              >
+                +
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section className="sheet-section">
           <h3>Konto Google</h3>
           {settings.user ? (
             <>
@@ -94,7 +121,7 @@ export function SettingsSheet({ onClose, onSync, syncing, toast }: Props) {
                   className="btn btn--ghost"
                   onClick={() => {
                     signOut()
-                    toast('Wylogowano. Spotkania z kalendarza zostały ukryte.')
+                    toast('Wylogowano.')
                   }}
                 >
                   Wyloguj

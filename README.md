@@ -15,7 +15,7 @@ npm test         # testy parsera szybkiego dodawania
 
 - **Tydzień**: telefon — jeden dzień + pasek dni (przesuń palcem, by zmienić dzień); desktop — cały tydzień w kolumnach, przeciąganie zadań między dniami.
 - **Szybkie dodawanie** `hh:mm XXm Nazwa`, np. `13:00 60m Call`. Także `45m Raport`, `9:30 1h30m Warsztat`, a `*` na początku oznacza North Star.
-- **North Star** — kluczowe zadania tygodnia, zebrane w pasku nad planem.
+- **North Star** — kluczowe zadania tygodnia, zebrane w pasku nad planem; limit na tydzień ustawiany w Ustawieniach, animacje (three.js) przy oznaczeniu i ukończeniu.
 - **Szczegóły zadania** — panel z prawej (na telefonie pełny ekran): termin, czas trwania, podzadania, notatki.
 - **Przenoszenie nieukończonych zadań** na kolejny dzień (Ustawienia → Planowanie). Spotkania nie są przenoszone.
 - **Logowanie przez Google** — ekran powitalny z jednym przyciskiem (można też pracować bez logowania).
@@ -33,3 +33,9 @@ Logowanie i kalendarz działają w całości w przeglądarce, bez backendu. Jedn
    - albo pole *OAuth Client ID* na ekranie logowania / w Ustawieniach.
 
 Zakresy: `openid email profile calendar.events`. Token dostępu żyje ok. godziny i jest trzymany tylko w sessionStorage — po wygaśnięciu aplikacja poprosi o ponowne zalogowanie jednym kliknięciem. Zadania pozostają w localStorage przeglądarki; logowanie nie synchronizuje ich między urządzeniami.
+
+## Udostępnienie innym użytkownikom
+
+- Ustaw `VITE_GOOGLE_CLIENT_ID` na hostingu — wtedy nikt nie wkleja Client ID, tylko klika „Zaloguj się przez Google”.
+- Ekran zgody typu *Internal* wpuszcza wyłącznie konta z Twojej organizacji Google Workspace. Dla osób spoza niej przełącz go na *External* i opublikuj. Zakres `calendar.events` jest „wrażliwy”: do czasu weryfikacji aplikacji przez Google użytkownicy zobaczą ostrzeżenie o niezweryfikowanej aplikacji, a limit to 100 kont.
+- Każde konto ma własny zestaw zadań w danej przeglądarce (klucz `planline:tasks:<e-mail>`); praca bez logowania używa zestawu „guest”, który przy pierwszym logowaniu przechodzi na konto.
