@@ -19,9 +19,22 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
   const { settings } = useStore()
   const [creating, setCreating] = useState(false)
   const [newItem, setNewItem] = useState('')
+  const [confirming, setConfirming] = useState(false)
   const titleRef = useRef<HTMLTextAreaElement>(null)
   const locked = !!task.gSynced
   const patch = (p: Partial<Task>) => updateTask(task.id, p)
+
+  // Escape zamyka najpierw pytanie o usunięcie, a nie cały panel.
+  useEffect(() => {
+    if (!confirming) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      e.stopPropagation()
+      setConfirming(false)
+    }
+    document.addEventListener('keydown', onKey, true)
+    return () => document.removeEventListener('keydown', onKey, true)
+  }, [confirming])
 
   // Tytuł rośnie razem z treścią.
   useEffect(() => {
@@ -101,12 +114,9 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
         <span className="panel-bar-spacer" />
         <button
           className="iconbtn iconbtn--danger"
-          onClick={() => {
-            const removed = deleteTask(task.id)
-            if (removed) onDeleted(removed)
-          }}
+          onClick={() => setConfirming(true)}
           aria-label="Usuń"
-          title={locked ? 'Ukryj w Planline (wydarzenie zostaje w Kalendarzu)' : 'Usuń'}
+          title="Usuń"
         >
           <Trash />
         </button>
@@ -374,6 +384,42 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
           </label>
         </section>
       </div>
+      {confirming && (
+        <div className="sheet-backdrop confirm-backdrop" onClick={() => setConfirming(false)}>
+          <div
+            className="confirm"
+            role="alertdialog"
+            aria-modal="true"
+            aria-labelledby="confirm-title"
+            aria-describedby="confirm-text"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <h2 id="confirm-title">Usunąć {task.kind === 'meet' ? 'spotkanie' : 'zadanie'}?</h2>
+            <p id="confirm-text">
+              <strong>{task.title}</strong>
+              {locked
+                ? ' zniknie z Planline, ale zostanie w Kalendarzu Google i wróci przy następnej synchronizacji. Aby usunąć je na stałe, zrób to w Kalendarzu.'
+                : task.gEventId
+                  ? ' zostanie usunięte z Planline. Wydarzenie w Kalendarzu Google pozostanie.'
+                  : ' zostanie usunięte razem z notatkami i podzadaniami.'}
+            </p>
+            <div className="confirm-actions">
+              <button className="btn btn--ghost" autoFocus onClick={() => setConfirming(false)}>
+                Anuluj
+              </button>
+              <button
+                className="btn btn--danger"
+                onClick={() => {
+                  const removed = deleteTask(task.id)
+                  if (removed) onDeleted(removed)
+                }}
+              >
+                Usuń
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </aside>
   )
 }

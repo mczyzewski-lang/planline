@@ -1533,3 +1533,43 @@ a.meetlink:hover {
     box-shadow: 0 0 0 18px rgba(255, 210, 63, 0);
   }
 }
+
+/* ——— potwierdzenie usunięcia ——— */
+.confirm-backdrop {
+  align-items: center;
+  padding: 20px;
+  z-index: 70;
+}
+.confirm {
+  width: 100%;
+  max-width: 380px;
+  padding: 22px 20px 18px;
+  border-radius: 20px;
+  background: var(--bg);
+  box-shadow: 0 16px 56px rgba(27, 29, 77, 0.3);
+  animation: sheet-up 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.confirm h2 {
+  margin: 0 0 8px;
+  font-size: 19px;
+  color: var(--ink);
+}
+.confirm p {
+  margin: 0 0 18px;
+  color: var(--muted);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.confirm p strong {
+  color: var(--text);
+}
+.confirm-actions {
+  display: flex;
+  gap: 8px;
+}
+.confirm-actions .btn {
+  flex: 1;
+}
+.btn--danger {
+  background: var(--danger);
+}
