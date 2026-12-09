@@ -392,12 +392,13 @@ export async function assignSpaceTask(t: SpaceTask, assigneeId: number) {
   await api('POST', `/space-tasks/${t.id}`, { action: 'assign', assigneeId })
   await refresh()
 }
-export async function actOnSpaceTask(t: SpaceTask, action: 'take' | 'accept' | 'decline' | 'unassign' | 'release' | 'delete', date?: ISODate | null) {
+export async function actOnSpaceTask(t: SpaceTask, action: 'take' | 'accept' | 'decline' | 'unassign' | 'release' | 'delete', date?: ISODate | null, onAdded?: (localId: string) => void) {
   const updated = await api<SpaceTask>('POST', `/space-tasks/${t.id}`, { action })
   let localId: string | null = null
   if (action === 'take' || action === 'accept') {
     localId = addProposedTask({ title: updated.title, date: date ?? null, time: updated.time, duration: updated.duration, notes: updated.notes, spaceTaskId: t.id, proposedBy: state.spaces.find((s) => s.id === t.spaceId)?.name ?? '' })
     spaceReported.set(t.id, false)
+    if (localId) onAdded?.(localId)
   } else if (action === 'release' || action === 'delete') spaceReported.delete(t.id)
   await refresh()
   return localId

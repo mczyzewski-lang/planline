@@ -675,45 +675,48 @@ function Gate({ toast }: Props) {
 /** „Biorę”: zadanie przelatuje z panelu do dzisiejszej kolumny planu. */
 function take(t: SpaceTask, from: Element | null, run: (p: Promise<unknown>) => Promise<unknown>, toast: Props['toast'], action: 'take' | 'accept' = 'take') {
   const src = from?.getBoundingClientRect()
-  run(
-    actOnSpaceTask(t, action, today()).then((localId) => {
-      toast('Dodano do planu: dziś.')
-      if (!localId) return
-      requestAnimationFrame(() => {
-        const target = document.querySelector<HTMLElement>(`[data-task-id="${localId}"]`)
-        const dst = target?.getBoundingClientRect()
-        if (!target || !dst?.width) return
-        const land = () => {
-          target.classList.add('task--landed')
-          setTimeout(() => target.classList.remove('task--landed'), 1800)
-        }
-        // lot ma sens tylko, gdy plan widać obok panelu
-        if (!src || !matchMedia('(min-width: 960px)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return land()
-        const ghost = document.createElement('div')
-        ghost.className = 'fly-task'
-        ghost.textContent = t.title
-        Object.assign(ghost.style, { left: `${src.left}px`, top: `${src.top}px`, width: `${src.width}px` })
-        document.body.appendChild(ghost)
-        target.style.visibility = 'hidden'
-        const dx = dst.left - src.left
-        const dy = dst.top - src.top
-        ghost
-          .animate(
-            [
-              { transform: 'translate(0, 0) scale(1)', width: `${src.width}px` },
-              { transform: `translate(${dx * 0.5}px, ${dy * 0.5 - 60}px) scale(1.04)`, width: `${(src.width + dst.width) / 2}px`, offset: 0.5 },
-              { transform: `translate(${dx}px, ${dy}px) scale(1)`, width: `${dst.width}px` },
-            ],
-            { duration: 650, easing: 'cubic-bezier(0.3, 0, 0.2, 1)' },
-          )
-          .finished.finally(() => {
-            ghost.remove()
-            target.style.visibility = ''
-            land()
-          })
-      })
-    }),
-  )
+  const fly = src && matchMedia('(min-width: 960px)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches
+  // Zadanie pojawia się w planie od razu — chowamy je, zanim przeglądarka je narysuje, i odsłaniamy po locie.
+  const animate = (localId: string) => {
+    const hide = document.createElement('style')
+    if (fly) {
+      hide.textContent = `[data-task-id="${localId}"]{visibility:hidden}`
+      document.head.appendChild(hide)
+    }
+    requestAnimationFrame(() => {
+      const target = document.querySelector<HTMLElement>(`[data-task-id="${localId}"]`)
+      const dst = target?.getBoundingClientRect()
+      const land = () => {
+        hide.remove()
+        if (!target) return
+        target.classList.add('task--landed')
+        setTimeout(() => target.classList.remove('task--landed'), 1800)
+      }
+      // lot ma sens tylko, gdy plan widać obok panelu
+      if (!fly || !src || !target || !dst?.width) return land()
+      const ghost = document.createElement('div')
+      ghost.className = 'fly-task'
+      ghost.textContent = t.title
+      Object.assign(ghost.style, { left: `${src.left}px`, top: `${src.top}px`, width: `${src.width}px` })
+      document.body.appendChild(ghost)
+      const dx = dst.left - src.left
+      const dy = dst.top - src.top
+      ghost
+        .animate(
+          [
+            { transform: 'translate(0, 0) scale(1)', width: `${src.width}px` },
+            { transform: `translate(${dx * 0.5}px, ${dy * 0.5 - 60}px) scale(1.04)`, width: `${(src.width + dst.width) / 2}px`, offset: 0.5 },
+            { transform: `translate(${dx}px, ${dy}px) scale(1)`, width: `${dst.width}px` },
+          ],
+          { duration: 650, easing: 'cubic-bezier(0.3, 0, 0.2, 1)' },
+        )
+        .finished.finally(() => {
+          ghost.remove()
+          land()
+        })
+    })
+  }
+  run(actOnSpaceTask(t, action, today(), animate).then(() => toast('Dodano do planu: dziś.')))
 }
 
 /** Szczegóły zadania w przestrzeni: nazwa, opis, kto robi. */
