@@ -136,6 +136,22 @@ export default function App() {
     })
   }, [])
   const clearPicked = useCallback(() => setPicked(new Set()), [])
+  // Przytrzymany Ctrl/⌘ odsłania kwadratowe pola zaznaczania.
+  const [modKey, setModKey] = useState(false)
+  useEffect(() => {
+    const down = (e: KeyboardEvent) => (e.key === 'Control' || e.key === 'Meta') && setModKey(true)
+    const up = (e: KeyboardEvent) => (e.key === 'Control' || e.key === 'Meta') && setModKey(false)
+    const off = () => setModKey(false)
+    window.addEventListener('keydown', down)
+    window.addEventListener('keyup', up)
+    window.addEventListener('blur', off)
+    return () => {
+      window.removeEventListener('keydown', down)
+      window.removeEventListener('keyup', up)
+      window.removeEventListener('blur', off)
+    }
+  }, [])
+
   const pickedTasks = tasks.filter((t) => picked.has(t.id))
 
   const relogin = async () => {
@@ -155,6 +171,7 @@ export default function App() {
       tasks={tasks}
       selectedId={openId}
       picked={picked}
+      picking={modKey}
       onPick={togglePick}
       active={(date ?? 'later') === selected}
       onOpen={setOpenId}

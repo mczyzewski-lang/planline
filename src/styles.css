@@ -481,6 +481,9 @@ textarea::placeholder {
 .quickadd--inline {
   display: none;
 }
+.col-ghost {
+  display: none;
+}
 
 /* zadanie */
 .task {
@@ -1237,6 +1240,19 @@ textarea::placeholder {
   .col-empty {
     display: none;
   }
+  /* ledwo widoczne linie na kolejne zadania — także w pustych dniach */
+  .col,
+  .col--active {
+    display: flex;
+    flex-direction: column;
+  }
+  .col-ghost {
+    display: block;
+    flex: 1;
+    min-height: 94px;
+    background: repeating-linear-gradient(to bottom, transparent 0 46px, rgba(27, 29, 77, 0.045) 46px 47px);
+    pointer-events: none;
+  }
   .task {
     min-height: 46px;
     font-size: 15px;
@@ -1273,12 +1289,22 @@ textarea::placeholder {
   /* pole dodawania pojawia się dopiero nad kolumną (albo gdy coś w nim jest) — miejsce ma zawsze */
   @media (hover: hover) {
     .quickadd--inline {
+      border-bottom-color: rgba(27, 29, 77, 0.045);
+      transition: border-color 0.12s;
+    }
+    .quickadd--inline .quickadd-row,
+    .quickadd--inline .quickadd-preview {
       opacity: 0;
       transition: opacity 0.12s;
     }
     .col:hover .quickadd--inline,
     .quickadd--inline:focus-within,
     .quickadd--inline:has(input:not(:placeholder-shown)) {
+      border-bottom-color: var(--line);
+    }
+    .col:hover .quickadd--inline > *,
+    .quickadd--inline:focus-within > *,
+    .quickadd--inline:has(input:not(:placeholder-shown)) > * {
       opacity: 1;
     }
   }

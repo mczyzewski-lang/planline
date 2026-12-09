@@ -178,12 +178,14 @@ interface ColumnProps {
   tasks: Task[]
   selectedId: string | null
   picked: Set<string>
+  /** przytrzymany Ctrl/⌘ — pokazujemy pola zaznaczania, zanim cokolwiek wybrano */
+  picking?: boolean
   active: boolean
   onOpen: (id: string) => void
   onPick: (id: string) => void
 }
 
-export function DayColumn({ date, tasks, selectedId, picked, active, onOpen, onPick }: ColumnProps) {
+export function DayColumn({ date, tasks, selectedId, picked, picking, active, onOpen, onPick }: ColumnProps) {
   const dragIds = [...picked]
   const [over, setOver] = useState(false)
   const items = tasksFor(tasks, date)
@@ -232,7 +234,7 @@ export function DayColumn({ date, tasks, selectedId, picked, active, onOpen, onP
             task={t}
             selected={t.id === selectedId}
             picked={picked.has(t.id)}
-            selecting={picked.size > 0}
+            selecting={picked.size > 0 || !!picking}
             dragIds={dragIds}
             onOpen={onOpen}
             onPick={onPick}
@@ -247,6 +249,7 @@ export function DayColumn({ date, tasks, selectedId, picked, active, onOpen, onP
         </p>
       )}
       <QuickAdd date={date} variant="inline" />
+      <div className="col-ghost" aria-hidden="true" />
     </section>
   )
 }
