@@ -34,6 +34,8 @@ export interface FocusState {
   volume: number
   custom: Station[]
   now: number
+  /** podgląd odtwarzacza przy przycisku muzyki (gdy widok jest zwinięty) */
+  peek: { top: number; right: number } | null
 }
 
 export const STATIONS: Station[] = [
@@ -62,11 +64,12 @@ function load(): FocusState {
     volume: 60,
     custom: [],
     now: Date.now(),
+    peek: null,
   }
   try {
     const saved = JSON.parse(localStorage.getItem(KEY) ?? '{}')
     // po przeładowaniu strony minutnik biegnie dalej, ale muzyka wymaga kliknięcia (autoodtwarzanie)
-    const next: FocusState = { ...base, ...saved, open: false, playing: false, now: Date.now() }
+    const next: FocusState = { ...base, ...saved, open: false, playing: false, peek: null, now: Date.now() }
     // stacja zapisana przed zmianą listy mogła zniknąć
     if (next.station && ![...STATIONS, ...next.custom].some((s) => s.key === next.station)) next.station = null
     return next
@@ -81,7 +84,7 @@ const listeners = new Set<() => void>()
 function set(patch: Partial<FocusState>) {
   state = { ...state, ...patch, now: Date.now() }
   try {
-    const { open: _open, now: _now, ...persist } = state
+    const { open: _open, now: _now, peek: _peek, ...persist } = state
     localStorage.setItem(KEY, JSON.stringify(persist))
   } catch {
     /* tryb prywatny */
@@ -168,6 +171,18 @@ export function setMinutes(minutes: number) {
 // ——— muzyka ———
 
 export const playStation = (key: string) => set({ station: key, playing: true })
+let peekTimer: ReturnType<typeof setTimeout> | undefined
+/** Pokazuje podgląd pod wskazanym przyciskiem; null chowa go z krótką zwłoką, żeby dało się na niego najechać. */
+export function setPeek(anchor: HTMLElement | null) {
+  clearTimeout(peekTimer)
+  if (!anchor) {
+    peekTimer = setTimeout(() => state.peek && set({ peek: null }), 180)
+    return
+  }
+  const r = anchor.getBoundingClientRect()
+  set({ peek: { top: Math.round(r.bottom + 8), right: Math.max(8, Math.round(window.innerWidth - r.right)) } })
+}
+export const keepPeek = () => clearTimeout(peekTimer)
 export const setPlaying = (playing: boolean) => set({ playing })
 export const setVolume = (volume: number) => set({ volume })
 

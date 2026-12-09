@@ -1992,6 +1992,45 @@ span.focus-round--sm {
   border: 0;
   display: block;
 }
+.focus-player-cap {
+  display: none;
+}
+.focus-player--peek {
+  position: fixed;
+  z-index: 95;
+  width: min(320px, calc(100vw - 16px));
+  aspect-ratio: auto;
+  visibility: visible;
+  pointer-events: auto;
+  background: #14153a;
+  box-shadow: 0 16px 48px rgba(25, 29, 69, 0.35);
+  animation: fade 0.15s;
+}
+.focus-player--peek iframe {
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+.focus-player--peek .focus-player-cap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+}
+.focus-end {
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 14px;
+  font-weight: 600;
+}
+.focus-end:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+}
 .focus :focus-visible {
   outline-color: var(--star);
 }

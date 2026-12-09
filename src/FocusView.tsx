@@ -21,6 +21,8 @@ import {
   startTimer,
   STATIONS,
   stopFocus,
+  keepPeek,
+  setPeek,
   thumbUrl,
   totalSeconds,
   useFocus,
@@ -86,12 +88,9 @@ export function FocusView() {
   return (
     <div className={`focus ${f.open ? '' : 'focus--hidden'} focus--${f.mode}`} role="dialog" aria-label="Tryb skupienia" aria-hidden={!f.open}>
       <header className="focus-bar">
+        <span className="focus-today">Dziś w skupieniu: {formatDuration(focusedToday(f))}</span>
         <button className="focus-chip" onClick={minimizeFocus} title="Zwiń — minutnik i muzyka działają dalej">
           <ChevDown width={18} height={18} /> Zwiń
-        </button>
-        <span className="focus-today">Dziś w skupieniu: {formatDuration(focusedToday(f))}</span>
-        <button className="focus-chip" onClick={stopFocus} title="Zakończ sesję i wyłącz muzykę">
-          <Close width={18} height={18} /> Zakończ
         </button>
       </header>
 
@@ -181,6 +180,10 @@ export function FocusView() {
               ))}
             </select>
           </div>
+
+          <button className="focus-end" onClick={stopFocus} title="Zatrzymuje minutnik i wyłącza muzykę">
+            Zakończ sesję
+          </button>
         </section>
 
         <section className="focus-music" aria-label="Muzyka do koncentracji">
@@ -264,7 +267,12 @@ export function FocusView() {
           )}
 
           {f.station && (
-            <div className="focus-player">
+            <div
+              className={`focus-player ${!f.open && f.peek ? 'focus-player--peek' : ''}`}
+              style={!f.open && f.peek ? { top: f.peek.top, right: f.peek.right } : undefined}
+              onMouseEnter={keepPeek}
+              onMouseLeave={() => setPeek(null)}
+            >
               <iframe
                 ref={frame}
                 key={f.station}
@@ -273,6 +281,9 @@ export function FocusView() {
                 allow="autoplay; encrypted-media"
                 onLoad={() => command('setVolume', [f.volume])}
               />
+              <div className="focus-player-cap">
+                <Music width={14} height={14} /> {current?.label ?? 'Muzyka'}
+              </div>
             </div>
           )}
         </section>

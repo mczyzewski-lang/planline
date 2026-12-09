@@ -5,7 +5,7 @@ import { Avatar } from './Avatar'
 import { signIn } from './auth'
 import { addDays, dayNum, monthLabel, today, weekDays, weekStart, weekdayShort, type ISODate } from './dates'
 import { DetailPanel } from './DetailPanel'
-import { formatClock, isRunning, openFocus, secondsLeft, setPlaying, useFocus } from './focus'
+import { formatClock, isRunning, openFocus, secondsLeft, setPeek, setPlaying, useFocus } from './focus'
 import { FocusView } from './FocusView'
 import * as g from './google'
 import { preloadFx } from './fx'
@@ -201,7 +201,10 @@ export default function App() {
                 className={`musicbtn ${focus.playing ? 'is-playing' : ''}`}
                 onClick={() => setPlaying(!focus.playing)}
                 aria-label={focus.playing ? 'Wstrzymaj muzykę' : 'Włącz muzykę'}
-                title={focus.playing ? 'Wstrzymaj muzykę' : 'Włącz muzykę'}
+                onMouseEnter={(e) => setPeek(e.currentTarget)}
+                onMouseLeave={() => setPeek(null)}
+                onFocus={(e) => setPeek(e.currentTarget)}
+                onBlur={() => setPeek(null)}
               >
                 <Music className="musicbtn-note" width={16} height={16} />
                 {focus.playing ? <Pause width={16} height={16} /> : <Play width={16} height={16} />}
