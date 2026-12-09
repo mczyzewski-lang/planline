@@ -2143,3 +2143,27 @@ span.focus-round--sm {
     gap: 2px;
   }
 }
+@media (max-width: 360px) {
+  /* najmniejsze telefony: ciaśniejszy pasek, żeby zmieścić licznik i muzykę */
+  .topbar {
+    padding-left: 8px;
+    padding-right: 2px;
+    gap: 4px;
+  }
+  .weeknav .iconbtn {
+    width: 32px;
+  }
+  .weeknav-today {
+    padding: 0 8px;
+  }
+  .focusbtn.is-active {
+    padding: 0 10px;
+  }
+  .musicbtn {
+    min-width: 32px;
+    height: 32px;
+  }
+  .topbar-right .iconbtn {
+    width: 40px;
+  }
+}
