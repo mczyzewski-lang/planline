@@ -156,7 +156,7 @@ export function TaskItem({ task, selected, picked, selecting, dragIds, onOpen, o
               title="Dołącz do spotkania"
               onClick={(e) => (selecting || e.ctrlKey || e.metaKey ? e.preventDefault() : e.stopPropagation())}
             >
-              {/meet\.google\.com/.test(task.meetLink) ? <MeetLogo /> : <Video width={18} height={18} />}
+              {/meet\.google\.com/.test(task.meetLink) ? <MeetLogo size={13} /> : <Video width={18} height={18} />}
             </a>
           ) : (
             <span className="meetlink meetlink--off" title="Spotkanie bez linku">
