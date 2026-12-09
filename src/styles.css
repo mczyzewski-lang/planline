@@ -4361,24 +4361,10 @@ button.origin:hover {
   grid-row: 1 / span 3;
   width: 52px;
   height: 52px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 210, 63, 0.28), transparent 68%);
-  animation: goal-star 3.6s ease-in-out infinite;
 }
 .starsheet-goal-star .star3d {
   width: 44px;
   height: 44px;
-}
-@keyframes goal-star {
-  0%,
-  100% {
-    transform: translateY(2px) scale(0.96);
-    filter: drop-shadow(0 0 2px rgba(255, 210, 63, 0.3));
-  }
-  50% {
-    transform: translateY(-3px) scale(1.06);
-    filter: drop-shadow(0 0 10px rgba(255, 210, 63, 0.75));
-  }
 }
 .starsheet-goal small {
   color: var(--star);

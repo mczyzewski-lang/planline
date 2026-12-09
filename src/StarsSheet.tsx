@@ -1,8 +1,9 @@
-import { Fragment, useEffect, useState } from 'react'
+import { Fragment, useEffect, useRef, useState } from 'react'
 import { toggleDone } from './actions'
 import { Star3D } from './Board'
 import { addDays, dayMonth, today, weekDays, weekStart, weekdayShort, type ISODate } from './dates'
 import { Check, Close, Star } from './icons'
+import { clearable } from './clearable'
 import { setMainGoal, sortTasks, useStore, type Task } from './store'
 
 interface Props {
@@ -19,8 +20,10 @@ const fmtBy = (d: ISODate) =>
 
 /** Trzy pytania, z których Planline składa nazwę celu. */
 function GoalForm({ initial, onDone, onCancel }: { initial: { text: string; by: ISODate | null } | null; onDone: () => void; onCancel?: () => void }) {
-  const [result, setResult] = useState(initial?.text ?? '')
-  const [measure, setMeasure] = useState('')
+  // zapisany cel to „wynik — miara”; przy edycji rozdzielamy go z powrotem na dwa pola
+  const [savedResult, ...savedMeasure] = (initial?.text ?? '').split(' — ')
+  const [result, setResult] = useState(savedResult)
+  const [measure, setMeasure] = useState(savedMeasure.join(' — '))
   const [by, setBy] = useState<ISODate | ''>(initial?.by ?? '')
   // „Uruchomić sprzedaż DUO — 10 płacących klientów”
   const text = [result.trim().replace(/[.\s]+$/, ''), measure.trim().replace(/[.\s]+$/, '')].filter(Boolean).join(' — ')
@@ -51,7 +54,7 @@ function GoalForm({ initial, onDone, onCancel }: { initial: { text: string; by: 
           <span>
             <b>3</b> Do kiedy? <i>opcjonalnie</i>
           </span>
-          <input type="date" className={by ? '' : 'is-empty'} value={by} min={today()} onChange={(e) => setBy(e.target.value)} />
+          <input type="date" ref={clearable} className={by ? '' : 'is-empty'} value={by} min={today()} onChange={(e) => setBy(e.target.value)} />
         </label>
       </div>
       {text && (
@@ -71,6 +74,56 @@ function GoalForm({ initial, onDone, onCancel }: { initial: { text: string; by: 
         </button>
       </div>
     </form>
+  )
+}
+
+/** Gwiazda przy celu: co kilka sekund potrząsa się, odlatuje i wraca z innej strony. */
+function GoalStar() {
+  const ref = useRef<HTMLSpanElement>(null)
+  useEffect(() => {
+    const el = ref.current
+    if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    let timer: ReturnType<typeof setTimeout>
+    let anim: Animation | undefined
+    let alive = true
+    const away = () => {
+      const a = Math.random() * Math.PI * 2
+      return `translate(${Math.cos(a) * 260}px, ${Math.sin(a) * 200}px)`
+    }
+    const run = async () => {
+      try {
+        anim = el.animate([0, -16, 14, -12, 10, -6, 0].map((r) => ({ transform: `rotate(${r}deg) scale(${r ? 1.12 : 1})` })), { duration: 650, easing: 'ease-in-out' })
+        await anim.finished
+        anim = el.animate([{ transform: 'none', opacity: 1 }, { transform: `${away()} scale(0.25) rotate(200deg)`, opacity: 0 }], { duration: 520, easing: 'cubic-bezier(0.5, 0, 0.9, 0.4)', fill: 'forwards' })
+        await anim.finished
+        anim = el.animate(
+          [
+            { transform: `${away()} scale(3.2) rotate(-240deg)`, opacity: 0 },
+            { opacity: 1, offset: 0.15 },
+            { transform: 'scale(0.8)', opacity: 1, offset: 0.86 },
+            { transform: 'none', opacity: 1 },
+          ],
+          { duration: 900, easing: 'cubic-bezier(0.25, 0.7, 0.3, 1)', fill: 'forwards' },
+        )
+        await anim.finished
+        anim.cancel()
+      } catch {
+        return // przerwane przy zamknięciu arkusza
+      }
+      if (alive) timer = setTimeout(run, 4200)
+    }
+    timer = setTimeout(run, 1400)
+    return () => {
+      alive = false
+      clearTimeout(timer)
+      anim?.cancel()
+    }
+  }, [])
+  return (
+    <span ref={ref} className="starsheet-goal-star task-starmark" aria-hidden="true">
+      <Star filled width={30} height={30} />
+      <Star3D />
+    </span>
   )
 }
 
@@ -142,10 +195,7 @@ export function StarsSheet({ onClose, onOpenTask }: Props) {
         ) : (
           <section className="sheet-section">
             <div className="starsheet-goal">
-              <span className="starsheet-goal-star task-starmark" aria-hidden="true">
-                <Star filled width={30} height={30} />
-                <Star3D />
-              </span>
+              <GoalStar />
               <small>Mój główny cel</small>
               <strong>{goal.text}</strong>
               <span className="starsheet-goal-by">

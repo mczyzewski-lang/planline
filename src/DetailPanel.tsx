@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { clearable } from './clearable'
 import { addDays, endTime, formatDuration, longDate, today, weekStart } from './dates'
 import { toggleDone, toggleStar } from './actions'
 import { openFocus } from './focus'
@@ -207,6 +208,7 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
               </span>
               <input
                 type="date"
+              ref={clearable}
                 value={task.date ?? ''}
                 disabled={locked}
                 onChange={(e) => moveTask(task.id, e.target.value || null)}
@@ -235,6 +237,7 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
               {task.time && task.duration && <small>do {endTime(task.time, task.duration)}</small>}
               <input
                 type="time"
+                ref={clearable}
                 value={task.time ?? ''}
                 disabled={locked || !task.date}
                 onChange={(e) => patch({ time: e.target.value || null })}
