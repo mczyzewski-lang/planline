@@ -357,6 +357,22 @@ export const messagesOf = (s: SocialState, t: ThreadRef) => s.threads[key(t)]
 const post = (t: ThreadRef, body: object) => api<Message>('POST', `/spaces/${t.spaceId}/messages`, { peer: t.peer, ...body })
 
 export const sendText = (t: ThreadRef, body: string, mentions: Mention[] = []) => post(t, { body, mentions: mentions.filter((m) => body.includes(`@${m.label}`)) })
+
+/** Komentarz do zadania to zwykła wiadomość na czacie przestrzeni z oznaczeniem tego zadania. */
+export const commentOnTask = (t: SpaceTask, text: string) =>
+  sendText({ spaceId: t.spaceId, peer: CHANNEL }, `@${t.title} ${text.trim()}`, [{ type: 'task', id: t.id, label: t.title }])
+export const loadChannel = (spaceId: number) => loadThread({ spaceId, peer: CHANNEL }).catch(() => {})
+export const taskComments = (s: SocialState, t: SpaceTask) =>
+  (messagesOf(s, { spaceId: t.spaceId, peer: CHANNEL }) ?? []).filter((m) => m.kind === 'text' && m.mentions?.some((x) => x.type === 'task' && x.id === t.id))
+/** Zadanie przestrzeni (i jego przestrzeń), z którego pochodzi zadanie w planie. */
+export function spaceTaskOf(s: SocialState, spaceTaskId: number | undefined) {
+  if (!spaceTaskId) return null
+  for (const space of s.spaces) {
+    const task = space.tasks.find((t) => t.id === spaceTaskId)
+    if (task) return { space, task }
+  }
+  return null
+}
 export const proposeTask = (t: ThreadRef, task: ProposedTask) => post(t, { kind: 'task', task })
 
 /** Odpowiedź na propozycję. Przyjęcie dodaje zadanie do planu odbiorcy — lokalnie, jak każde inne. */

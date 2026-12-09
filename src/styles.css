@@ -3943,3 +3943,109 @@ button.social-settings {
 .stask--mine {
   padding-left: 8px;
 }
+
+/* zadanie z przestrzeni w szczegółach + komentarze */
+.origin {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin-bottom: 12px;
+  padding: 8px 12px;
+  border-radius: 14px;
+  background: var(--accent-soft);
+  text-align: left;
+}
+button.origin:hover {
+  filter: brightness(0.97);
+}
+.origin .social-hash {
+  background: var(--bg);
+}
+.origin-text {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+}
+.origin-text small {
+  color: var(--muted);
+  font-size: 12px;
+}
+.origin-text strong {
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.origin-open {
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+}
+.tcomments {
+  display: grid;
+  gap: 10px;
+}
+.tcomments-head {
+  color: var(--ink);
+  font-weight: 700;
+}
+.stask-detail .tcomments-head {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+.tcomments ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.tcomments li {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+.tcomments li > div {
+  min-width: 0;
+}
+.tcomments li small {
+  color: var(--muted);
+  font-size: 12px;
+}
+.tcomments li small strong {
+  color: var(--ink);
+}
+.tcomments li p {
+  margin: 1px 0 0;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.tcomments-ghost {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--surface);
+}
+.tcomments-form {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.tcomments-form .input {
+  flex: 1;
+  min-width: 0;
+}
+.tcomments-send {
+  flex: none;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 50%;
+}
+.tcomments-send:disabled {
+  background: var(--surface);
+  color: var(--faint);
+}

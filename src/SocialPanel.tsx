@@ -7,6 +7,9 @@ import { ArrowUp, Calendar, Chat, Check, ChevLeft, Clock, Close, Copy, Hash, Lis
 import { parseInput } from './parse'
 import {
   CHANNEL,
+  commentOnTask,
+  loadChannel,
+  taskComments,
   actOnSpaceTask,
   assignSpaceTask,
   offeredToMe,
@@ -32,6 +35,8 @@ import {
   respond,
   sendText,
   useSocial,
+  spaceTaskOf,
+  openSpace,
   type Mention,
   type Message,
   type Person,
@@ -712,6 +717,89 @@ function take(t: SpaceTask, from: Element | null, run: (p: Promise<unknown>) => 
 }
 
 /** Szczegóły zadania w przestrzeni: nazwa, opis, kto robi. */
+/** Komentarze do zadania przestrzeni. Każdy trafia też na wspólny czat jako wiadomość z oznaczeniem zadania. */
+export function TaskComments({ space, task, toast }: { space: Space; task: SpaceTask; toast: (msg: string) => void }) {
+  const social = useSocial()
+  const [text, setText] = useState('')
+  const [busy, setBusy] = useState(false)
+  useEffect(() => {
+    loadChannel(space.id)
+  }, [space.id])
+  const list = taskComments(social, task)
+  const send = (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!text.trim() || busy) return
+    setBusy(true)
+    commentOnTask(task, text)
+      .then(() => setText(''))
+      .then(() => loadChannel(space.id))
+      .catch((err) => toast((err as Error).message))
+      .finally(() => setBusy(false))
+  }
+  return (
+    <div className="tcomments">
+      <span className="tcomments-head">Komentarze{list.length > 0 && ` · ${list.length}`}</span>
+      {list.length > 0 && (
+        <ul>
+          {list.map((m) => {
+            const who = space.members.find((p) => p.id === m.senderId)
+            const label = m.mentions.find((x) => x.type === 'task' && x.id === task.id)?.label ?? ''
+            const body = m.body.startsWith(`@${label}`) ? m.body.slice(label.length + 1).trim() : m.body
+            return (
+              <li key={m.id}>
+                {who ? <Avatar user={who} size={22} /> : <span className="tcomments-ghost" />}
+                <div>
+                  <small>
+                    <strong>{who ? first(who.name) : 'Były członek'}</strong> {clock(m.createdAt)}
+                  </small>
+                  <p>{body}</p>
+                </div>
+              </li>
+            )
+          })}
+        </ul>
+      )}
+      <form className="tcomments-form" onSubmit={send}>
+        <input className="input" value={text} onChange={(e) => setText(e.target.value)} maxLength={1000} placeholder="Dodaj komentarz…" aria-label="Komentarz do zadania" />
+        <button className="iconbtn tcomments-send" disabled={!text.trim() || busy} aria-label="Wyślij komentarz">
+          <ArrowUp width={16} height={16} />
+        </button>
+      </form>
+      <small className="hint">Komentarz trafia też na czat przestrzeni.</small>
+    </div>
+  )
+}
+
+/** Znacznik w szczegółach zadania z planu: z której przestrzeni pochodzi, plus komentarze. */
+export function SpaceOrigin({ spaceTaskId, fallback, part, toast }: { spaceTaskId: number; fallback?: string; part: 'badge' | 'comments'; toast: (msg: string) => void }) {
+  const social = useSocial()
+  const hit = spaceTaskOf(social, spaceTaskId)
+  if (part === 'comments') return hit ? <TaskComments space={hit.space} task={hit.task} toast={toast} /> : null
+  if (!hit) {
+    return fallback ? (
+      <div className="origin">
+        <span className="social-hash" style={{ width: 28, height: 28 }}>
+          <Hash width={15} height={15} />
+        </span>
+        <span className="origin-text">
+          <small>Zadanie z przestrzeni</small>
+          <strong>{fallback}</strong>
+        </span>
+      </div>
+    ) : null
+  }
+  return (
+    <button type="button" className="origin" onClick={() => openSpace(hit.space.id, 'tasks')} title="Otwórz przestrzeń">
+        <SpaceIcon space={hit.space} size={28} />
+        <span className="origin-text">
+          <small>Zadanie z przestrzeni</small>
+          <strong>{hit.space.name}</strong>
+        </span>
+        <span className="origin-open">Otwórz</span>
+    </button>
+  )
+}
+
 function SpaceTaskDetail({ task, space, me, run, toast, onBack }: { task: SpaceTask; space: Space; me: Person; run: (p: Promise<unknown>) => Promise<unknown>; toast: Props['toast']; onBack: () => void }) {
   const [title, setTitle] = useState(task.title)
   const [notes, setNotes] = useState(task.notes)
@@ -750,6 +838,7 @@ function SpaceTaskDetail({ task, space, me, run, toast, onBack }: { task: SpaceT
       <small className="hint">
         Dodane przez: {author ? author.name : 'byłego członka'}. Opis widzą wszyscy w przestrzeni{task.status !== 'open' ? '; w planie osoby, która wzięła zadanie, zostaje wersja z chwili wzięcia' : ''}.
       </small>
+      <TaskComments space={space} task={task} toast={toast} />
       {(task.status === 'open' || (task.status === 'offered' && !own)) && space.members.length > 1 && (
         <div className="stask-field">
           <span>Przypisz do</span>

@@ -4,6 +4,7 @@ import { toggleDone, toggleStar } from './actions'
 import { openFocus } from './focus'
 import * as g from './google'
 import { Calendar, Check, ChevLeft, Clock, Close, Copy, External, Pin, Plus, Rollover, Star, Timer, Trash, Video } from './icons'
+import { SpaceOrigin } from './SocialPanel'
 import { deleteTask, moveTask, updateTask, useStore, type Task } from './store'
 
 const DURATIONS = [15, 30, 45, 60, 90, 120]
@@ -146,6 +147,8 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
             onChange={(e) => patch({ title: e.target.value.replace(/\n/g, ' ') })}
           />
         </div>
+
+        {task.spaceTaskId && <SpaceOrigin part="badge" spaceTaskId={task.spaceTaskId} fallback={task.proposedBy} toast={toast} />}
 
         <button
           className={`nsbtn ${task.northStar ? 'is-on' : ''}`}
@@ -390,6 +393,11 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
             />
           </label>
         </section>
+        {task.spaceTaskId && (
+          <section className="field-group">
+            <SpaceOrigin part="comments" spaceTaskId={task.spaceTaskId} toast={toast} />
+          </section>
+        )}
       </div>
       {confirming && (
         <div className="sheet-backdrop confirm-backdrop" onClick={() => setConfirming(false)}>
