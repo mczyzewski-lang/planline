@@ -502,6 +502,7 @@ textarea::placeholder {
   -webkit-line-clamp: 2;
   overflow: hidden;
   overflow-wrap: anywhere;
+  flex: 1;
 }
 .task-sub {
   flex: none;
@@ -1208,7 +1209,7 @@ textarea::placeholder {
     font-size: 15px;
   }
   .task-check {
-    width: 34px;
+    width: 30px;
     height: 44px;
   }
   .task-check span {
@@ -1219,20 +1220,14 @@ textarea::placeholder {
     width: 11px;
     height: 11px;
   }
-  /* w wąskiej kolumnie tytuł schodzi pod godzinę zamiast się z nią ściskać */
-  .task-main {
-    flex-wrap: wrap;
-    align-content: center;
-    gap: 3px 6px;
-  }
   .task-title {
     display: block;
-    flex: 1 1 9ch;
+    flex: 1;
     white-space: nowrap;
     text-overflow: ellipsis;
   }
   .task-action {
-    width: 30px;
+    width: 26px;
   }
   /* gwiazdka widoczna dopiero przy najechaniu, ale miejsce ma zawsze — wiersz nie zmienia wysokości */
   .task-starbtn {
@@ -1403,94 +1398,93 @@ textarea::placeholder {
   text-overflow: ellipsis;
 }
 
-/* ——— godzina + czas trwania jako jeden znacznik ——— */
+/* ——— godzina + czas trwania: jeden miękki znacznik w kolorze akcentu ——— */
 .timechip {
   display: inline-flex;
+  align-items: center;
+  gap: 4px;
   flex: none;
-  height: 24px;
-  border: 1px solid #d9dceb;
+  height: 22px;
+  padding: 0 7px;
   border-radius: 7px;
-  overflow: hidden;
+  background: var(--accent-soft);
+  color: var(--accent);
   font-size: 12px;
-  font-weight: 500;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
-  color: var(--ink);
-  background: var(--bg);
 }
-.timechip b,
+.timechip b {
+  font-weight: 700;
+}
 .timechip i {
-  display: flex;
-  align-items: center;
-  padding: 0 7px;
-  font-weight: inherit;
   font-style: normal;
+  font-weight: 600;
+  opacity: 0.72;
 }
-.timechip i {
-  background: #e4e7f2;
+/* sam szacowany czas, bez godziny — pełna siła koloru i bez zegara */
+.timechip--est i {
+  opacity: 1;
+}
+.timechip--est .timechip-icon {
+  display: none;
 }
 .task--done .timechip {
-  opacity: 0.55;
+  opacity: 0.5;
 }
 .task--star .timechip {
-  border-color: rgba(255, 255, 255, 0.3);
-  background: transparent;
+  background: rgba(255, 255, 255, 0.16);
   color: #fff;
 }
-.task--star .timechip i {
-  background: rgba(255, 255, 255, 0.16);
-}
 
-/* ——— Meet ——— */
+/* ——— link do spotkania ——— */
 .task-main {
   cursor: pointer;
 }
-.meetpill {
+.meetlink {
   position: relative;
-  display: inline-flex;
-  align-items: center;
+  display: inline-grid;
+  place-items: center;
   flex: none;
-  order: 2; /* telefon: po prawej stronie tytułu */
-  margin-left: auto;
-  height: 24px;
-  padding: 0 8px;
-  border-radius: 7px;
-  background: #e3edfd;
-  color: #1558c0;
-  font-size: 12px;
-  font-weight: 700;
-  text-decoration: none;
+  color: var(--meet);
 }
-/* większe pole dotyku bez powiększania samego znacznika */
-a.meetpill::after {
+/* większe pole dotyku bez powiększania samej ikony */
+a.meetlink::after {
   content: '';
   position: absolute;
-  inset: -10px -6px;
+  inset: -13px -8px;
 }
-a.meetpill:hover {
-  background: var(--meet);
-  color: #fff;
+a.meetlink:hover {
+  transform: scale(1.15);
 }
-.meetpill--off {
-  background: var(--surface);
-  color: var(--muted);
+.meetlink--off {
+  color: var(--faint);
 }
-.task-sub,
-.task-rolled {
-  order: 3;
+.task--star .meetlink:not(:has(svg[viewBox='0 0 87.5 72'])) {
+  color: #c9cbe6;
 }
-.task--star .meetpill {
-  background: rgba(255, 255, 255, 0.18);
-  color: #fff;
-}
+
 @media (min-width: 960px) {
-  /* desktop: Meet w jednej linii z godziną, tytuł pod spodem gdy kolumna jest wąska */
-  .meetpill {
-    order: 0;
-    margin-left: 0;
+  /* desktop: godzina i nazwa w jednym wierszu */
+  .col {
+    container-type: inline-size;
   }
-  .task-title {
-    order: 1;
+  .timechip {
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 6px;
+    font-size: 11px;
+    gap: 3px;
+  }
+  /* w węższej kolumnie nazwa jest ważniejsza niż zegar i czas trwania */
+  @container (max-width: 270px) {
+    .timechip-icon {
+      display: none;
+    }
+  }
+  @container (max-width: 225px) {
+    .timechip:not(.timechip--est) i {
+      display: none;
+    }
   }
 }
 

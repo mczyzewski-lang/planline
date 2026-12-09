@@ -120,3 +120,18 @@ export const Calendar = (p: P) => (
     <path d="M4 10h16M8.500 3.500v4M15.500 3.500v4" />
   </I>
 )
+
+/** Znak Google Meet — używany wyłącznie przy linkach meet.google.com. */
+export const MeetLogo = ({ size = 18 }: { size?: number }) => (
+  <svg width={size} height={(size * 72) / 87.5} viewBox="0 0 87.5 72" aria-hidden="true">
+    <path fill="#00832d" d="M49.5 36l8.53 9.75 11.47 7.33 2-17.02-2-16.64-11.69 6.44z" />
+    <path fill="#0066da" d="M0 51.5V66c0 3.315 2.685 6 6 6h14.5l3-10.960-3-9.540-9.950-3z" />
+    <path fill="#e94235" d="M20.5 0L0 20.5l10.550 3 9.950-3 2.950-9.410z" />
+    <path fill="#2684fc" d="M20.5 20.5H0v31h20.5z" />
+    <path
+      fill="#00ac47"
+      d="M82.6 8.680L69.5 19.420v33.660l13.160 10.790c1.970 1.540 4.850.135 4.850-2.370V11c0-2.535-2.945-3.925-4.910-2.320zM49.5 36v15.5h-29V72h43c3.315 0 6-2.685 6-6V53.080z"
+    />
+    <path fill="#ffba00" d="M63.5 0h-43v20.5h29V36l20-16.570V6c0-3.315-2.685-6-6-6z" />
+  </svg>
+)

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { dayMonth, dayNum, formatDuration, longDate, today, weekdayShort, type ISODate } from './dates'
 import { toggleDone, toggleStar } from './actions'
-import { Check, Rollover, Star } from './icons'
+import { Check, Clock, MeetLogo, Rollover, Star, Video } from './icons'
 import { QuickAdd } from './QuickAdd'
 import { moveTask, plannedMinutes, tasksFor, type Task } from './store'
 
@@ -58,30 +58,15 @@ export function TaskItem({ task, selected, onOpen, showDate }: ItemProps) {
       >
         {showDate && task.date && <span className="chip">{dayMonth(task.date)}</span>}
         {(task.time || task.duration) && (
-          <span className="timechip">
+          <span className={`timechip ${task.time ? '' : 'timechip--est'}`}>
+            <Clock className="timechip-icon" width={11} height={11} strokeWidth={2.4} />
             {task.time && <b>{task.time}</b>}
             {task.duration && <i>{formatDuration(task.duration)}</i>}
           </span>
         )}
-        {task.kind === 'meet' &&
-          (task.meetLink ? (
-            <a
-              className="meetpill"
-              href={task.meetLink}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="Dołącz do spotkania"
-              title="Dołącz do spotkania"
-              onClick={(e) => e.stopPropagation()}
-            >
-              Meet
-            </a>
-          ) : (
-            <span className="meetpill meetpill--off" title="Spotkanie bez linku">
-              Meet
-            </span>
-          ))}
-        <span className="task-title">{task.title}</span>
+        <span className="task-title" title={task.title}>
+          {task.title}
+        </span>
         {task.checklist.length > 0 && (
           <span className="task-sub">
             {checklistDone}/{task.checklist.length}
@@ -92,6 +77,24 @@ export function TaskItem({ task, selected, onOpen, showDate }: ItemProps) {
             <Rollover width={13} height={13} />
           </span>
         )}
+        {task.kind === 'meet' &&
+          (task.meetLink ? (
+            <a
+              className="meetlink"
+              href={task.meetLink}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Dołącz do spotkania"
+              title="Dołącz do spotkania"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {/meet\.google\.com/.test(task.meetLink) ? <MeetLogo /> : <Video width={18} height={18} />}
+            </a>
+          ) : (
+            <span className="meetlink meetlink--off" title="Spotkanie bez linku">
+              <Video width={18} height={18} />
+            </span>
+          ))}
       </div>
       <button
         className="task-action task-starbtn"
