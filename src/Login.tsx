@@ -33,7 +33,13 @@ export function Login() {
   return (
     <main className="login">
       <div className="login-card">
-        <Logo size={64} />
+        {busy ? (
+          <img className="login-loader" src="./logo-loader.gif" alt="Logowanie…" width={96} height={96} />
+        ) : (
+          <span className="login-mark">
+            <Logo size={84} />
+          </span>
+        )}
         <h1>Planline</h1>
         <p className="login-lead">Twój tydzień w jednym miejscu — zadania, North Star i spotkania z Kalendarza Google.</p>
 

@@ -9,7 +9,7 @@ import { formatClock, isRunning, openFocus, secondsLeft, setPlaying, useFocus } 
 import { FocusView } from './FocusView'
 import * as g from './google'
 import { preloadFx } from './fx'
-import { ChevLeft, ChevRight, Gear, Inbox, Logo, Music, Pause, Play, Rollover, Star, Timer } from './icons'
+import { ChevLeft, ChevRight, Gear, Inbox, Logo, Music, Pause, Play, Star, Timer } from './icons'
 import { Login } from './Login'
 import { setNotifier } from './notify'
 import { QuickAdd } from './QuickAdd'
@@ -163,8 +163,10 @@ export default function App() {
       <div className="main">
         <header className="topbar">
           <a className="brand" href="./" aria-label="Planline">
-            <Logo size={30} />
-            <span>Planline</span>
+            <img className="brand-full" src="./logo-full.svg" alt="" height={28} />
+            <span className="brand-mark">
+              <Logo size={32} />
+            </span>
           </a>
           <nav className="weeknav" aria-label="Nawigacja po tygodniach">
             <button className="iconbtn" onClick={() => goWeek(-1)} aria-label="Poprzedni tydzień">
@@ -184,7 +186,7 @@ export default function App() {
                 Zaloguj ponownie
               </button>
             )}
-            {syncing && <Rollover className="spin" width={18} height={18} aria-label="Synchronizuję" />}
+            {syncing && <img className="syncgif" src="./logo-loader.gif" alt="Synchronizuję" width={28} height={28} />}
             <button
               className={`focusbtn ${focus.active ? 'is-active' : ''} ${isRunning(focus) ? 'is-running' : ''}`}
               onClick={() => openFocus()}

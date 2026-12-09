@@ -1,5 +1,5 @@
 :root {
-  --ink: #1b1d4d;
+  --ink: #191d45;
   --text: #1f2233;
   --muted: #6b7088;
   --faint: #a3a7ba;
@@ -230,6 +230,24 @@ textarea::placeholder {
   font-size: 20px;
   font-weight: 600;
   letter-spacing: -0.01em;
+}
+.brand-full {
+  display: block;
+  height: 28px;
+  width: auto;
+}
+.brand-mark {
+  display: none;
+}
+.syncgif {
+  flex: none;
+  border-radius: 50%;
+}
+.login-mark,
+.login-loader {
+  height: 96px;
+  display: grid;
+  place-items: center;
 }
 .weeknav {
   display: flex;
@@ -1594,8 +1612,11 @@ a.meetlink:hover {
     justify-content: center;
     box-shadow: none;
   }
-  .brand span {
+  .brand-full {
     display: none;
+  }
+  .brand-mark {
+    display: flex;
   }
 }
 
