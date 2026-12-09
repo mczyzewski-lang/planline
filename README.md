@@ -9,6 +9,7 @@ npm install
 npm run dev      # tryb deweloperski
 npm run build    # produkcja → dist/ (statyczne pliki, dowolny hosting)
 npm test         # testy parsera szybkiego dodawania
+npm start        # serwer: podaje dist/ oraz API przestrzeni (wymaga wcześniejszego build)
 ```
 
 ## Funkcje
@@ -41,3 +42,19 @@ Zakresy: `openid email profile calendar.events`. Token dostępu żyje ok. godzin
 - Ustaw `VITE_GOOGLE_CLIENT_ID` na hostingu — wtedy nikt nie wkleja Client ID, tylko klika „Zaloguj się przez Google”.
 - Ekran zgody typu *Internal* wpuszcza wyłącznie konta z Twojej organizacji Google Workspace. Dla osób spoza niej przełącz go na *External* i opublikuj. Zakres `calendar.events` jest „wrażliwy”: do czasu weryfikacji aplikacji przez Google użytkownicy zobaczą ostrzeżenie o niezweryfikowanej aplikacji, a limit to 100 kont.
 - Każde konto ma własny zestaw zadań w danej przeglądarce (klucz `planline:tasks:<e-mail>`); praca bez logowania używa zestawu „guest”, który przy pierwszym logowaniu przechodzi na konto.
+
+## Przestrzenie (rozmowy i propozycje zadań)
+
+Każdy zalogowany użytkownik ma własną przestrzeń i link z zaproszeniem (`?join=KOD`). Kto wejdzie z linku i się zaloguje, dołącza do przestrzeni: dostaje wspólny kanał oraz rozmowy 1:1, w których każdy może każdemu zaproponować zadanie. Przyjęta propozycja trafia do lokalnego planu odbiorcy, a nadawca widzi tylko jej status (czeka / przyjęte / zrobione / odrzucone).
+
+**Prywatność:** serwer przechowuje wyłącznie konta, członkostwa, wiadomości i propozycje. Plany i zadania użytkowników nigdy nie opuszczają przeglądarki.
+
+Serwer (`server/index.js`, Express + WebSocket + Postgres) sam zakłada tabele przy starcie. Zmienne środowiskowe:
+
+| Zmienna | Opis |
+| --- | --- |
+| `DATABASE_URL` | Adres bazy Postgres. Na Railway: w usłudze aplikacji dodaj zmienną z referencją `${{Postgres.DATABASE_URL}}`. Bez niej aplikacja działa, ale przestrzenie są wyłączone. |
+| `GOOGLE_CLIENT_ID` | Opcjonalnie; domyślnie brany z `VITE_GOOGLE_CLIENT_ID`. Gdy ustawiony, serwer przyjmuje tylko tokeny Google wydane dla tego Client ID. |
+| `DEV_AUTH` | Tylko do testów lokalnych (`DEV_AUTH=1` włącza logowanie bez Google). **Nigdy nie ustawiaj na produkcji.** |
+
+Lokalnie: `DATABASE_URL=… DEV_AUTH=1 PORT=3001 npm start` i obok `npm run dev` (Vite przekazuje `/api` i `/ws` na port 3001); wejście z `?devuser=ala@x.pl&devname=Ala` loguje testowego użytkownika.

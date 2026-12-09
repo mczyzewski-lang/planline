@@ -1,0 +1,441 @@
+// Serwer Planline: podaje zbudowaną aplikację i obsługuje przestrzenie (czat + propozycje zadań).
+// Zadania użytkowników zostają w ich przeglądarkach — serwer zna tylko to, co ktoś komuś zaproponował.
+import { randomBytes } from 'node:crypto'
+import { existsSync } from 'node:fs'
+import { createServer } from 'node:http'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+import express from 'express'
+import pg from 'pg'
+import { WebSocketServer } from 'ws'
+
+const PORT = Number(process.env.PORT) || 3000
+const DATABASE_URL = process.env.DATABASE_URL
+const CLIENT_ID = (process.env.GOOGLE_CLIENT_ID || process.env.VITE_GOOGLE_CLIENT_ID || '').trim()
+// Logowanie bez Google — wyłącznie do testów lokalnych, nigdy na produkcji.
+const DEV_AUTH = process.env.DEV_AUTH === '1'
+const DIST = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../dist')
+
+const local = /localhost|127\.0\.0\.1|railway\.internal/.test(DATABASE_URL ?? '')
+const pool = DATABASE_URL ? new pg.Pool({ connectionString: DATABASE_URL, ssl: local ? false : { rejectUnauthorized: false } }) : null
+const q = (text, params) => pool.query(text, params).then((r) => r.rows)
+
+const SCHEMA = `
+create table if not exists users (
+  id bigserial primary key,
+  email text unique not null,
+  name text not null,
+  picture text,
+  created_at timestamptz not null default now()
+);
+create table if not exists sessions (
+  token text primary key,
+  user_id bigint not null references users(id) on delete cascade,
+  created_at timestamptz not null default now()
+);
+create table if not exists spaces (
+  id bigserial primary key,
+  owner_id bigint unique not null references users(id) on delete cascade,
+  name text not null,
+  invite_code text unique not null,
+  created_at timestamptz not null default now()
+);
+create table if not exists members (
+  space_id bigint not null references spaces(id) on delete cascade,
+  user_id bigint not null references users(id) on delete cascade,
+  joined_at timestamptz not null default now(),
+  primary key (space_id, user_id)
+);
+create table if not exists messages (
+  id bigserial primary key,
+  space_id bigint not null references spaces(id) on delete cascade,
+  sender_id bigint not null references users(id) on delete cascade,
+  recipient_id bigint references users(id) on delete cascade,
+  kind text not null default 'text',
+  body text not null default '',
+  task jsonb,
+  status text,
+  created_at timestamptz not null default now()
+);
+create index if not exists messages_thread on messages (space_id, id);
+create table if not exists reads (
+  user_id bigint not null references users(id) on delete cascade,
+  space_id bigint not null references spaces(id) on delete cascade,
+  peer_id bigint not null,
+  last_id bigint not null default 0,
+  primary key (user_id, space_id, peer_id)
+);
+`
+
+const code = (n = 9) => randomBytes(n).toString('base64url')
+const fail = (status, message) => Object.assign(new Error(message), { status })
+const wrap = (fn) => (req, res, next) => fn(req, res).catch(next)
+
+// ——— logowanie ———
+
+async function googleProfile(accessToken) {
+  const info = await fetch(`https://oauth2.googleapis.com/tokeninfo?access_token=${encodeURIComponent(accessToken)}`)
+  if (!info.ok) throw fail(401, 'Logowanie Google wygasło — zaloguj się ponownie.')
+  const meta = await info.json()
+  // token musi być wystawiony dla tej aplikacji, a nie dla dowolnej innej
+  if (CLIENT_ID && meta.aud !== CLIENT_ID && meta.azp !== CLIENT_ID) throw fail(401, 'Ten token nie należy do Planline.')
+  const res = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', { headers: { Authorization: `Bearer ${accessToken}` } })
+  if (!res.ok) throw fail(401, 'Nie udało się pobrać profilu Google.')
+  const p = await res.json()
+  if (!p.email || p.email_verified === false) throw fail(401, 'Konto Google nie ma potwierdzonego adresu e-mail.')
+  return { email: p.email.toLowerCase(), name: p.name || p.email, picture: p.picture || null }
+}
+
+async function signIn({ email, name, picture }) {
+  const [user] = await q(
+    `insert into users (email, name, picture) values ($1, $2, $3)
+     on conflict (email) do update set name = excluded.name, picture = excluded.picture
+     returning id, email, name, picture`,
+    [email, name, picture],
+  )
+  // każdy ma własną przestrzeń — powstaje przy pierwszym logowaniu
+  const [space] = await q(
+    `insert into spaces (owner_id, name, invite_code) values ($1, $2, $3)
+     on conflict (owner_id) do nothing returning id`,
+    [user.id, `Przestrzeń: ${name.split(' ')[0]}`, code()],
+  )
+  if (space) await q('insert into members (space_id, user_id) values ($1, $2) on conflict do nothing', [space.id, user.id])
+  const token = code(32)
+  await q('insert into sessions (token, user_id) values ($1, $2)', [token, user.id])
+  return { token, user }
+}
+
+async function userFromToken(token) {
+  if (!token) return null
+  const [user] = await q('select u.id, u.email, u.name, u.picture from sessions s join users u on u.id = s.user_id where s.token = $1', [token])
+  return user ?? null
+}
+
+const requireAuth = (req, _res, next) => {
+  const header = req.get('authorization') ?? ''
+  userFromToken(header.startsWith('Bearer ') ? header.slice(7) : null)
+    .then((user) => {
+      if (!user) return next(fail(401, 'Zaloguj się, aby korzystać z przestrzeni.'))
+      req.user = user
+      next()
+    })
+    .catch(next)
+}
+
+// ——— pomocnicze ———
+
+const PEER_CHANNEL = 0
+
+async function requireMember(spaceId, userId) {
+  const [m] = await q('select 1 from members where space_id = $1 and user_id = $2', [spaceId, userId])
+  if (!m) throw fail(403, 'Nie należysz do tej przestrzeni.')
+}
+
+const messageRow = (m) => ({
+  id: Number(m.id),
+  spaceId: Number(m.space_id),
+  senderId: Number(m.sender_id),
+  recipientId: m.recipient_id === null ? null : Number(m.recipient_id),
+  kind: m.kind,
+  body: m.body,
+  task: m.task,
+  status: m.status,
+  createdAt: m.created_at,
+})
+
+async function overview(userId) {
+  const spaces = await q(
+    `select s.id, s.name, s.owner_id, s.invite_code from spaces s
+     join members m on m.space_id = s.id where m.user_id = $1 order by (s.owner_id = $1) desc, s.id`,
+    [userId],
+  )
+  const ids = spaces.map((s) => s.id)
+  const members = ids.length
+    ? await q(
+        `select m.space_id, u.id, u.name, u.email, u.picture from members m join users u on u.id = m.user_id
+         where m.space_id = any($1) order by m.joined_at`,
+        [ids],
+      )
+    : []
+  // nieprzeczytane: wiadomości od innych, nowsze niż ostatnio widziana w danym wątku
+  const unread = ids.length
+    ? await q(
+        `select msg.space_id, case when msg.recipient_id is null then 0 else msg.sender_id end as peer_id, count(*)::int as n
+         from messages msg
+         left join reads r on r.user_id = $1 and r.space_id = msg.space_id
+           and r.peer_id = case when msg.recipient_id is null then 0 else msg.sender_id end
+         where msg.space_id = any($2) and msg.sender_id <> $1
+           and (msg.recipient_id is null or msg.recipient_id = $1)
+           and msg.id > coalesce(r.last_id, 0)
+         group by 1, 2`,
+        [userId, ids],
+      )
+    : []
+  return spaces.map((s) => ({
+    id: Number(s.id),
+    name: s.name,
+    ownerId: Number(s.owner_id),
+    // link z zaproszeniem zna tylko właściciel
+    inviteCode: Number(s.owner_id) === Number(userId) ? s.invite_code : null,
+    members: members.filter((m) => m.space_id === s.id).map((m) => ({ id: Number(m.id), name: m.name, email: m.email, picture: m.picture })),
+    unread: Object.fromEntries(unread.filter((u) => u.space_id === s.id).map((u) => [Number(u.peer_id), u.n])),
+  }))
+}
+
+// ——— połączenia na żywo ———
+
+const sockets = new Map() // userId → Set<WebSocket>
+function push(userIds, payload) {
+  const data = JSON.stringify(payload)
+  for (const id of new Set(userIds.map(Number))) for (const ws of sockets.get(id) ?? []) if (ws.readyState === 1) ws.send(data)
+}
+const memberIds = async (spaceId) => (await q('select user_id from members where space_id = $1', [spaceId])).map((r) => Number(r.user_id))
+const audience = async (m) => (m.recipientId === null ? memberIds(m.spaceId) : [m.senderId, m.recipientId])
+
+// ——— API ———
+
+const app = express()
+app.use(express.json({ limit: '32kb' }))
+const api = express.Router()
+
+api.use((_req, _res, next) => (pool ? next() : next(fail(503, 'Przestrzenie nie są jeszcze skonfigurowane (brak bazy danych).'))))
+
+api.post(
+  '/auth/google',
+  wrap(async (req, res) => {
+    const token = String(req.body?.accessToken ?? '')
+    if (!token) throw fail(400, 'Brak tokenu Google.')
+    res.json(await signIn(await googleProfile(token)))
+  }),
+)
+
+if (DEV_AUTH) {
+  api.post(
+    '/auth/dev',
+    wrap(async (req, res) => {
+      const email = String(req.body?.email ?? '').toLowerCase()
+      if (!/^[^@\s]+@[^@\s]+$/.test(email)) throw fail(400, 'Podaj e-mail.')
+      res.json(await signIn({ email, name: String(req.body?.name || email), picture: null }))
+    }),
+  )
+}
+
+api.post(
+  '/auth/logout',
+  requireAuth,
+  wrap(async (req, res) => {
+    await q('delete from sessions where token = $1', [req.get('authorization').slice(7)])
+    res.json({ ok: true })
+  }),
+)
+
+api.get(
+  '/me',
+  requireAuth,
+  wrap(async (req, res) => res.json({ user: { ...req.user, id: Number(req.user.id) }, spaces: await overview(req.user.id) })),
+)
+
+api.get(
+  '/invites/:code',
+  wrap(async (req, res) => {
+    const [s] = await q('select s.name, u.name as owner from spaces s join users u on u.id = s.owner_id where s.invite_code = $1', [req.params.code])
+    if (!s) throw fail(404, 'To zaproszenie jest już nieaktualne.')
+    res.json(s)
+  }),
+)
+
+api.post(
+  '/spaces/join',
+  requireAuth,
+  wrap(async (req, res) => {
+    const [space] = await q('select id from spaces where invite_code = $1', [String(req.body?.code ?? '')])
+    if (!space) throw fail(404, 'To zaproszenie jest już nieaktualne.')
+    const added = await q('insert into members (space_id, user_id) values ($1, $2) on conflict do nothing returning 1', [space.id, req.user.id])
+    if (added.length) push(await memberIds(space.id), { type: 'refresh' })
+    res.json({ spaceId: Number(space.id) })
+  }),
+)
+
+api.patch(
+  '/spaces/:id',
+  requireAuth,
+  wrap(async (req, res) => {
+    const name = String(req.body?.name ?? '').trim().slice(0, 60)
+    if (!name) throw fail(400, 'Podaj nazwę.')
+    const rows = await q('update spaces set name = $1 where id = $2 and owner_id = $3 returning id', [name, req.params.id, req.user.id])
+    if (!rows.length) throw fail(403, 'Tylko właściciel może zmienić nazwę.')
+    push(await memberIds(req.params.id), { type: 'refresh' })
+    res.json({ ok: true })
+  }),
+)
+
+api.post(
+  '/spaces/:id/invite',
+  requireAuth,
+  wrap(async (req, res) => {
+    const rows = await q('update spaces set invite_code = $1 where id = $2 and owner_id = $3 returning invite_code', [code(), req.params.id, req.user.id])
+    if (!rows.length) throw fail(403, 'Tylko właściciel może zmienić link.')
+    res.json({ inviteCode: rows[0].invite_code })
+  }),
+)
+
+api.delete(
+  '/spaces/:id/members/:uid',
+  requireAuth,
+  wrap(async (req, res) => {
+    const [space] = await q('select owner_id from spaces where id = $1', [req.params.id])
+    if (!space) throw fail(404, 'Nie ma takiej przestrzeni.')
+    const me = Number(req.user.id)
+    const target = Number(req.params.uid)
+    const owner = Number(space.owner_id)
+    // właściciel usuwa innych; każdy może sam wyjść; właściciel nie opuszcza własnej przestrzeni
+    if (target === owner || (me !== owner && me !== target)) throw fail(403, 'Nie możesz usunąć tej osoby.')
+    const before = await memberIds(req.params.id)
+    await q('delete from members where space_id = $1 and user_id = $2', [req.params.id, target])
+    push(before, { type: 'refresh' })
+    res.json({ ok: true })
+  }),
+)
+
+const thread = (peer, me) =>
+  peer === PEER_CHANNEL
+    ? { where: 'recipient_id is null', params: [] }
+    : { where: '((sender_id = $2 and recipient_id = $3) or (sender_id = $3 and recipient_id = $2))', params: [me, peer] }
+
+api.get(
+  '/spaces/:id/messages',
+  requireAuth,
+  wrap(async (req, res) => {
+    await requireMember(req.params.id, req.user.id)
+    const peer = Number(req.query.peer) || PEER_CHANNEL
+    const t = thread(peer, req.user.id)
+    const rows = await q(`select * from messages where space_id = $1 and ${t.where} order by id desc limit 200`, [req.params.id, ...t.params])
+    res.json(rows.reverse().map(messageRow))
+  }),
+)
+
+api.post(
+  '/spaces/:id/messages',
+  requireAuth,
+  wrap(async (req, res) => {
+    await requireMember(req.params.id, req.user.id)
+    const peer = Number(req.body?.peer) || PEER_CHANNEL
+    if (peer !== PEER_CHANNEL) {
+      if (peer === Number(req.user.id)) throw fail(400, 'Nie można pisać do siebie.')
+      await requireMember(req.params.id, peer)
+    }
+    const kind = req.body?.kind === 'task' ? 'task' : 'text'
+    const body = String(req.body?.body ?? '').trim().slice(0, 4000)
+    let task = null
+    if (kind === 'task') {
+      if (peer === PEER_CHANNEL) throw fail(400, 'Zadanie proponuje się konkretnej osobie.')
+      const t = req.body?.task ?? {}
+      const title = String(t.title ?? '').trim().slice(0, 300)
+      if (!title) throw fail(400, 'Podaj nazwę zadania.')
+      task = {
+        title,
+        date: /^\d{4}-\d{2}-\d{2}$/.test(t.date) ? t.date : null,
+        time: /^\d{2}:\d{2}$/.test(t.time) ? t.time : null,
+        duration: Number.isInteger(t.duration) && t.duration > 0 && t.duration <= 1440 ? t.duration : null,
+      }
+    } else if (!body) throw fail(400, 'Pusta wiadomość.')
+    const [row] = await q(
+      `insert into messages (space_id, sender_id, recipient_id, kind, body, task, status)
+       values ($1, $2, $3, $4, $5, $6, $7) returning *`,
+      [req.params.id, req.user.id, peer === PEER_CHANNEL ? null : peer, kind, body, task, kind === 'task' ? 'pending' : null],
+    )
+    const message = messageRow(row)
+    push(await audience(message), { type: 'message', message })
+    res.json(message)
+  }),
+)
+
+// Odbiorca odpowiada na propozycję i raportuje jej ukończenie; nadawca może ją wycofać, dopóki czeka.
+const TRANSITIONS = {
+  accept: { by: 'recipient', from: ['pending'], to: 'accepted' },
+  decline: { by: 'recipient', from: ['pending'], to: 'declined' },
+  done: { by: 'recipient', from: ['accepted'], to: 'done' },
+  undone: { by: 'recipient', from: ['done'], to: 'accepted' },
+  withdraw: { by: 'sender', from: ['pending'], to: 'withdrawn' },
+}
+api.post(
+  '/messages/:id/status',
+  requireAuth,
+  wrap(async (req, res) => {
+    const rule = TRANSITIONS[req.body?.action]
+    if (!rule) throw fail(400, 'Nieznana akcja.')
+    const who = rule.by === 'recipient' ? 'recipient_id' : 'sender_id'
+    const [row] = await q(
+      `update messages set status = $1,
+         task = case when $5::text is null then task else jsonb_set(task, '{date}', to_jsonb($5::text)) end
+       where id = $2 and kind = 'task' and ${who} = $3 and status = any($4) returning *`,
+      [rule.to, req.params.id, req.user.id, rule.from, req.body.action === 'accept' && /^\d{4}-\d{2}-\d{2}$/.test(req.body?.date) ? req.body.date : null],
+    )
+    if (!row) throw fail(409, 'Ta propozycja ma już inny status.')
+    const message = messageRow(row)
+    push(await audience(message), { type: 'update', message })
+    res.json(message)
+  }),
+)
+
+api.post(
+  '/read',
+  requireAuth,
+  wrap(async (req, res) => {
+    await q(
+      `insert into reads (user_id, space_id, peer_id, last_id) values ($1, $2, $3, $4)
+       on conflict (user_id, space_id, peer_id) do update set last_id = greatest(reads.last_id, excluded.last_id)`,
+      [req.user.id, Number(req.body?.spaceId), Number(req.body?.peer) || PEER_CHANNEL, Number(req.body?.lastId) || 0],
+    )
+    res.json({ ok: true })
+  }),
+)
+
+api.use((_req, _res, next) => next(fail(404, 'Nie ma takiego adresu.')))
+// eslint-disable-next-line no-unused-vars
+api.use((err, _req, res, _next) => {
+  if (!err.status) console.error(err)
+  res.status(err.status || 500).json({ error: err.status ? err.message : 'Coś poszło nie tak po stronie serwera.' })
+})
+app.use('/api', api)
+
+// ——— aplikacja ———
+if (existsSync(DIST)) {
+  app.use(express.static(DIST, { index: false, maxAge: '1h', setHeaders: (res, file) => file.includes(`${path.sep}assets${path.sep}`) && res.setHeader('Cache-Control', 'public, max-age=31536000, immutable') }))
+  app.get(/.*/, (_req, res) => res.sendFile(path.join(DIST, 'index.html'), { headers: { 'Cache-Control': 'no-cache' } }))
+}
+
+const server = createServer(app)
+const wss = new WebSocketServer({ noServer: true })
+server.on('upgrade', async (req, socket, head) => {
+  try {
+    const url = new URL(req.url, 'http://x')
+    const user = pool && url.pathname === '/ws' ? await userFromToken(url.searchParams.get('token')) : null
+    if (!user) return socket.destroy()
+    wss.handleUpgrade(req, socket, head, (ws) => {
+      const id = Number(user.id)
+      if (!sockets.has(id)) sockets.set(id, new Set())
+      sockets.get(id).add(ws)
+      ws.isAlive = true
+      ws.on('pong', () => (ws.isAlive = true))
+      ws.on('close', () => sockets.get(id)?.delete(ws))
+    })
+  } catch {
+    socket.destroy()
+  }
+})
+// zrywa martwe połączenia i utrzymuje żywe za pośrednikami
+setInterval(() => {
+  for (const set of sockets.values())
+    for (const ws of set) {
+      if (!ws.isAlive) ws.terminate()
+      else {
+        ws.isAlive = false
+        ws.ping()
+      }
+    }
+}, 30_000).unref()
+
+if (pool) await pool.query(SCHEMA)
+else console.warn('Brak DATABASE_URL — przestrzenie są wyłączone, aplikacja działa bez nich.')
+server.listen(PORT, () => console.log(`Planline działa na porcie ${PORT}${DEV_AUTH ? ' (DEV_AUTH)' : ''}`))

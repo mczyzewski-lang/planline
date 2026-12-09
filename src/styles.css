@@ -2790,3 +2790,443 @@ span.focus-round--sm {
     margin: 0;
   }
 }
+
+/* ——— przestrzenie: rozmowy i propozycje zadań ——— */
+.social-btn {
+  position: relative;
+}
+.social-badge {
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  display: inline-grid;
+  place-items: center;
+  background: var(--danger);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  flex: none;
+}
+.social-btn .social-badge {
+  position: absolute;
+  top: 2px;
+  right: 0;
+  box-shadow: 0 0 0 2px var(--bg);
+}
+.login-invite {
+  margin: 0 0 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  color: var(--ink);
+  line-height: 1.5;
+}
+.social {
+  z-index: 55;
+}
+.social .panel-bar {
+  gap: 10px;
+  min-height: 56px;
+}
+.social-title {
+  min-width: 0;
+  display: grid;
+  line-height: 1.25;
+}
+.social-title--home {
+  padding-left: 8px;
+  font-size: 18px;
+}
+.social-title strong,
+.social-title small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink);
+}
+.social-title small {
+  color: var(--muted);
+  font-size: 12px;
+}
+.social-hash {
+  width: 30px;
+  height: 30px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--muted);
+}
+.social-home {
+  gap: 20px;
+}
+.social-space {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 16px;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.social-space > header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.social-space h3 {
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+  font-size: 16px;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.social-space > header form {
+  flex: 1;
+}
+.social-leave {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  min-height: 32px;
+  padding: 0 8px;
+  border-radius: 8px;
+}
+.social-leave:hover {
+  color: var(--danger);
+  background: #fdecef;
+}
+.social-invite {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.social-invite input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 13px;
+  text-overflow: ellipsis;
+}
+.social-invite .btn {
+  flex: none;
+  white-space: nowrap;
+}
+.social-list {
+  list-style: none;
+  margin: 0 -6px;
+  padding: 0;
+}
+.social-list li {
+  display: flex;
+  align-items: center;
+}
+.social-list li > button:first-child {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 6px;
+  border-radius: 10px;
+  text-align: left;
+}
+.social-list li > button:first-child:hover {
+  background: var(--surface);
+}
+.social-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 550;
+  color: var(--text);
+}
+.social-name small {
+  color: var(--muted);
+  font-weight: 400;
+}
+.social-remove {
+  color: var(--faint);
+}
+.social-empty {
+  margin: 0;
+  padding: 14px;
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: center;
+}
+.social-gate {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 12px;
+  padding: 32px 28px;
+}
+.social-gate-icon {
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.social-gate h3 {
+  margin: 4px 0 0;
+  font-size: 20px;
+  color: var(--ink);
+}
+.social-gate p {
+  margin: 0 0 8px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+.social-gate-warn {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--warn-bg);
+  color: var(--ink) !important;
+  font-size: 14px;
+}
+.social-thread {
+  gap: 0;
+  padding-bottom: 12px;
+}
+.social-thread .social-empty {
+  margin: auto 0;
+}
+.social-loading {
+  margin: auto;
+}
+.social-day {
+  margin: 14px 0 8px;
+  text-align: center;
+  color: var(--faint);
+  font-size: 12px;
+  font-weight: 600;
+}
+.msg {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-top: 8px;
+}
+.msg--grouped {
+  margin-top: 3px;
+}
+.msg--own {
+  align-items: flex-end;
+}
+.msg-from {
+  margin: 0 0 3px 4px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+.msg-bubble {
+  max-width: 84%;
+  margin: 0;
+  padding: 9px 13px;
+  border-radius: 16px 16px 16px 5px;
+  background: var(--surface);
+  color: var(--text);
+  line-height: 1.4;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+.msg--own .msg-bubble {
+  border-radius: 16px 16px 5px 16px;
+  background: var(--accent);
+  color: #fff;
+}
+.proposal {
+  width: min(100%, 320px);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: var(--bg);
+  box-shadow: inset 0 0 0 1.500px var(--accent), 0 6px 20px rgba(91, 91, 240, 0.12);
+}
+.proposal-label {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.proposal-title {
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.proposal-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.proposal-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+}
+.proposal-actions .btn {
+  min-height: 38px;
+  padding: 0 12px;
+  font-size: 14px;
+}
+.proposal-actions .btn:first-child {
+  flex: 1;
+}
+.proposal-actions .input {
+  flex: 1;
+  min-height: 38px;
+  padding: 6px 10px;
+}
+.proposal-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-right: auto;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+.proposal-link {
+  min-height: 32px;
+  padding: 0 8px;
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+.proposal-link:hover {
+  background: var(--surface);
+  color: var(--ink);
+}
+.proposal--accepted,
+.proposal--done {
+  box-shadow: inset 0 0 0 1.500px var(--ok);
+}
+.proposal--accepted .proposal-label,
+.proposal--done .proposal-label,
+.proposal--accepted .proposal-status,
+.proposal--done .proposal-status {
+  color: var(--ok);
+}
+.proposal--done .proposal-title {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+.proposal--declined,
+.proposal--withdrawn {
+  box-shadow: inset 0 0 0 1px var(--line);
+  opacity: 0.7;
+}
+.proposal--declined .proposal-label,
+.proposal--withdrawn .proposal-label {
+  color: var(--muted);
+}
+.social-composer {
+  flex: none;
+  margin: 0 12px calc(12px + env(safe-area-inset-bottom));
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px transparent;
+  transition: box-shadow 0.15s, background 0.15s;
+}
+.social-composer:focus-within {
+  background: var(--bg);
+  box-shadow: inset 0 0 0 1.500px var(--accent);
+}
+.social-composer.is-proposing {
+  background: var(--bg);
+  box-shadow: inset 0 0 0 1.500px var(--accent), 0 8px 28px rgba(91, 91, 240, 0.16);
+}
+.social-composer-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 6px 4px 4px;
+}
+.social-composer-row input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 0 8px;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--text);
+}
+.social-composer-row > input:first-child {
+  padding-left: 12px;
+}
+.social-propose-toggle {
+  color: var(--accent);
+}
+.social-propose-toggle.is-on {
+  background: var(--accent-soft);
+}
+.social-propose {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 12px 4px;
+}
+.social-propose strong {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--accent);
+  font-size: 13px;
+}
+.social-propose .pill {
+  min-height: 32px;
+  font-size: 13px;
+}
+.social-propose .pill[aria-pressed='true'] {
+  background: var(--ink);
+  color: #fff;
+  box-shadow: none;
+}
+.social-propose .pill input {
+  border: 0;
+  outline: 0;
+  background: none;
+  color: inherit;
+  width: 118px;
+  font-size: 13px;
+}
+.social-propose-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.social-propose-meta span:last-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

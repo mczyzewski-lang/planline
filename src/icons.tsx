@@ -92,6 +92,16 @@ export const Inbox = (p: P) => (
     <path d="M3.500 13H9a3 3 0 0 0 6 0h5.500" />
   </I>
 )
+export const Chat = (p: P) => (
+  <I {...p}>
+    <path d="M20 11.500a7.500 7.500 0 0 1-11 6.600L4.500 19.500l1.300-4.200A7.500 7.500 0 1 1 20 11.500z" />
+  </I>
+)
+export const Hash = (p: P) => (
+  <I {...p}>
+    <path d="M9.500 4.500l-2 15M16.500 4.500l-2 15M5 9.500h15M4 14.500h15" />
+  </I>
+)
 export const Copy = (p: P) => (
   <I {...p}>
     <rect x="8.500" y="8.500" width="11" height="11" rx="2" />

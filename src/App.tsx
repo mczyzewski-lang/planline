@@ -5,12 +5,14 @@ import { Avatar } from './Avatar'
 import { signIn } from './auth'
 import { addDays, dayNum, monthLabel, today, weekDays, weekStart, weekdayShort, type ISODate } from './dates'
 import { DetailPanel } from './DetailPanel'
+import { SocialPanel } from './SocialPanel'
+import { closeSocial, initSocial, openSocial, totalUnread, trackProposals, useSocial } from './social'
 import { StarWorkshop } from './StarWorkshop'
 import { formatClock, isRunning, openFocus, secondsLeft, setPeek, setPlaying, useFocus } from './focus'
 import { FocusView } from './FocusView'
 import * as g from './google'
 import { preloadFx } from './fx'
-import { ChevLeft, ChevRight, Gear, Inbox, Logo, Music, Pause, Play, Plus, Star, Timer } from './icons'
+import { Chat, ChevLeft, ChevRight, Gear, Inbox, Logo, Music, Pause, Play, Plus, Star, Timer } from './icons'
 import { Login } from './Login'
 import { setNotifier } from './notify'
 import { QuickAdd } from './QuickAdd'
@@ -40,6 +42,19 @@ export default function App() {
   const [selected, setSelected] = useState<Selected>(today)
   const [openId, setOpenId] = useState<string | null>(null)
   const [showWorkshop, setShowWorkshop] = useState(false)
+  const social = useSocial()
+  const unread = totalUnread(social)
+  useEffect(() => {
+    trackProposals()
+    initSocial()
+  }, [])
+  // jeden panel po prawej naraz: rozmowy albo szczegóły zadania
+  useEffect(() => {
+    if (openId) closeSocial()
+  }, [openId])
+  useEffect(() => {
+    if (social.open) setOpenId(null)
+  }, [social.open])
   const [picked, setPicked] = useState<Set<string>>(() => new Set())
   const [showSettings, setShowSettings] = useState(false)
   const [syncing, setSyncing] = useState(false)
@@ -179,7 +194,7 @@ export default function App() {
   )
 
   return (
-    <div className={`app ${openTask ? 'app--panel' : ''}`}>
+    <div className={`app ${openTask || social.open ? 'app--panel' : ''}`}>
       <div className="main">
         <header className="topbar">
           <a className="brand" href="./" aria-label="Planline">
@@ -230,6 +245,10 @@ export default function App() {
                 {focus.playing ? <Pause width={16} height={16} /> : <Play width={16} height={16} />}
               </button>
             )}
+            <button className="iconbtn social-btn" onClick={() => (social.open ? closeSocial() : openSocial())} aria-label={unread ? `Przestrzenie, nieprzeczytane: ${unread}` : 'Przestrzenie'} title="Przestrzenie — rozmowy i propozycje zadań">
+              <Chat />
+              {unread > 0 && <span className="social-badge">{unread > 99 ? '99+' : unread}</span>}
+            </button>
             <button className="iconbtn" onClick={() => setShowSettings(true)} aria-label="Ustawienia i konto">
               {settings.user ? <Avatar user={settings.user} /> : <Gear />}
             </button>
@@ -346,6 +365,7 @@ export default function App() {
 
       {focus.active && <FocusView />}
 
+      {social.open && <SocialPanel toast={toast} />}
       {showWorkshop && <StarWorkshop week={week} onClose={() => setShowWorkshop(false)} toast={toast} />}
       {showSettings && (
         <SettingsSheet onClose={() => setShowSettings(false)} onSync={sync} syncing={syncing} toast={toast} />

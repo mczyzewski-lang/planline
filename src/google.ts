@@ -44,6 +44,8 @@ function storedToken(): string | null {
 }
 
 export const hasToken = () => storedToken() !== null
+/** Ważny token Google (albo null) — serwer Planline potwierdza nim tożsamość. */
+export const accessToken = () => storedToken()
 
 /**
  * Logowanie kontem Google: jedno okno zgody daje profil (imię, e-mail, zdjęcie) i dostęp do kalendarza.

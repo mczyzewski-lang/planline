@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { builtInClientId, clientId, signIn } from './auth'
 import { Logo } from './icons'
+import { useSocial } from './social'
 import { updateSettings, useStore } from './store'
 
 export const GoogleG = () => (
@@ -15,6 +16,7 @@ export const GoogleG = () => (
 /** Ekran powitalny: jedno kliknięcie loguje i podłącza kalendarz. */
 export function Login() {
   const { settings } = useStore()
+  const { invite } = useSocial()
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
@@ -41,7 +43,14 @@ export function Login() {
           </span>
         )}
         <h1>Planline</h1>
-        <p className="login-lead">Twój tydzień w jednym miejscu — zadania, North Star i spotkania z Kalendarza Google.</p>
+        {invite ? (
+          <p className="login-invite">
+            <strong>{invite.owner ? `${invite.owner.split(' ')[0]} zaprasza Cię do swojej przestrzeni.` : 'Masz zaproszenie do przestrzeni.'}</strong> Zaloguj się, żeby dołączyć — będziecie
+            mogli rozmawiać i proponować sobie zadania.
+          </p>
+        ) : (
+          <p className="login-lead">Twój tydzień w jednym miejscu — zadania, North Star i spotkania z Kalendarza Google.</p>
+        )}
 
         {!builtInClientId && (
           <label className="field field--stack login-config">

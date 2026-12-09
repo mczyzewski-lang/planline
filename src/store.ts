@@ -32,6 +32,9 @@ export interface Task {
   gHtmlLink?: string
   /** Wydarzenie pobrane z Google — tytuł i termin są tylko do odczytu. */
   gSynced?: boolean
+  /** Zadanie przyjęte z propozycji w przestrzeni — id propozycji i kto ją wysłał. */
+  proposalId?: number
+  proposedBy?: string
 }
 
 export interface User {
@@ -111,6 +114,11 @@ const subscribe = (l: () => void) => {
   return () => listeners.delete(l)
 }
 
+/** Subskrypcja zmian poza Reactem (np. synchronizacja propozycji). */
+export const subscribeStore = (l: () => void) => {
+  listeners.add(l)
+  return () => void listeners.delete(l)
+}
 export const useStore = () => useSyncExternalStore(subscribe, () => state)
 export const getState = () => state
 
@@ -138,6 +146,27 @@ export function addTask(raw: string, date: ISODate | null): Task | null {
   }
   set({ ...state, tasks: [...state.tasks, task] })
   return task
+}
+
+/** Zadanie przyjęte z propozycji innej osoby. */
+export function addProposedTask(p: { title: string; date: ISODate | null; time: string | null; duration: number | null; proposalId: number; proposedBy: string }) {
+  if (state.tasks.some((t) => t.proposalId === p.proposalId)) return
+  const task: Task = {
+    id: uid(),
+    title: p.title,
+    date: p.date,
+    time: p.date ? p.time : null,
+    duration: p.duration,
+    done: false,
+    northStar: false,
+    kind: 'task',
+    notes: '',
+    checklist: [],
+    order: Date.now(),
+    proposalId: p.proposalId,
+    proposedBy: p.proposedBy,
+  }
+  set({ ...state, tasks: [...state.tasks, task] })
 }
 
 export function updateTask(id: string, patch: Partial<Task>) {

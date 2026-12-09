@@ -1,4 +1,5 @@
 import * as g from './google'
+import { connectSocial, disconnectSocial } from './social'
 import { getState, setUser } from './store'
 
 /** Client ID wbudowany przy budowaniu (VITE_GOOGLE_CLIENT_ID) ma pierwszeństwo przed wpisanym w aplikacji. */
@@ -11,9 +12,12 @@ export async function signIn() {
   if (!id) throw new Error('Brak Client ID — uzupełnij konfigurację Google.')
   const user = await g.connect(id, getState().settings.user?.email)
   setUser(user)
+  // przestrzenie są dodatkiem — ich niedostępność nie może zepsuć logowania
+  connectSocial().catch(() => {})
 }
 
 export function signOut() {
+  disconnectSocial()
   g.disconnect()
   setUser(null)
 }
