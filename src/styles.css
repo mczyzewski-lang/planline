@@ -1246,6 +1246,18 @@ textarea::placeholder {
     display: block;
     border-bottom: 1px solid var(--line);
   }
+  /* pole dodawania pojawia się dopiero nad kolumną (albo gdy coś w nim jest) — miejsce ma zawsze */
+  @media (hover: hover) {
+    .quickadd--inline {
+      opacity: 0;
+      transition: opacity 0.12s;
+    }
+    .col:hover .quickadd--inline,
+    .quickadd--inline:focus-within,
+    .quickadd--inline:has(input:not(:placeholder-shown)) {
+      opacity: 1;
+    }
+  }
   .quickadd--inline .quickadd-row {
     color: var(--faint);
     padding-left: 9px;
