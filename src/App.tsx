@@ -10,7 +10,7 @@ import { formatClock, isRunning, openFocus, secondsLeft, setPeek, setPlaying, us
 import { FocusView } from './FocusView'
 import * as g from './google'
 import { preloadFx } from './fx'
-import { ChevLeft, ChevRight, Gear, Inbox, Logo, Music, Pause, Play, Star, Timer } from './icons'
+import { ChevLeft, ChevRight, Gear, Inbox, Logo, Music, Pause, Play, Plus, Star, Timer } from './icons'
 import { Login } from './Login'
 import { setNotifier } from './notify'
 import { QuickAdd } from './QuickAdd'
@@ -272,22 +272,29 @@ export default function App() {
             <span className="stars-count" title={`Ukończone: ${starsDone} z ${stars.length} · limit tygodnia: ${settings.maxNorthStars}`}>
               {stars.length}/{settings.maxNorthStars}
             </span>
+            <button className="stars-plan" onClick={() => setShowWorkshop(true)}>
+              {stars.length ? 'Zmień' : 'Ustal'}
+            </button>
           </div>
-          {stars.length ? (
-            <div className="stars-list">
-              {stars.map((t) => (
-                <button key={t.id} className={`stars-item ${t.done ? 'is-done' : ''}`} onClick={() => setOpenId(t.id)}>
-                  <small>{weekdayShort(t.date!)}</small>
-                  <span>{t.title}</span>
-                </button>
-              ))}
-            </div>
-          ) : (
-            <p className="stars-empty">{settings.weekGoals[week] ? `Cel: ${settings.weekGoals[week]}` : 'Wybierz zadania, które zdecydują o tym tygodniu.'}</p>
+          {settings.weekGoals[week] && (
+            <p className="stars-goal" title={settings.weekGoals[week]}>
+              Cel: {settings.weekGoals[week]}
+            </p>
           )}
-          <button className={`stars-plan ${stars.length ? '' : 'stars-plan--cta'}`} onClick={() => setShowWorkshop(true)}>
-            {stars.length ? 'Zmień' : 'Ustal North Star'}
-          </button>
+          <div className="stars-slots">
+            {stars.map((t) => (
+              <button key={t.id} className={`stars-item ${t.done ? 'is-done' : ''}`} onClick={() => setOpenId(t.id)}>
+                <Star filled width={14} height={14} />
+                <small>{weekdayShort(t.date!)}</small>
+                <span>{t.title}</span>
+              </button>
+            ))}
+            {Array.from({ length: Math.max(0, settings.maxNorthStars - stars.length) }, (_, i) => (
+              <button key={i} className="stars-slot" onClick={() => setShowWorkshop(true)}>
+                <Plus width={14} height={14} /> Kluczowe zadanie tygodnia
+              </button>
+            ))}
+          </div>
         </section>
 
         <main
