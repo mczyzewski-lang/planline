@@ -4434,8 +4434,20 @@ button.matrix-row:hover {
 .matrix-legend .matrix-cell:first-child {
   margin-left: 0;
 }
-.starsheet-weekhead {
-  margin-top: 8px !important;
+.matrix-row.is-picked:has(+ .matrix-open) {
+  border-radius: 10px 10px 0 0;
+}
+.matrix-open {
+  margin-top: -2px;
+  padding: 0 12px;
+  border-radius: 0 0 10px 10px;
+  background: var(--accent-soft);
+}
+.matrix-open p {
+  margin: 0;
+  padding: 6px 0 12px;
+  color: var(--muted);
+  font-size: 13px;
 }
 button.matrix-row:hover .matrix-cell:not(.is-on):not(.is-done):not(.is-goal) {
   background: var(--bg);
