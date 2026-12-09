@@ -3950,7 +3950,7 @@ button.social-settings {
   align-items: center;
   gap: 10px;
   width: 100%;
-  margin-bottom: 12px;
+  margin: -6px 0 -6px;
   padding: 8px 12px;
   border-radius: 14px;
   background: var(--accent-soft);
