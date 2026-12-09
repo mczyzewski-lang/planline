@@ -424,13 +424,29 @@ export const inviteUrl = (code: string) => `${location.origin}${location.pathnam
 
 const reported = new Map<number, boolean>()
 const spaceReported = new Map<number, boolean>()
+/** Zadania przestrzeni usunięte z planu — po „Cofnij” bierzemy je z powrotem. */
+const released = new Set<number>()
+let trackedFor: string | undefined
 subscribeStore(() => {
   if (state.status !== 'ready') return
+  const email = getState().settings.user?.email ?? ''
+  if (email !== trackedFor) {
+    // inne konto = inna lista zadań; to nie jest usuwanie
+    reported.clear()
+    spaceReported.clear()
+    released.clear()
+    trackProposals()
+    return
+  }
+  const present = new Set<number>()
   for (const t of getState().tasks) {
     if (t.spaceTaskId) {
+      present.add(t.spaceTaskId)
       const before = spaceReported.get(t.spaceTaskId)
       spaceReported.set(t.spaceTaskId, t.done)
-      if (before !== undefined && before !== t.done) {
+      if (before === undefined && released.delete(t.spaceTaskId)) {
+        api('POST', `/space-tasks/${t.spaceTaskId}`, { action: 'take' }).then(refresh, () => {})
+      } else if (before !== undefined && before !== t.done) {
         api('POST', `/space-tasks/${t.spaceTaskId}`, { action: t.done ? 'done' : 'undone' }).catch(() => {})
       }
     }
@@ -441,9 +457,18 @@ subscribeStore(() => {
       api('POST', `/messages/${t.proposalId}/status`, { action: t.done ? 'done' : 'undone' }).catch(() => {})
     }
   }
+  // usunięte z planu niezrobione zadanie wraca do puli przestrzeni
+  for (const [id, done] of spaceReported) {
+    if (present.has(id)) continue
+    spaceReported.delete(id)
+    if (done) continue
+    released.add(id)
+    api('POST', `/space-tasks/${id}`, { action: 'release' }).then(refresh, () => {})
+  }
 })
 /** Zapamiętuje stan zadań z propozycji, żeby wychwycić późniejsze zmiany. */
 export function trackProposals() {
+  trackedFor = getState().settings.user?.email ?? ''
   for (const t of getState().tasks) {
     if (t.proposalId) reported.set(t.proposalId, t.done)
     if (t.spaceTaskId) spaceReported.set(t.spaceTaskId, t.done)

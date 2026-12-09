@@ -791,7 +791,7 @@ function SpaceTaskDetail({ task, space, me, run, toast, onBack }: { task: SpaceT
           </>
         )}
         {task.status === 'taken' && own && (
-          <button className="btn btn--ghost" onClick={() => run(actOnSpaceTask(task, 'release').then(() => toast('Zadanie wróciło do puli. Usuń je ze swojego planu, jeśli chcesz.')))}>
+          <button className="btn btn--ghost" onClick={() => run(actOnSpaceTask(task, 'release').then(() => toast('Zadanie wróciło do puli.')))}>
             Oddaj
           </button>
         )}
@@ -824,6 +824,9 @@ function SpaceTasks({ space, me, run, toast, onOpen }: { space: Space; me: Perso
     const own = t.assigneeId === me.id
     return (
       <li key={t.id} className={`stask stask--${t.status} ${t.status === 'offered' && own ? 'stask--mine' : ''}`}>
+        <span className="stask-box" aria-hidden="true">
+          {t.status === 'done' && <Check width={13} height={13} />}
+        </span>
         <div className="stask-main" role="button" tabIndex={0} onClick={() => onOpen(t.id)} onKeyDown={(e) => e.key === 'Enter' && onOpen(t.id)} title="Otwórz zadanie">
           <span className="stask-title">{t.title}</span>
           {t.notes && <span className="stask-notes">{t.notes}</span>}
@@ -865,11 +868,10 @@ function SpaceTasks({ space, me, run, toast, onOpen }: { space: Space; me: Perso
           </>
         )}
         {t.status === 'taken' && own && (
-          <button className="proposal-link" onClick={() => run(actOnSpaceTask(t, 'release').then(() => toast('Zadanie wróciło do puli. Usuń je ze swojego planu, jeśli chcesz.')))}>
+          <button className="proposal-link" onClick={() => run(actOnSpaceTask(t, 'release').then(() => toast('Zadanie wróciło do puli.')))}>
             Oddaj
           </button>
         )}
-        {t.status === 'done' && <Check width={18} height={18} className="stask-check" />}
         {(t.authorId === me.id || mine) && (
           <button className="iconbtn iconbtn--sm social-remove" onClick={() => run(actOnSpaceTask(t, 'delete'))} aria-label={`Usuń zadanie: ${t.title}`}>
             <Close width={14} height={14} />

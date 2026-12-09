@@ -3916,3 +3916,30 @@ button.social-settings {
 .cropper .btn-row .btn {
   flex: 1;
 }
+
+/* znacznik zadania w przestrzeni — tylko do patrzenia */
+.stask {
+  align-items: flex-start;
+  gap: 10px;
+}
+.stask > :not(.stask-main):not(.stask-box) {
+  align-self: center;
+}
+.stask-box {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  border-radius: 50%;
+  border: 2px solid var(--faint);
+  display: grid;
+  place-items: center;
+  color: #fff;
+}
+.stask--done .stask-box {
+  background: var(--ok);
+  border-color: var(--ok);
+}
+.stask--mine {
+  padding-left: 8px;
+}
