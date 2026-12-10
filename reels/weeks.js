@@ -6,48 +6,67 @@ const world = document.getElementById('world')
 const cap = document.getElementById('cap')
 const cta = document.getElementById('cta')
 const P = plan.phases.length
+const at = plan.at
 
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x))
 const k = (t, a, d) => clamp((t - a) / d)
 const io = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2)
 const mix = (a, b, x) => a + (b - a) * x
 
-// ---- build ----
+// ---- the board: title, then every week of the plan as one connected map ----
 const all = plan.phases.flatMap((p) => p.weeks)
 const tasks = all.flat()
 const nWeeks = all.length, nKey = tasks.filter((t) => t[0] === '*').length
 const maxLen = Math.max(...plan.title.map((l) => l.length))
-const fs = Math.min(150, Math.floor(960 / (maxLen * 0.66)))
+const fs = Math.min(132, Math.floor(1000 / (maxLen * 0.64)))
+const few = nWeeks % 10 >= 2 && nWeeks % 10 <= 4 && (nWeeks < 10 || nWeeks > 20)
 let w = 0
-world.innerHTML = `<div class="cover">
-  <div class="kicker">GOTOWY PLAN</div>
-  <div class="title" style="font-size:${fs}px">${plan.title.join('<br>')}</div>
-  <div class="len">${nWeeks} TYGODNI${nWeeks % 10 >= 2 && nWeeks % 10 <= 4 && (nWeeks < 10 || nWeeks > 20) ? 'E' : ''}</div>
-  <div class="meta"><b>${tasks.length}</b> zadań · <span class="star">★</span> <b>${nKey}</b> kluczowych</div>
-</div>
-<div class="box start"><span class="tag">START</span>${plan.start}</div>` +
+world.innerHTML = `<div class="title" style="font-size:${fs}px">${plan.title.join('<br>')}</div>
+<div class="sub"><span class="len">${nWeeks} ${few ? 'TYGODNIE' : 'TYGODNI'}</span><span>${tasks.length} zadań</span><span><b class="star">★</b> ${nKey} kluczowych</span></div>
+<div class="board"><div class="startbox"><span class="tag">START</span>${plan.start}</div>` +
   plan.phases.map((ph, i) => {
     const from = w + 1
-    const rows = ph.weeks.map((ts) => `<div class="week"><div class="wn"><small>TYDZIEŃ</small><b>${++w}</b></div><div class="tasks">${ts.map((t) =>
-      t[0] === '*' ? `<div class="task key"><span class="star">★</span>${t.slice(1)}</div>` : `<div class="task">${t}</div>`).join('')}</div></div>`).join('')
-    return `<div class="phase"><div class="ph"><span class="n">${i + 1}</span><span class="name">${ph.name}</span><span class="rng">TYDZIEŃ ${from}–${w}</span></div>${rows}</div>`
+    const cards = ph.weeks.map((ts) => `<div class="wk"><small>TYDZIEŃ ${++w}</small>${ts.map((t) =>
+      t[0] === '*' ? `<div class="t key"><span class="star">★</span> ${t.slice(1)}</div>` : `<div class="t">${t}</div>`).join('')}</div>`).join('')
+    return `<div class="phase"><div class="ph"><span class="n">${i + 1}</span><span class="name">${ph.name}</span><span class="rng">TYDZIEŃ ${from}–${w}</span></div><div class="wgrid">${cards}</div></div>`
   }).join('') +
-  `<div class="box goal"><span class="tag">CEL</span>${plan.goal}</div>`
+  `<div class="end${P % 2 ? '' : ' wide'}"><div class="term"><div>$ plan --status</div><div>tygodnie <i>${nWeeks}</i></div><div>zadania <i>${tasks.length}</i></div><div><b>★</b> kluczowe <i>${nKey}</i></div></div>
+  <div class="goal"><span class="tag">CEL</span>${plan.goal}</div></div></div>`
+const board = world.querySelector('.board')
 const phases = [...world.querySelectorAll('.phase')]
+const plain = [...world.querySelectorAll('.t:not(.key)')]
 
-// whole plan at a glance: one cell per week, one bar per task
-const poster = document.getElementById('poster')
-const cols = nWeeks <= 12 ? 3 : 4
-poster.innerHTML = `<div class="pt">${plan.title.join('<br>')}</div><div class="pl">${nWeeks} TYG. · ${tasks.length} ZADAŃ · ★ ${nKey}</div>
-<div class="grid" style="grid-template-columns:repeat(${cols},1fr)">${all.map((ts, i) => `<div class="cell"><small>TYDZIEŃ ${i + 1}</small>${ts.map((t) =>
-  `<div class="bar${t[0] === '*' ? ' key' : ''}" style="width:${Math.min(100, 30 + t.length * 2)}%"></div>`).join('')}</div>`).join('')}</div>`
-const pKeys = [...poster.querySelectorAll('.bar.key')], pPlain = [...poster.querySelectorAll('.bar:not(.key)')]
+// connectors, measured in board coordinates once fonts have settled
+const wire = () => {
+  const b0 = board.getBoundingClientRect()
+  const sc = b0.width / board.offsetWidth
+  const R = (el) => { const r = el.getBoundingClientRect(); return { l: (r.left - b0.left) / sc, t: (r.top - b0.top) / sc, r: (r.right - b0.left) / sc, b: (r.bottom - b0.top) / sc, cx: (r.left + r.width / 2 - b0.left) / sc, cy: (r.top + r.height / 2 - b0.top) / sc } }
+  let out = ''
+  const path = (d, cls) => (out += `<path d="${d}" class="${cls}"/>`)
+  const dot = (x, y, cls) => (out += `<circle cx="${x}" cy="${y}" r="${cls === 'pw' ? 5 : 3}" class="${cls}d"/>`)
+  // a → b: straight across when side by side, otherwise down, across the gap, and down again
+  const link = (a, b, cls, gap) => {
+    if (Math.abs(a.cy - b.cy) < (a.b - a.t) / 2 && b.l > a.r) { path(`M ${a.r} ${a.cy} L ${b.l - 3} ${a.cy}`, cls); dot(a.r, a.cy, cls) }
+    else { const y = a.b + gap; path(`M ${a.cx} ${a.b} L ${a.cx} ${y} L ${b.cx} ${y} L ${b.cx} ${b.t - 3}`, cls); dot(a.cx, a.b, cls) }
+  }
+  const boxes = phases.map(R), start = R(board.querySelector('.startbox')), end = R(board.querySelector('.end'))
+  link({ ...start, cx: boxes[0].cx }, boxes[0], 'pw', 0)
+  boxes.forEach((b, i) => link(b, i + 1 < boxes.length ? boxes[i + 1] : end, 'pw', 23))
+  phases.forEach((ph) => { const ws = [...ph.querySelectorAll('.wk')].map(R); ws.forEach((a, j) => j + 1 < ws.length && link(a, ws[j + 1], 'ww', 7)) })
+  // weekly review loop: from the goal back up to the start
+  const x = board.offsetWidth + 18
+  path(`M ${end.r} ${end.cy} L ${x} ${end.cy} L ${x} ${start.cy} L ${start.r + 3} ${start.cy}`, 'loop')
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
+  svg.setAttribute('class', 'wires'); svg.setAttribute('width', board.offsetWidth); svg.setAttribute('height', board.offsetHeight)
+  svg.innerHTML = `<defs><marker id="a1" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 z" fill="#5b5bf0"/></marker>
+  <marker id="a2" markerWidth="6" markerHeight="6" refX="4.5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 z" fill="#aab0dc"/></marker></defs>
+  <style>.pw{fill:none;stroke:#5b5bf0;stroke-width:3;stroke-linejoin:round;marker-end:url(#a1)}.pwd{fill:#fff;stroke:#5b5bf0;stroke-width:2.5}
+  .ww{fill:none;stroke:#aab0dc;stroke-width:1.6;stroke-linejoin:round;marker-end:url(#a2)}.wwd{fill:#aab0dc}
+  .loop{fill:none;stroke:#f5a800;stroke-width:2.5;stroke-dasharray:7 7;stroke-linejoin:round;marker-end:url(#a2)}</style>${out}`
+  board.appendChild(svg)
+}
 
 // ---- captions ----
-const at = plan.at || (() => { // fallback before timings exist: spread by length
-  const s = sentences(plan), tot = s.join(' ').length; let t = 0
-  return [...s.map((x) => { const r = t; t += (x.length / tot) * 30; return r }), 30]
-})()
 const phrases = []
 sentences(plan).forEach((s, i) => {
   const t0 = at[i], t1 = at[i + 1] - 0.15
@@ -57,8 +76,8 @@ sentences(plan).forEach((s, i) => {
     if (merged.length && merged[merged.length - 1].split(' ').length < 2) merged[merged.length - 1] += ' ' + p
     else merged.push(p)
   }
-  // keep captions to at most ~5 words per card
-  const cards = merged.flatMap((p) => { const ws = p.split(' '); if (ws.length <= 6) return [p]; const h = Math.ceil(ws.length / 2); return [ws.slice(0, h).join(' '), ws.slice(h).join(' ')] })
+  // at most ~4 words on screen at once
+  const cards = merged.flatMap((p) => { const ws = p.split(' '); if (ws.length <= 4) return [p]; const h = Math.ceil(ws.length / 2); return [ws.slice(0, h).join(' '), ws.slice(h).join(' ')] })
   const total = cards.reduce((n, p) => n + p.length + 4, 0)
   let t = t0
   for (const p of cards) { const d = ((p.length + 4) / total) * (t1 - t0); phrases.push({ words: p.split(' '), a: t, b: t + d }); t += d }
@@ -74,26 +93,31 @@ const setCap = (t) => {
   ;[...cap.children].forEach((c, j) => c.classList.toggle('on', j === on))
 }
 
-// ---- camera: cover → one stop per phase → whole plan ----
+// ---- camera: whole board → one stop per phase → whole board ----
 let keys = []
 const layout = () => {
-  const H = world.offsetHeight, Z = 0.5625
-  keys = [{ t: 0, s: 0.5, x: 0, y: 0, y1: -70, t1: at[1] }]
+  world.style.transform = 'none'
+  // shorter plans get larger week cards, so the board always fills the cover
+  for (let f = 1; f <= 1.6; f += 0.04) { world.style.setProperty('--f', f); if (world.offsetHeight > 1860) break }
+  wire()
+  const H = world.offsetHeight
+  const s0 = Math.min(0.5, 960 / H)
+  const over = { s: s0, x: (540 - 1080 * s0) / 2, y: 0 }
+  keys = [{ t: 0, ...over }]
   phases.forEach((el, i) => {
-    const top = el.offsetTop, h = el.offsetHeight
-    const y0 = 70 - top * Z, y1 = Math.min(y0, 690 - (top + h) * Z) // drift only if the phase is taller than the free area
-    keys.push({ t: at[i + 1] - 0.25, s: Z, x: -60 * Z, y: y0, y1, t1: at[i + 2] - 0.4 })
+    const bx = board.offsetLeft + el.offsetLeft, by = board.offsetTop + el.offsetTop
+    const s = Math.min(540 / (el.offsetWidth + 36), 560 / (el.offsetHeight + 30))
+    keys.push({ t: at[i + 1] - 0.25, s, x: 270 - (bx + el.offsetWidth / 2) * s, y: 340 - (by + el.offsetHeight / 2) * s })
   })
+  keys.push({ t: at[P + 1] - 0.3, ...over })
 }
 const cam = (t) => {
-  let c = { ...keys[0], y: mix(0, keys[0].y1, k(t, 0, keys[0].t1)) }
+  let c = keys[0]
   for (let i = 1; i < keys.length; i++) {
     const b = keys[i], x = io(k(t, b.t, 0.8))
     if (x <= 0) break
-    const by = b.y1 !== undefined ? mix(b.y, b.y1, k(t, b.t + 0.8, Math.max(0.1, b.t1 - b.t - 0.8))) : b.y
-    // interpolate the world point under the frame centre, so zooms travel straight
     const s = Math.exp(mix(Math.log(c.s), Math.log(b.s), x))
-    const cxa = (270 - c.x) / c.s, cya = (480 - c.y) / c.s, cxb = (270 - b.x) / b.s, cyb = (480 - by) / b.s
+    const cxa = (270 - c.x) / c.s, cya = (480 - c.y) / c.s, cxb = (270 - b.x) / b.s, cyb = (480 - b.y) / b.s
     c = { s, x: 270 - mix(cxa, cxb, x) * s, y: 480 - mix(cya, cyb, x) * s }
   }
   return c
@@ -105,17 +129,12 @@ window.setT = (t) => {
   world.style.transform = `translate(${c.x}px, ${c.y}px) scale(${c.s})`
   const starsT = at[P + 1], ctaT = at[P + 2]
   phases.forEach((el, i) => {
-    const on = t < at[1] - 0.25 || (t >= at[i + 1] - 0.25 && t < at[i + 2] - 0.25)
-    el.style.opacity = on ? 1 : 0.35
+    const on = t < at[1] - 0.25 || t >= starsT - 0.3 || (t >= at[i + 1] - 0.25 && t < at[i + 2] - 0.25)
+    el.style.opacity = on ? 1 : 0.4
   })
-  poster.style.opacity = io(k(t, starsT - 0.35, 0.5))
-  const pulse = 1 + 0.25 * Math.sin(Math.PI * k(t, starsT + 0.3, 0.7))
-  pKeys.forEach((el) => (el.style.transform = `scaleY(${pulse})`))
-  const dim = io(k(t, starsT + (ctaT - starsT) * 0.6, 0.5))
-  pPlain.forEach((el) => (el.style.opacity = 1 - 0.6 * dim))
-  const up = io(k(t, ctaT - 0.1, 0.6))
-  cta.style.transform = `translateY(${(1 - up) * 220}px)`
-  cap.style.top = `${mix(716, 660, up)}px`
+  const dim = io(k(t, starsT + (ctaT - starsT) * 0.45, 0.5))
+  plain.forEach((el) => (el.style.opacity = 1 - 0.7 * dim))
+  cta.style.transform = `translateY(${(1 - io(k(t, ctaT - 0.1, 0.6))) * 220}px)`
   setCap(t)
 }
 document.fonts.ready.then(() => { layout(); window.setT(Number(q.get('t') || 0)); window.READY = true })

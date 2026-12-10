@@ -6,54 +6,48 @@
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { background: #fff; }
-  body { font-family: Inter, system-ui, sans-serif; color: #1b1d4d; -webkit-font-smoothing: antialiased; }
+  body { font-family: Inter, system-ui, sans-serif; color: #14163a; -webkit-font-smoothing: antialiased; }
   #frame { position: relative; width: 540px; height: 960px; overflow: hidden; background: #fff; }
-  #world { position: absolute; left: 0; top: 0; width: 1080px; padding: 0 60px 80px; transform-origin: 0 0; will-change: transform; }
-  .cover { height: 930px; padding-top: 150px; }
-  .kicker { display: inline-block; background: #1b1d4d; color: #fff; font-weight: 800; font-size: 30px; letter-spacing: 0.14em; padding: 12px 26px; border-radius: 999px; }
-  .title { margin-top: 34px; font-weight: 900; line-height: 0.98; letter-spacing: -0.035em; }
-  .len { display: inline-block; margin-top: 44px; background: #ffc21a; font-weight: 900; font-size: 84px; letter-spacing: -0.03em; line-height: 1; padding: 16px 28px 20px; border-radius: 20px; }
-  .meta { margin-top: 26px; font-size: 36px; font-weight: 700; color: #6b6f95; }
-  .meta b { color: #1b1d4d; font-weight: 800; }
+  #world { position: absolute; left: 0; top: 0; width: 1080px; padding: 150px 40px 60px; transform-origin: 0 0; will-change: transform; }
+  .title { text-align: center; font-weight: 900; line-height: 1; letter-spacing: -0.035em; }
+  .sub { margin-top: 26px; display: flex; justify-content: center; gap: 12px; font-size: 26px; font-weight: 800; }
+  .sub span { padding: 8px 18px; border-radius: 12px; background: #f1f2fb; }
+  .sub .len { background: #ffc21a; }
   .star { color: #f5a800; }
-  .box { border-radius: 22px; display: flex; align-items: center; gap: 18px; padding: 0 28px; font-weight: 700; font-size: 34px; height: 96px; }
-  .box .tag { font-size: 22px; font-weight: 800; letter-spacing: 0.14em; padding: 7px 14px; border-radius: 8px; background: #1b1d4d; color: #fff; }
-  .start { background: #f1f2fb; }
-  .goal { margin-top: 40px; background: #ffc21a; font-weight: 800; height: 120px; }
+  .board { position: relative; margin-top: 44px; display: grid; grid-template-columns: 1fr 1fr; gap: 46px 40px; }
+  .startbox { grid-column: 1 / -1; justify-self: center; display: flex; align-items: center; gap: 14px; height: 60px; padding: 0 26px; border-radius: 16px; border: 2px solid #14163a; background: #fff; font-size: 24px; font-weight: 700; }
+  .tag { font-size: 15px; font-weight: 800; letter-spacing: 0.14em; padding: 5px 10px; border-radius: 7px; background: #14163a; color: #fff; }
+  .phase { border: 2px solid #d5d8ee; border-radius: 18px; background: #f8f9fe; padding: 12px 14px 14px; }
+  .ph { display: flex; align-items: center; gap: 10px; height: 40px; margin-bottom: 8px; }
+  .ph .n { width: 30px; height: 30px; border-radius: 50%; background: #14163a; color: #fff; font-weight: 800; font-size: 16px; display: grid; place-items: center; }
+  .ph .name { font-size: 26px; font-weight: 900; letter-spacing: -0.03em; }
+  .ph .rng { margin-left: auto; font-size: 12px; font-weight: 800; letter-spacing: 0.12em; color: #5b5bf0; }
+  .wgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; }
+  .wk { background: #fff; border: 1.5px solid #dfe2f2; border-radius: 10px; padding: 7px 8px 8px; }
+  .wk small { display: block; font-size: calc(10px * var(--f, 1)); font-weight: 800; letter-spacing: 0.12em; color: #8d92bd; }
+  .t { margin-top: calc(4px * var(--f, 1)); padding: calc(4px * var(--f, 1)) 6px; border-radius: 6px; font-size: calc(13.5px * var(--f, 1)); line-height: 1.18; font-weight: 600; background: #f0f1f7; color: #666a90; }
+  .t.key { background: #ffe9a3; color: #14163a; font-weight: 800; box-shadow: inset 0 0 0 1.5px #ffc21a; }
+  .end { display: flex; flex-direction: column; gap: 14px; justify-content: center; }
+  .end.wide { grid-column: 1 / -1; flex-direction: row; }
+  .end.wide > * { flex: 1; }
+  .goal { border-radius: 16px; background: #ffc21a; padding: 16px 20px; font-size: 24px; font-weight: 800; line-height: 1.15; display: flex; align-items: center; gap: 12px; }
   .goal .tag { color: #ffc21a; }
-  .phase { padding-top: 34px; }
-  .ph { display: flex; align-items: center; gap: 20px; height: 96px; border-bottom: 4px solid #1b1d4d; }
-  .ph .n { width: 56px; height: 56px; border-radius: 50%; background: #1b1d4d; color: #fff; font-weight: 800; font-size: 28px; display: grid; place-items: center; }
-  .ph .name { font-size: 54px; font-weight: 900; letter-spacing: -0.03em; }
-  .ph .rng { margin-left: auto; font-size: 24px; font-weight: 800; letter-spacing: 0.12em; color: #5b5bf0; }
-  .week { display: flex; gap: 18px; padding: 16px 0; border-bottom: 2px solid #eceef8; }
-  .week .wn { flex: none; width: 96px; text-align: center; }
-  .week .wn small { display: block; font-size: 15px; font-weight: 800; letter-spacing: 0.12em; color: #9a9ec4; }
-  .week .wn b { font-size: 50px; font-weight: 900; letter-spacing: -0.03em; line-height: 1; }
-  .tasks { display: flex; flex-wrap: wrap; gap: 10px; align-content: center; }
-  .task { height: 54px; display: flex; align-items: center; gap: 8px; padding: 0 18px; border-radius: 12px; font-size: 27px; font-weight: 600; background: #f1f2f8; color: #6a6e93; white-space: nowrap; }
-  .task.key { background: #ffe9a3; color: #1b1d4d; font-weight: 800; box-shadow: inset 0 0 0 2px #ffc21a; }
-  #poster { position: absolute; inset: 0; background: #fff; padding: 44px 20px 0; opacity: 0; }
-  #poster .pt { font-weight: 900; font-size: 30px; line-height: 1; letter-spacing: -0.03em; }
-  #poster .pl { display: inline-block; margin: 10px 0 14px; background: #ffc21a; font-weight: 900; font-size: 17px; padding: 4px 10px; border-radius: 7px; }
-  #poster .grid { display: grid; gap: 7px; }
-  #poster .cell { border: 1.5px solid #e3e5f3; border-radius: 9px; padding: 6px 7px 7px; }
-  #poster .cell small { display: block; font-size: 8px; font-weight: 800; letter-spacing: 0.1em; color: #9a9ec4; margin-bottom: 4px; }
-  #poster .bar { height: 9px; border-radius: 3px; background: #e4e6f1; margin-top: 3px; }
-  #poster .bar.key { background: #ffc21a; }
-  #cap { position: absolute; left: 24px; right: 24px; top: 716px; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 8px; font-weight: 900; font-size: 34px; line-height: 1.12; letter-spacing: -0.02em; text-align: center; }
-  #cap span { padding: 3px 9px; border-radius: 9px; background: #fff; box-shadow: 0 4px 14px rgba(27, 29, 77, 0.2); }
-  #cap span.on { background: #ffc21a; }
-  #cta { position: absolute; left: 20px; right: 20px; bottom: 20px; height: 150px; background: #1b1d4d; color: #fff; border-radius: 28px; padding: 28px; box-shadow: 0 -10px 40px rgba(27, 29, 77, 0.3); }
+  .term { border-radius: 16px; background: #14163a; color: #c9cbff; font: 600 17px/1.55 ui-monospace, Menlo, monospace; padding: 16px 20px; }
+  .term b { color: #ffc21a; font-weight: 700; }
+  .term i { float: right; font-style: normal; color: #fff; }
+  svg.wires { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; }
+  #cap { position: absolute; left: 20px; right: 20px; top: 636px; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 17px; font-weight: 900; font-size: 40px; line-height: 1.14; letter-spacing: -0.02em; text-align: center; }
+  #cap span { color: #fff; -webkit-text-stroke: 9px #14163a; paint-order: stroke fill; }
+  #cap span.on { color: #ffc21a; }
+  #cta { position: absolute; left: 20px; right: 20px; bottom: 20px; height: 150px; background: #14163a; color: #fff; border-radius: 28px; padding: 28px; box-shadow: 0 -10px 40px rgba(20, 22, 58, 0.3); }
   #cta .l1 { font-size: 31px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.1; white-space: nowrap; }
-  #cta .l1 em { font-style: normal; background: #ffc21a; color: #1b1d4d; padding: 0 10px; border-radius: 8px; }
+  #cta .l1 em { font-style: normal; background: #ffc21a; color: #14163a; padding: 0 10px; border-radius: 8px; }
   #cta .l2 { margin-top: 12px; font-size: 21px; font-weight: 600; color: #c9cbff; }
 </style>
 </head>
 <body>
 <div id="frame">
   <div id="world"></div>
-  <div id="poster"></div>
   <div id="cap"></div>
   <div id="cta">
     <div class="l1">Napisz <em>PLAN</em> w komentarzu</div>
