@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Plany tygodniowe — lista jak w Planline</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #fff; }
+  body { font-family: Inter, system-ui, sans-serif; color: #1f2233; -webkit-font-smoothing: antialiased; }
+  #frame { position: relative; width: 540px; height: 960px; overflow: hidden; background: #f4f5fa; }
+  #head { position: absolute; left: 0; right: 0; top: 0; padding: 62px 24px 0; }
+  .kick { font-size: 13px; font-weight: 800; letter-spacing: 0.14em; color: #5b5bf0; }
+  .title { margin-top: 6px; font-weight: 900; line-height: 1.02; letter-spacing: -0.035em; color: #191d45; }
+  .meta { margin-top: 10px; font-size: 15px; font-weight: 700; color: #6b7088; }
+  .meta b { color: #191d45; }
+  #strip { margin-top: 16px; display: grid; gap: 5px; }
+  #strip i { height: 30px; border-radius: 8px; background: #fff; border: 1.5px solid #e0e2ee; font-style: normal; font-size: 13px; font-weight: 800; color: #a3a7ba; display: grid; place-items: center; }
+  #strip i.done { background: #1f9d62; border-color: #1f9d62; color: #fff; }
+  #strip i.now { background: #191d45; border-color: #191d45; color: #fff; transform: scale(1.12); }
+  #card { position: absolute; left: 18px; right: 18px; background: #fff; border-radius: 22px; box-shadow: 0 10px 34px rgba(25, 29, 69, 0.12); padding: 16px 16px 8px; }
+  .chead { display: flex; align-items: baseline; gap: 10px; padding: 0 4px 10px; border-bottom: 1px solid #e6e7ef; }
+  .chead .wk { font-size: 31px; font-weight: 900; letter-spacing: -0.03em; color: #191d45; white-space: nowrap; }
+  .chead .nm { font-size: 19px; font-weight: 700; color: #6b7088; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .chead .cnt { margin-left: auto; font-size: 15px; font-weight: 800; color: #1f9d62; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .phase { padding: 0 4px 6px; font-size: 12px; font-weight: 800; letter-spacing: 0.13em; color: #5b5bf0; }
+  .task { display: flex; align-items: center; min-height: 53px; border-bottom: 1px solid #e6e7ef; }
+  .task:last-child { border-bottom: 0; }
+  .ck { width: 46px; flex: none; display: grid; place-items: center; }
+  .ck span { width: 27px; height: 27px; border-radius: 50%; border: 2px solid #a3a7ba; display: grid; place-items: center; }
+  .ck svg { width: 14px; height: 14px; opacity: 0; }
+  .tt { flex: 1; font-size: 21px; line-height: 1.2; font-weight: 500; padding: 6px 4px 6px 0; }
+  .task.star .tt { font-weight: 800; color: #191d45; letter-spacing: -0.01em; }
+  .sm { width: 30px; flex: none; font-size: 21px; color: #ffc21a; text-align: center; }
+  .task.done .ck span { background: #1f9d62; border-color: #1f9d62; }
+  .task.done .ck svg { opacity: 1; }
+  .task.done .tt { text-decoration: line-through; color: #a3a7ba; }
+  .task.done.star .tt { color: #6b7088; }
+  #talk { position: absolute; left: 0; top: 0; width: 540px; height: 960px; object-fit: cover; display: none; }
+  #cap { position: absolute; left: 20px; right: 20px; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 17px; font-weight: 900; font-size: 40px; line-height: 1.14; letter-spacing: -0.02em; text-align: center; }
+  #cap span { color: #fff; -webkit-text-stroke: 9px #14163a; paint-order: stroke fill; }
+  #cap span.on { color: #ffc21a; }
+  #cta { position: absolute; left: 20px; right: 20px; bottom: 20px; height: 150px; background: #14163a; color: #fff; border-radius: 28px; padding: 28px; box-shadow: 0 -10px 40px rgba(20, 22, 58, 0.3); }
+  #cta .l1 { font-size: 31px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.1; white-space: nowrap; }
+  #cta .l1 em { font-style: normal; background: #ffc21a; color: #14163a; padding: 0 10px; border-radius: 8px; }
+  #cta .l2 { margin-top: 12px; font-size: 21px; font-weight: 600; color: #c9cbff; }
+</style>
+</head>
+<body>
+<div id="frame">
+  <div id="head"></div>
+  <div id="card"></div>
+  <img id="talk" alt="">
+  <div id="cap"></div>
+  <div id="cta">
+    <div class="l1">Napisz <em>PLAN</em> w komentarzu</div>
+    <div class="l2">Wyślę Ci cały plan, tydzień po tygodniu</div>
+  </div>
+</div>
+<script type="module" src="./weeks2.js"></script>
+</body>
+</html>
