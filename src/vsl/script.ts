@@ -80,15 +80,17 @@ export const SCENES: Scene[] = [
 /** Od tej sekundy film mówi już o rozwiązaniu, więc przy odtwarzaczu pojawia się przycisk do formularza. */
 export const CTA_FROM = SCENES[3].at
 
-/** Scena, jej numer, czas od jej początku i bieżący napis dla danej sekundy filmu. */
+/** Scena, jej numer, czas od jej początku oraz bieżący napis z jego początkiem i końcem (w czasie sceny). */
 export function at(time: number) {
   let index = 0
   for (let i = 0; i < SCENES.length; i++) if (time >= SCENES[i].at) index = i
   const scene = SCENES[index]
   const local = time - scene.at
-  let line = scene.lines[0][1]
-  for (const [t, text] of scene.lines) if (local >= t) line = text
-  return { scene, index, local, line }
+  let n = 0
+  for (let i = 0; i < scene.lines.length; i++) if (local >= scene.lines[i][0]) n = i
+  const [from, line] = scene.lines[n]
+  const to = scene.lines[n + 1]?.[0] ?? (SCENES[index + 1]?.at ?? DURATION) - scene.at
+  return { scene, index, local, line, from, to }
 }
 
 /** Trzy rodzaje produktywności i cztery parametry każdego z nich (wartości poglądowe, 0–1). */

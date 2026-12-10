@@ -915,3 +915,215 @@ html.vsl-page body {
 .vsl-player:has(.vsl-jump) .vsl-stage:not(.vsl-stage--center) {
   padding-top: 58px;
 }
+
+/* ——— ruch na ekranie: napisy słowo po słowie, pasek scen, błysk przy zmianie sceny ——— */
+.vsl-caption {
+  font-size: clamp(19px, 5.6cqw, 28px);
+  font-weight: 800;
+  line-height: 1.22;
+  letter-spacing: -0.01em;
+}
+.vsl-caption > span > span {
+  display: inline-block;
+  white-space: pre;
+  opacity: 0.38;
+  transition:
+    opacity 0.12s,
+    color 0.12s,
+    transform 0.12s;
+}
+.vsl-caption .is-said {
+  opacity: 1;
+}
+.vsl-caption .is-now {
+  opacity: 1;
+  color: var(--gold);
+  text-shadow:
+    0 0 18px rgba(255, 210, 63, 0.55),
+    0 2px 14px rgba(0, 0, 0, 0.7);
+}
+.vsl-story {
+  position: absolute;
+  top: 8px;
+  left: 12px;
+  right: 12px;
+  z-index: 2;
+  display: flex;
+  gap: 4px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.vsl-player.is-started .vsl-story {
+  opacity: 1;
+}
+.vsl-story i {
+  flex: 1;
+  height: 3px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.22);
+  overflow: hidden;
+}
+.vsl-story b {
+  display: block;
+  height: 100%;
+  background: var(--gold);
+}
+.vsl-jump {
+  top: 20px;
+}
+.vsl-over {
+  padding-top: 22px;
+}
+.vsl-flash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 45%, rgba(255, 221, 120, 0.55), rgba(255, 210, 63, 0) 62%);
+  animation: vsl-flash 0.7s ease-out both;
+}
+@keyframes vsl-flash {
+  from {
+    opacity: 1;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+.vsl-counters b {
+  font-variant-numeric: tabular-nums;
+}
+.vsl-ring {
+  width: 92px;
+  height: 92px;
+  margin: 0 auto 2px;
+  transform: rotate(-90deg);
+}
+.vsl-ring circle {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.14);
+  stroke-width: 7;
+}
+.vsl-ring circle + circle {
+  stroke: var(--gold);
+  stroke-linecap: round;
+}
+.vsl-stats--one > div {
+  position: relative;
+}
+.vsl-steps li {
+  transition:
+    opacity 0.45s,
+    transform 0.45s,
+    box-shadow 0.3s;
+}
+.vsl-steps li.is-on:not(.is-now) {
+  opacity: 0.6 !important;
+}
+.vsl-steps li.is-now {
+  transform: scale(1.03) !important;
+  box-shadow:
+    inset 0 0 0 2px var(--gold),
+    0 8px 26px rgba(255, 210, 63, 0.25);
+}
+.vsl-questions p > span {
+  display: grid;
+  min-width: 0;
+}
+.vsl-questions em {
+  min-height: 1.35em;
+  color: #6a55d8;
+  font-size: 0.86em;
+  font-style: normal;
+  font-weight: 650;
+}
+.vsl-questions em:not(:empty)::after {
+  content: '▍';
+  opacity: 0.5;
+}
+.vsl-yes {
+  display: grid;
+  gap: 8px;
+}
+.vsl-yes p {
+  margin: 0;
+  opacity: 0;
+  transform: scale(0.6);
+  transition:
+    opacity 0.3s,
+    transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
+  font-size: clamp(30px, 10cqw, 52px);
+  font-weight: 850;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.6);
+}
+.vsl-yes p::before {
+  content: '✓ ';
+  color: #6fdc9c;
+}
+.vsl-weeks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+.vsl-weeks span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(20, 21, 58, 0.78);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 700;
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 0.3s,
+    transform 0.3s;
+}
+.vsl-weeks svg {
+  color: var(--gold);
+}
+.vsl-weeks span:last-child {
+  background: var(--gold);
+  color: #1b1d4d;
+}
+.vsl-weeks span:last-child svg {
+  color: #1b1d4d;
+}
+.vsl-cta--film {
+  min-height: 60px;
+  padding: 0 30px;
+  font-size: clamp(19px, 6cqw, 26px);
+  animation: vsl-cta-pop 1.1s ease-in-out infinite;
+}
+@keyframes vsl-cta-pop {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(255, 210, 63, 0.55);
+  }
+  50% {
+    transform: scale(1.06);
+    box-shadow: 0 0 0 16px rgba(255, 210, 63, 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vsl-flash,
+  .vsl-cta--film {
+    animation: none;
+  }
+  .vsl-flash {
+    display: none;
+  }
+}
+
+.vsl-player:has(.vsl-jump) .vsl-stage--center {
+  padding-top: 40px;
+}

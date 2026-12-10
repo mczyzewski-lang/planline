@@ -67,9 +67,34 @@ function ValueMap() {
   )
 }
 
+/** Napis lektora: słowa zapalają się po kolei, bieżące jest wyróżnione. */
+function Caption({ line, local, from, to }: { line: string; local: number; from: number; to: number }) {
+  const words = line.split(' ')
+  const total = words.reduce((n, w) => n + w.length + 1, 0)
+  const done = ((local - from) / Math.max(0.4, to - from - 0.35)) * total
+  let seen = 0
+  return (
+    <p className="vsl-caption">
+      <span>
+        {words.map((w, i) => {
+          const start = seen
+          seen += w.length + 1
+          return (
+            <span key={i} className={done >= seen ? 'is-said' : done >= start ? 'is-now' : ''}>
+              {w}{' '}
+            </span>
+          )
+        })}
+      </span>
+    </p>
+  )
+}
+
 /** To, co widać nad napisami w danej scenie. `t` to czas od początku sceny. */
-function Overlay({ id, t }: { id: Frame['id']; t: number }) {
+function Overlay({ id, t, onGo }: { id: Frame['id']; t: number; onGo: () => void }) {
   const show = (from: number) => (t >= from ? 'is-on' : '')
+  const count = (to: number, from: number, dur: number) => Math.round(to * Math.min(1, Math.max(0, (t - from) / dur)))
+  const typed = (text: string, from: number) => text.slice(0, Math.max(0, Math.floor((t - from) * 28)))
   switch (id) {
     case 'hook':
       return (
@@ -77,7 +102,7 @@ function Overlay({ id, t }: { id: Frame['id']; t: number }) {
           {t < 4.5 ? (
             <div className="vsl-counters">
               <div className={show(0.3)}>
-                <b>40</b>
+                <b>{count(40, 0.2, 1.9)}</b>
                 <span>zadań na liście</span>
               </div>
               <div className={`is-goal ${show(2.2)}`}>
@@ -130,7 +155,7 @@ function Overlay({ id, t }: { id: Frame['id']; t: number }) {
           <div className="vsl-stage vsl-stage--center">
             <div className="vsl-counters">
               <div className="is-on">
-                <b>15</b>
+                <b>{count(15, 8.7, 1.4)}</b>
                 <span>odhaczonych dziennie</span>
               </div>
               <div className={`is-goal ${show(11.2)}`}>
@@ -144,7 +169,11 @@ function Overlay({ id, t }: { id: Frame['id']; t: number }) {
         <div className="vsl-stage vsl-stage--center">
           <div className="vsl-stats vsl-stats--one">
             <div className="is-on">
-              <b>47 s</b>
+              <svg className="vsl-ring" viewBox="0 0 100 100" aria-hidden="true">
+                <circle cx="50" cy="50" r="44" />
+                <circle cx="50" cy="50" r="44" pathLength="100" strokeDasharray="100" strokeDashoffset={100 - Math.min(100, Math.max(0, ((t - 12.7) / 3.6) * 100))} />
+              </svg>
+              <b>{count(47, 12.7, 3.6)} s</b>
               <span>średnio utrzymujemy uwagę na jednym ekranie</span>
               <small>G. Mark, UC Irvine</small>
             </div>
@@ -155,19 +184,19 @@ function Overlay({ id, t }: { id: Frame['id']; t: number }) {
       return (
         <div className="vsl-stage">
           <ol className="vsl-steps">
-            <li className={show(2)}>
+            <li className={`${show(2)} ${t >= 2 && t < 3 ? 'is-now' : ''}`}>
               <b>1</b>
               <span>
                 <strong>Jeden cel</strong>Co, po czym poznasz i do kiedy
               </span>
             </li>
-            <li className={show(3)}>
+            <li className={`${show(3)} ${t >= 3 && t < 8.4 ? 'is-now' : ''}`}>
               <b>2</b>
               <span>
                 <strong>Najwyżej 3 gwiazdki w tygodniu</strong>Zadania, które do niego prowadzą
               </span>
             </li>
-            <li className={show(8.4)}>
+            <li className={`${show(8.4)} ${t >= 8.4 ? 'is-now' : ''}`}>
               <b>3</b>
               <span>
                 <strong>Dzień zaczynasz od gwiazdki</strong>Reszta może poczekać
@@ -177,24 +206,66 @@ function Overlay({ id, t }: { id: Frame['id']; t: number }) {
         </div>
       )
     case 'cta':
+      if (t < 7.2)
+        return (
+          <div className="vsl-stage vsl-stage--center">
+            <div className="vsl-questions">
+              <p className={show(2.2)}>
+                <b>1</b>
+                <span>
+                  Co chcesz osiągnąć?<em>{typed('Uruchomić sprzedaż produktu', 2.7)}</em>
+                </span>
+              </p>
+              <p className={show(3.8)}>
+                <b>2</b>
+                <span>
+                  Po czym poznasz, że się udało?<em>{typed('10 płacących klientów', 4.5)}</em>
+                </span>
+              </p>
+              <p className={show(6)}>
+                <b>3</b>
+                <span>
+                  Do kiedy?<em>{typed('do 31 marca', 6.4)}</em>
+                </span>
+              </p>
+            </div>
+          </div>
+        )
+      if (t < 10.4)
+        return (
+          <div className="vsl-stage vsl-stage--center">
+            <div className="vsl-yes">
+              <p className={show(7.3)}>Minuta</p>
+              <p className={show(8.6)}>Bez konta</p>
+              <p className={show(9.6)}>Bez karty</p>
+            </div>
+          </div>
+        )
+      if (t < 14.6)
+        return (
+          <div className="vsl-stage">
+            <p className="vsl-kicker">Twoja droga do celu</p>
+            <div className="vsl-weeks">
+              {[1, 2, 3, 4, 5, 6].map((w) => (
+                <span key={w} className={show(10.5 + w * 0.45)}>
+                  <Star filled width={13} height={13} />
+                  {w < 6 ? `Tydz. ${w}` : 'Cel'}
+                </span>
+              ))}
+            </div>
+          </div>
+        )
       return (
         <div className="vsl-stage vsl-stage--center">
-          <div className="vsl-questions">
-            <p className={show(2.2)}>
-              <b>1</b>Co chcesz osiągnąć?
-            </p>
-            <p className={show(3.8)}>
-              <b>2</b>Po czym poznasz, że się udało?
-            </p>
-            <p className={show(6)}>
-              <b>3</b>Do kiedy?
-            </p>
-          </div>
-          <div className="vsl-chips">
-            <span className={show(7.3)}>Minuta</span>
-            <span className={show(8.6)}>Bez konta</span>
-            <span className={show(9.6)}>Bez karty</span>
-          </div>
+          <button
+            className="vsl-cta vsl-cta--film"
+            onClick={(e) => {
+              e.stopPropagation()
+              onGo()
+            }}
+          >
+            Ustaw swój cel ↓
+          </button>
         </div>
       )
   }
@@ -203,7 +274,7 @@ function Overlay({ id, t }: { id: Frame['id']; t: number }) {
 export default function Vsl() {
   const audio = useRef<HTMLAudioElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
-  const frame = useRef<Frame>({ id: 'hook', local: 0 })
+  const frame = useRef<Frame>({ id: 'hook', local: 0, beat: 9 })
   const [time, setTime] = useState(0)
   const [playing, setPlaying] = useState(false)
   const [started, setStarted] = useState(false)
@@ -240,7 +311,7 @@ export default function Vsl() {
       const a = audio.current
       if (!a) return
       const now = at(a.currentTime)
-      frame.current = { id: now.scene.id, local: now.local }
+      frame.current = { id: now.scene.id, local: now.local, beat: now.local - now.from }
       if (Math.abs(a.currentTime - shown) > 0.12) {
         shown = a.currentTime
         setTime(a.currentTime)
@@ -287,10 +358,9 @@ export default function Vsl() {
         <canvas ref={canvas} className="vsl-canvas" aria-hidden="true" onClick={toggle} />
         {started && (
           <div className="vsl-over" onClick={toggle}>
-            <Overlay id={now.scene.id} t={now.local} />
-            <p className="vsl-caption" key={now.line}>
-              {now.line}
-            </p>
+            <i className="vsl-flash" key={now.scene.id} />
+            <Overlay id={now.scene.id} t={now.local} onGo={toForm} />
+            <Caption key={now.line} line={now.line} local={now.local} from={now.from} to={now.to} />
           </div>
         )}
         {!started && (
@@ -302,7 +372,7 @@ export default function Vsl() {
             <small>1 min 16 s · z lektorem i napisami</small>
           </button>
         )}
-        {started && !ended && time >= CTA_FROM && (
+        {started && !ended && time >= CTA_FROM && time < DURATION - 3 && (
           <button className="vsl-jump" onClick={toForm}>
             Ustaw swój cel <span aria-hidden="true">↓</span>
           </button>
@@ -342,10 +412,15 @@ export default function Vsl() {
             {clock(time)} / {clock(DURATION)}
           </span>
         </div>
-        <div className="vsl-marks" aria-hidden="true">
-          {SCENES.slice(1).map((s) => (
-            <i key={s.id} style={{ left: `${(s.at / DURATION) * 100}%` }} />
-          ))}
+        <div className="vsl-story" aria-hidden="true">
+          {SCENES.map((x, i) => {
+            const end = SCENES[i + 1]?.at ?? DURATION
+            return (
+              <i key={x.id}>
+                <b style={{ width: `${Math.min(1, Math.max(0, (time - x.at) / (end - x.at))) * 100}%` }} />
+              </i>
+            )
+          })}
         </div>
         <audio ref={audio} src={AUDIO} preload="metadata" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setEnded(true)} />
       </section>
