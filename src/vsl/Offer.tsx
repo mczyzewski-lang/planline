@@ -8,7 +8,7 @@ import { Check, Close, Star } from '../icons'
  * Wszystkie liczby i skład pakietu są w jednym miejscu, żeby dało się je zmienić bez szukania po kodzie.
  */
 export const OFFER = {
-  name: 'Planline — system dla doersów',
+  name: 'Planline — system i społeczność doersów',
   /** cena regularna za rok, netto (zł) */
   full: 1970,
   /** rabat w oknie czasowym (%) */
@@ -18,7 +18,7 @@ export const OFFER = {
   includes: [
     ['Roczny dostęp do Planline', 'Cel na górze planu, gwiazdki tygodnia, tryb skupienia, Kalendarz Google, synchronizacja między urządzeniami.'],
     ['Metoda Gwiazdy Północnej krok po kroku', 'Warsztat tygodnia: od celu, przez ocenę zadań, do trzech kluczowych.'],
-    ['Społeczność doersów', 'Ludzie, którzy chcą osiągać — wspólne tygodnie i rozliczanie się z kluczowych zadań. W przygotowaniu.'],
+    ['Społeczność doersów', 'Ludzie, przy których głupio odpuścić — wspólne tygodnie i rozliczanie się z kluczowych zadań. W przygotowaniu.'],
   ] as [string, string][],
 }
 const price = (expired: boolean) => (expired ? OFFER.full : Math.round(OFFER.full * (1 - OFFER.off / 100)))
@@ -71,7 +71,7 @@ export function useOfferClock(): OfferClock {
 /** Ostatnia scena filmu w wersji z ofertą: od metody, przez narzędzie, do zegara. */
 export function OfferOutro({ t, left, onGo }: { t: number; left: number | null; onGo: () => void }) {
   const show = (from: number) => (t >= from ? 'is-on' : '')
-  if (t < 7.5)
+  if (t < 7.6)
     return (
       <div className="vsl-stage vsl-stage--center">
         <div className="vsl-north">
@@ -81,23 +81,41 @@ export function OfferOutro({ t, left, onGo }: { t: number; left: number | null; 
         </div>
       </div>
     )
-  if (t < 15.5)
+  if (t < 18.2)
     return (
       <div className="vsl-stage vsl-stage--center">
-        <p className="vsl-kicker">Planline</p>
-        <div className="vsl-yes">
-          <p className={show(7.8)}>System, który prowadzi</p>
-          <p className={show(10.9)}>Cel zawsze na górze</p>
-          <p className={show(12.9)}>Gwiazdki na dziś</p>
+        <p className="vsl-kicker">Sama metoda nie wystarczy</p>
+        <div className="vsl-pair">
+          <p className={show(11.9)}>
+            <b>1</b>
+            <strong>System</strong>
+            <span>codziennie pokazuje, co jest ważne</span>
+          </p>
+          <p className={show(15.4)}>
+            <b>2</b>
+            <strong>Ludzie</strong>
+            <span>przy których głupio odpuścić</span>
+          </p>
         </div>
       </div>
     )
-  if (t < 19.6)
+  if (t < 30.2)
+    return (
+      <div className="vsl-stage vsl-stage--center">
+        <p className="vsl-kicker">Planline: system + społeczność</p>
+        <div className="vsl-yes vsl-yes--tight">
+          <p className={show(22.1)}>Cel na górze</p>
+          <p className={show(24.1)}>Gwiazdki na dziś</p>
+          <p className={show(26.8)}>Ludzie pilnują</p>
+        </div>
+      </div>
+    )
+  if (t < 34.2)
     return (
       <div className="vsl-stage vsl-stage--center">
         <div className="vsl-north">
           <strong>Znasz już metodę.</strong>
-          <span className={show(16.9)}>Teraz trzeba zacząć.</span>
+          <span className={show(31.5)}>Teraz trzeba zacząć.</span>
         </div>
       </div>
     )
@@ -107,7 +125,7 @@ export function OfferOutro({ t, left, onGo }: { t: number; left: number | null; 
         <strong className="vsl-north-off">−{OFFER.off}%</strong>
         <span className="is-on">roczny dostęp · {mmss(left ?? OFFER.minutes * 60_000)}</span>
       </div>
-      {t >= 24 && (
+      {t >= 38.5 && (
         <button
           className="vsl-cta vsl-cta--film"
           onClick={(e) => {
@@ -153,7 +171,7 @@ export function Offer({ clock, attr, onPaid }: { clock: OfferClock; attr: Record
       <p className="vsl-eyebrow vsl-eyebrow--dark">
         <Star filled width={14} height={14} /> {OFFER.name}
       </p>
-      <h2>{clock.expired ? 'Okno 10 minut minęło. Dostęp jest w cenie regularnej.' : `Roczny dostęp o połowę taniej — przez ${OFFER.minutes} minut.`}</h2>
+      <h2>{clock.expired ? 'Okno 10 minut minęło. Dostęp jest w cenie regularnej.' : `System i społeczność na rok o połowę taniej — przez ${OFFER.minutes} minut.`}</h2>
       {!clock.expired && (
         <div className="vsl-timer" role="timer" aria-label="Czas do końca oferty">
           <b>{mmss(clock.left ?? OFFER.minutes * 60_000)}</b>

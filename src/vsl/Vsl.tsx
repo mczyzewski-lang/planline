@@ -253,7 +253,7 @@ export default function Vsl({ offer = false }: { offer?: boolean }) {
         <h1>{offer ? 'Osiąganie celów metodą Gwiazdy Północnej' : 'Jeden cel. Trzy zadania w tygodniu. Reszta może poczekać.'}</h1>
         <p className="vsl-lead">
           {offer
-            ? 'Ludzie, którzy osiągają, mają tyle samo czasu co Ty. Różni ich to, że robią właściwe rzeczy. Zobacz w 90 sekund, jak wybierać te, które prowadzą do celu.'
+            ? 'Ludzie, którzy osiągają, mają tyle samo czasu co Ty. Różni ich to, że robią właściwe rzeczy. Zobacz w niecałe dwie minuty, jak wybierać te, które prowadzą do celu — i co dają system oraz społeczność doersów.'
             : 'Masz długą listę, a cel stoi w miejscu? Zobacz w 80 sekund, jak planuję, żeby robić to, co naprawdę do niego prowadzi — i ustaw swój cel w minutę.'}
         </p>
       </section>
@@ -272,10 +272,10 @@ export default function Vsl({ offer = false }: { offer?: boolean }) {
               <Play width={30} height={30} />
             </span>
             <strong>Obejrzyj film</strong>
-            <small>{offer ? '1 min 30 s' : '1 min 21 s'} · z lektorem i napisami</small>
+            <small>{offer ? '1 min 45 s' : '1 min 21 s'} · z lektorem i napisami</small>
           </button>
         )}
-        {started && !ended && time >= CTA_FROM && time < DURATION - 3 && (
+        {started && !ended && !offer && time >= CTA_FROM && time < DURATION - 3 && (
           <button className="vsl-jump" onClick={toForm}>
             {go} <span aria-hidden="true">↓</span>
           </button>

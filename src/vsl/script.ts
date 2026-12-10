@@ -113,9 +113,9 @@ export const CTA_FROM = SCENES[4].at
 
 /** Wersja z ofertą (/metoda): te same cztery sceny, inne zakończenie — od metody do narzędzia i zegara. */
 export const OFFER_AUDIO = '/vsl-media/north-star-offer.mp3'
-export const OFFER_DURATION = 89.8
+export const OFFER_DURATION = 104.6
 /** Sekunda ostatniej sceny, w której lektor ogłasza ofertę — od niej liczy się zegar. */
-export const OFFER_CLOCK_AT = 19.6
+export const OFFER_CLOCK_AT = 34.24
 export const OFFER_SCENES: Scene[] = [
   ...SCENES.slice(0, 4),
   {
@@ -123,15 +123,20 @@ export const OFFER_SCENES: Scene[] = [
     at: 63.15,
     lines: [
       [0, 'Tę metodę nazywam Gwiazdą Północną.', 'outro'],
-      [2.96, 'Patrzysz na jeden punkt i wybierasz tylko to, co do niego prowadzi.', 'outro'],
-      [7.52, 'Planline to system, który Cię przez nią prowadzi.', 'outro'],
-      [10.8, 'Cel masz zawsze na górze.', 'outro'],
-      [12.8, 'Gwiazdki pokazują, co zrobić dziś.', 'outro'],
-      [15.52, 'Znasz już metodę.', 'outro'],
-      [16.88, 'Nie chcę, żeby skończyło się na obejrzeniu filmu.', 'outro'],
-      [19.6, 'Dlatego przez dziesięć minut roczny dostęp kosztuje połowę ceny.', 'outro'],
-      [23.92, 'Zegar jest pod filmem.', 'outro'],
-      [25.6, 'I już ruszył.', 'outro'],
+      [3.04, 'Patrzysz na jeden punkt i wybierasz tylko to, co do niego prowadzi.', 'outro'],
+      [7.68, 'Ale sama metoda nie wystarczy.', 'outro'],
+      [10, 'Potrzebujesz dwóch rzeczy.', 'outro'],
+      [11.92, 'Systemu, który codziennie pokazuje, co jest ważne.', 'outro'],
+      [15.44, 'I ludzi, przy których głupio odpuścić.', 'outro'],
+      [18.24, 'Dlatego Planline to system i społeczność doersów.', 'outro'],
+      [22.16, 'Cel masz zawsze na górze.', 'outro'],
+      [24.16, 'Gwiazdki pokazują, co zrobić dziś.', 'outro'],
+      [26.8, 'A społeczność pilnuje, żeby to było zrobione.', 'outro'],
+      [30.24, 'Znasz już metodę.', 'outro'],
+      [31.52, 'Nie chcę, żeby skończyło się na obejrzeniu filmu.', 'outro'],
+      [34.24, 'Dlatego przez dziesięć minut roczny dostęp kosztuje połowę ceny.', 'outro'],
+      [38.56, 'Zegar jest pod filmem.', 'outro'],
+      [40.32, 'I już ruszył.', 'outro'],
     ],
   },
 ]
