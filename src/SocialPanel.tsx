@@ -1286,7 +1286,14 @@ function Thread({ view, me, peer, space, toast, onOpenTasks }: { view: ThreadRef
   useEffect(() => {
     end.current?.scrollIntoView({ block: 'end' })
   }, [list?.length])
-  useEffect(() => input.current?.focus(), [proposing])
+  // Na telefonie samo wejście w czat nie otwiera klawiatury (przesuwała ekran, zanim było widać rozmowę) — pole łapie fokus dopiero po zmianie trybu.
+  const mounted = useRef(false)
+  useEffect(() => {
+    const first = !mounted.current
+    mounted.current = true
+    if (first && matchMedia('(pointer: coarse)').matches) return
+    input.current?.focus()
+  }, [proposing])
   // pole rośnie razem z tekstem (do kilku linii)
   useEffect(() => {
     const el = input.current
