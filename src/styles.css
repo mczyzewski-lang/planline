@@ -523,6 +523,11 @@ textarea::placeholder {
   padding: 8px 12px calc(10px + env(safe-area-inset-bottom));
   background: linear-gradient(to top, var(--bg) 78%, transparent);
 }
+/* klawiatura na telefonie zasłania dół strony — pasek staje tuż nad nią */
+.kb-open .composer {
+  bottom: var(--kb-inset, 0px);
+  padding-bottom: 8px;
+}
 .composer .quickadd {
   max-width: 656px;
   margin: 0 auto;

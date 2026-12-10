@@ -52,6 +52,9 @@ if (vv) {
     const open = full - vv.height > 120
     root.style.setProperty('--vv-h', `${vv.height}px`)
     root.style.setProperty('--vv-top', `${vv.offsetTop}px`)
+    // ile dołu strony zasłania klawiatura — o tyle podnosimy pasek dodawania zadania
+    const covered = Math.max(0, root.clientHeight - vv.height - vv.offsetTop)
+    root.style.setProperty('--kb-inset', `${open ? covered : 0}px`)
     root.classList.toggle('kb-open', open)
     // iOS przewija stronę pod klawiaturą i chowa górę panelu — wracamy na początek
     if (open && (window.scrollY || document.documentElement.scrollTop)) window.scrollTo(0, 0)
