@@ -4681,3 +4681,66 @@ button.matrix-row:hover .matrix-cell:not(.has-stars):not(.is-goal) {
   display: inline-grid;
   color: var(--muted);
 }
+
+/* przestrzeń i rozmowa to warstwa nad listą przestrzeni */
+.social-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--bg);
+}
+.social-scrim {
+  display: none;
+}
+@media (max-width: 959px) {
+  /* telefon: warstwa zostawia po lewej wąski pasek listy, żeby było widać, dokąd się wraca */
+  .social-layer {
+    left: 5%;
+    border-radius: 18px 0 0 18px;
+    box-shadow: -10px 0 30px rgba(20, 21, 58, 0.22);
+    overflow: hidden;
+    animation: slide-in 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .social-layer--leaving {
+    animation: slide-out 0.2s cubic-bezier(0.4, 0, 1, 1) forwards;
+    pointer-events: none;
+  }
+  .social-scrim {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: rgba(20, 21, 58, 0.28);
+    animation: scrim-in 0.24s ease-out;
+  }
+  .social-back {
+    width: 40px;
+    height: 40px;
+    margin: 0 6px 0 4px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+  }
+  .social-back svg {
+    stroke-width: 2.4;
+  }
+  .kb-open .social-layer {
+    left: 0;
+    border-radius: 0;
+  }
+}
+.social-scrim--leaving {
+  animation: scrim-out 0.2s ease-in forwards;
+}
+@keyframes scrim-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes scrim-in {
+  from {
+    opacity: 0;
+  }
+}

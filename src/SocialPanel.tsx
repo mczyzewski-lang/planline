@@ -80,52 +80,83 @@ export function SocialPanel({ toast }: Props) {
   const inSpace = ready && s.view && space && s.view.peer === CHANNEL
   const inDm = ready && s.view && space && peer
 
+  // telefon: „wróć” wysuwa warstwę w prawo i odsłania to, co pod nią (listę przestrzeni albo plan)
+  const [leaving, setLeaving] = useState<'panel' | 'layer' | null>(null)
+  const slides = () => matchMedia('(max-width: 959px)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches
+  const leavePanel = () => (slides() ? setLeaving('panel') : closeSocial())
+  const leaveLayer = () => (slides() ? setLeaving('layer') : closeThread())
+  const layer = inSpace || inDm
+
   return (
-    <aside className="panel social" role="dialog" aria-label="Przestrzenie">
+    <aside
+      className={`panel social ${leaving === 'panel' ? 'panel--leaving' : ''}`}
+      role="dialog"
+      aria-label="Przestrzenie"
+      onAnimationEnd={(e) => {
+        if (leaving !== 'panel' || e.target !== e.currentTarget) return
+        setLeaving(null)
+        closeSocial()
+      }}
+    >
       <header className="panel-bar">
-        {inSpace || inDm ? (
-          <>
-            <button className="iconbtn" onClick={() => (inDm ? openThread({ spaceId: space!.id, peer: CHANNEL }) : closeThread())} aria-label={inDm ? 'Wróć do przestrzeni' : 'Wróć do listy przestrzeni'}>
-              <ChevLeft />
-            </button>
-            {peer ? <Avatar user={peer} size={30} /> : <SpaceIcon space={space!} />}
-            <div className="social-title">
-              <strong>{peer ? peer.name : space!.name}</strong>
-              <small>{peer ? space!.name : people(space!.members.length)}</small>
-            </div>
-          </>
-        ) : (
-          <>
-            <button className="iconbtn panel-back" onClick={closeSocial} aria-label="Wróć">
-              <ChevLeft />
-            </button>
-            <div className="social-title social-title--home">
-              <strong>Przestrzenie</strong>
-            </div>
-          </>
-        )}
+        <button className="iconbtn panel-back" onClick={leavePanel} aria-label="Wróć">
+          <ChevLeft />
+        </button>
+        <div className="social-title social-title--home">
+          <strong>Przestrzenie</strong>
+        </div>
         <span className="panel-bar-spacer" />
-        {inSpace && (
-          <span className="social-faces" title={space!.members.map((m) => m.name).join(', ')}>
-            {space!.members.slice(0, 4).map((m) => (
-              <Avatar key={m.id} user={m} size={24} />
-            ))}
-            {space!.members.length > 4 && <small>+{space!.members.length - 4}</small>}
-          </span>
-        )}
-        <button className={`iconbtn ${inSpace || inDm ? '' : 'panel-close'}`} onClick={closeSocial} aria-label="Zamknij">
+        <button className="iconbtn panel-close" onClick={closeSocial} aria-label="Zamknij">
           <Close />
         </button>
       </header>
+      {ready ? <Home spaces={s.spaces} toast={toast} /> : <Gate toast={toast} />}
 
-      {!ready ? (
-        <Gate toast={toast} />
-      ) : inDm ? (
-        <Thread key={`${s.view!.spaceId}:${s.view!.peer}`} view={s.view!} me={s.me!} peer={peer!} space={space!} toast={toast} />
-      ) : inSpace ? (
-        <SpaceView key={space!.id} space={space!} me={s.me!} toast={toast} />
-      ) : (
-        <Home spaces={s.spaces} toast={toast} />
+      {layer && (
+        <>
+          {/* telefon: wąski pasek listy przestrzeni po lewej — dotknięcie wraca do niej */}
+          <button className={`social-scrim ${leaving === 'layer' ? 'social-scrim--leaving' : ''}`} onClick={leaveLayer} aria-label="Wróć do listy przestrzeni" />
+          <div
+            className={`social-layer ${leaving === 'layer' ? 'social-layer--leaving' : ''}`}
+            onAnimationEnd={(e) => {
+              if (leaving !== 'layer' || e.target !== e.currentTarget) return
+              setLeaving(null)
+              closeThread()
+            }}
+          >
+            <header className="panel-bar">
+              <button
+                className="iconbtn social-back"
+                onClick={() => (inDm ? openThread({ spaceId: space!.id, peer: CHANNEL }) : leaveLayer())}
+                aria-label={inDm ? 'Wróć do przestrzeni' : 'Wróć do listy przestrzeni'}
+              >
+                <ChevLeft />
+              </button>
+              {peer ? <Avatar user={peer} size={30} /> : <SpaceIcon space={space!} />}
+              <div className="social-title">
+                <strong>{peer ? peer.name : space!.name}</strong>
+                <small>{peer ? space!.name : people(space!.members.length)}</small>
+              </div>
+              <span className="panel-bar-spacer" />
+              {inSpace && (
+                <span className="social-faces" title={space!.members.map((m) => m.name).join(', ')}>
+                  {space!.members.slice(0, 4).map((m) => (
+                    <Avatar key={m.id} user={m} size={24} />
+                  ))}
+                  {space!.members.length > 4 && <small>+{space!.members.length - 4}</small>}
+                </span>
+              )}
+              <button className="iconbtn panel-close" onClick={closeSocial} aria-label="Zamknij">
+                <Close />
+              </button>
+            </header>
+            {inDm ? (
+              <Thread key={`${s.view!.spaceId}:${s.view!.peer}`} view={s.view!} me={s.me!} peer={peer!} space={space!} toast={toast} />
+            ) : (
+              <SpaceView key={space!.id} space={space!} me={s.me!} toast={toast} />
+            )}
+          </div>
+        </>
       )}
     </aside>
   )
