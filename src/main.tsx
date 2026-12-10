@@ -6,6 +6,8 @@ import './styles.css'
 // /vsl to osobna strona (film o metodzie North Star) — ładuje się tylko tam
 const Vsl = lazy(() => import('./vsl/Vsl'))
 const isVsl = /^\/vsl\/?$/i.test(location.pathname)
+// /metoda: ten sam film z ofertą na końcu (prototyp — płatność niepodłączona)
+const isOffer = /^\/metoda\/?$/i.test(location.pathname)
 // /doers: landing wyzwania 7 Days of Doing
 const Doers = lazy(() => import('./doers/Doers'))
 const isDoers = /^\/doers\/?$/i.test(location.pathname)
@@ -23,9 +25,9 @@ createRoot(document.getElementById('root')!).render(
       <Suspense fallback={null}>
         <Doers />
       </Suspense>
-    ) : isVsl ? (
+    ) : isVsl || isOffer ? (
       <Suspense fallback={null}>
-        <Vsl />
+        <Vsl offer={isOffer} />
       </Suspense>
     ) : (
       <App />

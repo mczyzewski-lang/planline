@@ -1,13 +1,15 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Pause, Play, Star } from '../icons'
 import { GoalForm } from '../StarsSheet'
 import { useStore } from '../store'
 import { mountScene, type Frame } from './scene3d'
-import { at, CTA_FROM, DURATION, PARAMS, SCENES, TYPES } from './script'
+import { captureAttribution, track } from '../doers/track'
+import { Offer, OfferOutro, hasAccess, useOfferClock } from './Offer'
+import { at, CTA_FROM, DURATION as FREE_DURATION, OFFER_AUDIO, OFFER_CLOCK_AT, OFFER_DURATION, OFFER_SCENES, PARAMS, SCENES as FREE_SCENES, TYPES } from './script'
 import { Shot } from './Shots'
 import './vsl.css'
 
-const AUDIO = '/vsl-media/north-star-v3.mp3'
+const FREE_AUDIO = '/vsl-media/north-star-v3.mp3'
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`
 const BAR_COLORS = ['#5fae84', '#7397d6', '#c9a968', '#c97b5a']
 
@@ -159,7 +161,13 @@ function Outro({ t, onGo }: { t: number; onGo: () => void }) {
   )
 }
 
-export default function Vsl() {
+export default function Vsl({ offer = false }: { offer?: boolean }) {
+  const SCENES = offer ? OFFER_SCENES : FREE_SCENES
+  const DURATION = offer ? OFFER_DURATION : FREE_DURATION
+  const AUDIO = offer ? OFFER_AUDIO : FREE_AUDIO
+  const attr = useMemo(() => captureAttribution(), [])
+  const timer = useOfferClock()
+  const [paid, setPaid] = useState(hasAccess)
   const audio = useRef<HTMLAudioElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
   const frame = useRef<Frame>({ id: 'hook', local: 0 })
@@ -173,13 +181,14 @@ export default function Vsl() {
 
   useEffect(() => {
     const title = document.title
-    document.title = 'Jak planować, żeby osiągać — metoda North Star | Planline'
+    document.title = offer ? 'Osiąganie celów metodą Gwiazdy Północnej | Planline' : 'Jak planować, żeby osiągać — metoda North Star | Planline'
+    if (offer) track('OfferViewed', {}, attr)
     document.documentElement.classList.add('vsl-page')
     return () => {
       document.title = title
       document.documentElement.classList.remove('vsl-page')
     }
-  }, [])
+  }, [offer, attr])
 
   useEffect(() => {
     if (!canvas.current) return
@@ -198,7 +207,9 @@ export default function Vsl() {
       raf = requestAnimationFrame(tick)
       const a = audio.current
       if (!a) return
-      const now = at(a.currentTime)
+      const now = at(a.currentTime, SCENES, DURATION)
+      // lektor ogłasza ofertę — od tej chwili liczy się 10 minut
+      if (offer && now.index === 4 && now.local >= OFFER_CLOCK_AT) timer.start('film')
       frame.current = { id: now.scene.id, local: now.local }
       if (Math.abs(a.currentTime - shown) > 0.12) {
         shown = a.currentTime
@@ -207,7 +218,7 @@ export default function Vsl() {
     }
     raf = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(raf)
-  }, [])
+  }, [SCENES, DURATION, offer, timer.start])
 
   const toggle = () => {
     const a = audio.current
@@ -220,7 +231,8 @@ export default function Vsl() {
   }
   const toForm = () => document.getElementById('start')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 
-  const now = at(time)
+  const now = at(time, SCENES, DURATION)
+  const go = offer && !paid ? 'Zobacz ofertę' : 'Ustaw swój cel'
 
   return (
     <div className="vsl">
@@ -230,23 +242,27 @@ export default function Vsl() {
           Planline
         </a>
         <button className="vsl-link" onClick={toForm}>
-          Ustaw swój cel
+          {go}
         </button>
       </header>
 
       <section className="vsl-hero">
         <p className="vsl-eyebrow">
-          <Star filled width={14} height={14} /> Metoda North Star
+          <Star filled width={14} height={14} /> {offer ? 'Metoda Gwiazdy Północnej' : 'Metoda North Star'}
         </p>
-        <h1>Jeden cel. Trzy zadania w tygodniu. Reszta może poczekać.</h1>
-        <p className="vsl-lead">Masz długą listę, a cel stoi w miejscu? Zobacz w 80 sekund, jak planuję, żeby robić to, co naprawdę do niego prowadzi — i ustaw swój cel w minutę.</p>
+        <h1>{offer ? 'Osiąganie celów metodą Gwiazdy Północnej' : 'Jeden cel. Trzy zadania w tygodniu. Reszta może poczekać.'}</h1>
+        <p className="vsl-lead">
+          {offer
+            ? 'Ludzie, którzy osiągają, mają tyle samo czasu co Ty. Różni ich to, że robią właściwe rzeczy. Zobacz w 90 sekund, jak wybierać te, które prowadzą do celu.'
+            : 'Masz długą listę, a cel stoi w miejscu? Zobacz w 80 sekund, jak planuję, żeby robić to, co naprawdę do niego prowadzi — i ustaw swój cel w minutę.'}
+        </p>
       </section>
 
       <section className={`vsl-player ${started ? 'is-started' : ''} ${playing ? '' : 'is-paused'} ${noGl ? 'is-flat' : ''}`} aria-label="Film: metoda North Star">
         <canvas ref={canvas} className="vsl-canvas" aria-hidden="true" onClick={toggle} />
         {started && (
           <div className="vsl-over" onClick={toggle}>
-            {now.shot === 'outro' ? <Outro t={now.local} onGo={toForm} /> : <Shot key={now.shot} id={now.shot} t={now.shotTime} />}
+            {now.shot === 'outro' ? offer ? <OfferOutro t={now.local} left={timer.left} onGo={toForm} /> : <Outro t={now.local} onGo={toForm} /> : <Shot key={now.shot} id={now.shot} t={now.shotTime} />}
             <Caption key={now.line} line={now.line} local={now.local} from={now.from} to={now.to} />
           </div>
         )}
@@ -256,19 +272,19 @@ export default function Vsl() {
               <Play width={30} height={30} />
             </span>
             <strong>Obejrzyj film</strong>
-            <small>1 min 21 s · z lektorem i napisami</small>
+            <small>{offer ? '1 min 30 s' : '1 min 21 s'} · z lektorem i napisami</small>
           </button>
         )}
         {started && !ended && time >= CTA_FROM && time < DURATION - 3 && (
           <button className="vsl-jump" onClick={toForm}>
-            Ustaw swój cel <span aria-hidden="true">↓</span>
+            {go} <span aria-hidden="true">↓</span>
           </button>
         )}
         {ended && (
           <div className="vsl-end">
-            <strong>Twoja kolej.</strong>
+            <strong>{offer && !paid ? 'Zegar ruszył.' : 'Twoja kolej.'}</strong>
             <button className="vsl-cta" onClick={toForm}>
-              Odpowiedz na trzy pytania
+              {offer && !paid ? 'Zobacz ofertę' : 'Odpowiedz na trzy pytania'}
             </button>
             <button className="vsl-link" onClick={toggle}>
               Obejrzyj jeszcze raz
@@ -313,16 +329,21 @@ export default function Vsl() {
       </section>
 
       <section className="vsl-start" id="start">
+        {offer && !paid ? (
+          <Offer clock={timer} attr={attr} onPaid={() => setPaid(true)} />
+        ) : (
         <div className="vsl-startcard">
           <p className="vsl-eyebrow vsl-eyebrow--dark">
-            <Star filled width={14} height={14} /> Uruchom swój system
+            <Star filled width={14} height={14} /> {offer ? 'Dostęp aktywny · uruchom swój system' : 'Uruchom swój system'}
           </p>
           <h2>Trzy pytania. Minuta. I masz kierunek.</h2>
-          <ul className="vsl-ticks">
-            <li>Minuta</li>
-            <li>Bez konta</li>
-            <li>Bez karty</li>
-          </ul>
+          {!offer && (
+            <ul className="vsl-ticks">
+              <li>Minuta</li>
+              <li>Bez konta</li>
+              <li>Bez karty</li>
+            </ul>
+          )}
           <p>Odpowiedz konkretnie — z tych odpowiedzi Planline składa Twój główny cel i ustawia go na górze planu. Potem co tydzień wybierasz zadania, które do niego prowadzą.</p>
           <GoalForm
             initial={goal?.text ? { text: goal.text, by: goal.by } : null}
@@ -336,6 +357,7 @@ export default function Vsl() {
           />
           <small className="vsl-fine">Cel zapisuje się w tej przeglądarce. Logowanie przez Google jest opcjonalne i służy do synchronizacji między urządzeniami.</small>
         </div>
+        )}
       </section>
 
       <section className="vsl-read">
@@ -411,7 +433,7 @@ export default function Vsl() {
           </li>
         </ol>
         <button className="vsl-cta" onClick={toForm}>
-          Ustaw swój North Star
+          {offer && !paid ? 'Zobacz ofertę' : 'Ustaw swój North Star'}
         </button>
       </section>
 

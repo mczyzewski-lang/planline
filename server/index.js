@@ -99,8 +99,8 @@ create table if not exists plans (
 `
 
 const ANGLES = ['outcome', 'identity', 'unfinished']
-const EVENTS = ['DoersLandingViewed', 'VSLStarted', 'VSLProgress', 'ChallengeCTAClicked', 'DemoTaskToggled', 'WorkbookStep', 'TaskDraftStarted', 'TaskDraftSubmitted', 'SignupStarted', 'SignupCompleted', 'ChallengeJoined', 'FirstTaskCompleted', 'ChallengeTaskCompleted', 'Day3Active', 'Day7Active', 'ChallengeEnded', 'ChallengeCompleted', 'ProgressShared', 'Day30Active']
-const PROPS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'angle', 'day', 'total', 'days', 'tasks', 'count', 'pct', 'start', 'account', 'place', 'skipped', 'step']
+const EVENTS = ['DoersLandingViewed', 'VSLStarted', 'VSLProgress', 'ChallengeCTAClicked', 'DemoTaskToggled', 'WorkbookStep', 'TaskDraftStarted', 'TaskDraftSubmitted', 'SignupStarted', 'SignupCompleted', 'ChallengeJoined', 'FirstTaskCompleted', 'ChallengeTaskCompleted', 'Day3Active', 'Day7Active', 'ChallengeEnded', 'ChallengeCompleted', 'ProgressShared', 'Day30Active', 'OfferViewed', 'OfferTimerStarted', 'CheckoutStarted', 'PurchaseDemo']
+const PROPS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'angle', 'day', 'total', 'days', 'tasks', 'count', 'pct', 'start', 'account', 'place', 'skipped', 'step', 'expired']
 /** Z właściwości zdarzenia zostają tylko znane klucze i krótkie, bezpieczne wartości — żadnego wolnego tekstu. */
 const cleanProps = (p) => {
   const out = {}
@@ -700,6 +700,15 @@ if (existsSync(DIST)) {
   app.get(/^\/doers\/?$/i, (req, res) => {
     const canonical = `<link rel="canonical" href="https://${req.get('host')}/doers" />`
     res.set('Cache-Control', 'no-cache').type('html').send(doersHtml().replace('</head>', `  ${canonical}\n  </head>`))
+  })
+  // /metoda: prototyp oferty — własny tytuł, poza wyszukiwarkami, dopóki płatność nie jest podłączona
+  app.get(/^\/metoda\/?$/i, (_req, res) => {
+    const meta = ['<title>Osiąganie celów metodą Gwiazdy Północnej | Planline</title>', '<meta name="robots" content="noindex" />', '<meta name="theme-color" content="#0d0e2b" />'].join('\n    ')
+    const html = readFileSync(path.join(DIST, 'index.html'), 'utf8')
+      .replace(/<title>.*?<\/title>/, meta)
+      .replace('<meta name="theme-color" content="#ffffff" />', '')
+      .replace('background: #fff;', 'background: #0d0e2b;')
+    res.set('Cache-Control', 'no-cache').type('html').send(html)
   })
   app.get(/.*/, (_req, res) => res.sendFile(path.join(DIST, 'index.html'), { headers: { 'Cache-Control': 'no-cache' } }))
 }

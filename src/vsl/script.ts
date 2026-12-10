@@ -36,6 +36,7 @@ export interface Scene {
 }
 
 export const DURATION = 80.85
+const FREE_DURATION = DURATION
 
 export const SCENES: Scene[] = [
   {
@@ -105,11 +106,38 @@ export const SCENES: Scene[] = [
   },
 ]
 
+const FREE = SCENES
+
 /** Od ostatniej sceny przy filmie widać przycisk do formularza. */
 export const CTA_FROM = SCENES[4].at
 
+/** Wersja z ofertą (/metoda): te same cztery sceny, inne zakończenie — od metody do narzędzia i zegara. */
+export const OFFER_AUDIO = '/vsl-media/north-star-offer.mp3'
+export const OFFER_DURATION = 89.8
+/** Sekunda ostatniej sceny, w której lektor ogłasza ofertę — od niej liczy się zegar. */
+export const OFFER_CLOCK_AT = 19.6
+export const OFFER_SCENES: Scene[] = [
+  ...SCENES.slice(0, 4),
+  {
+    id: 'cta',
+    at: 63.15,
+    lines: [
+      [0, 'Tę metodę nazywam Gwiazdą Północną.', 'outro'],
+      [2.96, 'Patrzysz na jeden punkt i wybierasz tylko to, co do niego prowadzi.', 'outro'],
+      [7.52, 'Planline to system, który Cię przez nią prowadzi.', 'outro'],
+      [10.8, 'Cel masz zawsze na górze.', 'outro'],
+      [12.8, 'Gwiazdki pokazują, co zrobić dziś.', 'outro'],
+      [15.52, 'Znasz już metodę.', 'outro'],
+      [16.88, 'Nie chcę, żeby skończyło się na obejrzeniu filmu.', 'outro'],
+      [19.6, 'Dlatego przez dziesięć minut roczny dostęp kosztuje połowę ceny.', 'outro'],
+      [23.92, 'Zegar jest pod filmem.', 'outro'],
+      [25.6, 'I już ruszył.', 'outro'],
+    ],
+  },
+]
+
 /** Scena, czas od jej początku, bieżący napis (z początkiem i końcem) oraz ujęcie z czasem od jego początku. */
-export function at(time: number) {
+export function at(time: number, SCENES: Scene[] = FREE, DURATION: number = FREE_DURATION) {
   let index = 0
   for (let i = 0; i < SCENES.length; i++) if (time >= SCENES[i].at) index = i
   const scene = SCENES[index]

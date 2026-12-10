@@ -24,6 +24,10 @@ export type EventName =
   | 'ChallengeCompleted'
   | 'ProgressShared'
   | 'Day30Active'
+  | 'OfferViewed'
+  | 'OfferTimerStarted'
+  | 'CheckoutStarted'
+  | 'PurchaseDemo'
 
 type Props = Record<string, string | number | boolean>
 

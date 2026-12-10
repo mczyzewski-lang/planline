@@ -1870,3 +1870,178 @@ html.vsl-page body {
   color: inherit;
   line-height: 2.4;
 }
+
+/* ——— /metoda: oferta z zegarem (prototyp) ——— */
+.vsl-north {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  color: var(--gold);
+  text-align: center;
+}
+.vsl-north strong {
+  color: #fff;
+  font-size: clamp(30px, 9cqw, 56px);
+  font-weight: 850;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.6);
+}
+.vsl-north .vsl-north-off {
+  color: var(--gold);
+  font-size: clamp(64px, 22cqw, 130px);
+}
+.vsl-north span {
+  color: #fff;
+  font-size: clamp(15px, 4cqw, 22px);
+  font-weight: 650;
+  opacity: 0;
+  transition: opacity 0.4s;
+  font-variant-numeric: tabular-nums;
+}
+.vsl-north span.is-on {
+  opacity: 1;
+}
+.vsl-offer > p strong {
+  color: var(--ink);
+}
+.vsl-timer {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: #14153a;
+  color: #fff;
+}
+.vsl-timer b {
+  color: var(--gold);
+  font-size: 40px;
+  font-weight: 850;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.vsl-timer span {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 14px;
+}
+.vsl-includes {
+  list-style: none;
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+}
+.vsl-includes li {
+  display: flex;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 14.5px;
+  line-height: 1.45;
+}
+.vsl-includes i {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--gold);
+  color: #1b1d4d;
+}
+.vsl-includes strong {
+  display: block;
+  color: var(--ink);
+  font-size: 16px;
+}
+.vsl-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+}
+.vsl-price s {
+  color: var(--muted);
+  font-size: 20px;
+}
+.vsl-price b {
+  color: var(--ink);
+  font-size: 40px;
+  font-weight: 850;
+  letter-spacing: -0.03em;
+}
+.vsl-price span {
+  color: var(--muted);
+  font-size: 14px;
+}
+.vsl-offer .vsl-cta {
+  min-height: 56px;
+}
+.vsl-checkout {
+  width: min(calc(100% - 24px), 440px);
+  margin: auto;
+  display: grid;
+  gap: 14px;
+  padding: 20px;
+  border-radius: 20px;
+  background: #fff;
+  color: var(--text);
+}
+.vsl-checkout header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--ink);
+  font-size: 20px;
+}
+.vsl-checkout dl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px 16px;
+  margin: 0;
+  font-size: 15px;
+}
+.vsl-checkout dt {
+  color: var(--muted);
+}
+.vsl-checkout dd {
+  margin: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.vsl-checkout .is-total {
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 800;
+}
+.vsl-demo {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #fff6d6;
+  color: #6b5200;
+  font-size: 13.5px;
+}
+.vsl-paid {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 24px 0;
+  color: var(--ink);
+  font-size: 22px;
+}
+.vsl-paid i {
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #6fdc9c;
+  color: #0d3b22;
+}
+.vsl-paid span {
+  color: var(--muted);
+  font-size: 15px;
+}
