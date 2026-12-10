@@ -130,25 +130,25 @@ export function mountScene(canvas: HTMLCanvasElement, state: () => Frame): () =>
     const ease = 1 - Math.exp(-dt * 2.6)
 
     const want = {
-      tasks: id === 'problem' || id === 'me' || id === 'types' ? 1 : id === 'research' ? 0.3 : 0,
-      cluster: id === 'types' && local > 1.2 ? 1 : id === 'research' ? 1 : 0,
-      path: id === 'method' ? Math.min(1, Math.max(0, (local - 2.5) / 18)) : id === 'system' || id === 'cta' ? 1 : 0,
-      travel: id === 'system' ? 0.04 + Math.min(1, local / 21) * 0.72 : id === 'cta' ? 0.76 - Math.min(1, local / 6) * 0.1 : id === 'method' ? 0.04 : 0,
-      north: id === 'hook' ? 0.8 : id === 'method' || id === 'system' ? 1.1 : id === 'cta' ? 1.15 : id === 'companies' ? 0.9 : 0.5,
+      tasks: id === 'hook' || id === 'me' || id === 'trap' ? 1 : 0,
+      cluster: id === 'trap' && local > 1.6 ? 1 : 0,
+      path: id === 'method' ? Math.min(1, Math.max(0, (local - 1.8) / 7)) : id === 'cta' ? 1 : 0,
+      travel: id === 'method' ? 0.04 + Math.min(1, Math.max(0, (local - 8.4) / 7)) * 0.4 : id === 'cta' ? 0.44 + Math.min(1, local / 15) * 0.32 : 0,
+      north: id === 'hook' ? 0.8 : id === 'method' ? 1.1 : id === 'cta' ? 1.15 : 0.5,
     }
     v.tasks += (want.tasks - v.tasks) * ease
     v.cluster += (want.cluster - v.cluster) * ease
     v.path += (want.path - v.path) * ease
     v.travel += (want.travel - v.travel) * (1 - Math.exp(-dt * 1.4))
     v.north += (want.north - v.north) * ease
-    // w scenie o trzech rodzajach wyróżniamy tę grupę, o której właśnie mowa
-    const focus = id !== 'types' || local >= 29.4 ? -1 : local >= 19.28 ? 2 : local >= 11.76 ? 1 : local >= 2.48 ? 0 : -1
+    // w scenie o pułapce wyróżniamy tę grupę zadań, o której właśnie mowa
+    const focus = id !== 'trap' || local >= 8.64 ? -1 : local >= 5.76 ? 2 : local >= 1.84 ? 0 : -1
 
     // kamera leci po drodze i patrzy w stronę celu
     const eye = path.getPoint(Math.min(0.98, v.travel))
     camera.position.set(eye.x + Math.sin(clock * 0.21) * 0.25, eye.y + Math.cos(clock * 0.17) * 0.15, eye.z)
     look.copy(path.getPoint(Math.min(1, v.travel + 0.12))).lerp(goal, 0.35 + v.travel * 0.5)
-    if (v.travel < 0.02) look.set(0, 0.4, 0).lerp(goal, id === 'hook' || id === 'companies' ? 0.5 : 0.06)
+    if (v.travel < 0.02) look.set(0, 0.4, 0).lerp(goal, id === 'hook' ? 0.5 : 0.06)
     camera.lookAt(look)
 
     // zadania

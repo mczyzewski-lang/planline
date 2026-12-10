@@ -3,10 +3,10 @@ import { Pause, Play, Star } from '../icons'
 import { GoalForm } from '../StarsSheet'
 import { useStore } from '../store'
 import { mountScene, type Frame } from './scene3d'
-import { at, DURATION, PARAMS, SCENES, TYPES } from './script'
+import { at, CTA_FROM, DURATION, PARAMS, SCENES, TYPES } from './script'
 import './vsl.css'
 
-const AUDIO = '/vsl-media/north-star.mp3'
+const AUDIO = '/vsl-media/north-star-v2.mp3'
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`
 const BAR_COLORS = ['#5fae84', '#7397d6', '#c9a968', '#c97b5a']
 
@@ -74,140 +74,100 @@ function Overlay({ id, t }: { id: Frame['id']; t: number }) {
     case 'hook':
       return (
         <div className="vsl-stage vsl-stage--center">
-          <p className="vsl-kicker">Metoda North Star</p>
-          <h2 className="vsl-big">
-            {t < 7.5 ? (
-              'Jak planować, żeby osiągać'
-            ) : (
-              <>
-                <s className={t >= 9.4 ? 'is-struck' : ''}>Problem dyscypliny</s>
-                <span className={show(9.4)}>Problem metody</span>
-              </>
-            )}
-          </h2>
-        </div>
-      )
-    case 'problem':
-      return (
-        <div className="vsl-stage vsl-stage--center">
-          <div className="vsl-counters">
-            <div className={show(6.6)}>
-              <b>40</b>
-              <span>zadań na liście</span>
+          {t < 4.5 ? (
+            <div className="vsl-counters">
+              <div className={show(0.3)}>
+                <b>40</b>
+                <span>zadań na liście</span>
+              </div>
+              <div className={`is-goal ${show(2.2)}`}>
+                <b>0</b>
+                <span>kroków w stronę celu</span>
+              </div>
             </div>
-            <div className={show(9)}>
-              <b>15</b>
-              <span>odhaczonych</span>
-            </div>
-            <div className={`is-goal ${show(12.3)}`}>
-              <b>0</b>
-              <span>kroków w stronę celu</span>
-            </div>
-          </div>
+          ) : (
+            <h2 className="vsl-big">
+              <s className={t >= 6.4 ? 'is-struck' : ''}>Brak dyscypliny</s>
+              <span className={show(6.4)}>Złe zadania</span>
+            </h2>
+          )}
         </div>
       )
     case 'me':
       return (
         <div className="vsl-stage vsl-stage--center">
           <div className="vsl-chips">
-            <span className={show(2.3)}>Pravna</span>
-            <span className={show(3.7)}>Risify</span>
-            <span className={show(6)}>Budaro</span>
+            <span className={show(0.5)}>Pravna</span>
+            <span className={show(2.2)}>Risify</span>
+            <span className={show(3.3)}>Budaro</span>
           </div>
           <div className="vsl-versus">
-            <p className={show(7.4)}>
-              <small>powinienem</small>Lejek sprzedaży i kampanie
+            <p className={show(6.2)}>
+              <small>powinienem</small>Układać sprzedaż
             </p>
-            <p className={`is-trap ${show(12.6)}`}>
-              <small>robiłem</small>Animacje i nowe narzędzia
+            <p className={`is-trap ${show(8)}`}>
+              <small>robiłem</small>Dopieszczałem animacje
             </p>
           </div>
         </div>
       )
-    case 'types': {
-      if (t >= 29.4)
+    case 'trap':
+      if (t < 8.6)
         return (
           <div className="vsl-stage vsl-stage--center">
-            <ValueMap />
+            <div className="vsl-versus">
+              <p className={show(1.8)}>
+                <small>najbliżej celu</small>Najtrudniej zacząć
+              </p>
+              <p className={`is-trap ${show(5.7)}`}>
+                <small>najdalej od celu</small>Najtrudniej skończyć
+              </p>
+            </div>
           </div>
         )
-      const current = [...TYPES].reverse().find((x) => t >= x.at)
-      return <div className="vsl-stage vsl-stage--center">{current ? <TypeCard key={current.key} type={current} /> : <h2 className="vsl-big">Trzy rodzaje produktywności</h2>}</div>
-    }
-    case 'research':
+      if (t < 12.6)
+        return (
+          <div className="vsl-stage vsl-stage--center">
+            <div className="vsl-counters">
+              <div className="is-on">
+                <b>15</b>
+                <span>odhaczonych dziennie</span>
+              </div>
+              <div className={`is-goal ${show(11.2)}`}>
+                <b>0</b>
+                <span>kroków w stronę celu</span>
+              </div>
+            </div>
+          </div>
+        )
       return (
         <div className="vsl-stage vsl-stage--center">
-          <div className="vsl-stats">
-            <div className={show(2.2)}>
+          <div className="vsl-stats vsl-stats--one">
+            <div className="is-on">
               <b>47 s</b>
               <span>średnio utrzymujemy uwagę na jednym ekranie</span>
               <small>G. Mark, UC Irvine</small>
             </div>
-            <div className={show(11.4)}>
-              <b>~25 min</b>
-              <span>trwa powrót do przerwanego zadania</span>
-              <small>G. Mark, UC Irvine</small>
-            </div>
-            <div className={show(16.2)}>
-              <b>Osad uwagi</b>
-              <span>po zmianie zadania część uwagi zostaje przy poprzednim</span>
-              <small>S. Leroy, 2009</small>
-            </div>
-            <div className={show(22.6)}>
-              <b>Konkretny cel</b>
-              <span>daje lepsze wyniki niż „postaram się”</span>
-              <small>Locke i Latham, 2002</small>
-            </div>
           </div>
-        </div>
-      )
-    case 'companies':
-      return (
-        <div className="vsl-stage vsl-stage--center">
-          {t < 21.3 ? (
-            <div className="vsl-rows">
-              <p className={show(1.9)}>
-                <b>Airbnb</b>
-                <span>zarezerwowane noce</span>
-              </p>
-              <p className={show(4.9)}>
-                <b>Spotify</b>
-                <span>czas słuchania</span>
-              </p>
-              <p className={show(10.8)}>
-                <b>Instagram</b>
-                <span>13 osób → 1 mld $</span>
-              </p>
-              <p className={show(15.6)}>
-                <b>WhatsApp</b>
-                <span>55 osób → 19 mld $</span>
-              </p>
-            </div>
-          ) : (
-            <h2 className="vsl-big">
-              <s className="is-struck">Wielki system</s>
-              <span className={show(24.4)}>Właściwa metoda</span>
-            </h2>
-          )}
         </div>
       )
     case 'method':
       return (
         <div className="vsl-stage">
           <ol className="vsl-steps">
-            <li className={show(3)}>
+            <li className={show(2)}>
               <b>1</b>
               <span>
-                <strong>Jeden główny cel</strong>Co, po czym poznasz i do kiedy
+                <strong>Jeden cel</strong>Co, po czym poznasz i do kiedy
               </span>
             </li>
-            <li className={show(10.5)}>
+            <li className={show(3)}>
               <b>2</b>
               <span>
-                <strong>Najwyżej 3 gwiazdki na tydzień</strong>Kluczowe zadania, które prowadzą do celu
+                <strong>Najwyżej 3 gwiazdki w tygodniu</strong>Zadania, które do niego prowadzą
               </span>
             </li>
-            <li className={show(18)}>
+            <li className={show(8.4)}>
               <b>3</b>
               <span>
                 <strong>Dzień zaczynasz od gwiazdki</strong>Reszta może poczekać
@@ -216,30 +176,24 @@ function Overlay({ id, t }: { id: Frame['id']; t: number }) {
           </ol>
         </div>
       )
-    case 'system':
-      return (
-        <div className="vsl-stage">
-          <div className="vsl-chips vsl-chips--features">
-            <span className={show(3.3)}>Cel zawsze na górze</span>
-            <span className={show(5.8)}>Droga tydzień po tygodniu</span>
-            <span className={show(10)}>Tryb skupienia</span>
-            <span className={show(13.3)}>Samo przenosi zaległe</span>
-          </div>
-        </div>
-      )
     case 'cta':
       return (
         <div className="vsl-stage vsl-stage--center">
           <div className="vsl-questions">
-            <p className={show(2.4)}>
+            <p className={show(2.2)}>
               <b>1</b>Co chcesz osiągnąć?
             </p>
-            <p className={show(4)}>
+            <p className={show(3.8)}>
               <b>2</b>Po czym poznasz, że się udało?
             </p>
-            <p className={show(6.2)}>
+            <p className={show(6)}>
               <b>3</b>Do kiedy?
             </p>
+          </div>
+          <div className="vsl-chips">
+            <span className={show(7.3)}>Minuta</span>
+            <span className={show(8.6)}>Bez konta</span>
+            <span className={show(9.6)}>Bez karty</span>
           </div>
         </div>
       )
@@ -325,8 +279,8 @@ export default function Vsl() {
         <p className="vsl-eyebrow">
           <Star filled width={14} height={14} /> Metoda North Star
         </p>
-        <h1>Jak planować, żeby naprawdę osiągać cele</h1>
-        <p className="vsl-lead">Do dużych rzeczy nie potrzeba wielkich systemów. Potrzeba jednego celu i kilku zadań tygodniowo, które do niego prowadzą. Zobacz, jak to działa — 3,5 minuty.</p>
+        <h1>Jeden cel. Trzy zadania w tygodniu. Reszta może poczekać.</h1>
+        <p className="vsl-lead">Masz długą listę, a cel stoi w miejscu? Zobacz w 76 sekund, jak planuję, żeby robić to, co naprawdę do niego prowadzi — i ustaw swój cel w minutę.</p>
       </section>
 
       <section className={`vsl-player ${started ? 'is-started' : ''} ${noGl ? 'is-flat' : ''}`} aria-label="Film: metoda North Star">
@@ -345,7 +299,12 @@ export default function Vsl() {
               <Play width={30} height={30} />
             </span>
             <strong>Obejrzyj film</strong>
-            <small>3,5 minuty · z lektorem i napisami</small>
+            <small>1 min 16 s · z lektorem i napisami</small>
+          </button>
+        )}
+        {started && !ended && time >= CTA_FROM && (
+          <button className="vsl-jump" onClick={toForm}>
+            Ustaw swój cel <span aria-hidden="true">↓</span>
           </button>
         )}
         {ended && (
@@ -397,6 +356,11 @@ export default function Vsl() {
             <Star filled width={14} height={14} /> Uruchom swój system
           </p>
           <h2>Trzy pytania. Minuta. I masz kierunek.</h2>
+          <ul className="vsl-ticks">
+            <li>Minuta</li>
+            <li>Bez konta</li>
+            <li>Bez karty</li>
+          </ul>
           <p>Odpowiedz konkretnie — z tych odpowiedzi Planline składa Twój główny cel i ustawia go na górze planu. Potem co tydzień wybierasz zadania, które do niego prowadzą.</p>
           <GoalForm
             initial={goal?.text ? { text: goal.text, by: goal.by } : null}
@@ -408,7 +372,7 @@ export default function Vsl() {
               setTimeout(() => location.assign('/'), 1500)
             }}
           />
-          <small className="vsl-fine">Bez karty i bez zakładania konta — cel zapisuje się w tej przeglądarce. Logowanie przez Google jest opcjonalne i służy do synchronizacji między urządzeniami.</small>
+          <small className="vsl-fine">Cel zapisuje się w tej przeglądarce. Logowanie przez Google jest opcjonalne i służy do synchronizacji między urządzeniami.</small>
         </div>
       </section>
 
@@ -453,6 +417,12 @@ export default function Vsl() {
             </a>
           </li>
         </ul>
+
+        <h2>Duże rzeczy, małe zespoły</h2>
+        <p>
+          Najlepsze firmy porównują każdą decyzję do jednej liczby: Airbnb patrzy na zarezerwowane noce, Spotify na czas słuchania. Instagram miał 13 osób, kiedy został kupiony za miliard dolarów, a WhatsApp 55 pracowników przy 19 miliardach. Do dużych rzeczy nie
+          potrzeba wielkich systemów — potrzeba właściwej metody.
+        </p>
 
         <h2>Metoda w trzech krokach</h2>
         <ol className="vsl-steps vsl-steps--read">
