@@ -80,7 +80,7 @@ export function SocialPanel({ toast }: Props) {
   const inSpace = ready && s.view && space && s.view.peer === CHANNEL
   const inDm = ready && s.view && space && peer
 
-  // telefon: „wróć” wysuwa warstwę w prawo i odsłania to, co pod nią (listę przestrzeni albo plan)
+  // telefon: „wróć” chowa warstwę (przestrzeń zjeżdża w dół, panel wysuwa się w prawo) i odsłania to, co pod nią
   const [leaving, setLeaving] = useState<'panel' | 'layer' | null>(null)
   const slides = () => matchMedia('(max-width: 959px)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches
   const leavePanel = () => (slides() ? setLeaving('panel') : closeSocial())
@@ -114,7 +114,7 @@ export function SocialPanel({ toast }: Props) {
 
       {layer && (
         <>
-          {/* telefon: wąski pasek listy przestrzeni po lewej — dotknięcie wraca do niej */}
+          {/* telefon: pasek listy przestrzeni nad arkuszem — dotknięcie wraca do niej */}
           <button className={`social-scrim ${leaving === 'layer' ? 'social-scrim--leaving' : ''}`} onClick={leaveLayer} aria-label="Wróć do listy przestrzeni" />
           <div
             className={`social-layer ${leaving === 'layer' ? 'social-layer--leaving' : ''}`}

@@ -4696,17 +4696,20 @@ button.matrix-row:hover .matrix-cell:not(.has-stars):not(.is-goal) {
   display: none;
 }
 @media (max-width: 959px) {
-  /* telefon: warstwa zostawia po lewej wąski pasek listy, żeby było widać, dokąd się wraca */
+  /* telefon: przestrzeń wysuwa się od dołu jak arkusz i zostawia u góry pasek listy, do której się wraca */
   .social-layer {
-    left: 5%;
-    border-radius: 18px 0 0 18px;
-    box-shadow: -10px 0 30px rgba(20, 21, 58, 0.22);
+    top: calc(env(safe-area-inset-top) + 34px);
+    border-radius: 20px 20px 0 0;
+    box-shadow: 0 -10px 30px rgba(20, 21, 58, 0.22);
     overflow: hidden;
-    animation: slide-in 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+    animation: layer-up 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
   .social-layer--leaving {
-    animation: slide-out 0.2s cubic-bezier(0.4, 0, 1, 1) forwards;
+    animation: layer-down 0.22s cubic-bezier(0.4, 0, 1, 1) forwards;
     pointer-events: none;
+  }
+  .social-layer > .panel-bar {
+    padding-top: 6px;
   }
   .social-scrim {
     display: block;
@@ -4726,10 +4729,6 @@ button.matrix-row:hover .matrix-cell:not(.has-stars):not(.is-goal) {
   .social-back svg {
     stroke-width: 2.4;
   }
-  .kb-open .social-layer {
-    left: 0;
-    border-radius: 0;
-  }
 }
 .social-scrim--leaving {
   animation: scrim-out 0.2s ease-in forwards;
@@ -4737,6 +4736,16 @@ button.matrix-row:hover .matrix-cell:not(.has-stars):not(.is-goal) {
 @keyframes scrim-out {
   to {
     opacity: 0;
+  }
+}
+@keyframes layer-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes layer-down {
+  to {
+    transform: translateY(100%);
   }
 }
 @keyframes scrim-in {
