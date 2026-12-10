@@ -5422,3 +5422,15 @@ button.matrix-row:hover .matrix-cell:not(.has-stars):not(.is-goal) {
     margin: 12px 20px 0;
   }
 }
+
+/* Przestrzenie: „Nowa przestrzeń” i „Zaproś osoby” przy dolnej krawędzi, pod kciukiem */
+.social-bottom {
+  position: sticky;
+  bottom: 0;
+  margin-top: auto;
+  padding: 16px 0 calc(4px + env(safe-area-inset-bottom));
+  background: linear-gradient(transparent, var(--bg) 16px);
+}
+.social-bottom > .hint {
+  margin: 0 0 10px;
+}

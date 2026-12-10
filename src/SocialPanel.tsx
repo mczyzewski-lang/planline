@@ -252,42 +252,46 @@ function Home({ spaces, toast }: { spaces: Space[]; toast: Props['toast'] }) {
             </li>
           )
         })}
-        <li className="social-add">
-          {adding ? (
-            <form
-              className="social-create"
-              onSubmit={create}
-              onKeyDown={(e) => {
-                if (e.key !== 'Escape') return
-                e.preventDefault()
-                setAdding(false)
-              }}
-            >
-              <input
-                className="input"
-                autoFocus
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                onBlur={() => !name.trim() && setAdding(false)}
-                placeholder="Nazwa, np. Remont biura"
-                maxLength={60}
-                aria-label="Nazwa nowej przestrzeni"
-              />
-              <button className="btn" disabled={!name.trim() || busy}>
-                Utwórz
-              </button>
-            </form>
-          ) : (
-            <button onClick={() => setAdding(true)}>
-              <span className="social-hash social-hash--add" style={{ width: 40, height: 40 }}>
-                <Plus width={18} height={18} />
-              </span>
-              <span className="social-name">Nowa przestrzeń</span>
-            </button>
-          )}
-        </li>
       </ul>
-      <p className="hint social-foot">Nikt nie widzi Twojego planu. Inni widzą tylko to, co dzieje się w przestrzeni: zadania, kto je wziął i rozmowy.</p>
+      <div className="social-bottom">
+        <p className="hint">Nikt nie widzi Twojego planu. Inni widzą tylko to, co dzieje się w przestrzeni: zadania, kto je wziął i rozmowy.</p>
+        <ul className="social-list social-spaces">
+          <li className="social-add">
+            {adding ? (
+              <form
+                className="social-create"
+                onSubmit={create}
+                onKeyDown={(e) => {
+                  if (e.key !== 'Escape') return
+                  e.preventDefault()
+                  setAdding(false)
+                }}
+              >
+                <input
+                  className="input"
+                  autoFocus
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  onBlur={() => !name.trim() && setAdding(false)}
+                  placeholder="Nazwa, np. Remont biura"
+                  maxLength={60}
+                  aria-label="Nazwa nowej przestrzeni"
+                />
+                <button className="btn" disabled={!name.trim() || busy}>
+                  Utwórz
+                </button>
+              </form>
+            ) : (
+              <button onClick={() => setAdding(true)}>
+                <span className="social-hash social-hash--add" style={{ width: 40, height: 40 }}>
+                  <Plus width={18} height={18} />
+                </span>
+                <span className="social-name">Nowa przestrzeń</span>
+              </button>
+            )}
+          </li>
+        </ul>
+      </div>
     </div>
   )
 }
@@ -505,7 +509,7 @@ function SpaceView({ space, me, toast }: { space: Space; me: Person; toast: Prop
             <SpaceTasks space={space} me={me} run={run} toast={toast} onOpen={setTaskId} />
           )}
           {!detail && others.length === 0 && space.inviteCode && (
-            <ul className="social-list">
+            <ul className="social-list social-bottom">
               <InviteRow space={space} toast={toast} />
             </ul>
           )}
@@ -762,8 +766,12 @@ function People({ space, me, run, toast }: { space: Space; me: Person; run: (p: 
             </li>
           )
         })}
-        {mine && space.inviteCode && <InviteRow space={space} toast={toast} />}
       </ul>
+      {mine && space.inviteCode && (
+        <ul className="social-list social-bottom">
+          <InviteRow space={space} toast={toast} />
+        </ul>
+      )}
 
       {confirm && (
         <div className="sheet-backdrop confirm-backdrop" onClick={() => setConfirm(null)}>
