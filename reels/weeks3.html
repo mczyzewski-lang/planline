@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Plany tygodniowe — cała plansza</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #fff; }
+  body { font-family: Inter, system-ui, sans-serif; color: #1f2233; -webkit-font-smoothing: antialiased; }
+  #frame { position: relative; width: 540px; height: 960px; overflow: hidden; background: #eef0f7; }
+  #world { position: absolute; left: 0; top: 0; transform-origin: 0 0; padding: 70px 60px 80px; background-image: radial-gradient(#d3d6e6 1.6px, transparent 1.6px); background-size: 28px 28px; }
+  .kick { font-size: 22px; font-weight: 800; letter-spacing: 0.14em; color: #5b5bf0; text-align: center; }
+  .title { margin-top: 10px; font-weight: 900; line-height: 1; letter-spacing: -0.035em; color: #191d45; text-align: center; }
+  .meta { margin: 18px auto 0; font-size: 26px; font-weight: 700; color: #6b7088; text-align: center; }
+  .meta b { color: #191d45; }
+  .node { margin: 34px auto 0; width: 560px; border-radius: 22px; padding: 18px 24px; text-align: center; font-size: 26px; font-weight: 800; }
+  .node small { display: block; font-size: 15px; letter-spacing: 0.14em; font-weight: 800; opacity: 0.75; margin-bottom: 4px; }
+  .node.start { background: #191d45; color: #fff; }
+  .node.goal { background: #ffc21a; color: #14163a; }
+  .link { width: 4px; height: 44px; margin: 0 auto; background: #b9bdd6; }
+  .band { position: relative; border: 2px dashed #b9bdd6; border-radius: 30px; padding: 22px 22px 24px; background: rgba(255, 255, 255, 0.55); }
+  .bhead { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+  .bnum { width: 46px; height: 46px; border-radius: 50%; background: #5b5bf0; color: #fff; font-weight: 900; font-size: 22px; display: grid; place-items: center; }
+  .bname { font-size: 30px; font-weight: 900; letter-spacing: -0.02em; color: #191d45; }
+  .bwk { margin-left: auto; font-size: 18px; font-weight: 800; color: #6b7088; }
+  .row { display: flex; gap: 26px; align-items: flex-start; position: relative; }
+  .row::before { content: ''; position: absolute; left: 20px; right: 20px; top: 34px; height: 4px; background: #b9bdd6; }
+  .card { position: relative; width: 300px; flex: none; background: #fff; border-radius: 18px; box-shadow: 0 8px 26px rgba(25, 29, 69, 0.13); padding: 12px 12px 5px; border: 2px solid transparent; }
+  .card.now { border-color: #5b5bf0; box-shadow: 0 12px 36px rgba(91, 91, 240, 0.28); }
+  .card.all { border-color: #1f9d62; }
+  .chead { display: flex; align-items: baseline; gap: 8px; padding: 0 2px 8px; border-bottom: 1px solid #e6e7ef; }
+  .chead .wk { font-size: 20px; font-weight: 900; letter-spacing: -0.03em; color: #191d45; white-space: nowrap; }
+  .chead .nm { font-size: 14px; font-weight: 700; color: #6b7088; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .chead .cnt { margin-left: auto; font-size: 13px; font-weight: 800; color: #1f9d62; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .task { display: flex; align-items: center; min-height: 38px; border-bottom: 1px solid #e6e7ef; }
+  .task:last-child { border-bottom: 0; }
+  .ck { width: 32px; flex: none; display: grid; place-items: center; }
+  .ck span { width: 20px; height: 20px; border-radius: 50%; border: 2px solid #a3a7ba; display: grid; place-items: center; }
+  .ck svg { width: 11px; height: 11px; opacity: 0; }
+  .tt { flex: 1; font-size: 15px; line-height: 1.2; font-weight: 500; padding: 5px 2px 5px 0; }
+  .task.star .tt { font-weight: 800; color: #191d45; }
+  .sm { width: 22px; flex: none; font-size: 16px; color: #ffc21a; text-align: center; }
+  .task.done .ck span { background: #1f9d62; border-color: #1f9d62; }
+  .task.done .ck svg { opacity: 1; }
+  .task.done .tt { text-decoration: line-through; color: #a3a7ba; }
+  .task.done.star .tt { color: #6b7088; }
+  #talk { position: absolute; left: 0; top: 0; width: 540px; height: 960px; object-fit: cover; display: none; }
+  #cap { position: absolute; left: 20px; right: 20px; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 17px; font-weight: 900; font-size: 40px; line-height: 1.14; letter-spacing: -0.02em; text-align: center; }
+  #cap span { color: #fff; -webkit-text-stroke: 9px #14163a; paint-order: stroke fill; }
+  #cap span.on { color: #ffc21a; }
+  #cta { position: absolute; left: 20px; right: 20px; bottom: 20px; height: 150px; background: #14163a; color: #fff; border-radius: 28px; padding: 28px; box-shadow: 0 -10px 40px rgba(20, 22, 58, 0.3); }
+  #cta .l1 { font-size: 31px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.1; white-space: nowrap; }
+  #cta .l1 em { font-style: normal; background: #ffc21a; color: #14163a; padding: 0 10px; border-radius: 8px; }
+  #cta .l2 { margin-top: 12px; font-size: 21px; font-weight: 600; color: #c9cbff; }
+</style>
+</head>
+<body>
+<div id="frame">
+  <div id="world"></div>
+  <img id="talk" alt="">
+  <div id="cap"></div>
+  <div id="cta">
+    <div class="l1">Napisz <em>PLAN</em> w komentarzu</div>
+    <div class="l2">Wyślę Ci cały plan, tydzień po tygodniu</div>
+  </div>
+</div>
+<script type="module" src="./weeks3.js"></script>
+</body>
+</html>
