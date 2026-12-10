@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Planline — plany</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #fff; }
+  body { font-family: Inter, system-ui, sans-serif; color: #1b1d4d; -webkit-font-smoothing: antialiased; }
+  #frame { position: relative; width: 540px; height: 960px; overflow: hidden; background: #fff; }
+  #world { position: absolute; left: 0; top: 0; width: 1080px; height: 1900px; transform-origin: 0 0; will-change: transform;
+    background-image: radial-gradient(#e6e8f5 1.6px, transparent 1.6px); background-size: 36px 36px; }
+  .brandrow { position: absolute; left: 60px; right: 60px; top: 48px; display: flex; align-items: center; gap: 14px; font-weight: 800; font-size: 34px; letter-spacing: -0.01em; }
+  .brandrow img { width: 46px; height: 46px; }
+  .brandrow .legend { margin-left: auto; font-size: 22px; font-weight: 700; color: #6b6f95; display: flex; align-items: center; gap: 10px; }
+  .star { color: #ffb400; }
+  .kicker { position: absolute; left: 60px; top: 128px; background: #1b1d4d; color: #fff; font-weight: 800; font-size: 24px; letter-spacing: 0.12em; text-transform: uppercase; padding: 10px 20px; border-radius: 999px; }
+  .title { position: absolute; left: 60px; right: 60px; top: 192px; font-weight: 900; font-size: 78px; line-height: 0.98; letter-spacing: -0.03em; text-transform: uppercase; }
+  .box { position: absolute; left: 60px; width: 960px; border-radius: 22px; display: flex; align-items: center; gap: 18px; padding: 0 28px; font-weight: 700; font-size: 30px; }
+  .box .tag { font-size: 20px; font-weight: 800; letter-spacing: 0.14em; padding: 6px 12px; border-radius: 8px; }
+  .start { top: 384px; height: 84px; background: #f1f2fb; border: 2px solid #d9dcf3; }
+  .start .tag { background: #1b1d4d; color: #fff; }
+  .goal { top: 1500px; height: 112px; background: #ffc21a; box-shadow: 0 14px 30px rgba(255, 180, 0, 0.35); font-size: 32px; font-weight: 800; }
+  .goal .tag { background: #1b1d4d; color: #ffc21a; }
+  .goal .big { font-size: 46px; }
+  .card { position: absolute; width: 464px; height: 300px; background: #fff; border: 2px solid #d9dcf3; border-radius: 24px; padding: 20px 22px; box-shadow: 0 10px 24px rgba(27, 29, 77, 0.08); }
+  .card .unit { font-size: 19px; font-weight: 800; letter-spacing: 0.13em; text-transform: uppercase; color: #5b5bf0; }
+  .card .name { font-size: 34px; font-weight: 900; letter-spacing: -0.02em; margin: 2px 0 12px; }
+  .card .num { position: absolute; right: 20px; top: 18px; width: 44px; height: 44px; border-radius: 50%; background: #1b1d4d; color: #fff; font-weight: 800; font-size: 22px; display: grid; place-items: center; }
+  .task { display: flex; align-items: center; gap: 10px; height: 52px; border-radius: 12px; padding: 0 12px; margin-top: 8px; font-size: 21px; font-weight: 600; line-height: 1.12; background: #f4f5fb; color: #3b3e6e; }
+  .task .dot { flex: none; width: 22px; text-align: center; font-size: 22px; color: #b3b7d8; }
+  .task.key { background: #fff3c9; color: #1b1d4d; font-weight: 800; box-shadow: inset 0 0 0 2px #ffc21a; }
+  .task.key .dot { color: #ffb400; font-size: 26px; }
+  svg.wires { position: absolute; left: 0; top: 0; width: 1080px; height: 1900px; pointer-events: none; }
+  .term { position: absolute; left: 60px; top: 1652px; width: 960px; height: 200px; background: #14163a; border-radius: 22px; color: #c9cbff; font: 600 26px/1.5 ui-monospace, Menlo, monospace; padding: 22px 28px; }
+  .term b { color: #ffc21a; font-weight: 700; }
+  .term .r { float: right; color: #fff; }
+  #cap { position: absolute; left: 24px; right: 24px; top: 716px; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 8px; font-weight: 900; font-size: 34px; line-height: 1.12; letter-spacing: -0.02em; text-align: center; }
+  #cap span { padding: 3px 9px; border-radius: 9px; background: #fff; box-shadow: 0 4px 14px rgba(27, 29, 77, 0.18); }
+  #cap span.on { background: #ffc21a; }
+  #cta { position: absolute; left: 20px; right: 20px; bottom: 20px; height: 196px; background: #1b1d4d; color: #fff; border-radius: 28px; padding: 26px 28px; box-shadow: 0 -10px 40px rgba(27, 29, 77, 0.3); }
+  #cta .l1 { font-size: 34px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.1; }
+  #cta .l1 em { font-style: normal; background: #ffc21a; color: #1b1d4d; padding: 0 10px; border-radius: 8px; }
+  #cta .l2 { margin-top: 10px; font-size: 21px; font-weight: 600; color: #c9cbff; }
+  #cta .l3 { position: absolute; left: 28px; bottom: 22px; display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; }
+  #cta .l3 img { width: 26px; height: 26px; background: #fff; border-radius: 7px; padding: 3px; }
+</style>
+</head>
+<body>
+<div id="frame">
+  <div id="world"></div>
+  <div id="cap"></div>
+  <div id="cta">
+    <div class="l1">Napisz <em>PLAN</em> w komentarzu</div>
+    <div class="l2">Wyślę Ci cały plan, tydzień po tygodniu</div>
+    <div class="l3"><img src="/logo.svg" alt="">Planline · metoda Gwiazdy Północnej</div>
+  </div>
+</div>
+<script type="module" src="./plans.js"></script>
+</body>
+</html>
