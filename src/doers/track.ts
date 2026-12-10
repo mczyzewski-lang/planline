@@ -10,6 +10,7 @@ export type EventName =
   | 'VSLProgress'
   | 'ChallengeCTAClicked'
   | 'DemoTaskToggled'
+  | 'WorkbookStep'
   | 'TaskDraftStarted'
   | 'TaskDraftSubmitted'
   | 'SignupStarted'

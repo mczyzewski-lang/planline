@@ -5263,3 +5263,78 @@ button.matrix-row:hover .matrix-cell:not(.has-stars):not(.is-goal) {
     animation: none;
   }
 }
+
+/* DOERS: cel i kluczowe zadania tygodnia */
+.doers-track {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  margin-top: 12px;
+}
+.doers-track i {
+  height: 5px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.14);
+}
+.doers-track .is-past {
+  background: rgba(255, 210, 63, 0.45);
+}
+.doers-track .is-today {
+  background: var(--lime);
+}
+.doers-goal {
+  width: 100%;
+  display: grid;
+  gap: 3px;
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  text-align: left;
+}
+.doers-goal small {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--lime);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.doers-goal strong {
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.doers-goal span {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 13px;
+}
+.doers-list em {
+  flex: none;
+  margin-right: 10px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(255, 210, 63, 0.16);
+  color: var(--lime);
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+.doers-list em.is-late {
+  background: rgba(255, 107, 107, 0.18);
+  color: #ffb1b1;
+}
+.doers-right > .doers-add {
+  margin-top: 6px;
+  box-shadow: inset 0 0 0 1.5px rgba(255, 210, 63, 0.55);
+}
+.doers-right > .doers-add:focus-within {
+  box-shadow: inset 0 0 0 2px var(--lime);
+}
+.doers-card--end .doers-list {
+  margin-top: 12px;
+}

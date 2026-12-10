@@ -1,5 +1,5 @@
-import { addDays, today, type ISODate } from '../dates'
-import { addTask, getState, subscribeStore, updateSettings, updateTask } from '../store'
+import { addDays, today, weekStart, type ISODate } from '../dates'
+import { addTask, getState, setMainGoal, setWeekGoal, starLimitReached, subscribeStore, updateSettings, updateTask } from '../store'
 import { DOERS, TOTAL, dueMarks, progress, type Angle, type Enrollment, type Progress } from './core'
 import { track } from './track'
 
@@ -20,14 +20,19 @@ export const current = (now: ISODate = today()): { e: Enrollment; p: Progress } 
   return e ? { e, p: progress(getState().tasks, e, now) } : null
 }
 
-/** Ile zadań wyzwania leży już w danym dniu. */
-const plannedOn = (date: ISODate) => getState().tasks.filter((t) => t.doers && t.date === date).length
+/** Czy dzień mieści się w 7 dniach wyzwania. */
+const inside = (e: Enrollment, date: ISODate | null) => !!date && date >= e.start && date <= addDays(e.start, DOERS.days - 1)
+/** Czy wyzwanie ma już komplet kluczowych zadań. */
+const full = (e: Enrollment) => getState().tasks.filter((t) => t.doers && inside(e, t.date)).length >= TOTAL
 
-/** Dodaje zadanie wyzwania do zwykłego planu. Ponad 3 dziennie — zostaje zwykłym zadaniem. */
+/** Dodaje kluczowe zadanie wyzwania do zwykłego planu (z gwiazdką North Star, jeśli tydzień ma miejsce). Ponad 3 — zostaje zwykłym zadaniem. */
 export function addDoersTask(title: string, date: ISODate): boolean {
+  const e = enrollment()
+  const key = !!e && inside(e, date) && !full(e)
+  const star = key && !starLimitReached(date)
   const task = addTask(title, date)
   if (!task) return false
-  if (plannedOn(date) < DOERS.perDay) updateTask(task.id, { doers: true })
+  if (key) updateTask(task.id, star ? { doers: true, northStar: true } : { doers: true })
   return true
 }
 
@@ -36,18 +41,23 @@ export function toggleDoers(id: string): 'on' | 'off' | 'limit' {
   const task = getState().tasks.find((t) => t.id === id)
   if (!task) return 'off'
   if (task.doers) return (updateTask(id, { doers: undefined }), 'off')
-  if (task.date && plannedOn(task.date) >= DOERS.perDay) return 'limit'
+  const e = enrollment()
+  if (!e || !inside(e, task.date) || full(e)) return 'limit'
   return (updateTask(id, { doers: true }), 'on')
 }
 
+/** Arkusz z landingu: cel, plan na tydzień i trzy kluczowe zadania z dniami (0 = pierwszy dzień wyzwania). */
 export interface Draft {
   id: string
+  goal: string
+  week: string
   titles: string[]
+  days: number[]
   when: 'today' | 'tomorrow'
 }
 
 /**
- * Dołącza do wyzwania i przenosi zadania ze szkicu do planu. Bezpieczne przy powtórzeniu:
+ * Dołącza do wyzwania i osadza arkusz w planie: cel jako główny cel, plan tygodnia i kluczowe zadania na wybrane dni. Bezpieczne przy powtórzeniu:
  * trwający udział zostaje ten sam, a szkic o tym samym id importuje się tylko raz.
  */
 export function joinDoers(draft: Draft, angle: Angle, src: Record<string, string>): { joined: boolean; added: number } {
@@ -64,12 +74,16 @@ export function joinDoers(draft: Draft, angle: Angle, src: Record<string, string
   if (!e.drafts.includes(draft.id)) {
     // najpierw zapisujemy, że szkic jest wzięty — przerwany import nie doda zadań drugi raz
     save({ ...e, drafts: [...e.drafts, draft.id] })
-    const date = e.start > now ? e.start : now
-    for (const title of draft.titles
-      .map((t) => t.trim().slice(0, 200))
-      .filter(Boolean)
-      .slice(0, DOERS.perDay))
-      if (addDoersTask(title, date)) added++
+    const first = e.start > now ? e.start : now
+    if (draft.goal.trim()) setMainGoal(draft.goal, getState().settings.mainGoal?.by ?? null)
+    if (draft.week.trim()) setWeekGoal(weekStart(first), draft.week.slice(0, 240))
+    const last = addDays(e.start, DOERS.days - 1)
+    draft.titles.forEach((raw, i) => {
+      const title = raw.trim().slice(0, 200)
+      if (!title || added >= TOTAL) return
+      const date = addDays(e!.start, Math.max(0, Math.min(DOERS.days - 1, Math.round(draft.days[i] ?? 0) || 0)))
+      if (addDoersTask(title, date < first ? first : date > last ? last : date)) added++
+    })
   }
   if (joined) track('ChallengeJoined', { tasks: added, start: e.start === now ? 'today' : 'later', account: !!getState().settings.user }, attrOf(e), `${e.id}:joined`)
   return { joined, added }
@@ -82,7 +96,7 @@ export const closeSummary = () => {
 }
 
 let started = false
-/** Zgłasza zdarzenia wynikające z odhaczania zadań (pierwsze zadanie, dzień 3/7, koniec, 21/21, D30). */
+/** Zgłasza zdarzenia wynikające z odhaczania zadań (pierwsze zadanie, dzień 3/7, koniec, 3/3, D30). */
 export function initDoers() {
   if (started) return
   started = true
@@ -114,10 +128,10 @@ function card(p: Progress): Promise<Blob | null> {
     g.fillText(s, 96, y)
   }
   text('DOERS.', 300, 150, '#fff', 900)
-  text('7 DAYS OF DOING', 380, 46, '#ffd23f')
+  text('1 CEL · 3 KLUCZOWE ZADANIA · 7 DNI', 380, 46, '#ffd23f')
   p.days.forEach((d, i) => {
     const x = 96 + i * 128
-    g.fillStyle = d.done >= DOERS.perDay ? '#ffd23f' : d.done ? 'rgba(255,210,63,.45)' : 'rgba(255,255,255,.12)'
+    g.fillStyle = d.done ? '#ffd23f' : 'rgba(255,255,255,.12)'
     g.beginPath()
     g.roundRect(x, 620, 104, 104, 28)
     g.fill()
@@ -129,8 +143,8 @@ function card(p: Progress): Promise<Blob | null> {
   })
   text(p.state === 'ended' ? '7 DNI' : `DZIEŃ ${p.day}/${DOERS.days}`, 980, 110, '#fff', 900)
   text(`${p.total}/${TOTAL}`, 1240, 260, '#ffd23f', 900)
-  text('ZADAŃ ZROBIONYCH', 1320, 54, '#fff')
-  text(p.complete ? 'Miało być zrobione. I jest.' : 'Mniej planowania. Więcej działania.', 1560, 54, 'rgba(255,255,255,.75)', 600)
+  text('KLUCZOWYCH ZADAŃ ZROBIONYCH', 1320, 54, '#fff')
+  text(p.complete ? 'Miało być zrobione. I jest.' : 'Jeden cel. Trzy kluczowe zadania.', 1560, 54, 'rgba(255,255,255,.75)', 600)
   text('#DoersChallenge', 1760, 44, 'rgba(255,255,255,.5)', 600)
   return new Promise((res) => c.toBlob(res, 'image/png'))
 }
@@ -138,7 +152,7 @@ function card(p: Progress): Promise<Blob | null> {
 /** Dobrowolne udostępnienie wyniku: systemowe okno z kartą, a gdy go nie ma — skopiowany tekst z linkiem. */
 export async function shareProgress(p: Progress): Promise<'shared' | 'copied' | 'failed'> {
   const url = `${location.origin}/doers`
-  const text = `DOERS. 7 Days of Doing — ${p.state === 'ended' ? '7 dni' : `dzień ${p.day}/${DOERS.days}`}, ${p.total}/${TOTAL} zadań zrobionych. #DoersChallenge`
+  const text = `DOERS. Jeden cel, trzy kluczowe zadania, 7 dni — ${p.state === 'ended' ? 'tydzień za mną' : `dzień ${p.day}/${DOERS.days}`}, ${p.total}/${TOTAL} zrobione. #DoersChallenge`
   const e = enrollment()
   track('ProgressShared', { day: p.day, total: p.total }, e ? attrOf(e) : {})
   try {

@@ -1388,3 +1388,446 @@
     gap: 8px;
   }
 }
+
+/* ——— film: metoda „cel → 3 kluczowe zadania” ——— */
+.fm-fade {
+  opacity: 0;
+  transform: translateY(2cqw);
+  transition:
+    opacity 0.3s,
+    transform 0.3s;
+}
+.fm-goal {
+  width: 100%;
+  display: grid;
+  gap: 1.2cqw;
+  padding: 3.4cqw 4cqw;
+  border-radius: 3.6cqw;
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 0 0 1px var(--line0);
+  text-align: left;
+}
+.fm-goal small {
+  display: flex;
+  align-items: center;
+  gap: 1.4cqw;
+  color: var(--lime);
+  font-size: 3.2cqw;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.fm-goal strong {
+  font-size: 5cqw;
+  font-weight: 800;
+  line-height: 1.15;
+}
+.fm-goal span {
+  color: var(--dim);
+  font-size: 3.4cqw;
+  font-weight: 600;
+}
+.fm-goal i {
+  position: relative;
+  height: 2.2cqw;
+  margin-top: 1.4cqw;
+  border-radius: 2cqw;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+.fm-goal i::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--lime);
+  transform: scaleX(var(--w, 0));
+  transform-origin: left;
+  transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.fm-goal--big {
+  padding: 6cqw;
+  gap: 2cqw;
+}
+.fm-goal--big strong {
+  font-size: 8cqw;
+}
+.fm-goal--big span {
+  font-size: 4.4cqw;
+}
+.fm-goal--gold {
+  box-shadow: inset 0 0 0 0.6cqw var(--lime);
+}
+.fm-gap {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3cqw;
+  align-items: start;
+  text-align: left;
+}
+.fm-gap > div {
+  display: grid;
+  gap: 1.6cqw;
+}
+.fm-gap .fm-goal strong {
+  font-size: 4cqw;
+}
+.fm-gap em {
+  padding: 2cqw 3cqw;
+  border-radius: 2.4cqw;
+  border: 0.4cqw dashed rgba(255, 255, 255, 0.25);
+  color: rgba(255, 255, 255, 0.35);
+  font-size: 3.2cqw;
+  font-style: normal;
+}
+.fm-gap small {
+  color: var(--dim);
+  font-size: 3.2cqw;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.fm-gap p {
+  display: flex;
+  align-items: center;
+  gap: 1.8cqw;
+  margin: 0;
+  padding: 1.8cqw 2.4cqw;
+  border-radius: 2.4cqw;
+  background: rgba(255, 255, 255, 0.07);
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 3.1cqw;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.fm-gap p i {
+  width: 3.2cqw;
+  height: 3.2cqw;
+  flex: none;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 0.4cqw rgba(255, 255, 255, 0.4);
+}
+.fm-gap b {
+  color: #ff9b9b;
+  font-size: 4cqw;
+}
+.fm-three .fm-goal {
+  margin-bottom: 1cqw;
+}
+.fm-sheet {
+  width: 100%;
+  display: grid;
+  gap: 2.2cqw;
+  padding: 4.4cqw;
+  border-radius: 5cqw;
+  background: rgba(255, 255, 255, 0.07);
+  box-shadow: inset 0 0 0 1px var(--line0);
+  text-align: left;
+}
+.fm-sheet header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 5cqw;
+  font-weight: 800;
+}
+.fm-sheet header b {
+  color: var(--lime);
+  font-size: 4cqw;
+}
+.fm-sheet > div {
+  display: flex;
+  gap: 3cqw;
+  align-items: center;
+  padding: 2.6cqw 3cqw;
+  border-radius: 3cqw;
+  box-shadow: inset 0 0 0 0.4cqw rgba(255, 255, 255, 0.2);
+}
+.fm-sheet > div > b {
+  width: 7cqw;
+  height: 7cqw;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  font-size: 3.6cqw;
+}
+.fm-sheet p {
+  min-width: 0;
+  display: grid;
+  gap: 0.6cqw;
+  margin: 0;
+}
+.fm-sheet p span {
+  color: var(--dim);
+  font-size: 3.2cqw;
+  font-weight: 600;
+}
+.fm-sheet p strong {
+  min-height: 5cqw;
+  font-size: 3.9cqw;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fm-sheet .is-filled {
+  box-shadow: inset 0 0 0 0.5cqw var(--lime);
+}
+.fm-sheet .is-filled > b {
+  background: var(--lime);
+  color: #1b1d4d;
+}
+.fm-app-goal {
+  display: flex;
+  align-items: center;
+  gap: 1.6cqw;
+  margin: 2.4cqw 0 0;
+  color: var(--lime);
+  font-size: 3.8cqw;
+  font-weight: 700;
+}
+.fm-app .fm-days i {
+  font-size: 3.2cqw;
+}
+.fm-app li em {
+  margin-left: auto;
+  padding: 0.6cqw 2cqw;
+  border-radius: 2cqw;
+  background: rgba(255, 210, 63, 0.18);
+  color: var(--lime);
+  font-size: 3cqw;
+  font-style: normal;
+  font-weight: 700;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.fm-app li.is-done {
+  color: var(--dim);
+  text-decoration: line-through;
+}
+.fm-cta div {
+  min-height: 16cqw;
+  color: #fff;
+  font-size: 5.4cqw;
+  white-space: pre;
+}
+.fm-cta u {
+  width: 0.6cqw;
+  height: 6cqw;
+  margin-left: 0.6cqw;
+  background: var(--lime);
+  animation: fm-caret 0.9s steps(2) infinite;
+}
+@keyframes fm-caret {
+  50% {
+    opacity: 0;
+  }
+}
+.fm-cta b {
+  font-size: 4cqw;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ——— arkusz: cel → tydzień → 3 zadania → plan ——— */
+.dz-tabs {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin: 0 0 22px;
+  padding: 0;
+}
+.dz-tabs button {
+  width: 100%;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 0 0 10px;
+  border-bottom: 3px solid rgba(255, 255, 255, 0.14);
+  color: var(--dim);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.dz-tabs b {
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  font-size: 13px;
+}
+.dz-tabs .is-on button {
+  border-color: var(--lime);
+  color: #fff;
+}
+.dz-tabs .is-on b,
+.dz-tabs .is-done b {
+  background: var(--lime);
+  color: #1b1d4d;
+}
+.dz-tabs .is-done button {
+  border-color: rgba(255, 210, 63, 0.5);
+}
+.dz-field textarea {
+  width: 100%;
+  min-height: 84px;
+  padding: 14px 16px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--bg1);
+  box-shadow: inset 0 0 0 1.5px var(--line0);
+  color: #fff;
+  font: inherit;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.35;
+  resize: vertical;
+}
+.dz-field textarea::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+  font-weight: 400;
+}
+.dz-field textarea:focus {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--lime);
+}
+.dz-examples,
+.dz-days {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+}
+.dz-examples span {
+  color: var(--dim);
+  font-size: 13px;
+}
+.dz-examples button,
+.dz-days button {
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 13px;
+  font-weight: 600;
+}
+.dz-days button {
+  flex: 1;
+  padding: 0 4px;
+  text-transform: capitalize;
+}
+.dz-days [aria-checked='true'] {
+  background: var(--lime);
+  color: #1b1d4d;
+}
+.dz-hints {
+  margin-top: 16px;
+  color: var(--dim);
+  font-size: 15px;
+}
+.dz-hints summary {
+  cursor: pointer;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.dz-hints ul {
+  margin: 10px 0 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 6px;
+}
+.dz-recap {
+  margin-top: 14px !important;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(255, 210, 63, 0.1);
+  color: #fff !important;
+  font-size: 15px;
+}
+.dz-recap b {
+  color: var(--lime);
+}
+.dz-sheet .dz-btn {
+  margin-top: 20px;
+}
+.dz-sheet .dz-btn:disabled {
+  opacity: 0.45;
+}
+.dz-plan {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 18px;
+  border-radius: 16px;
+  background: var(--bg1);
+  box-shadow: inset 0 0 0 1.5px var(--lime);
+}
+.dz-plan small {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--lime);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.dz-plan p {
+  margin: 0;
+  color: #fff;
+  font-weight: 600;
+}
+.dz-plan .dz-plan-goal {
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.dz-plan .dz-plan-empty {
+  color: var(--dim);
+  font-weight: 400;
+}
+.dz-plan ul {
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+}
+.dz-plan li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.07);
+  font-weight: 600;
+}
+.dz-plan li i {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.45);
+}
+.dz-plan li span {
+  flex: 1;
+  min-width: 0;
+}
+.dz-plan li em {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: rgba(255, 210, 63, 0.18);
+  color: var(--lime);
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 700;
+  text-transform: capitalize;
+}

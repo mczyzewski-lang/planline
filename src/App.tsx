@@ -327,10 +327,7 @@ export default function App() {
           now={now}
           toast={toast}
           onOpen={setOpenId}
-          onDay={(d) => {
-            setWeek(weekStart(d))
-            setSelected(d)
-          }}
+          onGoal={() => setShowStars(true)}
         />
 
         <section className="stars" aria-label="North Star tygodnia">

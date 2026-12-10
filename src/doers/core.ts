@@ -1,18 +1,19 @@
 import { addDays, fromISO, type ISODate } from '../dates'
 
 /**
- * DOERS — 7 Days of Doing. Konfiguracja kampanii i czyste reguły postępu.
- * Wyzwanie nie ma własnej listy: to zwykłe zadania Planline oznaczone flagą `doers`.
+ * DOERS — 7 dni: jeden cel i trzy kluczowe zadania tygodnia. Konfiguracja kampanii i czyste reguły postępu.
+ * Wyzwanie nie ma własnej listy: cel to główny cel Planline, a kluczowe zadania to zwykłe zadania z flagą `doers`.
  */
 export const DOERS = {
   days: 7,
-  perDay: 3,
+  /** kluczowe zadania na cały tydzień wyzwania */
+  keys: 3,
   /** Wspólny start edycji (YYYY-MM-DD). null = każdy zaczyna dziś albo jutro. Po tej dacie wraca tryb „dziś/jutro”. */
   cohortStart: null as ISODate | null,
   /** Przycisk udostępniania wyniku w aplikacji. */
   share: true,
 }
-export const TOTAL = DOERS.days * DOERS.perDay
+export const TOTAL = DOERS.keys
 
 export const ANGLES = ['outcome', 'identity', 'unfinished'] as const
 export type Angle = (typeof ANGLES)[number]
@@ -49,7 +50,7 @@ export interface DoersTask {
 export interface DayProgress {
   n: number
   date: ISODate
-  /** zaliczone zadania wyzwania tego dnia (najwyżej 3) */
+  /** kluczowe zadania zrobione tego dnia */
   done: number
   /** zadania wyzwania zaplanowane na ten dzień */
   planned: number
@@ -61,9 +62,11 @@ export interface Progress {
   day: number
   days: DayProgress[]
   total: number
+  /** kluczowe zadania leżące w 7 dniach wyzwania */
+  planned: number
   /** dni, w których zaliczono choć jedno zadanie */
   activeDays: number
-  /** pełny cel 21/21 — to nie to samo co „minęło 7 dni” */
+  /** komplet 3/3 — to nie to samo co „minęło 7 dni” */
   complete: boolean
   today: DayProgress | null
 }
@@ -71,8 +74,8 @@ export interface Progress {
 const diff = (a: ISODate, b: ISODate) => Math.round((fromISO(b).getTime() - fromISO(a).getTime()) / 86_400_000)
 
 /**
- * Postęp liczymy po dniu, w którym zadanie leży w planie: jedno zadanie = jeden dzień = jedno zaliczenie.
- * Pominięty dzień niczego nie zeruje, a ponad 3 zadania dziennie nie podbijają wyniku.
+ * Liczą się kluczowe zadania leżące w 7 dniach wyzwania — najwyżej trzy na cały tydzień.
+ * Dzień bez zrobionego zadania niczego nie zeruje.
  */
 export function progress(tasks: DoersTask[], e: Pick<Enrollment, 'start'>, now: ISODate): Progress {
   const days: DayProgress[] = Array.from({ length: DOERS.days }, (_, i) => ({ n: i + 1, date: addDays(e.start, i), done: 0, planned: 0 }))
@@ -81,15 +84,19 @@ export function progress(tasks: DoersTask[], e: Pick<Enrollment, 'start'>, now: 
     const d = t.doers && t.date ? byDate.get(t.date) : undefined
     if (!d) continue
     d.planned++
-    if (t.done && d.done < DOERS.perDay) d.done++
+    if (t.done) d.done++
   }
   const n = diff(e.start, now) + 1
-  const total = days.reduce((s, d) => s + d.done, 0)
+  const total = Math.min(
+    TOTAL,
+    days.reduce((s, d) => s + d.done, 0),
+  )
   return {
     state: n < 1 ? 'before' : n > DOERS.days ? 'ended' : 'active',
     day: Math.max(0, Math.min(DOERS.days + 1, n)),
     days,
     total,
+    planned: days.reduce((s, d) => s + d.planned, 0),
     activeDays: days.filter((d) => d.done > 0).length,
     complete: total >= TOTAL,
     today: byDate.get(now) ?? null,
@@ -112,14 +119,12 @@ export function dueMarks(tasks: DoersTask[], e: Enrollment, now: ISODate): { mar
   const add = (mark: string, event: string, props?: Record<string, number>) => !e.marks.includes(mark) && out.push({ mark, event, props })
   // pierwsze faktyczne odhaczenie czegokolwiek po dołączeniu
   if (tasks.some((t) => t.done && (t.u ?? 0) >= e.at)) add('first', 'FirstTaskCompleted')
-  const counted = new Map<ISODate, number>()
+  // znak zadania zostaje po cofnięciu odhaczenia, więc ponowne odhaczenie nie liczy się drugi raz
+  let counted = e.marks.filter((m) => m.startsWith('t:')).length
   for (const t of tasks) {
     const d = t.doers && t.done && t.date ? p.days.find((x) => x.date === t.date) : undefined
-    if (!d) continue
-    const c = counted.get(d.date) ?? 0
-    // znak zadania zostaje po cofnięciu odhaczenia, więc ponowne odhaczenie nie liczy się drugi raz
-    if (c >= DOERS.perDay && !e.marks.includes(`t:${t.id}`)) continue
-    counted.set(d.date, c + 1)
+    if (!d || e.marks.includes(`t:${t.id}`) || counted >= TOTAL) continue
+    counted++
     add(`t:${t.id}`, 'ChallengeTaskCompleted', { day: d.n })
   }
   if (p.days[2].done > 0) add('d3', 'Day3Active')

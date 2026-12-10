@@ -224,10 +224,10 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
                     onClick={() => {
                       setMenu(false)
                       const r = toggleDoers(task.id)
-                      toast(r === 'limit' ? 'Ten dzień ma już 3 zadania wyzwania.' : r === 'on' ? 'Zadanie liczy się do wyzwania DOERS.' : 'Zadanie nie liczy się już do wyzwania.')
+                      toast(r === 'limit' ? 'Wyzwanie ma już 3 kluczowe zadania.' : r === 'on' ? 'To teraz kluczowe zadanie wyzwania DOERS.' : 'Zadanie nie liczy się już do wyzwania.')
                     }}
                   >
-                    Zadanie wyzwania DOERS
+                    Kluczowe zadanie wyzwania DOERS
                     {task.doers && <Check width={16} height={16} />}
                   </button>
                   <hr />

@@ -4,29 +4,24 @@ import { angleOf, dueMarks, mergeEnrollments, progress, type DoersTask, type Enr
 const t = (id: string, date: string, done: boolean, extra: Partial<DoersTask> = {}): DoersTask => ({ id, date, done, doers: true, ...extra })
 const e = (extra: Partial<Enrollment> = {}): Enrollment => ({ id: 'e1', start: '2026-12-10', at: 1000, u: 1000, marks: [], drafts: [], ...extra })
 
-test('dzień zalicza najwyżej 3 zadania, a pominięty dzień niczego nie zeruje', () => {
-  const tasks = [
-    t('a', '2026-12-10', true),
-    t('b', '2026-12-10', true),
-    t('c', '2026-12-10', true),
-    t('d', '2026-12-10', true),
-    t('e', '2026-12-12', true),
-    t('f', '2026-12-12', false),
-    t('x', '2026-12-11', true, { doers: false }),
-  ]
+test('liczą się kluczowe zadania tygodnia — najwyżej 3, zwykłe zadania nie', () => {
+  const tasks = [t('a', '2026-12-10', true), t('e', '2026-12-12', true), t('f', '2026-12-12', false), t('x', '2026-12-11', true, { doers: false })]
   const p = progress(tasks, e(), '2026-12-12')
-  expect(p.days.map((d) => d.done)).toEqual([3, 0, 1, 0, 0, 0, 0])
-  expect([p.state, p.day, p.total, p.activeDays, p.complete]).toEqual(['active', 3, 4, 2, false])
+  expect(p.days.map((d) => d.done)).toEqual([1, 0, 1, 0, 0, 0, 0])
+  expect([p.state, p.day, p.total, p.planned, p.activeDays, p.complete]).toEqual(['active', 3, 2, 3, 2, false])
   expect(p.today).toMatchObject({ n: 3, done: 1, planned: 2 })
+  const many = ['a', 'b', 'c', 'd'].map((id) => t(id, '2026-12-10', true))
+  expect(progress(many, e(), '2026-12-10')).toMatchObject({ total: 3, complete: true })
+  expect(dueMarks(many, e(), '2026-12-10').filter((d) => d.event === 'ChallengeTaskCompleted')).toHaveLength(3)
 })
 
-test('przed startem, w trakcie i po siedmiu dniach — koniec to nie to samo co 21/21', () => {
+test('przed startem, w trakcie i po siedmiu dniach — koniec to nie to samo co 3/3', () => {
   expect(progress([], e(), '2026-12-09')).toMatchObject({ state: 'before', day: 0 })
   expect(progress([], e(), '2026-12-16')).toMatchObject({ state: 'active', day: 7 })
   const after = progress([t('a', '2026-12-10', true), t('late', '2026-12-17', true)], e(), '2026-12-17')
   expect(after).toMatchObject({ state: 'ended', day: 8, total: 1, complete: false })
-  const all = Array.from({ length: 21 }, (_, i) => t(`k${i}`, `2026-12-${10 + Math.floor(i / 3)}`, true))
-  expect(progress(all, e(), '2026-12-16')).toMatchObject({ state: 'active', total: 21, complete: true })
+  const all = [10, 12, 16].map((d) => t(`k${d}`, `2026-12-${d}`, true))
+  expect(progress(all, e(), '2026-12-16')).toMatchObject({ state: 'active', total: 3, complete: true })
 })
 
 test('zdarzenia zgłaszamy raz: cofnięcie i ponowne odhaczenie nie liczy się drugi raz', () => {

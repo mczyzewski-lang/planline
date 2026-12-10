@@ -99,8 +99,8 @@ create table if not exists plans (
 `
 
 const ANGLES = ['outcome', 'identity', 'unfinished']
-const EVENTS = ['DoersLandingViewed', 'VSLStarted', 'VSLProgress', 'ChallengeCTAClicked', 'DemoTaskToggled', 'TaskDraftStarted', 'TaskDraftSubmitted', 'SignupStarted', 'SignupCompleted', 'ChallengeJoined', 'FirstTaskCompleted', 'ChallengeTaskCompleted', 'Day3Active', 'Day7Active', 'ChallengeEnded', 'ChallengeCompleted', 'ProgressShared', 'Day30Active']
-const PROPS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'angle', 'day', 'total', 'days', 'tasks', 'count', 'pct', 'start', 'account', 'place', 'skipped']
+const EVENTS = ['DoersLandingViewed', 'VSLStarted', 'VSLProgress', 'ChallengeCTAClicked', 'DemoTaskToggled', 'WorkbookStep', 'TaskDraftStarted', 'TaskDraftSubmitted', 'SignupStarted', 'SignupCompleted', 'ChallengeJoined', 'FirstTaskCompleted', 'ChallengeTaskCompleted', 'Day3Active', 'Day7Active', 'ChallengeEnded', 'ChallengeCompleted', 'ProgressShared', 'Day30Active']
+const PROPS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'angle', 'day', 'total', 'days', 'tasks', 'count', 'pct', 'start', 'account', 'place', 'skipped', 'step']
 /** Z właściwości zdarzenia zostają tylko znane klucze i krótkie, bezpieczne wartości — żadnego wolnego tekstu. */
 const cleanProps = (p) => {
   const out = {}
