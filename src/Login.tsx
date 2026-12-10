@@ -80,6 +80,9 @@ export function Login() {
           Kontynuuj bez logowania
         </button>
         <small className="hint">Bez logowania zadania zostają w tej przeglądarce. Logowanie synchronizuje je między urządzeniami i dodaje spotkania z kalendarza oraz Google Meet.</small>
+        <small className="hint login-legal">
+          <a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms of Service</a>
+        </small>
       </div>
     </main>
   )

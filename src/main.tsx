@@ -6,10 +6,17 @@ import './styles.css'
 // /vsl to osobna strona (film o metodzie North Star) — ładuje się tylko tam
 const Vsl = lazy(() => import('./vsl/Vsl'))
 const isVsl = /^\/vsl\/?$/i.test(location.pathname)
+// /privacy i /terms: publiczne dokumenty, dostępne bez logowania
+const Legal = lazy(() => import('./legal/Legal'))
+const legal = location.pathname.match(/^\/(privacy|terms)\/?$/i)?.[1].toLowerCase() as 'privacy' | 'terms' | undefined
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    {isVsl ? (
+    {legal ? (
+      <Suspense fallback={null}>
+        <Legal doc={legal} />
+      </Suspense>
+    ) : isVsl ? (
       <Suspense fallback={null}>
         <Vsl />
       </Suspense>

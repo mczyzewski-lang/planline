@@ -252,14 +252,18 @@ function chime() {
 }
 
 const baseTitle = document.title
+// tytuł przywracamy tylko po własnym odliczaniu — /vsl, /privacy i /terms mają swoje tytuły
+let titled = false
 
 setInterval(() => {
   if (!state.endsAt) {
-    if (document.title !== baseTitle) document.title = baseTitle
+    if (titled) document.title = baseTitle
+    titled = false
     return
   }
   if (Date.now() < state.endsAt) {
     set({})
+    titled = true
     document.title = `${formatClock(secondsLeft(state))} · ${state.mode === 'focus' ? 'Skupienie' : 'Przerwa'}`
     return
   }

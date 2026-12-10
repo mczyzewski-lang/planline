@@ -4936,3 +4936,8 @@ button.matrix-row:hover .matrix-cell:not(.has-stars):not(.is-goal) {
     animation: none;
   }
 }
+
+.login-legal a {
+  color: var(--muted);
+  text-decoration: underline;
+}

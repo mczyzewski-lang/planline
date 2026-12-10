@@ -415,7 +415,11 @@ export default function Vsl() {
         </button>
       </section>
 
-      <footer className="vsl-foot">Planline · planuj tak, żeby osiągać</footer>
+      <footer className="vsl-foot">
+        Planline · planuj tak, żeby osiągać
+        <br />
+        <a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms of Service</a>
+      </footer>
 
       {launching && (
         <div className="vsl-launch" role="status">

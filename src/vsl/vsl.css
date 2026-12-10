@@ -1865,3 +1865,8 @@ html.vsl-page body {
     animation-delay: 0s !important;
   }
 }
+
+.vsl-foot a {
+  color: inherit;
+  line-height: 2.4;
+}
