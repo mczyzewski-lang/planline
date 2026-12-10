@@ -5,6 +5,9 @@ const plan = WEEKS[q.get('r') || 'w1']
 const world = document.getElementById('world')
 const cap = document.getElementById('cap')
 const cta = document.getElementById('cta')
+const talk = document.getElementById('talk')
+const rid = q.get('r') || 'w1'
+let counts = {}
 const P = plan.phases.length
 const at = plan.at
 
@@ -136,5 +139,15 @@ window.setT = (t) => {
   plain.forEach((el) => (el.style.opacity = 1 - 0.7 * dim))
   cta.style.transform = `translateY(${(1 - io(k(t, ctaT - 0.1, 0.6))) * 220}px)`
   setCap(t)
+  // full-screen on-camera segment: one extracted frame per rendered frame
+  const seg = plan.talk.find((s) => t >= s.a && t < s.b && counts[s.clip])
+  talk.style.display = seg ? 'block' : 'none'
+  if (!seg) return
+  const f = Math.min(counts[seg.clip], Math.max(1, Math.floor((t - seg.t0) * 30) + 1))
+  const src = `talk/${rid}-${seg.clip}/${String(f).padStart(4, '0')}.jpg`
+  if (talk.dataset.src === src) return
+  talk.dataset.src = src; talk.src = src
+  return talk.decode().catch(() => {})
 }
-document.fonts.ready.then(() => { layout(); window.setT(Number(q.get('t') || 0)); window.READY = true })
+const ready = plan.talk.length ? fetch(`talk/${rid}.json`).then((r) => r.json()).then((c) => (counts = c)).catch(() => {}) : Promise.resolve()
+Promise.all([document.fonts.ready, ready]).then(async () => { layout(); await window.setT(Number(q.get('t') || 0)); window.READY = true })

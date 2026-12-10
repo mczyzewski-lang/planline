@@ -36,6 +36,7 @@
   .term b { color: #ffc21a; font-weight: 700; }
   .term i { float: right; font-style: normal; color: #fff; }
   svg.wires { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; }
+  #talk { position: absolute; left: 0; top: 0; width: 540px; height: 960px; object-fit: cover; display: none; }
   #cap { position: absolute; left: 20px; right: 20px; top: 636px; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 17px; font-weight: 900; font-size: 40px; line-height: 1.14; letter-spacing: -0.02em; text-align: center; }
   #cap span { color: #fff; -webkit-text-stroke: 9px #14163a; paint-order: stroke fill; }
   #cap span.on { color: #ffc21a; }
@@ -48,6 +49,7 @@
 <body>
 <div id="frame">
   <div id="world"></div>
+  <img id="talk" alt="">
   <div id="cap"></div>
   <div id="cta">
     <div class="l1">Napisz <em>PLAN</em> w komentarzu</div>
