@@ -104,7 +104,7 @@ function card(p: Progress): Promise<Blob | null> {
   c.height = 1920
   const g = c.getContext('2d')
   if (!g) return Promise.resolve(null)
-  g.fillStyle = '#0e1013'
+  g.fillStyle = '#0d0e2b'
   g.fillRect(0, 0, 1080, 1920)
   const text = (s: string, y: number, size: number, color: string, weight = 800) => {
     g.font = `${weight} ${size}px Inter, system-ui, -apple-system, 'Segoe UI', sans-serif`
@@ -112,21 +112,21 @@ function card(p: Progress): Promise<Blob | null> {
     g.fillText(s, 96, y)
   }
   text('DOERS.', 300, 150, '#fff', 900)
-  text('7 DAYS OF DOING', 380, 46, '#c8f542')
+  text('7 DAYS OF DOING', 380, 46, '#ffd23f')
   p.days.forEach((d, i) => {
     const x = 96 + i * 128
-    g.fillStyle = d.done >= DOERS.perDay ? '#c8f542' : d.done ? 'rgba(200,245,66,.45)' : 'rgba(255,255,255,.12)'
+    g.fillStyle = d.done >= DOERS.perDay ? '#ffd23f' : d.done ? 'rgba(255,210,63,.45)' : 'rgba(255,255,255,.12)'
     g.beginPath()
     g.roundRect(x, 620, 104, 104, 28)
     g.fill()
     g.font = '800 44px Inter, system-ui, sans-serif'
-    g.fillStyle = d.done ? '#0e1013' : 'rgba(255,255,255,.5)'
+    g.fillStyle = d.done ? '#0d0e2b' : 'rgba(255,255,255,.5)'
     g.textAlign = 'center'
     g.fillText(String(d.n), x + 52, 688)
     g.textAlign = 'left'
   })
   text(p.state === 'ended' ? '7 DNI' : `DZIEŃ ${p.day}/${DOERS.days}`, 980, 110, '#fff', 900)
-  text(`${p.total}/${TOTAL}`, 1240, 260, '#c8f542', 900)
+  text(`${p.total}/${TOTAL}`, 1240, 260, '#ffd23f', 900)
   text('ZADAŃ ZROBIONYCH', 1320, 54, '#fff')
   text(p.complete ? 'Miało być zrobione. I jest.' : 'Mniej planowania. Więcej działania.', 1560, 54, 'rgba(255,255,255,.75)', 600)
   text('#DoersChallenge', 1760, 44, 'rgba(255,255,255,.5)', 600)

@@ -158,6 +158,7 @@ export default function Doers() {
     <div className="dz">
       <header className="dz-nav">
         <a className="dz-lockup" href="/doers" aria-label="DOERS by Planline">
+          <img src="/logo.svg" alt="" width={30} height={30} />
           <strong>DOERS.</strong>
           <span>by Planline</span>
         </a>

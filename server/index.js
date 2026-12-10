@@ -690,12 +690,12 @@ if (existsSync(DIST)) {
       '<meta property="og:title" content="DOERS. 7 Days of Doing" />',
       '<meta property="og:description" content="7 dni. 21 ważnych zadań. Jeden lepszy tydzień. Darmowe wyzwanie w Planline." />',
       '<meta property="og:type" content="website" />',
-      '<meta name="theme-color" content="#0e1013" />',
+      '<meta name="theme-color" content="#0d0e2b" />',
     ].join('\n    ')
     return readFileSync(path.join(DIST, 'index.html'), 'utf8')
       .replace(/<title>.*?<\/title>/, meta)
       .replace('<meta name="theme-color" content="#ffffff" />', '')
-      .replace('background: #fff;', 'background: #0e1013;')
+      .replace('background: #fff;', 'background: #0d0e2b;')
   }
   app.get(/^\/doers\/?$/i, (req, res) => {
     const canonical = `<link rel="canonical" href="https://${req.get('host')}/doers" />`
