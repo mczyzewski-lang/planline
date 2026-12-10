@@ -10,6 +10,8 @@ import { initSync } from './sync'
 import { closeSocial, initSocial, openSocial, totalUnread, trackProposals, useSocial } from './social'
 import { StarWorkshop } from './StarWorkshop'
 import { StarsSheet } from './StarsSheet'
+import { initDoers } from './doers/challenge'
+import { DoersCard } from './doers/DoersCard'
 import { formatClock, isRunning, openFocus, secondsLeft, setPeek, setPlaying, useFocus } from './focus'
 import { FocusView } from './FocusView'
 import * as g from './google'
@@ -61,6 +63,7 @@ export default function App() {
     trackProposals()
     initSocial()
     initSync()
+    initDoers()
   }, [])
   // jeden panel po prawej naraz: rozmowy albo szczegóły zadania
   useEffect(() => {
@@ -319,6 +322,15 @@ export default function App() {
             <i className={tasksFor(tasks, null).some((t) => !t.done) ? 'has' : ''} />
           </button>
         </nav>
+
+        <DoersCard
+          now={now}
+          toast={toast}
+          onDay={(d) => {
+            setWeek(weekStart(d))
+            setSelected(d)
+          }}
+        />
 
         <section className="stars" aria-label="North Star tygodnia">
           <div className="stars-head">

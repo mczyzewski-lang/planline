@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react'
+import type { Enrollment } from './doers/core'
 import { addDays, dayMonth, fromISO, toISO, today, weekStart, type ISODate } from './dates'
 import { notify } from './notify'
 import { parseInput } from './parse'
@@ -33,6 +34,8 @@ export interface Task {
   order: number
   /** Zadanie powtarzane — kolejne wystąpienie powstaje, gdy to zostanie ukończone. */
   repeat?: Repeat
+  /** Jedno z trzech ważnych zadań dnia w wyzwaniu DOERS. */
+  doers?: boolean
   /** Pierwotny dzień zadania, jeśli zostało automatycznie przeniesione. */
   rolledFrom?: ISODate
   meetLink?: string
@@ -83,6 +86,8 @@ export interface Settings {
   weekGoals: Record<ISODate, string>
   /** North Star: jeden główny cel, do którego prowadzą kluczowe zadania. */
   mainGoal?: MainGoal | null
+  /** Udział w wyzwaniu DOERS (7 dni, 3 zadania dziennie). */
+  doers?: Enrollment | null
   /** Wydarzenia Google usunięte w Planline — synchronizacja ich nie przywraca. */
   hiddenEvents: string[]
 }
@@ -180,13 +185,13 @@ function set(next: State, synced = false) {
 }
 
 /** Wynik scalenia z serwerem: zastępuje zadania bez oznaczania ich jako zmienione tutaj. */
-export function applySynced(tasks: Task[], nextDeleted: Record<string, number>, mainGoal: MainGoal | null = state.settings.mainGoal ?? null) {
+export function applySynced(tasks: Task[], nextDeleted: Record<string, number>, mainGoal: MainGoal | null = state.settings.mainGoal ?? null, doers: Enrollment | null = state.settings.doers ?? null) {
   const kept = new Set(tasks.map((t) => t.id))
   // wydarzenie Google usunięte na innym urządzeniu — tutaj kalendarz też nie może go przywrócić
   const hide = state.tasks.filter((t) => t.gSynced && t.gEventId && !kept.has(t.id) && nextDeleted[t.id]).map((t) => t.gEventId!)
   const hiddenEvents = hide.length ? [...state.settings.hiddenEvents, ...hide].slice(-1000) : state.settings.hiddenEvents
   deleted = nextDeleted
-  set({ tasks, settings: { ...state.settings, hiddenEvents, mainGoal } }, true)
+  set({ tasks, settings: { ...state.settings, hiddenEvents, mainGoal, doers } }, true)
 }
 
 const subscribe = (l: () => void) => {

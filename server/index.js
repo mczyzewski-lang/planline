@@ -1,7 +1,7 @@
 // Serwer Planline: podaje zbudowaną aplikację i obsługuje przestrzenie (czat + propozycje zadań).
 // Zadania użytkowników zostają w ich przeglądarkach — serwer zna tylko to, co ktoś komuś zaproponował.
 import { randomBytes } from 'node:crypto'
-import { existsSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { createServer } from 'node:http'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -81,6 +81,15 @@ create table if not exists reads (
   last_id bigint not null default 0,
   primary key (user_id, space_id, peer_id)
 );
+create table if not exists events (
+  id text primary key,
+  at timestamptz not null default now(),
+  name text not null,
+  aid text,
+  user_id bigint,
+  props jsonb not null default '{}'
+);
+create index if not exists events_name_at on events (name, at);
 create table if not exists plans (
   user_id bigint primary key references users(id) on delete cascade,
   version bigint not null default 0,
@@ -88,6 +97,22 @@ create table if not exists plans (
   updated_at timestamptz not null default now()
 );
 `
+
+const ANGLES = ['outcome', 'identity', 'unfinished']
+const EVENTS = ['DoersLandingViewed', 'VSLStarted', 'VSLProgress', 'ChallengeCTAClicked', 'DemoTaskToggled', 'TaskDraftStarted', 'TaskDraftSubmitted', 'SignupStarted', 'SignupCompleted', 'ChallengeJoined', 'FirstTaskCompleted', 'ChallengeTaskCompleted', 'Day3Active', 'Day7Active', 'ChallengeEnded', 'ChallengeCompleted', 'ProgressShared', 'Day30Active']
+const PROPS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'angle', 'day', 'total', 'days', 'tasks', 'count', 'pct', 'start', 'account', 'place', 'skipped']
+/** Z właściwości zdarzenia zostają tylko znane klucze i krótkie, bezpieczne wartości — żadnego wolnego tekstu. */
+const cleanProps = (p) => {
+  const out = {}
+  if (!p || typeof p !== 'object') return out
+  for (const k of PROPS) {
+    const v = p[k]
+    if (typeof v === 'number' && Number.isFinite(v)) out[k] = v
+    else if (typeof v === 'boolean') out[k] = v
+    else if (typeof v === 'string' && /^[\w.-]{1,80}$/.test(v)) out[k] = v
+  }
+  return out
+}
 
 const code = (n = 9) => randomBytes(n).toString('base64url')
 const fail = (status, message) => Object.assign(new Error(message), { status })
@@ -563,7 +588,7 @@ api.get(
   requireAuth,
   wrap(async (req, res) => {
     const [row] = await q('select version, data from plans where user_id = $1', [req.user.id])
-    res.json({ version: Number(row?.version ?? 0), tasks: row?.data?.tasks ?? [], deleted: row?.data?.deleted ?? {}, goal: row?.data?.goal ?? null })
+    res.json({ version: Number(row?.version ?? 0), tasks: row?.data?.tasks ?? [], deleted: row?.data?.deleted ?? {}, goal: row?.data?.goal ?? null, doers: row?.data?.doers ?? null })
   }),
 )
 
@@ -578,13 +603,53 @@ api.put(
     if (tasks.some((t) => !t || typeof t !== 'object' || typeof t.id !== 'string')) throw fail(400, 'Nieprawidłowy plan.')
     const g = req.body?.goal
     const goal = g && typeof g === 'object' && typeof g.text === 'string' ? { text: g.text.slice(0, 240), by: typeof g.by === 'string' ? g.by.slice(0, 10) : null, u: Number(g.u) || 0 } : null
-    const data = JSON.stringify({ tasks, deleted, goal })
+    const d = req.body?.doers
+    const strs = (v, max) => (Array.isArray(v) ? v.filter((x) => typeof x === 'string' && x.length <= 48).slice(0, max) : [])
+    const doers =
+      d && typeof d === 'object' && typeof d.id === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d.start)
+        ? {
+            id: d.id.slice(0, 40),
+            start: d.start,
+            at: Number(d.at) || 0,
+            u: Number(d.u) || 0,
+            angle: ANGLES.includes(d.angle) ? d.angle : undefined,
+            src: cleanProps(d.src),
+            marks: strs(d.marks, 64),
+            drafts: strs(d.drafts, 16),
+            closed: d.closed === true || undefined,
+          }
+        : null
+    const data = JSON.stringify({ tasks, deleted, goal, doers })
     const rows = base
       ? await q('update plans set data = $2, version = version + 1, updated_at = now() where user_id = $1 and version = $3 returning version', [req.user.id, data, base])
       : await q('insert into plans (user_id, version, data) values ($1, 1, $2) on conflict (user_id) do nothing returning version', [req.user.id, data])
     if (!rows.length) throw fail(409, 'Plan zmienił się na innym urządzeniu.')
     push([req.user.id], { type: 'plan', version: Number(rows[0].version) })
     res.json({ version: Number(rows[0].version) })
+  }),
+)
+
+// ——— pomiar lejka DOERS: nazwy zdarzeń i liczby, nigdy treść zadań ———
+const hits = new Map()
+setInterval(() => hits.clear(), 60_000).unref()
+api.post(
+  '/e',
+  wrap(async (req, res) => {
+    const ip = (req.get('x-forwarded-for') ?? '').split(',')[0].trim() || req.ip
+    const n = (hits.get(ip) ?? 0) + 1
+    hits.set(ip, n)
+    const { id, name, aid } = req.body ?? {}
+    if (n > 120 || !EVENTS.includes(name) || typeof id !== 'string' || id.length > 80) return res.status(204).end()
+    const header = req.get('authorization') ?? ''
+    const user = await userFromToken(header.startsWith('Bearer ') ? header.slice(7) : null).catch(() => null)
+    await q('insert into events (id, name, aid, user_id, props) values ($1, $2, $3, $4, $5) on conflict (id) do nothing', [
+      id,
+      name,
+      typeof aid === 'string' ? aid.slice(0, 40) : null,
+      user?.id ?? null,
+      JSON.stringify(cleanProps(req.body.props)),
+    ])
+    res.status(204).end()
   }),
 )
 
@@ -617,6 +682,25 @@ if (existsSync(DIST)) {
       if (file.includes(`${path.sep}assets${path.sep}`)) res.setHeader('Cache-Control', 'public, max-age=31536000, immutable')
       else if (/(sw\.js|manifest\.webmanifest)$/.test(file)) res.setHeader('Cache-Control', 'no-cache')
     } }))
+  // /doers: własny tytuł i opis dla wyszukiwarek oraz podglądu linku w social media
+  const doersHtml = () => {
+    const meta = [
+      '<title>7 dni działania — darmowe wyzwanie DOERS | Planline</title>',
+      '<meta name="description" content="7 dni. 3 ważne zadania dziennie. Darmowe wyzwanie, które zamienia plany w działanie." />',
+      '<meta property="og:title" content="DOERS. 7 Days of Doing" />',
+      '<meta property="og:description" content="7 dni. 21 ważnych zadań. Jeden lepszy tydzień. Darmowe wyzwanie w Planline." />',
+      '<meta property="og:type" content="website" />',
+      '<meta name="theme-color" content="#0e1013" />',
+    ].join('\n    ')
+    return readFileSync(path.join(DIST, 'index.html'), 'utf8')
+      .replace(/<title>.*?<\/title>/, meta)
+      .replace('<meta name="theme-color" content="#ffffff" />', '')
+      .replace('background: #fff;', 'background: #0e1013;')
+  }
+  app.get(/^\/doers\/?$/i, (req, res) => {
+    const canonical = `<link rel="canonical" href="https://${req.get('host')}/doers" />`
+    res.set('Cache-Control', 'no-cache').type('html').send(doersHtml().replace('</head>', `  ${canonical}\n  </head>`))
+  })
   app.get(/.*/, (_req, res) => res.sendFile(path.join(DIST, 'index.html'), { headers: { 'Cache-Control': 'no-cache' } }))
 }
 
