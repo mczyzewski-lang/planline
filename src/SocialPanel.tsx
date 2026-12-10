@@ -3,7 +3,7 @@ import { Avatar } from './Avatar'
 import { signIn } from './auth'
 import { addDays, dayMonth, formatDuration, today, weekdayShort, type ISODate } from './dates'
 import { GoogleG } from './Login'
-import { ArrowUp, Calendar, Chat, Check, ChevLeft, Clock, Close, Copy, Hash, ListCheck, Plus, Reset, Trash, Users } from './icons'
+import { ArrowUp, Calendar, Chat, Check, ChevLeft, Clock, Close, Copy, Hash, ListCheck, More, Pencil, Plus, Share, Reset, Trash, Users } from './icons'
 import { parseInput } from './parse'
 import {
   CHANNEL,
@@ -135,17 +135,33 @@ export function SocialPanel({ toast }: Props) {
               {peer ? <Avatar user={peer} size={30} /> : <SpaceIcon space={space!} />}
               <div className="social-title">
                 <strong>{peer ? peer.name : space!.name}</strong>
-                <small>{peer ? space!.name : people(space!.members.length)}</small>
+                <small>
+                  {peer ? space!.name : people(space!.members.length)}
+                  {inSpace && space!.inviteCode && (
+                    <>
+                      {' · '}
+                      <button className="social-invite-link" onClick={() => shareInvite(space!, toast)}>
+                        Dodaj osoby
+                      </button>
+                    </>
+                  )}
+                </small>
               </div>
               <span className="panel-bar-spacer" />
               {inSpace && (
                 <span className="social-faces" title={space!.members.map((m) => m.name).join(', ')}>
-                  {space!.members.slice(0, 4).map((m) => (
+                  {space!.members.slice(0, 3).map((m) => (
                     <Avatar key={m.id} user={m} size={24} />
                   ))}
-                  {space!.members.length > 4 && <small>+{space!.members.length - 4}</small>}
+                  {space!.members.length > 3 && <small>+{space!.members.length - 3}</small>}
+                  {space!.inviteCode && (
+                    <button className="social-face-add" onClick={() => shareInvite(space!, toast)} aria-label="Dodaj osoby" title="Dodaj osoby">
+                      <Plus width={13} height={13} />
+                    </button>
+                  )}
                 </span>
               )}
+              {inSpace && <SpaceMenu key={space!.id} space={space!} me={s.me!} toast={toast} />}
               <button className="iconbtn panel-close" onClick={closeSocial} aria-label="Zamknij">
                 <Close />
               </button>
@@ -247,7 +263,16 @@ function Home({ spaces, toast }: { spaces: Space[]; toast: Props['toast'] }) {
                 setAdding(false)
               }}
             >
-              <input className="input" autoFocus value={name} onChange={(e) => setName(e.target.value)} onBlur={() => !name.trim() && setAdding(false)} placeholder="Nazwa, np. Remont biura" maxLength={60} aria-label="Nazwa nowej przestrzeni" />
+              <input
+                className="input"
+                autoFocus
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                onBlur={() => !name.trim() && setAdding(false)}
+                placeholder="Nazwa, np. Remont biura"
+                maxLength={60}
+                aria-label="Nazwa nowej przestrzeni"
+              />
               <button className="btn" disabled={!name.trim() || busy}>
                 Utwórz
               </button>
@@ -385,16 +410,7 @@ function Cropper({ file, onDone, onCancel, onError }: { file: File; onDone: (ico
           )}
           <span className="cropper-ring" aria-hidden="true" />
         </div>
-        <input
-          className="cropper-zoom"
-          type="range"
-          min={1}
-          max={4}
-          step={0.01}
-          value={zoom}
-          aria-label="Powiększenie"
-          onChange={(e) => zoomTo(Number(e.target.value))}
-        />
+        <input className="cropper-zoom" type="range" min={1} max={4} step={0.01} value={zoom} aria-label="Powiększenie" onChange={(e) => zoomTo(Number(e.target.value))} />
         <p>Przesuń grafikę, żeby ustawić kadr. Suwak ją powiększa.</p>
         <div className="btn-row">
           <button className="btn btn--ghost" onClick={onCancel}>
@@ -495,10 +511,17 @@ function SpaceView({ space, me, toast }: { space: Space; me: Person; toast: Prop
           )}
         </div>
       ) : tab === 'chat' ? (
-        <Thread view={{ spaceId: space.id, peer: CHANNEL }} me={me} peer={null} space={space} toast={toast} onOpenTasks={(id) => {
-          setTab('tasks')
-          if (id && space.tasks.some((t) => t.id === id)) setTaskId(id)
-        }} />
+        <Thread
+          view={{ spaceId: space.id, peer: CHANNEL }}
+          me={me}
+          peer={null}
+          space={space}
+          toast={toast}
+          onOpenTasks={(id) => {
+            setTab('tasks')
+            if (id && space.tasks.some((t) => t.id === id)) setTaskId(id)
+          }}
+        />
       ) : (
         <People space={space} me={me} run={run} toast={toast} />
       )}
@@ -524,28 +547,162 @@ function SpaceView({ space, me, toast }: { space: Space; me: Person; toast: Prop
 }
 
 /** Jeden wiersz zamiast ramki: kliknięcie kopiuje link z zaproszeniem. */
-function InviteRow({ space, toast }: { space: Space; toast: Props['toast'] }) {
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(inviteUrl(space.inviteCode!))
-      toast('Link skopiowany — wyślij go osobom, które mają dołączyć.')
-    } catch {
-      toast('Nie udało się skopiować — link znajdziesz w ustawieniach przestrzeni.')
+/** Udostępnia zaproszenie: systemowe „Udostępnij” na telefonie, w innym razie kopiuje link. */
+async function shareInvite(space: Space, toast: Props['toast']): Promise<boolean> {
+  const url = inviteUrl(space.inviteCode!)
+  try {
+    if (navigator.share && matchMedia('(pointer: coarse)').matches) {
+      await navigator.share({ title: `Dołącz do „${space.name}” w Planline`, url })
+      return true
     }
+    await navigator.clipboard.writeText(url)
+    toast('Link skopiowany — wyślij go osobom, które mają dołączyć.')
+    return true
+  } catch (e) {
+    if ((e as Error).name !== 'AbortError') toast('Nie udało się skopiować — link znajdziesz w „Edytuj”.')
+    return false
   }
+}
+
+function InviteRow({ space, toast }: { space: Space; toast: Props['toast'] }) {
+  const [sent, setSent] = useState(false)
+  useEffect(() => {
+    if (!sent) return
+    const id = setTimeout(() => setSent(false), 2400)
+    return () => clearTimeout(id)
+  }, [sent])
   return (
-    <li className="social-add">
-      <button onClick={copy}>
-        <span className="social-hash social-hash--add">
-          <Plus width={16} height={16} />
+    <li className={`social-add ${sent ? 'is-sent' : ''}`}>
+      <button onClick={async () => (await shareInvite(space, toast)) && setSent(true)}>
+        <span className="social-add-faces" aria-hidden="true">
+          <i />
+          <i />
+          <span className="social-hash social-hash--add">{sent ? <Check width={16} height={16} /> : <Plus width={16} height={16} />}</span>
         </span>
         <span className="social-name">
-          Zaproś osoby
-          <small>Kopiuje link. Kto dołączy, widzi zadania i bierze je jednym kliknięciem.</small>
+          {sent ? 'Zaproszenie gotowe' : 'Zaproś osoby'}
+          <small>{sent ? 'Wyślij link — kto go otworzy, dołączy do przestrzeni.' : 'Kto dołączy, widzi zadania i bierze je jednym kliknięciem.'}</small>
         </span>
-        <Copy width={16} height={16} />
+        <Share width={16} height={16} />
       </button>
     </li>
+  )
+}
+
+/** Trzy kropki w nagłówku przestrzeni: udostępnianie, edycja, usunięcie albo wyjście. */
+function SpaceMenu({ space, me, toast }: { space: Space; me: Person; toast: Props['toast'] }) {
+  const mine = space.ownerId === me.id
+  const [open, setOpen] = useState(false)
+  const [edit, setEdit] = useState(false)
+  const [confirm, setConfirm] = useState(false)
+  const [name, setName] = useState(space.name)
+  const wrap = useRef<HTMLDivElement>(null)
+  const run = (p: Promise<unknown>): Promise<unknown> => p.catch((e) => toast((e as Error).message))
+
+  useEffect(() => {
+    if (!open) return
+    const away = (e: PointerEvent) => !wrap.current?.contains(e.target as Node) && setOpen(false)
+    const esc = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      e.preventDefault()
+      setOpen(false)
+    }
+    document.addEventListener('pointerdown', away)
+    document.addEventListener('keydown', esc, true)
+    return () => {
+      document.removeEventListener('pointerdown', away)
+      document.removeEventListener('keydown', esc, true)
+    }
+  }, [open])
+
+  const pick = (fn: () => void) => () => {
+    setOpen(false)
+    fn()
+  }
+  return (
+    <div className="menu-wrap" ref={wrap}>
+      <button className="iconbtn" onClick={() => setOpen(!open)} aria-label="Więcej" aria-haspopup="menu" aria-expanded={open}>
+        <More />
+      </button>
+      {open && (
+        <div className="menu menu--icons" role="menu">
+          {space.inviteCode && (
+            <button role="menuitem" onClick={pick(() => shareInvite(space, toast))}>
+              <Share width={18} height={18} /> Udostępnij
+            </button>
+          )}
+          {mine && (
+            <button
+              role="menuitem"
+              onClick={pick(() => {
+                setName(space.name)
+                setEdit(true)
+              })}
+            >
+              <Pencil width={18} height={18} /> Edytuj
+            </button>
+          )}
+          {(mine || space.inviteCode) && <hr />}
+          <button role="menuitem" className="menu-danger" onClick={pick(() => setConfirm(true))}>
+            <Trash width={18} height={18} /> {mine ? 'Usuń' : 'Opuść przestrzeń'}
+          </button>
+        </div>
+      )}
+
+      {edit && (
+        <div className="sheet-backdrop confirm-backdrop" onClick={() => setEdit(false)}>
+          <div className="confirm space-edit" role="dialog" aria-modal="true" aria-label="Edytuj przestrzeń" onClick={(e) => e.stopPropagation()}>
+            <h3>Edytuj przestrzeń</h3>
+            <IconPicker space={space} run={run} toast={toast} />
+            <form
+              className="social-create"
+              onSubmit={(e) => {
+                e.preventDefault()
+                if (name.trim() && name.trim() !== space.name) run(renameSpace(space.id, name).then(() => toast('Zmieniono nazwę.')))
+              }}
+            >
+              <input className="input" value={name} onChange={(e) => setName(e.target.value)} maxLength={60} aria-label="Nazwa przestrzeni" />
+              <button className="btn btn--ghost" disabled={!name.trim() || name.trim() === space.name}>
+                Zmień
+              </button>
+            </form>
+            {space.inviteCode && <InviteLink space={space} run={run} toast={toast} />}
+            <div className="btn-row">
+              <button className="btn" onClick={() => setEdit(false)}>
+                Gotowe
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {confirm && (
+        <div className="sheet-backdrop confirm-backdrop" onClick={() => setConfirm(false)}>
+          <div className="confirm" role="alertdialog" aria-modal="true" onClick={(e) => e.stopPropagation()}>
+            <h3>{mine ? `Usunąć „${space.name}”?` : 'Opuścić przestrzeń?'}</h3>
+            <p>
+              {mine
+                ? 'Znikną zadania i rozmowy tej przestrzeni u wszystkich. Zadania już wzięte zostaną w planach osób, które je wzięły.'
+                : 'Stracisz dostęp do zadań i rozmów. Wrócić można tylko z nowym zaproszeniem.'}
+            </p>
+            <div className="btn-row">
+              <button className="btn btn--ghost" onClick={() => setConfirm(false)}>
+                Anuluj
+              </button>
+              <button
+                className="btn btn--danger"
+                onClick={() => {
+                  run(mine ? deleteSpace(space.id) : removeMember(space.id, me.id))
+                  setConfirm(false)
+                }}
+              >
+                {mine ? 'Usuń' : 'Opuść'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
   )
 }
 
@@ -564,7 +721,12 @@ function InviteLink({ space, run, toast }: { space: Space; run: (p: Promise<unkn
       <button className="btn" onClick={copy}>
         <Copy width={16} height={16} /> Kopiuj link
       </button>
-      <button className="iconbtn" onClick={() => run(resetInvite(space.id).then(() => toast('Stary link przestał działać.')))} aria-label="Wygeneruj nowy link" title="Nowy link — stary przestanie działać">
+      <button
+        className="iconbtn"
+        onClick={() => run(resetInvite(space.id).then(() => toast('Stary link przestał działać.')))}
+        aria-label="Wygeneruj nowy link"
+        title="Nowy link — stary przestanie działać"
+      >
         <Reset width={18} height={18} />
       </button>
     </div>
@@ -574,8 +736,7 @@ function InviteLink({ space, run, toast }: { space: Space; run: (p: Promise<unkn
 /** Kto jest w przestrzeni, zaproszenia i ustawienia. */
 function People({ space, me, run, toast }: { space: Space; me: Person; run: (p: Promise<unknown>) => Promise<unknown>; toast: Props['toast'] }) {
   const mine = space.ownerId === me.id
-  const [name, setName] = useState(space.name)
-  const [confirm, setConfirm] = useState<Person | 'leave' | 'delete' | null>(null)
+  const [confirm, setConfirm] = useState<Person | null>(null)
   const doing = (id: number) => space.tasks.filter((t) => t.assigneeId === id && t.status === 'taken').length
   return (
     <div className="panel-body social-home">
@@ -589,9 +750,7 @@ function People({ space, me, run, toast }: { space: Space; me: Person; run: (p: 
                 <Avatar user={m} size={30} />
                 <span className="social-name">
                   {m.name}
-                  <small>
-                    {[self && 'Ty', m.id === space.ownerId && 'właściciel', n > 0 && `robi: ${n}`].filter(Boolean).join(' · ')}
-                  </small>
+                  <small>{[self && 'Ty', m.id === space.ownerId && 'właściciel', n > 0 && `robi: ${n}`].filter(Boolean).join(' · ')}</small>
                 </span>
                 <Badge n={space.unread[m.id]} />
               </button>
@@ -605,44 +764,12 @@ function People({ space, me, run, toast }: { space: Space; me: Person; run: (p: 
         })}
         {mine && space.inviteCode && <InviteRow space={space} toast={toast} />}
       </ul>
-      {mine ? (
-        <details className="social-settings">
-          <summary>Ustawienia przestrzeni</summary>
-          <IconPicker space={space} run={run} toast={toast} />
-          <form
-            className="social-create"
-            onSubmit={(e) => {
-              e.preventDefault()
-              if (name.trim() && name.trim() !== space.name) run(renameSpace(space.id, name).then(() => toast('Zmieniono nazwę.')))
-            }}
-          >
-            <input className="input" value={name} onChange={(e) => setName(e.target.value)} maxLength={60} aria-label="Nazwa przestrzeni" />
-            <button className="btn btn--ghost" disabled={!name.trim() || name.trim() === space.name}>
-              Zmień
-            </button>
-          </form>
-          {space.inviteCode && <InviteLink space={space} run={run} toast={toast} />}
-          <button className="social-leave" onClick={() => setConfirm('delete')}>
-            Usuń przestrzeń
-          </button>
-        </details>
-      ) : (
-        <button className="social-leave social-settings" onClick={() => setConfirm('leave')}>
-          Opuść przestrzeń
-        </button>
-      )}
 
       {confirm && (
         <div className="sheet-backdrop confirm-backdrop" onClick={() => setConfirm(null)}>
           <div className="confirm" role="alertdialog" aria-modal="true" onClick={(e) => e.stopPropagation()}>
-            <h3>{confirm === 'leave' ? 'Opuścić przestrzeń?' : confirm === 'delete' ? `Usunąć „${space.name}”?` : `Usunąć ${first(confirm.name)} z przestrzeni?`}</h3>
-            <p>
-              {confirm === 'leave'
-                ? 'Stracisz dostęp do zadań i rozmów. Wrócić można tylko z nowym zaproszeniem.'
-                : confirm === 'delete'
-                  ? 'Znikną zadania i rozmowy tej przestrzeni u wszystkich. Zadania już wzięte zostaną w planach osób, które je wzięły.'
-                  : 'Ta osoba straci dostęp do przestrzeni. Wzięte już zadania zostaną w jej planie.'}
-            </p>
+            <h3>{`Usunąć ${first(confirm.name)} z przestrzeni?`}</h3>
+            <p>Ta osoba straci dostęp do przestrzeni. Wzięte już zadania zostaną w jej planie.</p>
             <div className="btn-row">
               <button className="btn btn--ghost" onClick={() => setConfirm(null)}>
                 Anuluj
@@ -650,11 +777,11 @@ function People({ space, me, run, toast }: { space: Space; me: Person; run: (p: 
               <button
                 className="btn btn--danger"
                 onClick={() => {
-                  run(confirm === 'delete' ? deleteSpace(space.id) : removeMember(space.id, confirm === 'leave' ? me.id : confirm.id))
+                  run(removeMember(space.id, confirm.id))
                   setConfirm(null)
                 }}
               >
-                {confirm === 'leave' ? 'Opuść' : 'Usuń'}
+                Usuń
               </button>
             </div>
           </div>
@@ -741,7 +868,11 @@ function take(t: SpaceTask, from: Element | null, run: (p: Promise<unknown>) => 
         .animate(
           [
             { transform: 'translate(0, 0) scale(1)', width: `${src.width}px` },
-            { transform: `translate(${dx * 0.5}px, ${dy * 0.5 - 60}px) scale(1.04)`, width: `${(src.width + dst.width) / 2}px`, offset: 0.5 },
+            {
+              transform: `translate(${dx * 0.5}px, ${dy * 0.5 - 60}px) scale(1.04)`,
+              width: `${(src.width + dst.width) / 2}px`,
+              offset: 0.5,
+            },
             { transform: `translate(${dx}px, ${dy}px) scale(1)`, width: `${dst.width}px` },
           ],
           { duration: 650, easing: 'cubic-bezier(0.3, 0, 0.2, 1)' },
@@ -829,17 +960,31 @@ export function SpaceOrigin({ spaceTaskId, fallback, part, toast }: { spaceTaskI
   }
   return (
     <button type="button" className="origin" onClick={() => openSpace(hit.space.id, 'tasks')} title="Otwórz przestrzeń">
-        <SpaceIcon space={hit.space} size={28} />
-        <span className="origin-text">
-          <small>Zadanie z przestrzeni</small>
-          <strong>{hit.space.name}</strong>
-        </span>
-        <span className="origin-open">Otwórz</span>
+      <SpaceIcon space={hit.space} size={28} />
+      <span className="origin-text">
+        <small>Zadanie z przestrzeni</small>
+        <strong>{hit.space.name}</strong>
+      </span>
+      <span className="origin-open">Otwórz</span>
     </button>
   )
 }
 
-function SpaceTaskDetail({ task, space, me, run, toast, onBack }: { task: SpaceTask; space: Space; me: Person; run: (p: Promise<unknown>) => Promise<unknown>; toast: Props['toast']; onBack: () => void }) {
+function SpaceTaskDetail({
+  task,
+  space,
+  me,
+  run,
+  toast,
+  onBack,
+}: {
+  task: SpaceTask
+  space: Space
+  me: Person
+  run: (p: Promise<unknown>) => Promise<unknown>
+  toast: Props['toast']
+  onBack: () => void
+}) {
   const [title, setTitle] = useState(task.title)
   const [notes, setNotes] = useState(task.notes)
   const who = task.assigneeId ? space.members.find((m) => m.id === task.assigneeId) : null
@@ -867,7 +1012,9 @@ function SpaceTaskDetail({ task, space, me, run, toast, onBack }: { task: SpaceT
         {task.duration && <span className="chip chip--accent">{formatDuration(task.duration)}</span>}
         <small className="stask-who">
           {who && <Avatar user={who} size={16} />}
-          {task.status === 'open' ? 'Czeka na chętnego' : `${own ? 'Ty' : who ? first(who.name) : 'Ktoś'} · ${task.status === 'done' ? 'zrobione' : task.status === 'offered' ? 'czeka na akceptację' : 'w trakcie'}`}
+          {task.status === 'open'
+            ? 'Czeka na chętnego'
+            : `${own ? 'Ty' : who ? first(who.name) : 'Ktoś'} · ${task.status === 'done' ? 'zrobione' : task.status === 'offered' ? 'czeka na akceptację' : 'w trakcie'}`}
         </small>
       </div>
       <label className="stask-field">
@@ -875,7 +1022,8 @@ function SpaceTaskDetail({ task, space, me, run, toast, onBack }: { task: SpaceT
         <textarea className="input notes" value={notes} onChange={(e) => setNotes(e.target.value)} onBlur={save} rows={6} maxLength={4000} placeholder="Co dokładnie trzeba zrobić, linki, kontekst…" />
       </label>
       <small className="hint">
-        Dodane przez: {author ? author.name : 'byłego członka'}. Opis widzą wszyscy w przestrzeni{task.status !== 'open' ? '; w planie osoby, która wzięła zadanie, zostaje wersja z chwili wzięcia' : ''}.
+        Dodane przez: {author ? author.name : 'byłego członka'}. Opis widzą wszyscy w przestrzeni
+        {task.status !== 'open' ? '; w planie osoby, która wzięła zadanie, zostaje wersja z chwili wzięcia' : ''}.
       </small>
       <TaskComments space={space} task={task} toast={toast} />
       {(task.status === 'open' || (task.status === 'offered' && !own)) && space.members.length > 1 && (
@@ -904,7 +1052,13 @@ function SpaceTaskDetail({ task, space, me, run, toast, onBack }: { task: SpaceT
       )}
       <div className="btn-row">
         {task.status === 'open' && (
-          <button className="btn" onClick={() => { save(); take(task, row.current, run, toast) }}>
+          <button
+            className="btn"
+            onClick={() => {
+              save()
+              take(task, row.current, run, toast)
+            }}
+          >
             <Check width={16} height={16} /> Biorę
           </button>
         )}
@@ -1011,12 +1165,24 @@ function SpaceTasks({ space, me, run, toast, onOpen }: { space: Space; me: Perso
   return (
     <div className="stasks">
       <h4>
-        Zadania do wzięcia {space.tasks.length > 0 && <small>{done.length}/{space.tasks.length} zrobione</small>}
+        Zadania do wzięcia{' '}
+        {space.tasks.length > 0 && (
+          <small>
+            {done.length}/{space.tasks.length} zrobione
+          </small>
+        )}
       </h4>
       {space.tasks.length > 0 && <ul>{[...open, ...done].map(row)}</ul>}
       <form className="stasks-add" onSubmit={add}>
         <Plus width={16} height={16} />
-        <input value={text} onChange={(e) => setText(e.target.value)} placeholder={space.tasks.length ? 'Dodaj zadanie' : 'Dodaj pierwsze zadanie'} maxLength={300} enterKeyHint="done" aria-label="Nowe zadanie w przestrzeni" />
+        <input
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+          placeholder={space.tasks.length ? 'Dodaj zadanie' : 'Dodaj pierwsze zadanie'}
+          maxLength={300}
+          enterKeyHint="done"
+          aria-label="Nowe zadanie w przestrzeni"
+        />
         {text.trim() && (
           <button className="iconbtn iconbtn--sm" aria-label="Dodaj">
             <ArrowUp width={16} height={16} />
@@ -1088,7 +1254,13 @@ function Body({ m, space, meId, onOpenTasks }: { m: Message; space: Space; meId:
           )
         })()
       ) : (
-        <button key={k++} type="button" className={`mention mention--task ${task?.status === 'done' ? 'is-done' : ''}`} onClick={() => onOpenTasks?.(task?.id)} title={task ? { open: 'Czeka na chętnego', offered: 'Czeka na akceptację', taken: 'W trakcie', done: 'Zrobione' }[task.status] : 'Zadanie usunięte'}>
+        <button
+          key={k++}
+          type="button"
+          className={`mention mention--task ${task?.status === 'done' ? 'is-done' : ''}`}
+          onClick={() => onOpenTasks?.(task?.id)}
+          title={task ? { open: 'Czeka na chętnego', offered: 'Czeka na akceptację', taken: 'W trakcie', done: 'Zrobione' }[task.status] : 'Zadanie usunięte'}
+        >
           <Check width={12} height={12} /> {hit.label}
         </button>
       ),
@@ -1165,7 +1337,12 @@ function Thread({ view, me, peer, space, toast, onOpenTasks }: { view: ThreadRef
     try {
       if (proposing) {
         const p = parseInput(value)
-        await proposeTask(view, { title: p.title, date: date || null, time: date ? p.time : null, duration: p.duration })
+        await proposeTask(view, {
+          title: p.title,
+          date: date || null,
+          time: date ? p.time : null,
+          duration: p.duration,
+        })
         setProposing(false)
       } else {
         await sendText(view, value, picked)
@@ -1262,7 +1439,13 @@ function Thread({ view, me, peer, space, toast, onOpenTasks }: { view: ThreadRef
             {options.map((o, i) => (
               <li key={`${o.type}${o.id}`} role="option" aria-selected={i === active}>
                 <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => pick(o)} onMouseEnter={() => setActive(i)}>
-                  {o.type === 'user' ? <Avatar user={space.members.find((m) => m.id === o.id)!} size={22} /> : <span className="mention-icon"><Check width={13} height={13} /></span>}
+                  {o.type === 'user' ? (
+                    <Avatar user={space.members.find((m) => m.id === o.id)!} size={22} />
+                  ) : (
+                    <span className="mention-icon">
+                      <Check width={13} height={13} />
+                    </span>
+                  )}
                   <span className="mention-label">{o.label}</span>
                   <small>{o.type === 'user' ? 'osoba' : 'zadanie'}</small>
                 </button>
@@ -1284,47 +1467,47 @@ function Thread({ view, me, peer, space, toast, onOpenTasks }: { view: ThreadRef
             </button>
           )}
           <div className={`composer-field ${peer ? '' : 'composer-field--first'}`}>
-          <div className="composer-backdrop" ref={backdrop} aria-hidden="true">
-            {highlight(text, proposing ? [] : picked)}
-            {'\n'}
-          </div>
-          <textarea
-            ref={input}
-            rows={2}
-            value={text}
-            onChange={(e) => {
-              const v = proposing ? e.target.value.replace(/\n/g, ' ') : e.target.value
-              setText(v)
-              track(v, e.target.selectionStart ?? v.length)
-            }}
-            onScroll={(e) => backdrop.current && (backdrop.current.scrollTop = e.currentTarget.scrollTop)}
-            onKeyDown={(e) => {
-              if (!options.length) {
-                // Enter wysyła, Shift+Enter robi nową linię
-                if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
-                  e.preventDefault()
-                  submit()
+            <div className="composer-backdrop" ref={backdrop} aria-hidden="true">
+              {highlight(text, proposing ? [] : picked)}
+              {'\n'}
+            </div>
+            <textarea
+              ref={input}
+              rows={2}
+              value={text}
+              onChange={(e) => {
+                const v = proposing ? e.target.value.replace(/\n/g, ' ') : e.target.value
+                setText(v)
+                track(v, e.target.selectionStart ?? v.length)
+              }}
+              onScroll={(e) => backdrop.current && (backdrop.current.scrollTop = e.currentTarget.scrollTop)}
+              onKeyDown={(e) => {
+                if (!options.length) {
+                  // Enter wysyła, Shift+Enter robi nową linię
+                  if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
+                    e.preventDefault()
+                    submit()
+                  }
+                  return
                 }
-                return
-              }
-              if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-                e.preventDefault()
-                setActive((a) => (a + (e.key === 'ArrowDown' ? 1 : options.length - 1)) % options.length)
-              } else if (e.key === 'Enter' || e.key === 'Tab') {
-                e.preventDefault()
-                pick(options[active])
-              } else if (e.key === 'Escape') {
-                e.preventDefault()
-                setQuery(null)
-              }
-            }}
-            onBlur={() => setQuery(null)}
-            placeholder={proposing ? 'np. 13:00 60m Przygotuj ofertę' : 'Wiadomość · @ osoba lub zadanie'}
-            aria-label={proposing ? 'Nazwa proponowanego zadania' : 'Wiadomość'}
-            maxLength={proposing ? 300 : 4000}
-            enterKeyHint="send"
-            autoComplete="off"
-          />
+                if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+                  e.preventDefault()
+                  setActive((a) => (a + (e.key === 'ArrowDown' ? 1 : options.length - 1)) % options.length)
+                } else if (e.key === 'Enter' || e.key === 'Tab') {
+                  e.preventDefault()
+                  pick(options[active])
+                } else if (e.key === 'Escape') {
+                  e.preventDefault()
+                  setQuery(null)
+                }
+              }}
+              onBlur={() => setQuery(null)}
+              placeholder={proposing ? 'np. 13:00 60m Przygotuj ofertę' : 'Wiadomość · @ osoba lub zadanie'}
+              aria-label={proposing ? 'Nazwa proponowanego zadania' : 'Wiadomość'}
+              maxLength={proposing ? 300 : 4000}
+              enterKeyHint="send"
+              autoComplete="off"
+            />
           </div>
           <button type="submit" className="quickadd-send" disabled={!text.trim()} aria-label={proposing ? 'Wyślij propozycję' : 'Wyślij'}>
             <ArrowUp />

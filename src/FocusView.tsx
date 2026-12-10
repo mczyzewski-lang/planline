@@ -47,6 +47,16 @@ export function FocusView() {
   const ringState = useRef<RingState>({ elapsed: 0, running: false, mode: 'focus', text: '' })
   const [ring3d, setRing3d] = useState(false)
   const skyState = useRef<SkyState>({ running: false, mode: 'focus', theme: 'sky' })
+  // zwijanie: widok składa się do środka i odsłania plan pod spodem
+  // rozsuwanie rusza dopiero po narysowaniu sceny, żeby jej start nie zjadł animacji
+  const [closing, setClosing] = useState(false)
+  const [shown, setShown] = useState(false)
+  const fold = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? minimizeFocus() : setClosing(true))
+  useEffect(() => {
+    if (!f.open) return setShown(false)
+    let id = requestAnimationFrame(() => (id = requestAnimationFrame(() => setShown(true))))
+    return () => cancelAnimationFrame(id)
+  }, [f.open])
   const [link, setLink] = useState('')
   const [adding, setAdding] = useState(false)
   const [linkError, setLinkError] = useState(false)
@@ -114,7 +124,7 @@ export function FocusView() {
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return
       e.stopPropagation()
-      minimizeFocus()
+      fold()
     }
     document.addEventListener('keydown', onKey, true)
     return () => document.removeEventListener('keydown', onKey, true)
@@ -131,7 +141,17 @@ export function FocusView() {
   }
 
   return (
-    <div className={`focus ${f.open ? '' : 'focus--hidden'} focus--${f.mode}`} role="dialog" aria-label="Tryb skupienia" aria-hidden={!f.open}>
+    <div
+      className={`focus ${f.open ? '' : 'focus--hidden'} ${shown && !closing ? 'focus--in' : ''} focus--${f.mode}`}
+      role="dialog"
+      aria-label="Tryb skupienia"
+      aria-hidden={!f.open}
+      onTransitionEnd={(e) => {
+        if (!closing || e.target !== e.currentTarget || e.propertyName !== 'clip-path') return
+        setClosing(false)
+        minimizeFocus()
+      }}
+    >
       <canvas ref={sky} className="focus-sky" aria-hidden="true" />
       <header className="focus-bar">
         <span className="focus-today">Dziś w skupieniu: {formatDuration(focusedToday(f))}</span>
@@ -148,7 +168,7 @@ export function FocusView() {
             />
           ))}
         </div>
-        <button className="focus-chip" onClick={minimizeFocus} title="Zwiń — minutnik i muzyka działają dalej">
+        <button className="focus-chip" onClick={fold} title="Zwiń — minutnik i muzyka działają dalej">
           <ChevDown width={18} height={18} /> Zwiń
         </button>
       </header>

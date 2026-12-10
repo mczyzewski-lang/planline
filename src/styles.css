@@ -1634,7 +1634,33 @@ a.meetlink:hover {
   overflow-x: hidden;
   overscroll-behavior: contain;
   touch-action: pan-y;
-  animation: fade 0.2s;
+  clip-path: inset(50% 0);
+  transition: clip-path 0.4s cubic-bezier(0.7, 0, 0.3, 1);
+}
+/* plan rozsuwa się od środka i odsłania skupienie; przy zwijaniu składa się z powrotem */
+.focus--in {
+  clip-path: inset(0);
+  transition-duration: 0.55s;
+  transition-timing-function: cubic-bezier(0.7, 0, 0.2, 1);
+}
+.app main {
+  transition:
+    transform 0.5s cubic-bezier(0.7, 0, 0.2, 1),
+    opacity 0.5s;
+}
+.app:has(.focus--in) main {
+  transform: scaleY(0.9);
+  opacity: 0.4;
+}
+@media (prefers-reduced-motion: reduce) {
+  .focus {
+    clip-path: none;
+    animation: fade 0.2s;
+  }
+  .app:has(.focus--in) main {
+    transform: none;
+    opacity: 1;
+  }
 }
 .focus--break {
   background:
@@ -1648,6 +1674,8 @@ a.meetlink:hover {
   left: -200vw;
   right: 200vw;
   animation: none;
+  clip-path: none;
+  transition: none;
 }
 .focus-bar {
   display: flex;
@@ -4751,5 +4779,160 @@ button.matrix-row:hover .matrix-cell:not(.has-stars):not(.is-goal) {
 @keyframes scrim-in {
   from {
     opacity: 0;
+  }
+}
+
+/* nagłówek przestrzeni: dodawanie osób */
+.social-title small .social-invite-link {
+  color: var(--accent);
+  font: inherit;
+  font-weight: 650;
+}
+.social-title small .social-invite-link:hover {
+  text-decoration: underline;
+}
+.social-faces .social-face-add {
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+  color: var(--accent);
+  position: relative;
+}
+.social-faces .social-face-add::after {
+  content: '';
+  position: absolute;
+  inset: -10px;
+}
+.social-faces .social-face-add:hover {
+  background: var(--accent-soft);
+}
+.menu--icons button {
+  justify-content: flex-start;
+}
+.menu--icons svg {
+  flex: none;
+  color: var(--muted);
+}
+.menu--icons .menu-danger svg {
+  color: inherit;
+}
+.space-edit {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  max-height: calc(var(--vv-h, 100dvh) - 32px);
+  overflow-y: auto;
+}
+.space-edit h3 {
+  margin: 0;
+}
+.space-edit .btn-row .btn {
+  flex: 1;
+}
+
+/* zaproszenie jako karta: awatary dosuwają się do plusa */
+.social-list li.social-add {
+  margin: 10px 6px 4px;
+  border-radius: 16px;
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--accent) 28%, transparent);
+  transition:
+    background 0.25s,
+    box-shadow 0.25s;
+}
+.social-list li.social-add > button {
+  min-height: 68px;
+  padding: 10px 14px;
+  border-radius: 16px;
+}
+.social-list li.social-add > button:hover {
+  background: none;
+}
+.social-list li.social-add:active {
+  transform: scale(0.985);
+}
+.social-add-faces {
+  flex: none;
+  display: flex;
+  align-items: center;
+  padding-left: 2px;
+}
+.social-add-faces i {
+  width: 30px;
+  height: 30px;
+  margin-right: -14px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--accent) 30%, var(--bg));
+  box-shadow: 0 0 0 2px var(--accent-soft);
+  animation: invite-join 2.8s cubic-bezier(0.3, 1.4, 0.5, 1) infinite;
+}
+.social-add-faces i:nth-child(2) {
+  background: color-mix(in srgb, var(--accent) 55%, var(--bg));
+  animation-delay: 0.18s;
+}
+.social-add-faces .social-hash--add {
+  position: relative;
+  background: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+  color: #fff;
+  animation: invite-pulse 2.8s ease-out infinite;
+}
+@keyframes invite-join {
+  0%,
+  12% {
+    opacity: 0;
+    transform: translateX(-10px) scale(0.5);
+  }
+  30%,
+  88% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+@keyframes invite-pulse {
+  0%,
+  30% {
+    box-shadow:
+      0 0 0 2px var(--accent-soft),
+      0 0 0 2px color-mix(in srgb, var(--accent) 45%, transparent);
+  }
+  60%,
+  100% {
+    box-shadow:
+      0 0 0 2px var(--accent-soft),
+      0 0 0 11px transparent;
+  }
+}
+.social-add.is-sent {
+  background: color-mix(in srgb, var(--ok, #1f9d62) 12%, var(--bg));
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--ok, #1f9d62) 40%, transparent);
+}
+.social-add.is-sent .social-hash--add {
+  background: var(--ok, #1f9d62);
+  animation: invite-pop 0.45s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.social-add.is-sent .social-add-faces i {
+  animation: none;
+  box-shadow: 0 0 0 2px var(--bg);
+}
+.social-add.is-sent .social-name {
+  color: var(--ok, #1f9d62);
+}
+@keyframes invite-pop {
+  from {
+    transform: scale(0.4) rotate(-40deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .social-add-faces i,
+  .social-add-faces .social-hash--add {
+    animation: none;
   }
 }
