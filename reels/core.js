@@ -2,7 +2,7 @@ import * as THREE from 'three'
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 
 export { THREE }
-export const C = { ink: 0x1b1d4d, gold: 0xffc21a, soft: 0xffe7a3, indigo: 0x5b5bf0, lilac: 0xc9cbff, paper: 0xf4f5fb, pale: 0xe6e8f2, grey: 0xc3c6d8 }
+export const C = { ink: 0x1b1d4d, gold: 0xffc21a, soft: 0xffe7a3, indigo: 0x5b5bf0, lilac: 0xc9cbff, paper: 0xf4f5fb, pale: 0xe6e8f2, grey: 0xc3c6d8, red: 0xff5d5d }
 
 export const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x))
 export const k = (t, a, d = 0.5) => clamp((t - a) / d)
@@ -138,7 +138,7 @@ export function makeStage(reel) {
   el('brand', '<i>★</i> Metoda Gwiazdy Północnej')
   const chipEl = el('chip')
   const cap = el('cap')
-  const card = el('card', '<h1>Osiąganie celów<br>metodą <b>Gwiazdy Północnej</b></h1><p>Link w opisie</p><span>Planline</span>')
+  const card = el('card', reel.card || '<h1>Osiąganie celów<br>metodą <b>Gwiazdy Północnej</b></h1><p>Link w opisie</p><span>Planline</span>')
 
   // captions: phrases of a few words, spoken words pop in, the current one is marked
   const phrases = []
