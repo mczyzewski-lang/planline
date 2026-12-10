@@ -77,8 +77,8 @@ export const SCENES: Scene[] = [
   },
 ]
 
-/** Od tej sekundy film mówi już o rozwiązaniu, więc przy odtwarzaczu pojawia się przycisk do formularza. */
-export const CTA_FROM = SCENES[3].at
+/** Od ostatniej sceny przy filmie widać przycisk do formularza. */
+export const CTA_FROM = SCENES[4].at
 
 /** Scena, jej numer, czas od jej początku oraz bieżący napis z jego początkiem i końcem (w czasie sceny). */
 export function at(time: number) {

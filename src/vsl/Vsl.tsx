@@ -90,191 +90,188 @@ function Caption({ line, local, from, to }: { line: string; local: number; from:
   )
 }
 
-/** To, co widać nad napisami w danej scenie. `t` to czas od początku sceny. */
-function Overlay({ id, t, onGo }: { id: Frame['id']; t: number; onGo: () => void }) {
-  const show = (from: number) => (t >= from ? 'is-on' : '')
-  const count = (to: number, from: number, dur: number) => Math.round(to * Math.min(1, Math.max(0, (t - from) / dur)))
-  const typed = (text: string, from: number) => text.slice(0, Math.max(0, Math.floor((t - from) * 28)))
-  switch (id) {
-    case 'hook':
-      return (
-        <div className="vsl-stage vsl-stage--center">
-          {t < 4.5 ? (
-            <div className="vsl-counters">
-              <div className={show(0.3)}>
-                <b>{count(40, 0.2, 1.9)}</b>
-                <span>zadań na liście</span>
-              </div>
-              <div className={`is-goal ${show(2.2)}`}>
-                <b>0</b>
-                <span>kroków w stronę celu</span>
-              </div>
-            </div>
-          ) : (
-            <h2 className="vsl-big">
-              <s className={t >= 6.4 ? 'is-struck' : ''}>Brak dyscypliny</s>
-              <span className={show(6.4)}>Złe zadania</span>
-            </h2>
-          )}
+/** Zadania z planszy: „obok celu” (przyjemne albo porządkowe) i te, które naprawdę do niego prowadzą. */
+const ROWS = [
+  { title: 'Dopieścić animacje na stronie', kind: 'fun' },
+  { title: 'Przetestować nowe narzędzie AI', kind: 'fun' },
+  { title: 'Ułożyć lejek sprzedaży', kind: 'star' },
+  { title: 'Uporządkować foldery', kind: 'side' },
+  { title: 'Odpisać na wszystkie maile', kind: 'side' },
+  { title: 'Uruchomić kampanię', kind: 'star' },
+  { title: 'Zadzwonić do 10 klientów', kind: 'star', late: true },
+] as const
+const STAR_DONE = [51.9, 54, 54.5]
+
+/**
+ * Plansza pierwszych czterech scen: jedna lista zadań, na której widać całą historię.
+ * Zadania się odhaczają, a cel stoi; potem lista znika i zostaje cel z trzema gwiazdkami.
+ * Wszystko wynika z czasu filmu `T`, więc przewijanie pokazuje właściwy stan.
+ */
+function Demo({ T }: { T: number }) {
+  const method = T >= 43.35
+  let junk = 0
+  let star = 0
+  const rows = ROWS.map((row, i) => {
+    if (row.kind === 'star') {
+      const s = star++
+      const late = 'late' in row
+      return {
+        ...row,
+        shown: late ? T >= 47.3 : T >= 0.2 + i * 0.18,
+        starred: T >= 46.4 + s * 0.4,
+        pop: T >= 50.07 + s * 0.18 && T < 50.9 + s * 0.18,
+        done: T >= STAR_DONE[s],
+        tag: method ? null : T >= 24.84 ? 'najtrudniej zacząć' : T >= 15.55 ? 'odkładam' : T >= 6.48 ? 'prowadzi do celu' : null,
+        tone: T >= 15.55 && T < 24.84 ? 'warn' : 'good',
+      }
+    }
+    const k = junk++
+    return {
+      ...row,
+      shown: T >= 0.2 + i * 0.18 && T < 40.6 + k * 0.22,
+      starred: false,
+      pop: false,
+      done: T >= 2.3 + k * 0.5,
+      tag: T >= 28.76 && row.kind === 'fun' ? 'najtrudniej skończyć' : T >= 19.23 && T < 23 && i === 0 ? 'bo przyjemne' : T >= 6.48 ? 'obok celu' : null,
+      tone: 'bad',
+    }
+  })
+  const starsDone = STAR_DONE.filter((x) => T >= x).length
+  const ticked = T < 31.64 ? rows.filter((r) => r.kind !== 'star' && r.done).length : Math.min(15, 4 + Math.round(((T - 31.64) / 1.4) * 11))
+  const who = T >= 11.15 && T < 15.4
+  const ring = T >= 35.64 && T < 40.5
+  const rest = T >= 56.55 ? 'Reszta (37 zadań) może poczekać' : T >= 0.2 + ROWS.length * 0.18 && T < 40.6 ? '+ 34 kolejne zadania' : ''
+  return (
+    <div className="vsl-stage vsl-stage--center vsl-stage--demo">
+      <div className={`vsl-demo ${who || ring ? 'is-dim' : ''}`}>
+        <div className={`vsl-demo-goal ${T >= 45.35 ? 'is-hero' : ''} ${T >= 2.2 && !method ? 'is-stuck' : ''}`}>
+          <small>
+            {method ? 'Mój główny cel' : 'Cel'}
+            <i>{method ? (T >= 55.27 ? 'Tydzień 1 · dobry ✓' : 'Tydzień 1') : `Odhaczone: ${ticked}`}</i>
+          </small>
+          <strong>
+            <Star filled width={15} height={15} /> 10 płacących klientów <em>{method ? 'do 31 marca' : ''}</em>
+          </strong>
+          <div className="vsl-demo-bar">
+            <b style={{ width: `${starsDone * 12}%` }} />
+            <span>{starsDone ? `${starsDone * 12}%` : T >= 2.2 && !method ? '0% — stoi w miejscu' : '0%'}</span>
+          </div>
         </div>
-      )
-    case 'me':
-      return (
-        <div className="vsl-stage vsl-stage--center">
+        <ul>
+          {rows.map((r) => (
+            <li key={r.title} className={`${r.shown ? 'is-shown' : ''} ${r.done ? 'is-done' : ''} ${r.starred ? 'is-star' : ''} ${r.pop ? 'is-pop' : ''}`}>
+              <b>{r.starred ? <Star filled width={13} height={13} /> : r.done ? '✓' : ''}</b>
+              <span>{r.title}</span>
+              {r.tag && (
+                <em key={r.tag} className={`is-${r.tone}`}>
+                  {r.tag}
+                </em>
+              )}
+            </li>
+          ))}
+        </ul>
+        <p className={`vsl-demo-rest ${rest ? 'is-shown' : ''}`}>{rest || ' '}</p>
+      </div>
+      {who && (
+        <div className="vsl-demo-over">
           <div className="vsl-chips">
-            <span className={show(0.5)}>Pravna</span>
-            <span className={show(2.2)}>Risify</span>
-            <span className={show(3.3)}>Budaro</span>
-          </div>
-          <div className="vsl-versus">
-            <p className={show(6.2)}>
-              <small>powinienem</small>Układać sprzedaż
-            </p>
-            <p className={`is-trap ${show(8)}`}>
-              <small>robiłem</small>Dopieszczałem animacje
-            </p>
+            <span className={T >= 11.6 ? 'is-on' : ''}>Pravna</span>
+            <span className={T >= 13.3 ? 'is-on' : ''}>Risify</span>
+            <span className={T >= 14.4 ? 'is-on' : ''}>Budaro</span>
           </div>
         </div>
-      )
-    case 'trap':
-      if (t < 8.6)
-        return (
-          <div className="vsl-stage vsl-stage--center">
-            <div className="vsl-versus">
-              <p className={show(1.8)}>
-                <small>najbliżej celu</small>Najtrudniej zacząć
-              </p>
-              <p className={`is-trap ${show(5.7)}`}>
-                <small>najdalej od celu</small>Najtrudniej skończyć
-              </p>
-            </div>
-          </div>
-        )
-      if (t < 12.6)
-        return (
-          <div className="vsl-stage vsl-stage--center">
-            <div className="vsl-counters">
-              <div className="is-on">
-                <b>{count(15, 8.7, 1.4)}</b>
-                <span>odhaczonych dziennie</span>
-              </div>
-              <div className={`is-goal ${show(11.2)}`}>
-                <b>0</b>
-                <span>kroków w stronę celu</span>
-              </div>
-            </div>
-          </div>
-        )
-      return (
-        <div className="vsl-stage vsl-stage--center">
+      )}
+      {ring && (
+        <div className="vsl-demo-over">
           <div className="vsl-stats vsl-stats--one">
             <div className="is-on">
               <svg className="vsl-ring" viewBox="0 0 100 100" aria-hidden="true">
                 <circle cx="50" cy="50" r="44" />
-                <circle cx="50" cy="50" r="44" pathLength="100" strokeDasharray="100" strokeDashoffset={100 - Math.min(100, Math.max(0, ((t - 12.7) / 3.6) * 100))} />
+                <circle cx="50" cy="50" r="44" pathLength="100" strokeDasharray="100" strokeDashoffset={100 - Math.min(100, Math.max(0, ((T - 35.7) / 3.6) * 100))} />
               </svg>
-              <b>{count(47, 12.7, 3.6)} s</b>
+              <b>{Math.round(47 * Math.min(1, Math.max(0, (T - 35.7) / 3.6)))} s</b>
               <span>średnio utrzymujemy uwagę na jednym ekranie</span>
               <small>G. Mark, UC Irvine</small>
             </div>
           </div>
         </div>
-      )
-    case 'method':
-      return (
-        <div className="vsl-stage">
-          <ol className="vsl-steps">
-            <li className={`${show(2)} ${t >= 2 && t < 3 ? 'is-now' : ''}`}>
-              <b>1</b>
-              <span>
-                <strong>Jeden cel</strong>Co, po czym poznasz i do kiedy
-              </span>
-            </li>
-            <li className={`${show(3)} ${t >= 3 && t < 8.4 ? 'is-now' : ''}`}>
-              <b>2</b>
-              <span>
-                <strong>Najwyżej 3 gwiazdki w tygodniu</strong>Zadania, które do niego prowadzą
-              </span>
-            </li>
-            <li className={`${show(8.4)} ${t >= 8.4 ? 'is-now' : ''}`}>
-              <b>3</b>
-              <span>
-                <strong>Dzień zaczynasz od gwiazdki</strong>Reszta może poczekać
-              </span>
-            </li>
-          </ol>
+      )}
+    </div>
+  )
+}
+
+/** Plansze ostatniej sceny: trzy pytania, atuty, droga i przycisk. `t` to czas od początku sceny. */
+function Outro({ t, onGo }: { t: number; onGo: () => void }) {
+  const show = (from: number) => (t >= from ? 'is-on' : '')
+  const typed = (text: string, from: number) => text.slice(0, Math.max(0, Math.floor((t - from) * 28)))
+  if (t < 7.2)
+    return (
+      <div className="vsl-stage vsl-stage--center">
+        <div className="vsl-questions">
+          <p className={show(2.2)}>
+            <b>1</b>
+            <span>
+              Co chcesz osiągnąć?<em>{typed('Uruchomić sprzedaż produktu', 2.7)}</em>
+            </span>
+          </p>
+          <p className={show(3.8)}>
+            <b>2</b>
+            <span>
+              Po czym poznasz, że się udało?<em>{typed('10 płacących klientów', 4.5)}</em>
+            </span>
+          </p>
+          <p className={show(6)}>
+            <b>3</b>
+            <span>
+              Do kiedy?<em>{typed('do 31 marca', 6.4)}</em>
+            </span>
+          </p>
         </div>
-      )
-    case 'cta':
-      if (t < 7.2)
-        return (
-          <div className="vsl-stage vsl-stage--center">
-            <div className="vsl-questions">
-              <p className={show(2.2)}>
-                <b>1</b>
-                <span>
-                  Co chcesz osiągnąć?<em>{typed('Uruchomić sprzedaż produktu', 2.7)}</em>
-                </span>
-              </p>
-              <p className={show(3.8)}>
-                <b>2</b>
-                <span>
-                  Po czym poznasz, że się udało?<em>{typed('10 płacących klientów', 4.5)}</em>
-                </span>
-              </p>
-              <p className={show(6)}>
-                <b>3</b>
-                <span>
-                  Do kiedy?<em>{typed('do 31 marca', 6.4)}</em>
-                </span>
-              </p>
-            </div>
-          </div>
-        )
-      if (t < 10.4)
-        return (
-          <div className="vsl-stage vsl-stage--center">
-            <div className="vsl-yes">
-              <p className={show(7.3)}>Minuta</p>
-              <p className={show(8.6)}>Bez konta</p>
-              <p className={show(9.6)}>Bez karty</p>
-            </div>
-          </div>
-        )
-      if (t < 14.6)
-        return (
-          <div className="vsl-stage">
-            <p className="vsl-kicker">Twoja droga do celu</p>
-            <div className="vsl-weeks">
-              {[1, 2, 3, 4, 5, 6].map((w) => (
-                <span key={w} className={show(10.5 + w * 0.45)}>
-                  <Star filled width={13} height={13} />
-                  {w < 6 ? `Tydz. ${w}` : 'Cel'}
-                </span>
-              ))}
-            </div>
-          </div>
-        )
-      return (
-        <div className="vsl-stage vsl-stage--center">
-          <button
-            className="vsl-cta vsl-cta--film"
-            onClick={(e) => {
-              e.stopPropagation()
-              onGo()
-            }}
-          >
-            Ustaw swój cel ↓
-          </button>
+      </div>
+    )
+  if (t < 10.4)
+    return (
+      <div className="vsl-stage vsl-stage--center">
+        <div className="vsl-yes">
+          <p className={show(7.3)}>Minuta</p>
+          <p className={show(8.6)}>Bez konta</p>
+          <p className={show(9.6)}>Bez karty</p>
         </div>
-      )
-  }
+      </div>
+    )
+  if (t < 14.6)
+    return (
+      <div className="vsl-stage">
+        <p className="vsl-kicker">Twoja droga do celu</p>
+        <div className="vsl-weeks">
+          {[1, 2, 3, 4, 5, 6].map((w) => (
+            <span key={w} className={show(10.5 + w * 0.45)}>
+              <Star filled width={13} height={13} />
+              {w < 6 ? `Tydz. ${w}` : 'Cel'}
+            </span>
+          ))}
+        </div>
+      </div>
+    )
+  return (
+    <div className="vsl-stage vsl-stage--center">
+      <button
+        className="vsl-cta vsl-cta--film"
+        onClick={(e) => {
+          e.stopPropagation()
+          onGo()
+        }}
+      >
+        Ustaw swój cel ↓
+      </button>
+    </div>
+  )
 }
 
 export default function Vsl() {
   const audio = useRef<HTMLAudioElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
-  const frame = useRef<Frame>({ id: 'hook', local: 0, beat: 9 })
+  const frame = useRef<Frame>({ id: 'hook', local: 0 })
   const [time, setTime] = useState(0)
   const [playing, setPlaying] = useState(false)
   const [started, setStarted] = useState(false)
@@ -311,7 +308,7 @@ export default function Vsl() {
       const a = audio.current
       if (!a) return
       const now = at(a.currentTime)
-      frame.current = { id: now.scene.id, local: now.local, beat: now.local - now.from }
+      frame.current = { id: now.scene.id, local: now.local }
       if (Math.abs(a.currentTime - shown) > 0.12) {
         shown = a.currentTime
         setTime(a.currentTime)
@@ -358,8 +355,7 @@ export default function Vsl() {
         <canvas ref={canvas} className="vsl-canvas" aria-hidden="true" onClick={toggle} />
         {started && (
           <div className="vsl-over" onClick={toggle}>
-            <i className="vsl-flash" key={now.scene.id} />
-            <Overlay id={now.scene.id} t={now.local} onGo={toForm} />
+            {now.scene.id === 'cta' ? <Outro t={now.local} onGo={toForm} /> : <Demo T={time} />}
             <Caption key={now.line} line={now.line} local={now.local} from={now.from} to={now.to} />
           </div>
         )}
@@ -453,7 +449,9 @@ export default function Vsl() {
 
       <section className="vsl-read">
         <h2>Trzy rodzaje produktywności</h2>
-        <p>Nie każde odhaczone zadanie przybliża do celu. Warto rozdzielić cztery rzeczy: ile zadanie daje celowi, ile daje przyjemności od razu, jak trudno je zacząć i jak trudno się od niego oderwać.</p>
+        <p>
+          Nie każde odhaczone zadanie przybliża do celu. Warto rozdzielić cztery rzeczy: ile zadanie daje celowi, ile daje przyjemności od razu, jak trudno je zacząć i jak trudno się od niego oderwać.
+        </p>
         <div className="vsl-types">
           {TYPES.map((x) => (
             <TypeCard key={x.key} type={x} />
@@ -461,7 +459,8 @@ export default function Vsl() {
         </div>
         <p className="vsl-note">Wartości poglądowe — pokazują wzorzec, a nie pomiar. Kategorie mogą się nakładać: zadanie bywa jednocześnie strategiczne i satysfakcjonujące.</p>
         <p>
-          <strong>Paradoks:</strong> zadania strategiczne najtrudniej <em>zacząć</em>, a stymulujące najtrudniej <em>skończyć</em>. Dlatego sama lista zadań nie wystarcza — potrzebny jest sposób, który codziennie wyciąga na wierzch to, co strategiczne.
+          <strong>Paradoks:</strong> zadania strategiczne najtrudniej <em>zacząć</em>, a stymulujące najtrudniej <em>skończyć</em>. Dlatego sama lista zadań nie wystarcza — potrzebny jest sposób,
+          który codziennie wyciąga na wierzch to, co strategiczne.
         </p>
         <ValueMap />
 
@@ -495,8 +494,8 @@ export default function Vsl() {
 
         <h2>Duże rzeczy, małe zespoły</h2>
         <p>
-          Najlepsze firmy porównują każdą decyzję do jednej liczby: Airbnb patrzy na zarezerwowane noce, Spotify na czas słuchania. Instagram miał 13 osób, kiedy został kupiony za miliard dolarów, a WhatsApp 55 pracowników przy 19 miliardach. Do dużych rzeczy nie
-          potrzeba wielkich systemów — potrzeba właściwej metody.
+          Najlepsze firmy porównują każdą decyzję do jednej liczby: Airbnb patrzy na zarezerwowane noce, Spotify na czas słuchania. Instagram miał 13 osób, kiedy został kupiony za miliard dolarów, a
+          WhatsApp 55 pracowników przy 19 miliardach. Do dużych rzeczy nie potrzeba wielkich systemów — potrzeba właściwej metody.
         </p>
 
         <h2>Metoda w trzech krokach</h2>
