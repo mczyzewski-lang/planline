@@ -109,7 +109,7 @@ export function mergeEnrollments(a: Enrollment | null | undefined, b: Enrollment
   if (a.id !== b.id) return a.at >= b.at ? a : b
   const newer = a.u >= b.u ? a : b
   const uniq = (x: string[], y: string[]) => [...new Set([...x, ...y])].sort()
-  return { ...newer, marks: uniq(a.marks, b.marks), drafts: uniq(a.drafts, b.drafts), closed: a.closed || b.closed || undefined, u: Math.max(a.u, b.u) }
+  return { ...newer, marks: uniq(a.marks, b.marks), drafts: uniq(a.drafts, b.drafts), u: Math.max(a.u, b.u) }
 }
 
 /** Zdarzenia, które wynikają z samego stanu zadań — każde zgłaszamy raz (klucz trafia do `marks`). */

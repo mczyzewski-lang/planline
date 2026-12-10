@@ -95,6 +95,17 @@ export const closeSummary = () => {
   if (e) save({ ...e, closed: true })
 }
 
+/** Czy ktoś bierze teraz udział w wyzwaniu (przełącznik w Ustawieniach). */
+export const takingPart = (e: Enrollment | null | undefined, now: ISODate = today()) => !!e && !e.closed && progress([], e, now).state !== 'ended'
+
+/** Włącza albo wyłącza udział. Wyłączenie chowa wyzwanie, a zadania zostają w planie; włączenie wraca do trwającego albo zaczyna nowe 7 dni. */
+export function setTakingPart(on: boolean) {
+  const e = enrollment()
+  if (!on) return closeSummary()
+  if (e && progress([], e, today()).state !== 'ended') return save({ ...e, closed: false })
+  joinDoers({ id: uid(), goal: '', week: '', titles: [], days: [], when: 'today' }, 'outcome', {})
+}
+
 let started = false
 /** Zgłasza zdarzenia wynikające z odhaczania zadań (pierwsze zadanie, dzień 3/7, koniec, 3/3, D30). */
 export function initDoers() {
