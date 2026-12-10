@@ -9,9 +9,7 @@ export const DOERS = {
   perDay: 3,
   /** Wspólny start edycji (YYYY-MM-DD). null = każdy zaczyna dziś albo jutro. Po tej dacie wraca tryb „dziś/jutro”. */
   cohortStart: null as ISODate | null,
-  /** Film na landing. Pusty `src` = film nie jest jeszcze nagrany: strona pokazuje podgląd produktu zamiast odtwarzacza. */
-  vsl: { src: '', poster: '', captions: '', seconds: 0 },
-  /** Sekcja z przykładową kartą postępu na landingu i przycisk udostępniania w aplikacji. */
+  /** Przycisk udostępniania wyniku w aplikacji. */
   share: true,
 }
 export const TOTAL = DOERS.days * DOERS.perDay

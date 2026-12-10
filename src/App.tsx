@@ -326,6 +326,7 @@ export default function App() {
         <DoersCard
           now={now}
           toast={toast}
+          onOpen={setOpenId}
           onDay={(d) => {
             setWeek(weekStart(d))
             setSelected(d)

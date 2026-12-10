@@ -4942,44 +4942,41 @@ button.matrix-row:hover .matrix-cell:not(.has-stars):not(.is-goal) {
   text-decoration: underline;
 }
 
-/* ——— DOERS: postęp wyzwania nad planem ——— */
+/* ——— DOERS: wyzwanie nad planem ——— */
 .doers-card {
   --lime: var(--star);
-  margin: 10px 16px 0;
-  padding: 14px 16px 16px;
+  display: grid;
+  gap: 14px;
+  margin: 10px 12px 0;
+  padding: 16px;
   border-radius: 18px;
-  background: radial-gradient(120% 90% at 50% 0%, rgba(91, 91, 240, 0.4), transparent 70%), #14153a;
+  background: radial-gradient(120% 90% at 0% 0%, rgba(91, 91, 240, 0.4), transparent 70%), #14153a;
   color: #fff;
+}
+.doers-left,
+.doers-right {
+  min-width: 0;
 }
 .doers-card header {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   gap: 10px;
   font-size: 13px;
 }
 .doers-card header strong {
   font-size: 17px;
-  font-weight: 900;
+  font-weight: 800;
   letter-spacing: -0.02em;
 }
 .doers-card header span {
   flex: 1;
-  color: rgba(255, 255, 255, 0.62);
+  color: rgba(255, 255, 255, 0.7);
   font-weight: 600;
 }
 .doers-card header b {
   color: var(--lime);
   font-size: 17px;
   font-variant-numeric: tabular-nums;
-}
-.doers-share {
-  width: 36px;
-  height: 36px;
-  margin: -8px -8px -8px 0;
-  display: grid;
-  place-items: center;
-  border-radius: 10px;
-  color: rgba(255, 255, 255, 0.7);
 }
 .doers-days {
   display: grid;
@@ -4989,15 +4986,24 @@ button.matrix-row:hover .matrix-cell:not(.has-stars):not(.is-goal) {
 }
 .doers-days button {
   position: relative;
-  height: 40px;
+  height: 44px;
   display: grid;
-  place-items: center;
+  place-content: center;
+  justify-items: center;
   overflow: hidden;
   border-radius: 11px;
   background: rgba(255, 255, 255, 0.09);
   color: rgba(255, 255, 255, 0.6);
   font-size: 14px;
   font-weight: 700;
+  line-height: 1.1;
+}
+.doers-days small {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.7;
 }
 .doers-days button i {
   position: absolute;
@@ -5025,10 +5031,49 @@ button.matrix-row:hover .matrix-cell:not(.has-stars):not(.is-goal) {
     transform: scale(0.8);
   }
 }
+.doers-how,
+.doers-note {
+  margin: 12px 0 0;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+.doers-how b {
+  color: #fff;
+}
+.doers-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  margin-top: 6px;
+}
+.doers-links button,
+.doers-help > button {
+  min-height: 32px;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.doers-help {
+  margin-top: 6px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.07);
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+.doers-help ol {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding-left: 18px;
+  color: rgba(255, 255, 255, 0.82);
+}
 .doers-today {
   display: flex;
   justify-content: space-between;
-  margin: 14px 0 0;
+  margin: 0;
   font-size: 14px;
   font-weight: 700;
 }
@@ -5036,20 +5081,78 @@ button.matrix-row:hover .matrix-cell:not(.has-stars):not(.is-goal) {
   color: var(--lime);
   font-variant-numeric: tabular-nums;
 }
-.doers-add {
+.doers-list {
+  list-style: none;
+  display: grid;
+  gap: 6px;
+  margin: 8px 0 0;
+  padding: 0;
+}
+.doers-list li {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-top: 8px;
-  padding: 0 12px;
+  min-height: 46px;
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.09);
-  color: rgba(255, 255, 255, 0.55);
+}
+.doers-check {
+  width: 46px;
+  height: 46px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  color: #1b1d4d;
+}
+.doers-check::before {
+  content: '';
+  grid-area: 1 / 1;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.55);
+}
+.doers-check svg {
+  grid-area: 1 / 1;
+  z-index: 1;
+}
+.doers-check[aria-checked='true']::before {
+  background: var(--lime);
+  box-shadow: none;
+}
+.doers-title {
+  flex: 1;
+  min-width: 0;
+  min-height: 46px;
+  padding-right: 12px;
+  overflow: hidden;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.doers-list .is-done .doers-title {
+  color: rgba(255, 255, 255, 0.5);
+  text-decoration: line-through;
+}
+.doers-add {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  border-radius: 12px;
+  color: var(--lime);
+}
+.doers-list li:has(.doers-add) {
+  background: none;
+  box-shadow: inset 0 0 0 1.5px rgba(255, 210, 63, 0.55);
 }
 .doers-add input {
   flex: 1;
   min-width: 0;
-  height: 44px;
+  height: 46px;
   border: 0;
   background: none;
   color: #fff;
@@ -5058,24 +5161,40 @@ button.matrix-row:hover .matrix-cell:not(.has-stars):not(.is-goal) {
   outline: none;
 }
 .doers-add input::placeholder {
-  color: rgba(255, 255, 255, 0.45);
+  color: rgba(255, 255, 255, 0.55);
 }
-.doers-add:focus-within {
-  box-shadow: inset 0 0 0 1.5px var(--lime);
+.doers-list li:has(.doers-add:focus-within) {
+  box-shadow: inset 0 0 0 2px var(--lime);
 }
-.doers-note {
-  margin: 10px 0 0;
-  color: rgba(255, 255, 255, 0.62);
-  font-size: 13px;
-  line-height: 1.45;
-}
-.doers-save {
+.doers-picks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
   margin-top: 10px;
-  min-height: 32px;
-  color: rgba(255, 255, 255, 0.62);
+  color: rgba(255, 255, 255, 0.6);
   font-size: 13px;
-  text-align: left;
-  text-decoration: underline;
+}
+.doers-picks button {
+  max-width: 100%;
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 10px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.doers-picks button:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+.doers-card--end {
+  display: block;
 }
 .doers-card--end h3 {
   margin: 14px 0 4px;
@@ -5124,6 +5243,20 @@ button.matrix-row:hover .matrix-cell:not(.has-stars):not(.is-goal) {
   font-size: 10px;
   font-weight: 900;
   letter-spacing: -0.02em;
+}
+/* komputer: wąska karta w dwóch kolumnach zamiast pasa na całą szerokość */
+@media (min-width: 960px) {
+  .doers-card {
+    grid-template-columns: minmax(0, 420px) minmax(0, 480px);
+    gap: 28px;
+    width: fit-content;
+    max-width: calc(100% - 40px);
+    margin: 14px 20px 0;
+    padding: 18px 20px;
+  }
+  .doers-card--end {
+    max-width: 520px;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .doers-days .is-full {

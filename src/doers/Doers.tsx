@@ -4,16 +4,28 @@ import { dayMonth, today } from '../dates'
 import { updateSettings, useStore } from '../store'
 import { joinDoers, startDate, type Draft } from './challenge'
 import { DOERS, TOTAL, angleOf, progress, type Angle } from './core'
+import { Film } from './Film'
 import { captureAttribution, track } from './track'
 import './doers.css'
 
 const HERO: Record<Angle, { h1: string; sub: string }> = {
-  outcome: { h1: '7 dni. 21 ważnych zadań. Jeden lepszy tydzień.', sub: 'Codziennie wybierz trzy ważne rzeczy. Zrealizuj je. Nabierz rozpędu w tym, co naprawdę ma dla Ciebie znaczenie.' },
-  identity: { h1: 'Mniej scrollowania. Więcej działania.', sub: 'Siedem dni, żeby zacząć robić to, co od dawna sobie obiecujesz. Trzy ważne zadania dziennie — Twoje, nie cudze.' },
-  unfinished: { h1: 'Wreszcie rusz z tym, co odkładasz.', sub: 'Zamień odkładane plany w siedem dni konkretnego działania. Trzy ważne zadania dziennie, zaczynając od jednego kroku.' },
+  outcome: { h1: 'Zrób w 7 dni 21 rzeczy, które odkładasz.', sub: 'Zasada jest jedna: codziennie wpisujesz 3 ważne zadania i je odhaczasz. Planline liczy wynik.' },
+  identity: { h1: 'Mniej scrollowania. 21 zrobionych rzeczy w 7 dni.', sub: 'Zasada jest jedna: codziennie wpisujesz 3 ważne zadania i je odhaczasz. Planline liczy wynik.' },
+  unfinished: {
+    h1: 'Rusz z tym, co odkładasz. 21 rzeczy w 7 dni.',
+    sub: 'Zasada jest jedna: codziennie wpisujesz 3 ważne zadania — zaczynając od tego odkładanego — i je odhaczasz. Planline liczy wynik.',
+  },
 }
 
-const PLACEHOLDERS = ['Jedna rzecz, która przybliża mnie do celu', 'Ważna rzecz, którą odkładam', 'Jedna rzecz, którą realnie mogę skończyć']
+const GET: [string, string][] = [
+  ['Listę na każdy z 7 dni', 'Tylko trzy pozycje, więc od razu wiesz, od czego zacząć.'],
+  ['Licznik do 21', 'Każde odhaczone zadanie to +1. Widzisz, ile jest już zrobione.'],
+  ['Zero kar za gorszy dzień', 'Opuszczony dzień niczego nie kasuje. Wracasz i robisz dalej.'],
+  ['Podsumowanie po 7 dniach', 'Ile zrobione i w ile dni — czarno na białym.'],
+  ['Planline na później', 'Plan tygodnia, Kalendarz Google i tryb skupienia zostają z Tobą po wyzwaniu.'],
+]
+
+const PLACEHOLDERS = ['Rzecz, która przybliża mnie do celu', 'Ważna rzecz, którą odkładam', 'Rzecz, którą realnie dziś skończę']
 const DEMO = ['Skończyć ofertę', '45 minut skupionej pracy', 'Załatwić to, co odkładam']
 
 const FAQ: [string, string][] = [
@@ -64,14 +76,14 @@ export default function Doers() {
   const hero = HERO[angle]
   const now = today()
   const mine = settings.doers ? progress(tasks, settings.doers, now) : null
-  const inside = !!mine && mine.state !== 'ended'
+  const inside = !!mine && mine.state !== 'ended' && !settings.doers!.closed
 
   const [draft, setDraft] = useState(loadDraft)
   const [step, setStep] = useState<'form' | 'save' | 'going'>('form')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [sticky, setSticky] = useState(false)
-  const heroCta = useRef<HTMLAnchorElement>(null)
+  const heroCta = useRef<HTMLElement>(null)
   const form = useRef<HTMLElement>(null)
   const final = useRef<HTMLElement>(null)
   const started = useRef(false)
@@ -150,7 +162,10 @@ export default function Doers() {
     }
   }
 
-  const goLabel = inside ? 'Wróć do swojej listy' : 'Dołącz do darmowego wyzwania'
+  const toForm = () => {
+    track('ChallengeCTAClicked', { place: 'film' }, attr)
+    form.current?.scrollIntoView({ behavior: 'smooth' })
+  }
   const goHref = inside ? '/' : '#start'
   const startLabel = startDate(draft.when, now)
 
@@ -171,67 +186,24 @@ export default function Doers() {
       </header>
 
       <main>
-        <section className="dz-hero">
-          <div className="dz-hero-copy">
-            <p className="dz-eyebrow">Darmowe 7-dniowe wyzwanie DOERS</p>
-            <h1>{hero.h1}</h1>
-            <p className="dz-sub">{hero.sub}</p>
-            <a ref={heroCta} className="dz-btn" href={goHref} onClick={cta('hero')}>
-              {goLabel}
-            </a>
-            <p className="dz-micro">
-              {inside
-                ? `Jesteś w wyzwaniu · ${mine!.state === 'before' ? 'start przed Tobą' : `dzień ${mine!.day} z ${DOERS.days}`} · ${mine!.total}/${TOTAL}`
-                : 'Darmowy udział. Bez karty. Twoje cele, Twoje tempo.'}
-            </p>
-          </div>
-          <div className="dz-hero-media">
-            {DOERS.vsl.src ? <Vsl attr={attr} /> : <Demo attr={attr} />}
-            <p className="dz-caption">Żadnej kolejnej teorii produktywności. Po prostu trzy ważne rzeczy dziennie przez siedem dni.</p>
-          </div>
-        </section>
-
-        <section className="dz-sec dz-problem">
-          <h2>Planowanie to nie to samo co działanie.</h2>
-          <p>Kolejny film o produktywności. Kolejny idealny plan. Kolejna lista rzeczy na kiedyś. Wyzwanie DOERS pomaga zamienić zamiary w konkretne działanie.</p>
-          <div className="dz-versus" aria-hidden="true">
-            <ul className="dz-noise">
-              {[
-                'Obejrzeć: „5 systemów produktywności”',
-                'Przepisać listę do nowej aplikacji',
-                'Zaplanować idealny tydzień',
-                'Poczytać o nawykach',
-                'Uporządkować kolory etykiet',
-                'Zacząć od poniedziałku',
-              ].map((t) => (
-                <li key={t}>{t}</li>
-              ))}
-            </ul>
-            <ul className="dz-clean">
-              {DEMO.map((t, i) => (
-                <li key={t} className={i < 2 ? 'is-done' : ''}>
-                  <i>{i < 2 && <Tick />}</i>
-                  {t}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        <section className="dz-sec" id="jak">
-          <h2>Jak to działa</h2>
-          <ol className="dz-steps">
-            <Step n="1" title="Zaplanuj.">
-              Wybierz trzy ważne zadania. Przynajmniej jedno niech przybliża Cię do istotnego celu.
-            </Step>
-            <Step n="2" title="Zrób.">
-              Skup się na swojej liście. Odhacz rzeczy, które rzeczywiście wykonasz.
-            </Step>
-            <Step n="3" title="Zobacz.">
-              Zobacz postęp. Powtórz jutro. Jeśli chcesz, podziel się wynikiem.
-            </Step>
-          </ol>
-          {DOERS.vsl.src && <Demo attr={attr} />}
+        <section className="dz-hero" ref={heroCta}>
+          <p className="dz-eyebrow">Darmowe wyzwanie DOERS · 7 dni</p>
+          <h1>{hero.h1}</h1>
+          <p className="dz-sub">{hero.sub}</p>
+          <ul className="dz-ticks">
+            <li>0 zł</li>
+            <li>Bez karty</li>
+            <li>Bez konta</li>
+          </ul>
+          <Film attr={attr} onCta={toForm} />
+          <a className="dz-btn" href={goHref} onClick={cta('hero')}>
+            {inside ? 'Wróć do swojej listy' : 'Wpisz swoje 3 zadania'}
+          </a>
+          <p className="dz-micro">
+            {inside
+              ? `Jesteś w wyzwaniu · ${mine!.state === 'before' ? 'start przed Tobą' : `dzień ${mine!.day} z ${DOERS.days}`} · ${mine!.total}/${TOTAL}`
+              : 'Zajmuje minutę. Zadania możesz potem zmienić.'}
+          </p>
         </section>
 
         <section className="dz-sec dz-start" id="start" ref={form}>
@@ -260,8 +232,9 @@ export default function Doers() {
                 submit(false)
               }}
             >
-              <h2>Jakie trzy rzeczy chcesz zrobić?</h2>
-              <p>Zacznij od listy na jutro (lub na dziś, jeśli startujesz teraz). Twoje zadania będą gotowe po dołączeniu.</p>
+              <p className="dz-eyebrow">Krok 1 z 1 · minuta</p>
+              <h2>Jakie 3 rzeczy zrobisz pierwszego dnia?</h2>
+              <p>Wpisz je tak, jak wpisujesz do notatek. Po kliknięciu czekają na Twojej liście w Planline — odhaczasz i licznik rusza.</p>
               {draft.titles.map((t, i) => (
                 <label key={i} className="dz-field">
                   <span>Zadanie {i + 1}</span>
@@ -287,7 +260,7 @@ export default function Doers() {
                 </div>
               )}
               <button className="dz-btn" onClick={cta('form')}>
-                Zapisz zadania i dołącz
+                Zaczynam wyzwanie
               </button>
               <button type="button" className="dz-skip" onClick={() => submit(true)}>
                 Dodam zadania później
@@ -316,29 +289,66 @@ export default function Doers() {
           )}
         </section>
 
-        <section className="dz-sec dz-manifest">
-          <h2>Bądź Doersem.</h2>
-          <p>Nie musisz mieć idealnego planu. Wystarczy, że zrobisz kolejny krok. Wracasz do działania. Robisz to, co ważne — nawet gdy nie wszystko idzie idealnie.</p>
-          <p className="dz-big">Miało być zrobione. I jest.</p>
+        <section className="dz-sec" id="jak">
+          <p className="dz-eyebrow">Jak to działa</p>
+          <h2>Trzy zadania dziennie. Nic więcej.</h2>
+          <ol className="dz-steps">
+            <Step n="1" title="Rano wpisujesz 3 zadania.">
+              Te, które naprawdę coś zmienią — nie 40 drobiazgów. Jedno niech przybliża Cię do ważnego celu.
+            </Step>
+            <Step n="2" title="W ciągu dnia je odhaczasz.">
+              Każde odhaczone to +1 do wyniku. Najwyżej 3 dziennie, więc nie da się „nabić” licznika drobnicą.
+            </Step>
+            <Step n="3" title="Po 7 dniach masz do 21 zrobionych.">
+              Widzisz wynik dzień po dniu. Gorszy dzień niczego nie kasuje.
+            </Step>
+          </ol>
+          <Demo attr={attr} />
         </section>
 
-        {DOERS.share && (
-          <section className="dz-sec dz-share">
-            <div>
-              <h2>Twój wynik, jeśli zechcesz go pokazać.</h2>
-              <p>Po drodze możesz udostępnić kartę z liczbami: który dzień i ile zadań zrobionych. Bez nazw i treści zadań. Zawsze dobrowolnie.</p>
-            </div>
-            <figure className="dz-card" aria-label="Przykład karty postępu">
-              <strong>DOERS.</strong>
-              <span>7 DAYS OF DOING</span>
-              <b>DZIEŃ 3/7</b>
-              <em>9/21</em>
-              <span>ZADAŃ ZROBIONYCH</span>
-              <small>#DoersChallenge</small>
-              <figcaption>Przykład — karta pokaże Twoje prawdziwe liczby.</figcaption>
-            </figure>
-          </section>
-        )}
+        <section className="dz-sec dz-get">
+          <p className="dz-eyebrow">Co dostajesz</p>
+          <h2>Wszystko, czego trzeba na te 7 dni.</h2>
+          <ul>
+            {GET.map(([t, d]) => (
+              <li key={t}>
+                <i>
+                  <Tick />
+                </i>
+                <div>
+                  <strong>{t}</strong>
+                  <span>{d}</span>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <div className="dz-price">
+            <b>0 zł</b>
+            <p>
+              <strong>Dlaczego za darmo?</strong> Bo jeśli w tydzień zrobisz więcej niż przez ostatni miesiąc, zostaniesz w Planline na dłużej. Jeśli nie — nic nie tracisz: nie podajesz karty ani
+              nawet adresu e-mail.
+            </p>
+          </div>
+        </section>
+
+        <section className="dz-sec dz-who">
+          <div>
+            <h3>To jest dla Ciebie, jeśli</h3>
+            <ul>
+              <li>masz rzeczy, które odkładasz od tygodni,</li>
+              <li>Twoja lista zadań rośnie szybciej, niż ją skracasz,</li>
+              <li>wolisz robić niż oglądać kolejny film o produktywności.</li>
+            </ul>
+          </div>
+          <div className="is-not">
+            <h3>To nie jest dla Ciebie, jeśli</h3>
+            <ul>
+              <li>szukasz kursu albo codziennych lekcji,</li>
+              <li>chcesz, żeby ktoś wybrał zadania za Ciebie,</li>
+              <li>potrzebujesz systemu do zarządzania całym zespołem.</li>
+            </ul>
+          </div>
+        </section>
 
         <section className="dz-sec dz-faq">
           <h2>Pytania</h2>
@@ -351,9 +361,9 @@ export default function Doers() {
         </section>
 
         <section className="dz-sec dz-final" ref={final}>
-          <h2>Co za siedem dni będzie już zrobione?</h2>
+          <h2>Za 7 dni ta lista może być o 21 rzeczy krótsza.</h2>
           <a className="dz-btn" href={goHref} onClick={cta('final')}>
-            {inside ? 'Wróć do swojej listy' : 'Zaczynam swoje 7 dni'}
+            {inside ? 'Wróć do swojej listy' : 'Wpisz swoje 3 zadania'}
           </a>
         </section>
       </main>
@@ -367,7 +377,7 @@ export default function Doers() {
 
       {!inside && step === 'form' && (
         <a className={`dz-sticky ${sticky ? 'is-on' : ''}`} href="#start" onClick={cta('sticky')} tabIndex={sticky ? 0 : -1} aria-hidden={!sticky}>
-          Dołącz do darmowego wyzwania
+          Wpisz swoje 3 zadania · 0 zł
         </a>
       )}
     </div>
@@ -429,39 +439,5 @@ function Demo({ attr }: { attr: Record<string, string> }) {
       </ul>
       <small>Demo — przykładowe zadania. Kliknij, żeby odhaczyć.</small>
     </div>
-  )
-}
-
-/** Film: odtwarzany dopiero po kliknięciu, z napisami i transkrypcją, jeśli są w konfiguracji. */
-function Vsl({ attr }: { attr: Record<string, string> }) {
-  const [failed, setFailed] = useState(false)
-  const sent = useRef(new Set<number>())
-  if (failed) return <Demo attr={attr} />
-  return (
-    <video
-      className="dz-video"
-      controls
-      playsInline
-      preload="none"
-      poster={DOERS.vsl.poster || undefined}
-      onError={() => setFailed(true)}
-      onPlay={() => {
-        if (sent.current.has(0)) return
-        sent.current.add(0)
-        track('VSLStarted', {}, attr)
-      }}
-      onTimeUpdate={(e) => {
-        const v = e.currentTarget
-        if (!v.duration) return
-        for (const pct of [25, 50, 75, 100]) {
-          if (sent.current.has(pct) || (v.currentTime / v.duration) * 100 < pct - 1) continue
-          sent.current.add(pct)
-          track('VSLProgress', { pct }, attr)
-        }
-      }}
-    >
-      <source src={DOERS.vsl.src} />
-      {DOERS.vsl.captions && <track kind="captions" src={DOERS.vsl.captions} srcLang="pl" label="Polski" default />}
-    </video>
   )
 }

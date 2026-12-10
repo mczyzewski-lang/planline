@@ -53,7 +53,8 @@ export interface Draft {
 export function joinDoers(draft: Draft, angle: Angle, src: Record<string, string>): { joined: boolean; added: number } {
   const now = today()
   const running = current(now)
-  let e = running && running.p.state !== 'ended' ? running.e : null
+  // zamknięty udział (koniec tygodnia albo rezygnacja) nie blokuje nowego startu
+  let e = running && running.p.state !== 'ended' && !running.e.closed ? running.e : null
   const joined = !e
   if (!e) {
     e = { id: uid(), start: startDate(draft.when, now), at: Date.now(), u: Date.now(), angle, src, marks: [], drafts: [] }
@@ -74,6 +75,7 @@ export function joinDoers(draft: Draft, angle: Angle, src: Record<string, string
   return { joined, added }
 }
 
+/** Zamyka udział: po podsumowaniu tygodnia albo gdy ktoś rezygnuje w trakcie. Zadania zostają w planie. */
 export const closeSummary = () => {
   const e = enrollment()
   if (e) save({ ...e, closed: true })
