@@ -2885,6 +2885,10 @@ span.focus-round--sm {
     bottom: auto;
     height: var(--vv-h, 100dvh);
     animation: none;
+    /* pod panelem, za półprzezroczystą klawiaturą, nie może prześwitywać lista zadań */
+    box-shadow:
+      0 50vh 0 0 var(--bg),
+      0 100vh 0 0 var(--bg);
   }
   .kb-open .social .social-tabs {
     display: none;
