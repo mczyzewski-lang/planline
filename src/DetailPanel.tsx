@@ -12,8 +12,10 @@ import {
   Close,
   Copy,
   External,
+  More,
   Pin,
   Plus,
+  Repeat,
   Rollover,
   Star,
   Timer,
@@ -21,7 +23,7 @@ import {
   Video,
 } from './icons'
 import { SpaceOrigin } from './SocialPanel'
-import { deleteTask, moveTask, updateTask, useStore, type Task } from './store'
+import { deleteTask, moveTask, REPEATS, updateTask, useStore, type Repeat as RepeatKind, type Task } from './store'
 
 const DURATIONS = [15, 30, 45, 60, 90, 120]
 
@@ -38,6 +40,8 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
   const [creating, setCreating] = useState(false)
   const [newItem, setNewItem] = useState('')
   const [confirming, setConfirming] = useState(false)
+  const [menu, setMenu] = useState(false)
+  const menuRef = useRef<HTMLDivElement>(null)
   const titleRef = useRef<HTMLTextAreaElement>(null)
   const locked = !!task.gSynced
   const patch = (p: Partial<Task>) => updateTask(task.id, p)
@@ -53,6 +57,35 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
     document.addEventListener('keydown', onKey, true)
     return () => document.removeEventListener('keydown', onKey, true)
   }, [confirming])
+
+  // Menu „więcej” zamyka kliknięcie obok albo Escape.
+  useEffect(() => {
+    if (!menu) return
+    const onDown = (e: PointerEvent) => !menuRef.current?.contains(e.target as Node) && setMenu(false)
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      e.stopPropagation()
+      setMenu(false)
+    }
+    document.addEventListener('pointerdown', onDown)
+    document.addEventListener('keydown', onKey, true)
+    return () => {
+      document.removeEventListener('pointerdown', onDown)
+      document.removeEventListener('keydown', onKey, true)
+    }
+  }, [menu])
+
+  // Powtarzanie potrzebuje dnia, od którego liczy się rytm — zadanie bez daty trafia na dziś.
+  const setRepeat = (repeat: RepeatKind | undefined) => {
+    if (repeat && !task.date) moveTask(task.id, today())
+    patch({ repeat })
+    setMenu(false)
+    toast(
+      repeat
+        ? `Powtarzane: ${REPEATS.find(([k]) => k === repeat)![1].toLowerCase()}.`
+        : 'Zadanie nie będzie się powtarzać.',
+    )
+  }
 
   // Tytuł rośnie razem z treścią.
   useEffect(() => {
@@ -142,9 +175,56 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
           ))}
         </div>
         <span className="panel-bar-spacer" />
-        <button className="iconbtn iconbtn--danger" onClick={() => setConfirming(true)} aria-label="Usuń" title="Usuń">
-          <Trash />
-        </button>
+        <div className="menu-wrap" ref={menuRef}>
+          <button
+            className="iconbtn"
+            onClick={() => setMenu((m) => !m)}
+            aria-label="Więcej"
+            title="Więcej"
+            aria-haspopup="menu"
+            aria-expanded={menu}
+          >
+            <More />
+          </button>
+          {menu && (
+            <div className="menu" role="menu">
+              {!locked && (
+                <>
+                  <span className="menu-label">
+                    <Repeat width={15} height={15} /> Powtarzaj
+                  </span>
+                  {REPEATS.map(([key, label]) => (
+                    <button
+                      key={key}
+                      role="menuitemradio"
+                      aria-checked={task.repeat === key}
+                      onClick={() => setRepeat(key)}
+                    >
+                      {label}
+                      {task.repeat === key && <Check width={16} height={16} />}
+                    </button>
+                  ))}
+                  {task.repeat && (
+                    <button role="menuitem" onClick={() => setRepeat(undefined)}>
+                      Nie powtarzaj
+                    </button>
+                  )}
+                  <hr />
+                </>
+              )}
+              <button
+                role="menuitem"
+                className="menu-danger"
+                onClick={() => {
+                  setMenu(false)
+                  setConfirming(true)
+                }}
+              >
+                <Trash width={17} height={17} /> Usuń
+              </button>
+            </div>
+          )}
+        </div>
         <button className="iconbtn panel-close" onClick={onClose} aria-label="Zamknij">
           <Close />
         </button>
@@ -194,6 +274,13 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
           </button>
         )}
 
+        {task.repeat && (
+          <p className="note">
+            <Repeat width={16} height={16} /> Powtarza się: {REPEATS.find(([k]) => k === task.repeat)![1].toLowerCase()}
+            . Kolejne pojawi się po odhaczeniu tego.
+          </p>
+        )}
+
         {task.rolledFrom && !task.done && (
           <p className="note note--warn">
             <Rollover width={16} height={16} /> Przeniesione automatycznie z: {longDate(task.rolledFrom)}
@@ -208,7 +295,7 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
               </span>
               <input
                 type="date"
-              ref={clearable}
+                ref={clearable}
                 value={task.date ?? ''}
                 disabled={locked}
                 onChange={(e) => moveTask(task.id, e.target.value || null)}

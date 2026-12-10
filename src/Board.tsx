@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { dayMonth, dayNum, formatDuration, longDate, today, weekdayShort, type ISODate } from './dates'
 import { toggleDone } from './actions'
 import { flyStar, mountStar } from './star3d'
-import { Check, ChevRight, Clock, MeetLogo, Rollover, Star, Video } from './icons'
+import { Check, ChevRight, Clock, MeetLogo, Repeat, Rollover, Star, Video } from './icons'
 import { QuickAdd } from './QuickAdd'
 import { moveTasks, plannedMinutes, tasksFor, type Task } from './store'
 
@@ -146,6 +146,11 @@ export function TaskItem({ task, selected, picked, selecting, dragIds, onOpen, o
         {task.checklist.length > 0 && (
           <span className="task-sub">
             {checklistDone}/{task.checklist.length}
+          </span>
+        )}
+        {task.repeat && (
+          <span className="task-repeat" title="Zadanie powtarzane">
+            <Repeat width={13} height={13} />
           </span>
         )}
         {task.rolledFrom && !task.done && (

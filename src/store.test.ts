@@ -25,3 +25,30 @@ test('usunięte wydarzenie z Google nie wraca przy synchronizacji, a cofnięcie 
   expect(s.getState().tasks.filter((t) => t.gEventId === 'g1')).toHaveLength(1)
   expect(s.getState().settings.hiddenEvents).toEqual([])
 })
+
+test('ukończenie powtarzanego zadania tworzy kolejne wystąpienie, a ponowne odhaczenie go nie dubluje', async () => {
+  const s = await import('./store')
+  const task = s.addTask('Przegląd tygodnia', '2026-12-07')!
+  s.updateTask(task.id, { repeat: 'weekly', checklist: [{ id: 'a', text: 'krok', done: true }] })
+  s.updateTask(task.id, { done: true })
+
+  const copies = () => s.getState().tasks.filter((t) => t.title === 'Przegląd tygodnia')
+  expect(copies()).toHaveLength(2)
+  const next = copies().find((t) => t.id !== task.id)!
+  expect(next.done).toBe(false)
+  expect(next.repeat).toBe('weekly')
+  expect(next.checklist[0].done).toBe(false)
+  expect(next.date! > s.getState().tasks.find((t) => t.id === task.id)!.date!).toBe(true)
+
+  s.updateTask(task.id, { done: false })
+  s.updateTask(task.id, { done: true })
+  expect(copies()).toHaveLength(2)
+})
+
+test('kolejny termin trzyma rytm i nie wypada w przeszłości', async () => {
+  const { nextRepeatDate } = await import('./store')
+  expect(nextRepeatDate('daily', '2026-12-10', '2026-12-10')).toBe('2026-12-11')
+  expect(nextRepeatDate('weekdays', '2026-12-11', '2026-12-11')).toBe('2026-12-14')
+  expect(nextRepeatDate('weekly', '2026-11-30', '2026-12-10')).toBe('2026-12-14')
+  expect(nextRepeatDate('monthly', '2027-01-31', '2027-01-31')).toBe('2027-02-28')
+})

@@ -113,6 +113,18 @@ export const Rollover = (p: P) => (
     <path d="M4 12a8 8 0 0 1 14-5.300M20 4v4h-4M20 12a8 8 0 0 1-14 5.300M4 20v-4h4" />
   </I>
 )
+export const Repeat = (p: P) => (
+  <I {...p}>
+    <path d="M17 3l3 3-3 3M4 11V9a3 3 0 0 1 3-3h13M7 21l-3-3 3-3M20 13v2a3 3 0 0 1-3 3H4" />
+  </I>
+)
+export const More = (p: P) => (
+  <I {...p}>
+    <circle cx="5.5" cy="12" r="1.6" fill="currentColor" stroke="none" />
+    <circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none" />
+    <circle cx="18.5" cy="12" r="1.6" fill="currentColor" stroke="none" />
+  </I>
+)
 export const External = (p: P) => (
   <I {...p}>
     <path d="M14 4.500h5.500V10M19.500 4.500L11 13M18 14v4a1.500 1.500 0 0 1-1.500 1.500h-10A1.500 1.500 0 0 1 5 18V8a1.500 1.500 0 0 1 1.500-1.500H10" />

@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react'
-import { addDays, today, weekStart, type ISODate } from './dates'
+import { addDays, dayMonth, fromISO, toISO, today, weekStart, type ISODate } from './dates'
 import { notify } from './notify'
 import { parseInput } from './parse'
 
@@ -8,6 +8,15 @@ export interface ChecklistItem {
   text: string
   done: boolean
 }
+
+/** Jak często zadanie wraca: po odhaczeniu pojawia się jego kolejne wystąpienie. */
+export type Repeat = 'daily' | 'weekdays' | 'weekly' | 'monthly'
+export const REPEATS: [Repeat, string][] = [
+  ['daily', 'Codziennie'],
+  ['weekdays', 'W dni robocze'],
+  ['weekly', 'Co tydzień'],
+  ['monthly', 'Co miesiąc'],
+]
 
 export interface Task {
   id: string
@@ -22,6 +31,8 @@ export interface Task {
   notes: string
   checklist: ChecklistItem[]
   order: number
+  /** Zadanie powtarzane — kolejne wystąpienie powstaje, gdy to zostanie ukończone. */
+  repeat?: Repeat
   /** Pierwotny dzień zadania, jeśli zostało automatycznie przeniesione. */
   rolledFrom?: ISODate
   meetLink?: string
@@ -241,8 +252,59 @@ export function addProposedTask(p: { title: string; date: ISODate | null; time: 
   return task.id
 }
 
+/** Dzień kolejnego wystąpienia: pierwszy termin z rytmu zadania, który wypada po dzisiejszym dniu. */
+export function nextRepeatDate(repeat: Repeat, from: ISODate, now: ISODate = today()): ISODate {
+  const step = (s: ISODate): ISODate => {
+    if (repeat === 'daily') return addDays(s, 1)
+    if (repeat === 'weekly') return addDays(s, 7)
+    if (repeat === 'weekdays') {
+      let d = addDays(s, 1)
+      while ([0, 6].includes(fromISO(d).getDay())) d = addDays(d, 1)
+      return d
+    }
+    // co miesiąc: ten sam dzień miesiąca, a gdy go nie ma (np. 31.) — ostatni
+    const d = fromISO(s)
+    const last = new Date(d.getFullYear(), d.getMonth() + 2, 0).getDate()
+    return toISO(new Date(d.getFullYear(), d.getMonth() + 1, Math.min(d.getDate(), last)))
+  }
+  let next = step(from)
+  while (next <= now) next = step(next)
+  return next
+}
+
+/** Zmienia zadania o podanych id; ukończenie zadania powtarzanego tworzy jego kolejne wystąpienie. */
+function patchTasks(ids: Set<string>, patch: Partial<Task>): Task[] {
+  const spawned: Task[] = []
+  const tasks = state.tasks.map((t) => {
+    if (!ids.has(t.id)) return t
+    if (!patch.done || t.done || !t.repeat) return { ...t, ...patch }
+    const date = nextRepeatDate(t.repeat, t.rolledFrom ?? t.date ?? today())
+    spawned.push({
+      id: uid(),
+      title: t.title,
+      date,
+      time: t.time,
+      duration: t.duration,
+      done: false,
+      northStar: t.northStar && !starLimitReached(date),
+      kind: t.gEventId ? 'task' : t.kind,
+      notes: t.notes,
+      checklist: t.checklist.map((c) => ({ ...c, done: false })),
+      order: Date.now() + spawned.length,
+      repeat: t.repeat,
+      room: t.room,
+      meetLink: t.gEventId ? undefined : t.meetLink,
+    })
+    // rytm przechodzi na nowe zadanie — ponowne odhaczenie tego samego niczego nie dubluje
+    return { ...t, ...patch, repeat: undefined }
+  })
+  if (spawned.length === 1) notify(`Powtarzane zadanie wróci ${dayMonth(spawned[0].date!)}.`)
+  else if (spawned.length) notify(`Powtarzane zadania wrócą w kolejnych terminach (${spawned.length}).`)
+  return [...tasks, ...spawned]
+}
+
 export function updateTask(id: string, patch: Partial<Task>) {
-  set({ ...state, tasks: state.tasks.map((t) => (t.id === id ? { ...t, ...patch } : t)) })
+  set({ ...state, tasks: patchTasks(new Set([id]), patch) })
 }
 
 /** Ręczna zmiana dnia — zadanie przestaje być oznaczone jako „przeniesione”. */
@@ -282,7 +344,7 @@ export function moveTasks(ids: Iterable<string>, date: ISODate | null): number {
 
 export function setTasksDone(ids: Iterable<string>, done: boolean) {
   const set_ = new Set(ids)
-  set({ ...state, tasks: state.tasks.map((t) => (set_.has(t.id) ? { ...t, done } : t)) })
+  set({ ...state, tasks: patchTasks(set_, { done }) })
 }
 
 export function deleteTasks(ids: Iterable<string>): Task[] {

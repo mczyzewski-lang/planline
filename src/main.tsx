@@ -22,11 +22,23 @@ createRoot(document.getElementById('root')!).render(
 // telefon: klawiatura nie zmienia wysokości strony, więc pełnoekranowe panele dopasowujemy do widocznego obszaru
 const vv = window.visualViewport
 if (vv) {
+  // Część przeglądarek (iOS w trybie aplikacji) zmniejsza przy klawiaturze także innerHeight,
+  // więc porównujemy z największą wysokością widzianą przy tej szerokości ekranu.
+  let full = 0
+  let width = 0
   const fit = () => {
     const root = document.documentElement
+    if (window.innerWidth !== width) {
+      width = window.innerWidth
+      full = 0
+    }
+    full = Math.max(full, vv.height, window.innerHeight)
+    const open = full - vv.height > 120
     root.style.setProperty('--vv-h', `${vv.height}px`)
     root.style.setProperty('--vv-top', `${vv.offsetTop}px`)
-    root.classList.toggle('kb-open', window.innerHeight - vv.height > 120)
+    root.classList.toggle('kb-open', open)
+    // iOS przewija stronę pod klawiaturą i chowa górę panelu — wracamy na początek
+    if (open && (window.scrollY || document.documentElement.scrollTop)) window.scrollTo(0, 0)
   }
   vv.addEventListener('resize', fit)
   vv.addEventListener('scroll', fit)
