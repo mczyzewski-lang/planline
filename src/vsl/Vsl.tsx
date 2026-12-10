@@ -4,9 +4,10 @@ import { GoalForm } from '../StarsSheet'
 import { useStore } from '../store'
 import { mountScene, type Frame } from './scene3d'
 import { at, CTA_FROM, DURATION, PARAMS, SCENES, TYPES } from './script'
+import { Shot } from './Shots'
 import './vsl.css'
 
-const AUDIO = '/vsl-media/north-star-v2.mp3'
+const AUDIO = '/vsl-media/north-star-v3.mp3'
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`
 const BAR_COLORS = ['#5fae84', '#7397d6', '#c9a968', '#c97b5a']
 
@@ -87,116 +88,6 @@ function Caption({ line, local, from, to }: { line: string; local: number; from:
         })}
       </span>
     </p>
-  )
-}
-
-/** Zadania z planszy: „obok celu” (przyjemne albo porządkowe) i te, które naprawdę do niego prowadzą. */
-const ROWS = [
-  { title: 'Dopieścić animacje na stronie', kind: 'fun' },
-  { title: 'Przetestować nowe narzędzie AI', kind: 'fun' },
-  { title: 'Ułożyć lejek sprzedaży', kind: 'star' },
-  { title: 'Uporządkować foldery', kind: 'side' },
-  { title: 'Odpisać na wszystkie maile', kind: 'side' },
-  { title: 'Uruchomić kampanię', kind: 'star' },
-  { title: 'Zadzwonić do 10 klientów', kind: 'star', late: true },
-] as const
-const STAR_DONE = [51.9, 54, 54.5]
-
-/**
- * Plansza pierwszych czterech scen: jedna lista zadań, na której widać całą historię.
- * Zadania się odhaczają, a cel stoi; potem lista znika i zostaje cel z trzema gwiazdkami.
- * Wszystko wynika z czasu filmu `T`, więc przewijanie pokazuje właściwy stan.
- */
-function Demo({ T }: { T: number }) {
-  const method = T >= 43.35
-  let junk = 0
-  let star = 0
-  const rows = ROWS.map((row, i) => {
-    if (row.kind === 'star') {
-      const s = star++
-      const late = 'late' in row
-      return {
-        ...row,
-        shown: late ? T >= 47.3 : T >= 0.2 + i * 0.18,
-        starred: T >= 46.4 + s * 0.4,
-        pop: T >= 50.07 + s * 0.18 && T < 50.9 + s * 0.18,
-        done: T >= STAR_DONE[s],
-        tag: method ? null : T >= 24.84 ? 'najtrudniej zacząć' : T >= 15.55 ? 'odkładam' : T >= 6.48 ? 'prowadzi do celu' : null,
-        tone: T >= 15.55 && T < 24.84 ? 'warn' : 'good',
-      }
-    }
-    const k = junk++
-    return {
-      ...row,
-      shown: T >= 0.2 + i * 0.18 && T < 40.6 + k * 0.22,
-      starred: false,
-      pop: false,
-      done: T >= 2.3 + k * 0.5,
-      tag: T >= 28.76 && row.kind === 'fun' ? 'najtrudniej skończyć' : T >= 19.23 && T < 23 && i === 0 ? 'bo przyjemne' : T >= 6.48 ? 'obok celu' : null,
-      tone: 'bad',
-    }
-  })
-  const starsDone = STAR_DONE.filter((x) => T >= x).length
-  const ticked = T < 31.64 ? rows.filter((r) => r.kind !== 'star' && r.done).length : Math.min(15, 4 + Math.round(((T - 31.64) / 1.4) * 11))
-  const who = T >= 11.15 && T < 15.4
-  const ring = T >= 35.64 && T < 40.5
-  const rest = T >= 56.55 ? 'Reszta (37 zadań) może poczekać' : T >= 0.2 + ROWS.length * 0.18 && T < 40.6 ? '+ 34 kolejne zadania' : ''
-  return (
-    <div className="vsl-stage vsl-stage--center vsl-stage--demo">
-      <div className={`vsl-demo ${who || ring ? 'is-dim' : ''}`}>
-        <div className={`vsl-demo-goal ${T >= 45.35 ? 'is-hero' : ''} ${T >= 2.2 && !method ? 'is-stuck' : ''}`}>
-          <small>
-            {method ? 'Mój główny cel' : 'Cel'}
-            <i>{method ? (T >= 55.27 ? 'Tydzień 1 · dobry ✓' : 'Tydzień 1') : `Odhaczone: ${ticked}`}</i>
-          </small>
-          <strong>
-            <Star filled width={15} height={15} /> 10 płacących klientów <em>{method ? 'do 31 marca' : ''}</em>
-          </strong>
-          <div className="vsl-demo-bar">
-            <b style={{ width: `${starsDone * 12}%` }} />
-            <span>{starsDone ? `${starsDone * 12}%` : T >= 2.2 && !method ? '0% — stoi w miejscu' : '0%'}</span>
-          </div>
-        </div>
-        <ul>
-          {rows.map((r) => (
-            <li key={r.title} className={`${r.shown ? 'is-shown' : ''} ${r.done ? 'is-done' : ''} ${r.starred ? 'is-star' : ''} ${r.pop ? 'is-pop' : ''}`}>
-              <b>{r.starred ? <Star filled width={13} height={13} /> : r.done ? '✓' : ''}</b>
-              <span>{r.title}</span>
-              {r.tag && (
-                <em key={r.tag} className={`is-${r.tone}`}>
-                  {r.tag}
-                </em>
-              )}
-            </li>
-          ))}
-        </ul>
-        <p className={`vsl-demo-rest ${rest ? 'is-shown' : ''}`}>{rest || ' '}</p>
-      </div>
-      {who && (
-        <div className="vsl-demo-over">
-          <div className="vsl-chips">
-            <span className={T >= 11.6 ? 'is-on' : ''}>Pravna</span>
-            <span className={T >= 13.3 ? 'is-on' : ''}>Risify</span>
-            <span className={T >= 14.4 ? 'is-on' : ''}>Budaro</span>
-          </div>
-        </div>
-      )}
-      {ring && (
-        <div className="vsl-demo-over">
-          <div className="vsl-stats vsl-stats--one">
-            <div className="is-on">
-              <svg className="vsl-ring" viewBox="0 0 100 100" aria-hidden="true">
-                <circle cx="50" cy="50" r="44" />
-                <circle cx="50" cy="50" r="44" pathLength="100" strokeDasharray="100" strokeDashoffset={100 - Math.min(100, Math.max(0, ((T - 35.7) / 3.6) * 100))} />
-              </svg>
-              <b>{Math.round(47 * Math.min(1, Math.max(0, (T - 35.7) / 3.6)))} s</b>
-              <span>średnio utrzymujemy uwagę na jednym ekranie</span>
-              <small>G. Mark, UC Irvine</small>
-            </div>
-          </div>
-        </div>
-      )}
-    </div>
   )
 }
 
@@ -348,14 +239,14 @@ export default function Vsl() {
           <Star filled width={14} height={14} /> Metoda North Star
         </p>
         <h1>Jeden cel. Trzy zadania w tygodniu. Reszta może poczekać.</h1>
-        <p className="vsl-lead">Masz długą listę, a cel stoi w miejscu? Zobacz w 76 sekund, jak planuję, żeby robić to, co naprawdę do niego prowadzi — i ustaw swój cel w minutę.</p>
+        <p className="vsl-lead">Masz długą listę, a cel stoi w miejscu? Zobacz w 80 sekund, jak planuję, żeby robić to, co naprawdę do niego prowadzi — i ustaw swój cel w minutę.</p>
       </section>
 
-      <section className={`vsl-player ${started ? 'is-started' : ''} ${noGl ? 'is-flat' : ''}`} aria-label="Film: metoda North Star">
+      <section className={`vsl-player ${started ? 'is-started' : ''} ${playing ? '' : 'is-paused'} ${noGl ? 'is-flat' : ''}`} aria-label="Film: metoda North Star">
         <canvas ref={canvas} className="vsl-canvas" aria-hidden="true" onClick={toggle} />
         {started && (
           <div className="vsl-over" onClick={toggle}>
-            {now.scene.id === 'cta' ? <Outro t={now.local} onGo={toForm} /> : <Demo T={time} />}
+            {now.shot === 'outro' ? <Outro t={now.local} onGo={toForm} /> : <Shot key={now.shot} id={now.shot} t={now.shotTime} />}
             <Caption key={now.line} line={now.line} local={now.local} from={now.from} to={now.to} />
           </div>
         )}
@@ -365,7 +256,7 @@ export default function Vsl() {
               <Play width={30} height={30} />
             </span>
             <strong>Obejrzyj film</strong>
-            <small>1 min 16 s · z lektorem i napisami</small>
+            <small>1 min 21 s · z lektorem i napisami</small>
           </button>
         )}
         {started && !ended && time >= CTA_FROM && time < DURATION - 3 && (

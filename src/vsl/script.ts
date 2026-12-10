@@ -1,78 +1,106 @@
 /**
  * Scenariusz filmu /vsl: pięć scen, każda z początkiem na wspólnej ścieżce lektora
- * (public/vsl-media/north-star-v2.mp3) i napisami z czasem liczonym od początku sceny.
+ * (public/vsl-media/north-star-v3.mp3) i napisami z czasem liczonym od początku sceny.
  */
+export type ShotId =
+  | 'list40'
+  | 'stuck'
+  | 'notDiscipline'
+  | 'wrong'
+  | 'minute'
+  | 'firms'
+  | 'revenue'
+  | 'much'
+  | 'little'
+  | 'pick'
+  | 'trapTitle'
+  | 'hardStart'
+  | 'hardStop'
+  | 'tick15'
+  | 'zero'
+  | 'collapse'
+  | 'different'
+  | 'oneGoal'
+  | 'three'
+  | 'day'
+  | 'week'
+  | 'rest'
+  | 'outro'
+
 export interface Scene {
   id: 'hook' | 'me' | 'trap' | 'method' | 'cta'
   /** początek sceny na ścieżce dźwiękowej, w sekundach */
   at: number
-  /** napisy: [sekunda od początku sceny, tekst] */
-  lines: [number, string][]
+  /** napisy: [sekunda od początku sceny, tekst, ujęcie pokazywane w tym czasie] */
+  lines: [number, string, ShotId][]
 }
 
-export const DURATION = 76.3
+export const DURATION = 80.85
 
 export const SCENES: Scene[] = [
   {
     id: 'hook',
     at: 0,
     lines: [
-      [0, 'Masz czterdzieści zadań na liście,'],
-      [2.2, 'a cel od miesięcy stoi w miejscu?'],
-      [4.56, 'To nie jest brak dyscypliny.'],
-      [6.48, 'Robisz złe zadania.'],
-      [8.32, 'Pokażę Ci, jak to naprawić w minutę.'],
+      [0, 'Masz czterdzieści zadań na liście,', 'list40'],
+      [2.2, 'a cel od miesięcy stoi w miejscu?', 'stuck'],
+      [4.56, 'To nie jest brak dyscypliny.', 'notDiscipline'],
+      [6.48, 'Robisz złe zadania.', 'wrong'],
+      [8.32, 'Pokażę Ci, jak to naprawić w minutę.', 'minute'],
     ],
   },
   {
     id: 'me',
     at: 11.15,
     lines: [
-      [0, 'Zbudowałem Pravną.'],
-      [1.68, 'Rozwijam Risify i Budaro.'],
-      [4.4, 'I sam łapałem się na tym, że zamiast układać sprzedaż,'],
-      [8.08, 'dopieszczałem animacje.'],
-      [9.76, 'Bo to było przyjemniejsze.'],
+      [0, 'Zbudowałem Pravną.', 'firms'],
+      [1.68, 'Otworzyłem nowy etap Risify.', 'firms'],
+      [4.24, 'Buduję Budaro.', 'firms'],
+      [5.76, 'Dziś te firmy generują ponad 35 milionów przychodu rocznie.', 'revenue'],
+      [10.32, 'I nie dlatego, że robię dużo.', 'much'],
+      [12.4, 'Dlatego, że robię mało.', 'little'],
+      [14.48, 'Produktywność to nie zrobienie wszystkiego.', 'pick'],
+      [17.36, 'To wybranie tego, co naprawdę trzeba zrobić.', 'pick'],
     ],
   },
   {
     id: 'trap',
-    at: 23,
+    at: 32.15,
     lines: [
-      [0, 'I tu jest pułapka.'],
-      [1.84, 'To, co najbardziej przybliża do celu, najtrudniej zacząć.'],
-      [5.76, 'To, co najmniej, najtrudniej skończyć.'],
-      [8.64, 'Dlatego odhaczasz piętnaście rzeczy dziennie i stoisz w miejscu.'],
-      [12.64, 'A uwaga na jednym ekranie trzyma się średnio 47 sekund.'],
-      [17.52, 'Długa lista zawsze przegra.'],
+      [0, 'I tu jest pułapka.', 'trapTitle'],
+      [1.84, 'To, co najbardziej przybliża do celu, najtrudniej zacząć.', 'hardStart'],
+      [5.76, 'To, co najmniej, najtrudniej skończyć.', 'hardStop'],
+      [8.64, 'Dlatego odhaczasz piętnaście rzeczy dziennie', 'tick15'],
+      [11.2, 'i stoisz w miejscu.', 'zero'],
+      [12.92, 'Długa lista zawsze przegra.', 'collapse'],
     ],
   },
   {
     id: 'method',
-    at: 43.35,
+    at: 47.9,
     lines: [
-      [0, 'Dlatego planuję inaczej.'],
-      [2, 'Jeden cel.'],
-      [3.04, 'Najwyżej trzy zadania w tygodniu, które do niego prowadzą.'],
-      [6.72, 'Oznaczam je gwiazdką.'],
-      [8.4, 'Dzień zaczynam od gwiazdki.'],
-      [10.4, 'Zrobiłem tylko je?'],
-      [11.92, 'Tydzień był dobry.'],
-      [13.2, 'Reszta może poczekać.'],
+      [0, 'Dlatego planuję inaczej.', 'different'],
+      [2, 'Jeden cel.', 'oneGoal'],
+      [3.04, 'Najwyżej trzy zadania w tygodniu, które do niego prowadzą.', 'three'],
+      [6.72, 'Oznaczam je gwiazdką.', 'three'],
+      [8.4, 'Dzień zaczynam od gwiazdki.', 'day'],
+      [10.4, 'Zrobiłem tylko je?', 'week'],
+      [11.92, 'Tydzień był dobry.', 'week'],
+      [13.2, 'Reszta może poczekać.', 'rest'],
     ],
   },
   {
     id: 'cta',
-    at: 58.6,
+    at: 63.15,
     lines: [
-      [0, 'Pod filmem są trzy pytania.'],
-      [2.24, 'Co chcesz osiągnąć.'],
-      [3.84, 'Po czym poznasz, że się udało.'],
-      [6, 'I do kiedy.'],
-      [7.28, 'To zajmie minutę.'],
-      [8.64, 'Bez konta, bez karty.'],
-      [10.48, 'Klikasz i widzisz swoją drogę do celu, tydzień po tygodniu.'],
-      [14.64, 'Odpowiedz teraz, zanim wrócisz do listy.'],
+      [0, 'Pod filmem są trzy pytania.', 'outro'],
+      [2.24, 'Co chcesz osiągnąć.', 'outro'],
+      [3.84, 'Po czym poznasz, że się udało.', 'outro'],
+      [6, 'I do kiedy.', 'outro'],
+      [7.28, 'To zajmie minutę.', 'outro'],
+      [8.64, 'Bez konta, bez karty.', 'outro'],
+      [10.48, 'Klikasz i widzisz swoją drogę do celu, tydzień po tygodniu.', 'outro'],
+      [14.64, 'Odpowiedz teraz, zanim wrócisz do listy.', 'outro'],
     ],
   },
 ]
@@ -80,7 +108,7 @@ export const SCENES: Scene[] = [
 /** Od ostatniej sceny przy filmie widać przycisk do formularza. */
 export const CTA_FROM = SCENES[4].at
 
-/** Scena, jej numer, czas od jej początku oraz bieżący napis z jego początkiem i końcem (w czasie sceny). */
+/** Scena, czas od jej początku, bieżący napis (z początkiem i końcem) oraz ujęcie z czasem od jego początku. */
 export function at(time: number) {
   let index = 0
   for (let i = 0; i < SCENES.length; i++) if (time >= SCENES[i].at) index = i
@@ -88,9 +116,12 @@ export function at(time: number) {
   const local = time - scene.at
   let n = 0
   for (let i = 0; i < scene.lines.length; i++) if (local >= scene.lines[i][0]) n = i
-  const [from, line] = scene.lines[n]
+  const [from, line, shot] = scene.lines[n]
   const to = scene.lines[n + 1]?.[0] ?? (SCENES[index + 1]?.at ?? DURATION) - scene.at
-  return { scene, index, local, line, from, to }
+  // ujęcie może obejmować kilka napisów z rzędu — liczymy czas od pierwszego z nich
+  let first = n
+  while (first > 0 && scene.lines[first - 1][2] === shot) first--
+  return { scene, index, local, line, from, to, shot, shotTime: local - scene.lines[first][0] }
 }
 
 /** Trzy rodzaje produktywności i cztery parametry każdego z nich (wartości poglądowe, 0–1). */
