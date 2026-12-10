@@ -95,9 +95,14 @@ export function SocialPanel({ toast }: Props) {
             </div>
           </>
         ) : (
-          <div className="social-title social-title--home">
-            <strong>Przestrzenie</strong>
-          </div>
+          <>
+            <button className="iconbtn panel-back" onClick={closeSocial} aria-label="Wróć">
+              <ChevLeft />
+            </button>
+            <div className="social-title social-title--home">
+              <strong>Przestrzenie</strong>
+            </div>
+          </>
         )}
         <span className="panel-bar-spacer" />
         {inSpace && (
@@ -108,7 +113,7 @@ export function SocialPanel({ toast }: Props) {
             {space!.members.length > 4 && <small>+{space!.members.length - 4}</small>}
           </span>
         )}
-        <button className="iconbtn" onClick={closeSocial} aria-label="Zamknij">
+        <button className={`iconbtn ${inSpace || inDm ? '' : 'panel-close'}`} onClick={closeSocial} aria-label="Zamknij">
           <Close />
         </button>
       </header>
