@@ -5338,3 +5338,87 @@ button.matrix-row:hover .matrix-cell:not(.has-stars):not(.is-goal) {
 .doers-card--end .doers-list {
   margin-top: 12px;
 }
+
+/* DOERS: cienki pasek nad planem, szczegóły w oknie */
+.doers-bar {
+  --lime: var(--star);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: calc(100% - 24px);
+  min-height: 36px;
+  margin: 8px 12px 0;
+  padding: 0 10px 0 14px;
+  border-radius: 999px;
+  background: #14153a;
+  color: #fff;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.doers-bar strong {
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+.doers-bar-day,
+.doers-bar-note {
+  color: rgba(255, 255, 255, 0.7);
+}
+.doers-bar-note {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.doers-bar b {
+  color: var(--lime);
+}
+.doers-bar-dots {
+  display: flex;
+  gap: 4px;
+}
+.doers-bar-dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.22);
+}
+.doers-bar-dots .is-done {
+  background: var(--lime);
+}
+.doers-bar svg {
+  flex: none;
+  opacity: 0.6;
+}
+.doers-pop {
+  position: relative;
+  width: min(calc(100% - 24px), 520px);
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  overflow-y: auto;
+  border-radius: 20px;
+}
+.doers-pop .doers-card {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  width: auto;
+  max-width: none;
+  margin: 0;
+  padding: 20px;
+  border-radius: 20px;
+}
+.doers-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 1;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: rgba(255, 255, 255, 0.8);
+}
+@media (min-width: 960px) {
+  .doers-bar {
+    margin: 12px 20px 0;
+  }
+}

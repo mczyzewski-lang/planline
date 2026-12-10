@@ -1,17 +1,77 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { toggleDone } from '../actions'
 import { signIn } from '../auth'
 import { addDays, dayMonth, weekStart, weekdayShort, type ISODate } from '../dates'
-import { Check, Plus, Share, Star } from '../icons'
+import { Check, ChevRight, Close, Plus, Share, Star } from '../icons'
 import { useStore } from '../store'
 import { addDoersTask, closeSummary, shareProgress, toggleDoers } from './challenge'
 import { DOERS, TOTAL, progress } from './core'
 
+type Props = { now: ISODate; onOpen: (id: string) => void; onGoal: () => void; toast: (msg: string) => void }
+
 /**
- * Wyzwanie nad planem: cel i trzy kluczowe zadania tygodnia, które można tu dopisać i odhaczyć.
- * To te same zadania co w planie poniżej — karta tylko trzyma je razem i liczy wynik.
+ * Wyzwanie w planie: cienki pasek z wynikiem, a szczegóły (cel, trzy kluczowe zadania, zasady) w oknie po kliknięciu.
+ * Plan zostaje na pierwszym miejscu — wyzwanie nie zabiera mu ekranu.
  */
-export function DoersCard({ now, onOpen, onGoal, toast }: { now: ISODate; onOpen: (id: string) => void; onGoal: () => void; toast: (msg: string) => void }) {
+export function DoersCard({ now, onOpen, onGoal, toast }: Props) {
+  const { tasks, settings } = useStore()
+  const [open, setOpen] = useState(false)
+  const e = settings.doers
+  const shown = !!e && !e.closed
+  useEffect(() => {
+    if (!open) return
+    const onKey = (ev: KeyboardEvent) => ev.key === 'Escape' && setOpen(false)
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [open])
+  if (!e || !shown) return null
+  const p = progress(tasks, e, now)
+  const next = tasks.filter((t) => t.doers && !t.done && t.date && t.date >= e.start && t.date <= addDays(e.start, DOERS.days - 1)).sort((a, b) => a.date!.localeCompare(b.date!))[0]
+  const note =
+    p.state === 'ended' ? 'Zobacz podsumowanie' : p.planned === 0 ? 'Wpisz 3 kluczowe zadania' : p.complete ? 'Trzy z trzech' : next ? `Następny krok: ${next.title}` : 'Dopisz kolejne zadanie'
+  const close = () => setOpen(false)
+  return (
+    <>
+      <button className="doers-bar" onClick={() => setOpen(true)} aria-haspopup="dialog">
+        <strong>DOERS.</strong>
+        <span className="doers-bar-day">{p.state === 'ended' ? 'koniec wyzwania' : p.state === 'before' ? 'start wkrótce' : `dzień ${p.day} z ${DOERS.days}`}</span>
+        <span className="doers-bar-dots" aria-hidden="true">
+          {Array.from({ length: TOTAL }, (_, i) => (
+            <i key={i} className={i < p.total ? 'is-done' : ''} />
+          ))}
+        </span>
+        <b>
+          {p.total}/{TOTAL}
+        </b>
+        <span className="doers-bar-note">{note}</span>
+        <ChevRight width={16} height={16} />
+      </button>
+      {open && (
+        <div className="sheet-backdrop" onClick={close}>
+          <div className="doers-pop" role="dialog" aria-modal="true" aria-label="Wyzwanie DOERS" onClick={(ev) => ev.stopPropagation()}>
+            <button className="doers-close" onClick={close} aria-label="Zamknij">
+              <Close />
+            </button>
+            <Panel
+              now={now}
+              toast={toast}
+              onOpen={(id) => {
+                close()
+                onOpen(id)
+              }}
+              onGoal={() => {
+                close()
+                onGoal()
+              }}
+            />
+          </div>
+        </div>
+      )}
+    </>
+  )
+}
+
+function Panel({ now, onOpen, onGoal, toast }: Props) {
   const { tasks, settings } = useStore()
   const [text, setText] = useState('')
   const [help, setHelp] = useState(false)
