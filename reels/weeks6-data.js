@@ -3,12 +3,12 @@
 // so their times are the old ones shifted by the shorter hook.
 import { WEEKS } from './weeks-data.js'
 
-const STARS = 'W każdym tygodniu jedno zadanie priorytetowe, z gwiazdką. To ono przesuwa Cię do celu, reszta to tło.'
+const STARS = 'W każdym tygodniu jedno zadanie priorytetowe, z gwiazdką. Od niego zaczynasz, bo to ono przesuwa Cię do celu.'
 const STEPS = 'Wszystkie kroki są dokładnie opisane w planie.'
-const STARS_DUR = 7.3927, REST = 5.2, GAP = 0.3, KLIKNIJ = 3.12
+const STARS_DUR = 7.7061, REST = 5.6, GAP = 0.3, KLIKNIJ = 3.12
 
 // h / hOld: new and old hook length, o: outro length, colon: when the hook reaches the plan's name,
-// cut: phase index → silent cutaway clip (p = points at the screen, w = works on the plan)
+// cut: phase index → silent cutaway clip (p = points at the screen, w = top-down shot, writes the plan on a sheet of paper)
 const SPEC = {
   w1: { hook: 'Gotowy plan na dwadzieścia cztery tygodnie: firma usługowa, która zarabia.', cta: 'zbuduj firmę usługową, która zarabia', h: 5.2506, hOld: 7.6278, o: 8.1241, colon: 2.96, cut: { 1: 'p', 4: 'w' } },
   w2: { hook: 'Gotowy plan na dwanaście tygodni: pierwsi klienci dla firmy, która sprzedaje firmom.', cta: 'zdobądź pierwszych klientów dla swojej firmy', h: 5.5641, hOld: 8.1241, o: 8.1241, colon: 2.4, cut: { 1: 'p', 3: 'w' } },
