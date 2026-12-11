@@ -138,6 +138,7 @@ export default function App() {
   }, [settings.googleConnected, sync])
 
   const days = weekDays(week)
+  const isOff = (d: ISODate) => (settings.daysOff ?? []).includes(d)
   const openTask = tasks.find((t) => t.id === openId) ?? null
   const stars = northStarsOfWeek(tasks, week)
   const starsDone = stars.filter((t) => t.done).length
@@ -303,7 +304,7 @@ export default function App() {
             return (
               <button
                 key={d}
-                className={`strip-day ${d === selected ? 'is-active' : ''} ${d === now ? 'is-today' : ''} ${(settings.daysOff ?? []).includes(d) ? 'is-off' : ''}`}
+                className={`strip-day ${d === selected ? 'is-active' : ''} ${d === now ? 'is-today' : ''} ${isOff(d) ? `is-off ${isOff(addDays(d, -1)) && d !== days[0] ? 'is-off-prev' : ''} ${isOff(addDays(d, 1)) && d !== days[6] ? 'is-off-next' : ''}` : ''}`}
                 aria-current={d === selected ? 'date' : undefined}
                 onClick={() => setSelected(d)}
               >

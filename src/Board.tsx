@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
-import { dayMonth, dayNum, formatDuration, longDate, today, weekdayShort, type ISODate } from './dates'
+import { addDays, dayMonth, dayNum, formatDuration, longDate, today, weekdayShort, type ISODate } from './dates'
 import { toggleDone } from './actions'
 import { flyStar, mountStar } from './star3d'
 import { Check, ChevRight, Clock, MeetLogo, Repeat, Rollover, Star, Video } from './icons'
 import { QuickAdd } from './QuickAdd'
-import { isDayOff, moveTasks, plannedMinutes, tasksFor, toggleDayOff, useStore, type Task } from './store'
+import { isDayOff, moveTasks, nextWorkday, openTasksOn, plannedMinutes, tasksFor, toggleDayOff, useStore, type Task } from './store'
 
 interface ItemProps {
   task: Task
@@ -218,6 +218,17 @@ export function DayColumn({ date, tasks, selectedId, picked, picking, active, on
   const isToday = date === today()
   const { settings } = useStore()
   const off = !!date && isDayOff(date, settings)
+  // sąsiednie wolne dni łączą się w jeden szary blok
+  const offPrev = off && isDayOff(addDays(date, -1), settings)
+  const offNext = off && isDayOff(addDays(date, 1), settings)
+  // dzień właśnie oznaczony jako wolny, a ma zadania: pytamy, co z nimi zrobić
+  const [ask, setAsk] = useState(false)
+  const open = date ? openTasksOn(date, tasks) : []
+  const moveTo = off && date ? nextWorkday(addDays(date, 1), settings.daysOff ?? []) : null
+  const moveOpen = (to: ISODate) => {
+    moveTasks(open.map((t) => t.id), to)
+    setAsk(false)
+  }
 
   // telefon: po wejściu w dzień gwiazdy kluczowych zadań wlatują jedna po drugiej
   const root = useRef<HTMLElement>(null)
@@ -237,7 +248,7 @@ export function DayColumn({ date, tasks, selectedId, picked, picking, active, on
   return (
     <section
       ref={root}
-      className={`col ${active ? 'col--active' : ''} ${isToday ? 'col--today' : ''} ${over ? 'col--over' : ''} ${off ? 'col--off' : ''}`}
+      className={`col ${active ? 'col--active' : ''} ${isToday ? 'col--today' : ''} ${over ? 'col--over' : ''} ${off ? 'col--off' : ''} ${offPrev ? 'col--off-prev' : ''} ${offNext ? 'col--off-next' : ''}`}
       aria-label={date ? longDate(date) : 'Później'}
       onDragOver={(e) => {
         e.preventDefault()
@@ -266,7 +277,7 @@ export function DayColumn({ date, tasks, selectedId, picked, picking, active, on
         {date ? (
           <button
             className="col-day"
-            onClick={() => toggleDayOff(date)}
+            onClick={() => setAsk(toggleDayOff(date) && open.length > 0)}
             aria-pressed={off}
             title={off ? 'Dzień wolny — kliknij, żeby przywrócić' : 'Kliknij, żeby oznaczyć dzień jako wolny'}
           >
@@ -283,6 +294,25 @@ export function DayColumn({ date, tasks, selectedId, picked, picking, active, on
           {minutes > 0 && <span className="chip chip--total">{formatDuration(minutes)}</span>}
         </span>
       </header>
+      {off && ask && open.length > 0 && moveTo && (
+        <div className="col-ask" role="group" aria-label="Zadania w wolnym dniu">
+          <p>
+            {open.length === 1 ? 'W tym dniu jest 1 zadanie.' : `W tym dniu są zadania: ${open.length}.`} Przenieść na najbliższy dzień roboczy?
+          </p>
+          <div className="col-ask-row">
+            <button className="btn" onClick={() => moveOpen(moveTo)}>
+              Przenieś na {weekdayShort(moveTo)} {dayMonth(moveTo)}
+            </button>
+            <label className="btn btn--ghost col-ask-date">
+              Inny dzień
+              <input type="date" min={today()} onChange={(e) => e.target.value && moveOpen(e.target.value)} aria-label="Wybierz dzień dla zadań" />
+            </label>
+            <button className="btn btn--ghost" onClick={() => setAsk(false)}>
+              Zostaw
+            </button>
+          </div>
+        </div>
+      )}
       <ul className="col-list">
         {items.map((t) => (
           <TaskItem

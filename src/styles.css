@@ -5695,3 +5695,72 @@ button.matrix-row.is-picked:hover {
   color: var(--danger);
   font-size: 13px;
 }
+
+/* sąsiednie wolne dni: jeden szary blok */
+.strip-day.is-off.is-off-prev:not(.is-active) {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+.strip-day.is-off.is-off-next:not(.is-active) {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+@media (max-width: 959px) {
+  /* cień tylko od góry, żeby na styku dni nie było widać krawędzi */
+  .strip-day.is-off:not(.is-active) {
+    box-shadow: inset 0 3px 5px -2px rgba(25, 29, 69, 0.18);
+  }
+}
+@media (min-width: 960px) {
+  .board > .col.col--off.col--off-next {
+    margin-right: -22px;
+    padding-right: 22px;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    box-shadow: inset 0 2px 6px -1px rgba(25, 29, 69, 0.1);
+  }
+  .board > .col.col--off.col--off-prev {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+    box-shadow: inset 0 2px 6px -1px rgba(25, 29, 69, 0.1);
+  }
+}
+/* pytanie o zadania w dniu oznaczonym jako wolny */
+.col-ask {
+  margin: 4px 0 10px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--bg);
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+}
+.col-ask p {
+  margin: 0 0 10px;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.4;
+}
+.col-ask-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.col-ask-row .btn {
+  min-height: 36px;
+  padding: 0 12px;
+  font-size: 13px;
+}
+.col-ask-date {
+  position: relative;
+  cursor: pointer;
+}
+.col-ask-date input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.col.col--off .col-ask {
+  opacity: 1;
+}

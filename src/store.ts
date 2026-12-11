@@ -410,30 +410,21 @@ export function nextWorkday(from: ISODate, off: ISODate[] = state.settings.daysO
   return day
 }
 
-/**
- * Oznacza dzień jako wolny albo zdejmuje to oznaczenie. Zadania, które same przeszły na ten dzień
- * z wcześniejszych dni, idą dalej; to, co ktoś zaplanował na ten dzień ręcznie, zostaje.
- * Zwraca liczbę przesuniętych zadań (albo null, gdy dzień przestał być wolny).
- */
-export function toggleDayOff(date: ISODate): number | null {
+/** Oznacza dzień jako wolny albo zdejmuje to oznaczenie. Zwraca nowy stan (true = wolny). Zadań nie rusza. */
+export function toggleDayOff(date: ISODate): boolean {
   const off = state.settings.daysOff ?? []
   if (off.includes(date)) {
     updateSettings({ daysOff: off.filter((d) => d !== date) })
     runRollover()
-    return null
+    return false
   }
   // minione wolne dni nie są już potrzebne
-  const daysOff = [...off.filter((d) => d >= today()), date].sort()
-  const target = nextWorkday(date, daysOff)
-  let moved = 0
-  const tasks = state.tasks.map((t) => {
-    if (t.kind !== 'task' || t.done || t.date !== date || !t.rolledFrom || date < today()) return t
-    moved++
-    return { ...t, date: target }
-  })
-  set({ tasks, settings: { ...state.settings, daysOff } })
-  return moved
+  updateSettings({ daysOff: [...off.filter((d) => d >= today()), date].sort() })
+  return true
 }
+
+/** Nieukończone zadania dnia (bez spotkań) — to o nie pytamy, gdy dzień staje się wolny. */
+export const openTasksOn = (date: ISODate, tasks: Task[] = state.tasks) => tasks.filter((t) => t.date === date && t.kind === 'task' && !t.done && !t.gSynced)
 
 export interface GoogleEvent {
   id: string

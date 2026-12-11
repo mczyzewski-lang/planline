@@ -54,24 +54,22 @@ test('kolejny termin trzyma rytm i nie wypada w przeszłości', async () => {
 })
 
 test('zaległe zadania omijają dni wolne', async () => {
-  const { addTask, getState, runRollover, toggleDayOff, updateTask } = await import('./store')
+  const { addTask, getState, nextWorkday, openTasksOn, runRollover, toggleDayOff, updateTask } = await import('./store')
   const { addDays, today } = await import('./dates')
   const now = today()
   const late = addTask('Zaległe', addDays(now, -2))!
-  const planned = addTask('Zaplanowane na dziś', now)!
   runRollover()
   const find = (id: string) => getState().tasks.find((t) => t.id === id)!
   expect(find(late.id).date).toBe(now)
-  // dziś i jutro wolne: przeniesione zadanie idzie na pojutrze, ręcznie zaplanowane zostaje
-  toggleDayOff(addDays(now, 1))
-  expect(toggleDayOff(now)).toBe(1)
-  expect(find(late.id).date).toBe(addDays(now, 2))
-  expect(find(planned.id).date).toBe(now)
-  // kolejne zaległe też omija wolne dni
-  updateTask(planned.id, { date: addDays(now, -1) })
+  // oznaczenie dnia jako wolnego nie rusza zadań — o to pyta interfejs
+  expect(toggleDayOff(addDays(now, 1))).toBe(true)
+  expect(toggleDayOff(now)).toBe(true)
+  expect(openTasksOn(now).map((t) => t.id)).toEqual([late.id])
+  expect(nextWorkday(now)).toBe(addDays(now, 2))
+  // zaległe z wcześniejszych dni omija wolne dni
+  updateTask(late.id, { date: addDays(now, -1) })
   runRollover()
-  expect(find(planned.id).date).toBe(addDays(now, 2))
-  // zdjęcie oznaczenia przywraca zwykłe zachowanie
-  expect(toggleDayOff(now)).toBeNull()
+  expect(find(late.id).date).toBe(addDays(now, 2))
+  expect(toggleDayOff(now)).toBe(false)
   expect(getState().settings.daysOff).toEqual([addDays(now, 1)])
 })
