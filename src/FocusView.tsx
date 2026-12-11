@@ -17,6 +17,7 @@ import {
   setMinutes,
   setMode,
   setPlaying,
+  setPlayStartsTimer,
   setScene,
   setVolume,
   startTimer,
@@ -247,6 +248,11 @@ export function FocusView() {
               min
             </label>
           </div>
+
+          <label className="focus-link">
+            <input type="checkbox" checked={f.playStartsTimer} onChange={(e) => setPlayStartsTimer(e.target.checked)} />
+            Przycisk ▶ na górnym pasku włącza muzykę razem z minutnikiem
+          </label>
 
           <div className="focus-task">
             {task && (

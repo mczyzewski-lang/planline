@@ -33,6 +33,8 @@ export interface FocusState {
   station: string | null
   playing: boolean
   volume: number
+  /** przycisk ▶ na górnym pasku włącza razem z muzyką także minutnik */
+  playStartsTimer: boolean
   custom: Station[]
   /** tło widoku skupienia */
   scene: SkyTheme
@@ -65,6 +67,7 @@ function load(): FocusState {
     station: null,
     playing: false,
     volume: 60,
+    playStartsTimer: true,
     custom: [],
     scene: 'sky',
     now: Date.now(),
@@ -190,6 +193,25 @@ export const keepPeek = () => clearTimeout(peekTimer)
 export const setScene = (scene: SkyTheme) => set({ scene })
 export const setPlaying = (playing: boolean) => set({ playing })
 export const setVolume = (volume: number) => set({ volume })
+export const setPlayStartsTimer = (on: boolean) => set({ playStartsTimer: on })
+
+/** Czy przycisk ▶ na pasku pokazuje „pauzę”: gra muzyka albo (gdy minutnik jest z nim powiązany) biegnie czas. */
+export const quickOn = (s: FocusState) => s.playing || (s.playStartsTimer && isRunning(s))
+
+/** Przycisk ▶ na górnym pasku: jednym kliknięciem muzyka i minutnik (minutnik tylko, gdy jest powiązany). */
+export function quickToggle() {
+  const timer = state.playStartsTimer
+  if (quickOn(state)) {
+    set({ playing: false, ...(timer && isRunning(state) ? { remaining: secondsLeft(state), endsAt: null } : {}) })
+    return
+  }
+  const left = secondsLeft(state) || totalSeconds(state)
+  set({
+    station: state.station ?? STATIONS[0].key,
+    playing: true,
+    ...(timer && !isRunning(state) ? { endsAt: Date.now() + left * 1000, remaining: left } : {}),
+  })
+}
 
 /** Rozpoznaje link do filmu, transmisji albo playlisty YouTube. */
 export function parseYouTube(url: string): string | null {

@@ -12,13 +12,13 @@ import { StarWorkshop } from './StarWorkshop'
 import { StarsSheet } from './StarsSheet'
 import { initDoers } from './doers/challenge'
 import { DoersCard } from './doers/DoersCard'
-import { formatClock, isRunning, openFocus, secondsLeft, setPeek, setPlaying, useFocus } from './focus'
+import { formatClock, isRunning, openFocus, quickOn, quickToggle, secondsLeft, setPeek, useFocus } from './focus'
 import { FocusView } from './FocusView'
 import * as g from './google'
 import { slideIn, slideSwap, useSwipe } from './swipe'
 import { restoreOwnedPlans } from './shop/plan'
 import { preloadFx } from './fx'
-import { Chat, ChevLeft, ChevRight, Gear, Inbox, Logo, Music, Pause, Play, Plus, Star, Timer } from './icons'
+import { Chat, ChevLeft, ChevRight, Gear, Inbox, Logo, Pause, Play, Plus, Star, Timer } from './icons'
 import { Login } from './Login'
 import { setNotifier } from './notify'
 import { QuickAdd } from './QuickAdd'
@@ -283,27 +283,27 @@ export default function App() {
               </button>
             )}
             {syncing && <img className="syncgif" src="./logo-loader.gif" alt="Synchronizuję" width={28} height={28} />}
-            <button
-              className={`focusbtn ${focus.active ? 'is-active' : ''} ${isRunning(focus) ? 'is-running' : ''}`}
-              onClick={() => openFocus()}
-              aria-label={focus.active ? `Tryb skupienia, pozostało ${formatClock(secondsLeft(focus))}` : 'Tryb skupienia'}
-              title="Tryb skupienia"
-            >
-              <Timer width={18} height={18} />
-              <span>{focus.active ? formatClock(secondsLeft(focus)) : 'Fokus'}</span>
-            </button>
-            {focus.active && focus.station && (
-              <button
-                className={`musicbtn ${focus.playing ? 'is-playing' : ''}`}
-                onClick={() => setPlaying(!focus.playing)}
-                aria-label={focus.playing ? 'Wstrzymaj muzykę' : 'Włącz muzykę'}
-                onMouseEnter={(e) => setPeek(e.currentTarget)}
-                onMouseLeave={() => setPeek(null)}
-                onFocus={(e) => setPeek(e.currentTarget)}
-                onBlur={() => setPeek(null)}
-              >
-                <Music className="musicbtn-note" width={16} height={16} />
-                {focus.playing ? <Pause width={16} height={16} /> : <Play width={16} height={16} />}
+            {focus.active ? (
+              <div className={`focuspill ${isRunning(focus) ? 'is-running' : ''}`}>
+                <button className="focuspill-time" onClick={() => openFocus()} aria-label={`Tryb skupienia, pozostało ${formatClock(secondsLeft(focus))}`} title="Tryb skupienia">
+                  {formatClock(secondsLeft(focus))}
+                </button>
+                <button
+                  className={`focuspill-play ${quickOn(focus) ? 'is-on' : ''}`}
+                  onClick={quickToggle}
+                  aria-label={quickOn(focus) ? 'Wstrzymaj' : focus.playStartsTimer ? 'Włącz muzykę i minutnik' : 'Włącz muzykę'}
+                  onMouseEnter={(e) => focus.station && setPeek(e.currentTarget)}
+                  onMouseLeave={() => setPeek(null)}
+                  onFocus={(e) => focus.station && setPeek(e.currentTarget)}
+                  onBlur={() => setPeek(null)}
+                >
+                  {quickOn(focus) ? <Pause width={14} height={14} /> : <Play width={14} height={14} />}
+                </button>
+              </div>
+            ) : (
+              <button className="focusbtn" onClick={() => openFocus()} aria-label="Tryb skupienia" title="Tryb skupienia">
+                <Timer width={18} height={18} />
+                <span>Fokus</span>
               </button>
             )}
             <button className="iconbtn social-btn" onClick={() => (social.open ? closeSocial() : openSocial())} aria-label={unread ? `Przestrzenie, nieprzeczytane: ${unread}` : 'Przestrzenie'} title="Przestrzenie — rozmowy i propozycje zadań">
