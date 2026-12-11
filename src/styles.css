@@ -5862,7 +5862,6 @@ button.matrix-row.is-picked:hover,
   .strip-later {
     position: relative;
     z-index: 1;
-    box-shadow: -6px 0 0 var(--bg);
   }
   .strip-later:not(.is-active) {
     background: var(--bg);
