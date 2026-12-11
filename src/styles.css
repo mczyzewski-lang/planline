@@ -5898,3 +5898,16 @@ button.matrix-row.is-picked:hover,
 .kb-open .sheet {
   max-height: calc(var(--vv-h, 92dvh) - 12px);
 }
+
+/* droga do celu: długi tytuł zadania nie może rozpychać tabeli poza arkusz */
+.matrix {
+  grid-template-columns: minmax(0, 1fr);
+}
+.matrix-open,
+.starsheet-list,
+.starsheet-list li {
+  min-width: 0;
+}
+.sheet {
+  overflow-x: hidden;
+}
