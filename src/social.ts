@@ -198,6 +198,17 @@ export async function connectSocial() {
   }
 }
 
+/** Sesja wydana przez serwer razem z logowaniem Google (logowanie kodem). */
+export async function adoptSession(token: string) {
+  // poprzednia sesja tego urządzenia nie jest już potrzebna
+  if (session() && session() !== token) api('POST', '/auth/logout').catch(() => {})
+  clearTimeout(retryTimer)
+  socket?.close()
+  socket = null
+  localStorage.setItem(SESSION, token)
+  await start()
+}
+
 export function disconnectSocial() {
   if (session()) api('POST', '/auth/logout').catch(() => {})
   dropSession()

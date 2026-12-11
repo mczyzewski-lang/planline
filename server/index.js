@@ -1,6 +1,6 @@
 // Serwer Planline: podaje zbudowaną aplikację i obsługuje przestrzenie (czat + propozycje zadań).
 // Zadania użytkowników zostają w ich przeglądarkach — serwer zna tylko to, co ktoś komuś zaproponował.
-import { randomBytes } from 'node:crypto'
+import { createCipheriv, createDecipheriv, createHash, randomBytes } from 'node:crypto'
 import { existsSync, readFileSync } from 'node:fs'
 import { createServer } from 'node:http'
 import path from 'node:path'
@@ -12,6 +12,8 @@ import { WebSocketServer } from 'ws'
 const PORT = Number(process.env.PORT) || 3000
 const DATABASE_URL = process.env.DATABASE_URL
 const CLIENT_ID = (process.env.GOOGLE_CLIENT_ID || process.env.VITE_GOOGLE_CLIENT_ID || '').trim()
+// Sekret klienta OAuth: z nim serwer sam odnawia dostęp do Kalendarza Google (bez niego dostęp wygasa po godzinie).
+const CLIENT_SECRET = (process.env.GOOGLE_CLIENT_SECRET || '').trim()
 // Logowanie bez Google — wyłącznie do testów lokalnych, nigdy na produkcji.
 const DEV_AUTH = process.env.DEV_AUTH === '1'
 const DIST = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../dist')
@@ -73,6 +75,7 @@ create index if not exists space_tasks_space on space_tasks (space_id, id);
 alter table spaces drop constraint if exists spaces_owner_id_key;
 alter table messages add column if not exists mentions jsonb;
 alter table spaces add column if not exists icon text;
+alter table users add column if not exists google_refresh text;
 alter table space_tasks add column if not exists notes text not null default '';
 create table if not exists reads (
   user_id bigint not null references users(id) on delete cascade,
@@ -131,6 +134,38 @@ async function googleProfile(accessToken) {
   const p = await res.json()
   if (!p.email || p.email_verified === false) throw fail(401, 'Konto Google nie ma potwierdzonego adresu e-mail.')
   return { email: p.email.toLowerCase(), name: p.name || p.email, picture: p.picture || null }
+}
+
+// ——— stały dostęp do Kalendarza Google ———
+// Token odświeżania leży w bazie zaszyfrowany kluczem z sekretu klienta; przeglądarka nigdy go nie dostaje.
+
+const OFFLINE = Boolean(CLIENT_ID && CLIENT_SECRET)
+const sealKey = createHash('sha256').update(`planline-refresh:${CLIENT_SECRET}`).digest()
+function seal(text) {
+  const iv = randomBytes(12)
+  const c = createCipheriv('aes-256-gcm', sealKey, iv)
+  const body = Buffer.concat([c.update(text, 'utf8'), c.final()])
+  return Buffer.concat([iv, c.getAuthTag(), body]).toString('base64url')
+}
+function unseal(sealed) {
+  try {
+    const raw = Buffer.from(sealed, 'base64url')
+    const d = createDecipheriv('aes-256-gcm', sealKey, raw.subarray(0, 12))
+    d.setAuthTag(raw.subarray(12, 28))
+    return Buffer.concat([d.update(raw.subarray(28)), d.final()]).toString('utf8')
+  } catch {
+    return null
+  }
+}
+async function googleToken(params) {
+  const res = await fetch('https://oauth2.googleapis.com/token', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({ client_id: CLIENT_ID, client_secret: CLIENT_SECRET, ...params }),
+  })
+  const data = await res.json().catch(() => ({}))
+  if (!res.ok) throw Object.assign(fail(401, 'Google odrzuciło logowanie — spróbuj ponownie.'), { google: data.error })
+  return data
 }
 
 async function signIn({ email, name, picture }) {
@@ -261,9 +296,45 @@ api.use((_req, _res, next) => (pool ? next() : next(fail(503, 'Przestrzenie nie 
 api.post(
   '/auth/google',
   wrap(async (req, res) => {
+    const authCode = String(req.body?.code ?? '')
+    if (authCode) {
+      // logowanie z kodem: serwer wymienia go na tokeny i zachowuje token odświeżania
+      if (!OFFLINE) throw fail(400, 'Serwer nie ma sekretu klienta Google.')
+      if (req.get('x-requested-with') !== 'XmlHttpRequest') throw fail(400, 'Nieprawidłowe żądanie.')
+      const t = await googleToken({ code: authCode, grant_type: 'authorization_code', redirect_uri: 'postmessage' })
+      const out = await signIn(await googleProfile(t.access_token))
+      if (t.refresh_token) await q('update users set google_refresh = $1 where id = $2', [seal(t.refresh_token), out.user.id])
+      const [row] = await q('select google_refresh from users where id = $1', [out.user.id])
+      const renewable = Boolean(row?.google_refresh && unseal(row.google_refresh))
+      return res.json({ ...out, google: { accessToken: t.access_token, expiresIn: Number(t.expires_in) || 3600 }, renewable })
+    }
     const token = String(req.body?.accessToken ?? '')
     if (!token) throw fail(400, 'Brak tokenu Google.')
     res.json(await signIn(await googleProfile(token)))
+  }),
+)
+
+api.get('/auth/config', (_req, res) => res.json({ offline: OFFLINE }))
+
+// Świeży token dostępu do kalendarza dla zalogowanego konta — bez okna logowania.
+api.post(
+  '/auth/google/token',
+  requireAuth,
+  wrap(async (req, res) => {
+    const [row] = await q('select google_refresh from users where id = $1', [req.user.id])
+    const refresh = OFFLINE && row?.google_refresh ? unseal(row.google_refresh) : null
+    if (!refresh) throw fail(409, 'Połącz Kalendarz Google ponownie.')
+    try {
+      const t = await googleToken({ refresh_token: refresh, grant_type: 'refresh_token' })
+      res.json({ accessToken: t.access_token, expiresIn: Number(t.expires_in) || 3600 })
+    } catch (e) {
+      // dostęp cofnięty w koncie Google albo token unieważniony — trzeba połączyć od nowa
+      if (e.google === 'invalid_grant') {
+        await q('update users set google_refresh = null where id = $1', [req.user.id])
+        throw fail(409, 'Połącz Kalendarz Google ponownie.')
+      }
+      throw fail(502, 'Google chwilowo nie odpowiada — spróbuj za chwilę.')
+    }
   }),
 )
 

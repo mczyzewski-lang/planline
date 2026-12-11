@@ -57,6 +57,7 @@ Serwer (`server/index.js`, Express + WebSocket + Postgres) sam zakłada tabele p
 | --- | --- |
 | `DATABASE_URL` | Adres bazy Postgres. Na Railway: w usłudze aplikacji dodaj zmienną z referencją `${{Postgres.DATABASE_URL}}`. Bez niej aplikacja działa, ale przestrzenie są wyłączone. |
 | `GOOGLE_CLIENT_ID` | Opcjonalnie; domyślnie brany z `VITE_GOOGLE_CLIENT_ID`. Gdy ustawiony, serwer przyjmuje tylko tokeny Google wydane dla tego Client ID. |
+| `GOOGLE_CLIENT_SECRET` | Opcjonalnie; sekret klienta OAuth (Google Cloud Console → Klienty → ten sam klient co Client ID). Z nim serwer sam odnawia dostęp do Kalendarza Google — użytkownik łączy kalendarz raz. Bez niego dostęp wygasa po godzinie i trzeba go odnawiać kliknięciem. Token odświeżania leży w bazie zaszyfrowany kluczem z tego sekretu; zmiana sekretu oznacza ponowne połączenie kalendarza przez każdego użytkownika. |
 | `DEV_AUTH` | Tylko do testów lokalnych (`DEV_AUTH=1` włącza logowanie bez Google). **Nigdy nie ustawiaj na produkcji.** |
 
 Lokalnie: `DATABASE_URL=… DEV_AUTH=1 PORT=3001 npm start` i obok `npm run dev` (Vite przekazuje `/api` i `/ws` na port 3001); wejście z `?devuser=ala@x.pl&devname=Ala` loguje testowego użytkownika.

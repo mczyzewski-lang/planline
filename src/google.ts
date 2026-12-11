@@ -2,13 +2,17 @@ import { addDays, toISO, toRFC3339, endTime, type ISODate } from './dates'
 import type { GoogleEvent, Task, User } from './store'
 
 /**
- * Integracja z Kalendarzem Google w całości po stronie przeglądarki
- * (Google Identity Services + Calendar REST API) — bez własnego backendu.
- * Wymaga OAuth Client ID typu „Web application” wpisanego w ustawieniach.
+ * Integracja z Kalendarzem Google (Google Identity Services + Calendar REST API).
+ * Gdy serwer ma sekret klienta OAuth, logowanie idzie kodem: serwer zachowuje token odświeżania
+ * i wydaje świeży dostęp do kalendarza bez okna logowania. Bez sekretu zostaje tryb przeglądarkowy,
+ * w którym dostęp wygasa po godzinie.
  */
 const SCOPE = 'openid email profile https://www.googleapis.com/auth/calendar.events'
 const API = 'https://www.googleapis.com/calendar/v3/calendars/primary/events'
 const TOKEN_KEY = 'planline:gtoken'
+/** Serwer ma token odświeżania tego konta — dostęp do kalendarza odnawia się sam. */
+const RENEWABLE_KEY = 'planline:grenew'
+const SESSION_KEY = 'planline:session'
 
 declare const google: any
 
@@ -43,7 +47,44 @@ function storedToken(): string | null {
   }
 }
 
-export const hasToken = () => storedToken() !== null
+const renewable = () => localStorage.getItem(RENEWABLE_KEY) === '1' && !!localStorage.getItem(SESSION_KEY)
+export const isRenewable = renewable
+/** Czy kalendarz jest dostępny: jest ważny token albo serwer potrafi wydać nowy. */
+export const hasToken = () => storedToken() !== null || renewable()
+
+const saveToken = (value: string, expiresIn: number) =>
+  sessionStorage.setItem(TOKEN_KEY, JSON.stringify({ value, exp: Date.now() + expiresIn * 1000 } satisfies Token))
+
+let offlineMode: Promise<boolean> | null = null
+/** Czy serwer obsługuje logowanie kodem (ma sekret klienta). Pytamy raz, zawczasu — okno logowania musi otworzyć się od razu po kliknięciu. */
+export const offlineAvailable = () =>
+  (offlineMode ??= fetch('/api/auth/config')
+    .then((r) => (r.ok ? r.json() : null))
+    .then((c) => c?.offline === true)
+    .catch(() => false))
+
+let renewing: Promise<string | null> | null = null
+/** Ważny token kalendarza; gdy lokalny wygasł, prosi serwer o nowy. */
+async function freshToken(): Promise<string | null> {
+  const t = storedToken()
+  if (t || !renewable()) return t
+  renewing ??= (async () => {
+    try {
+      const res = await fetch('/api/auth/google/token', { method: 'POST', headers: { Authorization: `Bearer ${localStorage.getItem(SESSION_KEY)}` } })
+      // 401: sesja Planline wygasła, 409: Google cofnęło dostęp — w obu przypadkach potrzebne jest ponowne połączenie
+      if (res.status === 401 || res.status === 409) localStorage.removeItem(RENEWABLE_KEY)
+      if (!res.ok) return null
+      const d = await res.json()
+      saveToken(d.accessToken, d.expiresIn)
+      return d.accessToken as string
+    } catch {
+      return null
+    } finally {
+      renewing = null
+    }
+  })()
+  return renewing
+}
 /** Ważny token Google (albo null) — serwer Planline potwierdza nim tożsamość. */
 export const accessToken = () => storedToken()
 
@@ -51,39 +92,68 @@ export const accessToken = () => storedToken()
  * Logowanie kontem Google: jedno okno zgody daje profil (imię, e-mail, zdjęcie) i dostęp do kalendarza.
  * Musi być wywołane z kliknięcia użytkownika (popup). `hint` pomija wybór konta przy ponownym logowaniu.
  */
-export async function connect(clientId: string, hint?: string): Promise<User> {
-  await loadGis()
+export async function connect(clientId: string, hint?: string): Promise<{ user: User; session?: string }> {
+  const [offline] = await Promise.all([offlineAvailable(), loadGis()])
+  const onError = (reject: (e: Error) => void) => (e: any) =>
+    reject(
+      new Error(
+        e?.type === 'popup_closed'
+          ? 'Okno logowania zostało zamknięte.'
+          : e?.type === 'popup_failed_to_open'
+            ? 'Przeglądarka zablokowała okno logowania — zezwól na wyskakujące okna.'
+            : 'Logowanie Google nie powiodło się.',
+      ),
+    )
+  if (offline) {
+    const code = await new Promise<string>((resolve, reject) => {
+      google.accounts.oauth2
+        .initCodeClient({
+          client_id: clientId,
+          scope: SCOPE,
+          ux_mode: 'popup',
+          login_hint: hint,
+          callback: (r: any) => (r.error || !r.code ? reject(new Error(r.error_description || r.error || 'Logowanie Google nie powiodło się.')) : resolve(r.code)),
+          error_callback: onError(reject),
+        })
+        .requestCode()
+    })
+    const res = await fetch('/api/auth/google', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XmlHttpRequest' },
+      body: JSON.stringify({ code }),
+    })
+    const data = await res.json().catch(() => null)
+    if (!res.ok) throw new Error(data?.error ?? 'Nie udało się połączyć z serwerem.')
+    saveToken(data.google.accessToken, data.google.expiresIn)
+    if (data.renewable) localStorage.setItem(RENEWABLE_KEY, '1')
+    else localStorage.removeItem(RENEWABLE_KEY)
+    return { user: { name: data.user.name, email: data.user.email, picture: data.user.picture ?? undefined }, session: data.token }
+  }
   await new Promise<void>((resolve, reject) => {
     const client = google.accounts.oauth2.initTokenClient({
       client_id: clientId,
       scope: SCOPE,
       callback: (r: any) => {
         if (r.error) return reject(new Error(r.error_description || r.error))
-        const token: Token = { value: r.access_token, exp: Date.now() + Number(r.expires_in) * 1000 }
-        sessionStorage.setItem(TOKEN_KEY, JSON.stringify(token))
+        saveToken(r.access_token, Number(r.expires_in))
         resolve()
       },
-      error_callback: (e: any) =>
-        reject(
-          new Error(
-            e?.type === 'popup_closed'
-              ? 'Okno logowania zostało zamknięte.'
-              : e?.type === 'popup_failed_to_open'
-                ? 'Przeglądarka zablokowała okno logowania — zezwól na wyskakujące okna.'
-                : 'Logowanie Google nie powiodło się.',
-          ),
-        ),
+      error_callback: onError(reject),
     })
     client.requestAccessToken({ prompt: '', hint })
   })
+  localStorage.removeItem(RENEWABLE_KEY)
   const info = await call('https://www.googleapis.com/oauth2/v3/userinfo')
-  return { name: info.name || info.email, email: info.email, picture: info.picture }
+  return { user: { name: info.name || info.email, email: info.email, picture: info.picture } }
 }
 
 export function disconnect() {
   const t = storedToken()
+  const keep = localStorage.getItem(RENEWABLE_KEY) === '1'
   sessionStorage.removeItem(TOKEN_KEY)
-  if (t && typeof google !== 'undefined') google.accounts.oauth2.revoke(t, () => {})
+  localStorage.removeItem(RENEWABLE_KEY)
+  // cofnięcie tokenu unieważnia też token odświeżania, z którego korzystają inne urządzenia — wtedy tylko zapominamy lokalny
+  if (t && !keep && typeof google !== 'undefined') google.accounts.oauth2.revoke(t, () => {})
 }
 
 export class AuthExpired extends Error {
@@ -93,15 +163,20 @@ export class AuthExpired extends Error {
 }
 
 async function call(url: string, init?: RequestInit) {
-  const token = storedToken()
-  if (!token) throw new AuthExpired()
-  const res = await fetch(url, {
-    ...init,
-    headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
-  })
+  const send = async () => {
+    const token = await freshToken()
+    if (!token) throw new AuthExpired()
+    return fetch(url, { ...init, headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' } })
+  }
+  let res = await send()
   if (res.status === 401) {
+    // token odrzucony przed czasem — jedna próba z nowym od serwera
     sessionStorage.removeItem(TOKEN_KEY)
-    throw new AuthExpired()
+    res = await send()
+    if (res.status === 401) {
+      sessionStorage.removeItem(TOKEN_KEY)
+      throw new AuthExpired()
+    }
   }
   if (!res.ok) {
     const body = await res.json().catch(() => null)
@@ -193,3 +268,5 @@ export async function createMeet(task: Task): Promise<GoogleEvent> {
   if (!ev) throw new Error('Google nie zwróciło utworzonego wydarzenia.')
   return ev
 }
+
+if (typeof window !== 'undefined' && typeof fetch === 'function') void offlineAvailable()
