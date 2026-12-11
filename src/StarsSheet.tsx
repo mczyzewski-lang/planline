@@ -4,7 +4,7 @@ import { Star3D } from './Board'
 import { addDays, dayMonth, today, weekDays, weekStart, weekdayShort, type ISODate } from './dates'
 import { Check, Close, Star } from './icons'
 import { clearable } from './clearable'
-import { setMainGoal, sortTasks, useStore, type Task } from './store'
+import { addTask, moveTask, setMainGoal, sortTasks, starLimitReached, useStore, type Task } from './store'
 
 interface Props {
   onClose: () => void
@@ -118,6 +118,41 @@ function GoalStar() {
       <Star filled width={30} height={30} />
       <Star3D />
     </span>
+  )
+}
+
+/** Dopisanie kluczowego zadania do tygodnia: ląduje w poniedziałek (w bieżącym tygodniu — dziś), dzień zmienia się kliknięciem w datę. */
+function WeekAdd({ week, limit }: { week: ISODate; limit: number }) {
+  const [title, setTitle] = useState('')
+  const [full, setFull] = useState(false)
+  const date = week < today() ? today() : week
+  return (
+    <form
+      className="starsheet-add"
+      onSubmit={(e) => {
+        e.preventDefault()
+        const text = title.trim().replace(/^\*+\s*/, '')
+        if (!text) return
+        if (starLimitReached(date)) return setFull(true)
+        addTask(`* ${text}`, date)
+        setTitle('')
+      }}
+    >
+      <Star filled width={16} height={16} />
+      <input
+        value={title}
+        onChange={(e) => {
+          setTitle(e.target.value)
+          setFull(false)
+        }}
+        placeholder="Dodaj kluczowe zadanie na ten tydzień"
+        aria-label="Nowe kluczowe zadanie"
+        enterKeyHint="done"
+        maxLength={200}
+      />
+      {title.trim() && <button className="starsheet-add-go">Dodaj</button>}
+      {full && <small role="alert">Ten tydzień ma już {limit} kluczowe zadania. Zdejmij gwiazdkę z innego albo zmień limit w Ustawieniach.</small>}
+    </form>
   )
 }
 
@@ -274,16 +309,18 @@ export function StarsSheet({ onClose, onOpenTask }: Props) {
                                 }}
                               >
                                 <span>{t.title}</span>
-                                <small>
-                                  {weekdayShort(t.date!)} {dayMonth(t.date!)}
-                                </small>
                               </button>
+                              <label className="starsheet-date" title="Zmień dzień">
+                                {weekdayShort(t.date!)} {dayMonth(t.date!)}
+                                <input type="date" value={t.date!} min={now} onChange={(e) => e.target.value && moveTask(t.id, e.target.value)} aria-label={`Dzień zadania: ${t.title}`} />
+                              </label>
                             </li>
                           ))}
                         </ul>
                       ) : (
-                        <p>Brak kluczowych zadań w tym tygodniu. Otwórz zadanie i oznacz je jako North Star.</p>
+                        <p>Brak kluczowych zadań w tym tygodniu. Dopisz je poniżej.</p>
                       )}
+                      <WeekAdd key={w} week={w} limit={settings.maxNorthStars} />
                     </div>
                   )}
                 </Fragment>
