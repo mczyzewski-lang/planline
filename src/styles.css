@@ -5981,3 +5981,8 @@ button.matrix-row.is-picked:hover,
   accent-color: #fff;
   flex: none;
 }
+
+/* klawiatura: lista musi dać się przewinąć tak, żeby ostatnie zadanie stanęło nad paskiem dodawania */
+.kb-open .board {
+  padding-bottom: calc(140px + var(--kb-inset, 0px));
+}

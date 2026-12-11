@@ -63,8 +63,9 @@ if (vv) {
     const covered = Math.max(0, root.clientHeight - vv.height - vv.offsetTop)
     root.style.setProperty('--kb-inset', `${open ? covered : 0}px`)
     root.classList.toggle('kb-open', open)
-    // iOS przewija stronę pod klawiaturą i chowa górę panelu — wracamy na początek
-    if (open && (window.scrollY || document.documentElement.scrollTop)) window.scrollTo(0, 0)
+    // iOS przewija stronę pod klawiaturą i chowa górę panelu rozmów — wracamy na początek.
+    // Tylko przy otwartym panelu: na liście zadań przewijanie musi działać, żeby pokazać dodane zadanie.
+    if (open && document.querySelector('.social') && (window.scrollY || document.documentElement.scrollTop)) window.scrollTo(0, 0)
   }
   vv.addEventListener('resize', fit)
   vv.addEventListener('scroll', fit)

@@ -77,9 +77,14 @@ export function QuickAdd({ date, variant, placeholder, inputRef }: Props) {
       requestAnimationFrame(() => {
         const el = document.querySelector<HTMLElement>(`[data-task-id="${added.id}"]`)
         if (!el) return
+        // widoczny kawałek listy: od paska dni do paska dodawania (który przy klawiaturze stoi nad nią)
         const r = el.getBoundingClientRect()
-        const bottom = (window.visualViewport?.height ?? window.innerHeight) - 90
-        if (r.top < 70 || r.bottom > bottom) el.scrollIntoView({ block: 'center', behavior: 'smooth' })
+        const view = window.visualViewport?.height ?? window.innerHeight
+        const bar = document.querySelector('.composer')?.getBoundingClientRect()
+        const bottom = Math.min(view, bar && bar.height ? bar.top : view) - 12
+        const top = Math.max(70, document.querySelector('.strip')?.getBoundingClientRect().bottom ?? 0) + 8
+        if (r.bottom > bottom) window.scrollBy({ top: r.bottom - bottom, behavior: 'smooth' })
+        else if (r.top < top) window.scrollBy({ top: r.top - top, behavior: 'smooth' })
         el.classList.add('task--landed')
         setTimeout(() => el.classList.remove('task--landed'), 1800)
       })
