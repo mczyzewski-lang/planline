@@ -256,6 +256,20 @@ export function StarsSheet({ onClose, onOpenTask }: Props) {
               Droga do celu
               <small>{stars.length ? `${doneAll}/${stars.length} kluczowych zadań zrobione` : 'kluczowe zadania tydzień po tygodniu'}</small>
             </h3>
+            {/* wklęsły cień dla zielonej (zrobionej) gwiazdki */}
+            <svg width="0" height="0" aria-hidden="true" style={{ position: 'absolute' }}>
+              <filter id="star-inset" x="-20%" y="-20%" width="140%" height="140%">
+                <feOffset in="SourceAlpha" dy="1.2" />
+                <feGaussianBlur stdDeviation="0.7" result="blur" />
+                <feComposite in="SourceAlpha" in2="blur" operator="out" result="edge" />
+                <feFlood floodColor="#064e2b" floodOpacity="0.75" />
+                <feComposite in2="edge" operator="in" result="shade" />
+                <feMerge>
+                  <feMergeNode in="SourceGraphic" />
+                  <feMergeNode in="shade" />
+                </feMerge>
+              </filter>
+            </svg>
             <div className="matrix" role="grid" aria-label="Kluczowe zadania w kolejnych tygodniach">
               <div className="matrix-row matrix-head" role="row">
                 <span />

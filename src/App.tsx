@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { DayColumn } from './Board'
+import { DayColumn, Star3D } from './Board'
 import { BulkBar } from './BulkBar'
 import { Avatar } from './Avatar'
 import { signIn } from './auth'
@@ -43,7 +43,7 @@ interface ToastState {
 
 const STRIP_DAYS = '.strip-day:not(.strip-later)'
 // główny cel nad dniem jest ten sam każdego dnia, więc przy przesuwaniu zostaje na miejscu
-const BOARD_PARTS = '.col--active > :not(.col-goal)'
+const BOARD_PARTS = '.col--active'
 
 export default function App() {
   const { tasks, settings } = useStore()
@@ -174,6 +174,7 @@ export default function App() {
     setWeek(weekStart(next))
   }
   // telefon: przesunięcie planu zmienia dzień, przesunięcie paska dni — tydzień
+  const goalText = settings.mainGoal?.text || ''
   const boardRef = useRef<HTMLElement>(null)
   const stripRef = useRef<HTMLElement>(null)
   useSwipe(boardRef, stepDay, BOARD_PARTS)
@@ -241,9 +242,6 @@ export default function App() {
       onPick={togglePick}
       active={(date ?? 'later') === selected}
       onOpen={setOpenId}
-      goal={settings.mainGoal?.text || ''}
-      onGoal={() => setShowStars(true)}
-      starFly={starFly}
     />
   )
 
@@ -403,6 +401,15 @@ export default function App() {
           className="board"
           ref={boardRef}
         >
+          {/* główny cel jest jeden dla wszystkich dni — stoi nad dniem i nie zmienia się przy przesuwaniu */}
+          <button className="col-goal" onClick={() => setShowStars(true)} aria-label={goalText ? `North Star: ${goalText}` : 'North Star: nazwij swój główny cel'}>
+            <span className={`task-starmark ${starFly ? 'is-flying' : ''}`}>
+              <Star filled width={15} height={15} />
+              <Star3D />
+            </span>
+            <span className="col-goal-text">{goalText || 'Nazwij swój główny cel'}</span>
+            <ChevRight width={14} height={14} />
+          </button>
           {days.slice(0, 5).map(col)}
           <div className="col-stack">
             {col(days[5])}

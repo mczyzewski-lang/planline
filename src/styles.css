@@ -5911,3 +5911,18 @@ button.matrix-row.is-picked:hover,
 .sheet {
   overflow-x: hidden;
 }
+
+/* zrobiona gwiazdka: wklęsły cień */
+.matrix-cell svg.is-done,
+.matrix-legend > svg.is-done {
+  filter: url(#star-inset);
+}
+/* „dziś” siedzi w kafelku; gdy są w nim gwiazdki, tylko wystaje znad krawędzi */
+.matrix-row .matrix-cell.is-today::after {
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+.matrix-row .matrix-cell.is-today.has-stars::after {
+  top: -5px;
+  transform: translateX(-50%);
+}

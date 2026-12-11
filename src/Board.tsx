@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { addDays, dayMonth, dayNum, formatDuration, longDate, today, weekdayShort, type ISODate } from './dates'
 import { toggleDone } from './actions'
 import { flyStar, mountStar } from './star3d'
-import { Check, ChevRight, Clock, MeetLogo, Repeat, Rollover, Star, Video } from './icons'
+import { Check, Clock, MeetLogo, Repeat, Rollover, Star, Video } from './icons'
 import { QuickAdd } from './QuickAdd'
 import { isDayOff, moveTasks, nextWorkday, openTasksOn, plannedMinutes, tasksFor, toggleDayOff, useStore, type Task } from './store'
 
@@ -202,14 +202,9 @@ interface ColumnProps {
   active: boolean
   onOpen: (id: string) => void
   onPick: (id: string) => void
-  /** nazwa głównego celu (North Star) — na telefonie linia pod nagłówkiem dnia */
-  goal: string
-  onGoal: () => void
-  /** właśnie zmieniono tydzień — gwiazda przy celu odlatuje i wraca */
-  starFly?: boolean
 }
 
-export function DayColumn({ date, tasks, selectedId, picked, picking, active, onOpen, onPick, goal, onGoal, starFly }: ColumnProps) {
+export function DayColumn({ date, tasks, selectedId, picked, picking, active, onOpen, onPick }: ColumnProps) {
   const dragIds = [...picked]
   const [over, setOver] = useState(false)
   const items = tasksFor(tasks, date)
@@ -265,14 +260,6 @@ export function DayColumn({ date, tasks, selectedId, picked, picking, active, on
         if (ids) moveTasks(ids.split(','), date)
       }}
     >
-      <button className="col-goal" onClick={onGoal} aria-label={goal ? `North Star: ${goal}` : 'North Star: nazwij swój główny cel'}>
-        <span className={`task-starmark ${starFly ? 'is-flying' : ''}`}>
-          <Star filled width={15} height={15} />
-          {active && <Star3D />}
-        </span>
-        <span className="col-goal-text">{goal || 'Nazwij swój główny cel'}</span>
-        <ChevRight width={14} height={14} />
-      </button>
       <header className="col-head">
         {date ? (
           <button
