@@ -15,6 +15,7 @@ import { DoersCard } from './doers/DoersCard'
 import { formatClock, isRunning, openFocus, secondsLeft, setPeek, setPlaying, useFocus } from './focus'
 import { FocusView } from './FocusView'
 import * as g from './google'
+import { useSwipe } from './swipe'
 import { restoreOwnedPlans } from './shop/plan'
 import { preloadFx } from './fx'
 import { Chat, ChevLeft, ChevRight, Gear, Inbox, Logo, Music, Pause, Play, Plus, Star, Timer } from './icons'
@@ -88,7 +89,6 @@ export default function App() {
   const [syncing, setSyncing] = useState(false)
   const [toastState, setToastState] = useState<ToastState | null>(null)
   const toastTimer = useRef<number>(undefined)
-  const touch = useRef<{ x: number; y: number } | null>(null)
 
   const toast = useCallback((msg: string, undo?: () => void, open?: () => void) => {
     setToastState({ msg, undo, open })
@@ -154,11 +154,16 @@ export default function App() {
     setSelected(now)
   }
   const stepDay = (delta: number) => {
-    if (selected === 'later') return
+    if (selected === 'later') return false
     const next = addDays(selected, delta)
     setSelected(next)
     setWeek(weekStart(next))
   }
+  // telefon: przesunięcie planu zmienia dzień, przesunięcie paska dni — tydzień
+  const boardRef = useRef<HTMLElement>(null)
+  const stripRef = useRef<HTMLElement>(null)
+  useSwipe(boardRef, stepDay)
+  useSwipe(stripRef, goWeek)
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -296,7 +301,7 @@ export default function App() {
           </div>
         </header>
 
-        <nav className="strip" aria-label="Dni tygodnia">
+        <nav className="strip" aria-label="Dni tygodnia" ref={stripRef}>
           {days.map((d) => {
             const dayTasks = tasksFor(tasks, d)
             const left = dayTasks.filter((t) => !t.done).length
@@ -379,15 +384,7 @@ export default function App() {
 
         <main
           className="board"
-          onTouchStart={(e) => (touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY })}
-          onTouchEnd={(e) => {
-            const s = touch.current
-            touch.current = null
-            if (!s) return
-            const dx = e.changedTouches[0].clientX - s.x
-            const dy = e.changedTouches[0].clientY - s.y
-            if (Math.abs(dx) > 70 && Math.abs(dy) < 40) stepDay(dx < 0 ? 1 : -1)
-          }}
+          ref={boardRef}
         >
           {days.slice(0, 5).map(col)}
           <div className="col-stack">

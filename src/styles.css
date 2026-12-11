@@ -5764,3 +5764,14 @@ button.matrix-row.is-picked:hover {
 .col.col--off .col-ask {
   opacity: 1;
 }
+
+/* telefon: plan i pasek dni jadą za palcem w poziomie; pionowe przewijanie zostaje przeglądarce */
+@media (max-width: 959px) {
+  .main {
+    overflow-x: clip;
+  }
+  .board,
+  .strip {
+    touch-action: pan-y;
+  }
+}
