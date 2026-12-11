@@ -5890,3 +5890,11 @@ button.matrix-row.is-picked:hover,
   letter-spacing: 0.02em;
   pointer-events: none;
 }
+
+/* telefon z otwartą klawiaturą: arkusz kończy się nad klawiaturą, a nie pod nią */
+.kb-open .sheet-backdrop {
+  padding-bottom: var(--kb-inset, 0px);
+}
+.kb-open .sheet {
+  max-height: calc(var(--vv-h, 92dvh) - 12px);
+}

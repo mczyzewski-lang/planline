@@ -145,6 +145,15 @@ function WeekAdd({ week, limit }: { week: ISODate; limit: number }) {
           setTitle(e.target.value)
           setFull(false)
         }}
+        onFocus={(e) => {
+          // klawiatura wysuwa się chwilę po dotknięciu pola — pilnujemy, żeby pole zostało nad nią
+          const el = e.currentTarget
+          const show = () => document.activeElement === el && el.scrollIntoView({ block: 'center', behavior: 'smooth' })
+          const vv = window.visualViewport
+          vv?.addEventListener('resize', show)
+          el.addEventListener('blur', () => vv?.removeEventListener('resize', show), { once: true })
+          setTimeout(show, 350)
+        }}
         placeholder="Dodaj kluczowe zadanie na ten tydzień"
         aria-label="Nowe kluczowe zadanie"
         enterKeyHint="done"
