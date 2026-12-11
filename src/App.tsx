@@ -15,6 +15,7 @@ import { DoersCard } from './doers/DoersCard'
 import { formatClock, isRunning, openFocus, secondsLeft, setPeek, setPlaying, useFocus } from './focus'
 import { FocusView } from './FocusView'
 import * as g from './google'
+import { restoreOwnedPlans } from './shop/plan'
 import { preloadFx } from './fx'
 import { Chat, ChevLeft, ChevRight, Gear, Inbox, Logo, Music, Pause, Play, Plus, Star, Timer } from './icons'
 import { Login } from './Login'
@@ -43,11 +44,21 @@ export default function App() {
   const { tasks, settings } = useStore()
   const focus = useFocus()
   const [now, setNow] = useState(today)
-  const [week, setWeek] = useState(() => weekStart(today()))
-  const [selected, setSelected] = useState<Selected>(today)
+  // ?day=RRRR-MM-DD otwiera plan na wskazanym dniu (np. pierwszy dzień kupionego planu)
+  const [firstDay] = useState(() => {
+    const day = new URLSearchParams(location.search).get('day')
+    if (!day || !/^\d{4}-\d{2}-\d{2}$/.test(day)) return today()
+    history.replaceState(null, '', location.pathname)
+    return day
+  })
+  const [week, setWeek] = useState(() => weekStart(firstDay))
+  const [selected, setSelected] = useState<Selected>(firstDay)
   // zmiana tygodnia: gwiazda przy celu odlatuje i wraca
   const [starFly, setStarFly] = useState(false)
   const firstWeek = useRef(true)
+  // plan kupiony jako gość trafia do zadań konta po zalogowaniu
+  useEffect(() => restoreOwnedPlans(), [settings.user?.email])
+
   useEffect(() => {
     if (firstWeek.current) return void (firstWeek.current = false)
     setStarFly(true)

@@ -28,6 +28,15 @@ export type EventName =
   | 'OfferTimerStarted'
   | 'CheckoutStarted'
   | 'PurchaseDemo'
+  | 'PlanPageViewed'
+  | 'PlanVideoStarted'
+  | 'PlanCheckoutStarted'
+  | 'PlanPurchased'
+  | 'PlanLoaded'
+  | 'TrialStarted'
+  | 'UpsellViewed'
+  | 'UpsellPurchased'
+  | 'UpsellDeclined'
 
 type Props = Record<string, string | number | boolean>
 

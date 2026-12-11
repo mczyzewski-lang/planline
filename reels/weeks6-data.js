@@ -16,7 +16,11 @@ const SPEC = {
 }
 const CUT_LEN = 2.7
 
-export const plan6 = (rid) => {
+// VSL for the plan's sales page: same film, but after "every step is described" a voice-over gives the price
+// and says what happens after the purchase (times from the take's word timestamps).
+const VSL = { cut: 2.95, len: 10.4, caps: [['Cały plan kosztuje dziewiętnaście złotych.', 0], ['Po zakupie od razu ląduje w Planline,', 2.8], ['aplikacji, w której odhaczasz go tydzień po tygodniu.', 5.36], ['Kliknij przycisk pod filmem.', 8.64]] }
+
+export const plan6 = (rid, vsl = false) => {
   const old = WEEKS[rid], s = SPEC[rid], P = old.phases.length, d = s.hOld - s.h
   const at = [0, ...old.at.slice(1, P + 2).map((t) => +(t - d).toFixed(3))] // hook, phases, stars
   const tStars = at[P + 1], tRest = tStars + REST, tSteps = tStars + STARS_DUR + GAP, tCta = tSteps + KLIKNIJ, tEnd = tSteps + s.o
@@ -27,6 +31,15 @@ export const plan6 = (rid) => {
     ...Object.entries(s.cut).map(([i, clip]) => ({ a: at[+i + 1], b: at[+i + 1] + CUT_LEN, t0: at[+i + 1], clip, silent: true })),
     { a: tSteps - 0.1, b: 999, t0: tSteps, clip: 'o' },
   ]
+  if (vsl) {
+    const tV = tSteps + VSL.cut + GAP
+    talk[talk.length - 1].b = tSteps + VSL.cut
+    return {
+      ...old, hook: s.hook, cta: s.cta, at, talk, tStars, tRest, tSteps, tCta: tV, tEnd: tV + VSL.len, vsl: true,
+      caps: [s.hook, ...old.phases.map((p) => p.say), STARS, STEPS, ...VSL.caps.map((c) => c[0])],
+      capAt: [...at, tSteps, ...VSL.caps.map((c) => tV + c[1]), tV + VSL.len],
+    }
+  }
   return {
     ...old, hook: s.hook, cta: s.cta, at, talk, tStars, tRest, tSteps, tCta, tEnd,
     caps: [s.hook, ...old.phases.map((p) => p.say), STARS, STEPS, `Kliknij, pobierz taki gotowy plan i ${s.cta}.`],

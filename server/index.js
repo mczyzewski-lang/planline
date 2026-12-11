@@ -14,6 +14,13 @@ const DATABASE_URL = process.env.DATABASE_URL
 const CLIENT_ID = (process.env.GOOGLE_CLIENT_ID || process.env.VITE_GOOGLE_CLIENT_ID || '').trim()
 // Sekret klienta OAuth: z nim serwer sam odnawia dostęp do Kalendarza Google (bez niego dostęp wygasa po godzinie).
 const CLIENT_SECRET = (process.env.GOOGLE_CLIENT_SECRET || '').trim()
+// Sklep (gotowe plany): bez klucza Stripe działa tryb demo, w którym nic nie jest pobierane.
+// Klucz produkcyjny (sk_live_) jest przyjmowany dopiero z STRIPE_LIVE=1, żeby nie włączyć prawdziwych płatności przypadkiem.
+const STRIPE_KEY = (process.env.STRIPE_SECRET_KEY || '').trim()
+const STRIPE = STRIPE_KEY.startsWith('sk_test_') || (STRIPE_KEY.startsWith('sk_live_') && process.env.STRIPE_LIVE === '1') ? STRIPE_KEY : ''
+const SHOP_MODE = !STRIPE ? 'demo' : STRIPE.startsWith('sk_test_') ? 'test' : 'live'
+// Adres wideo sprzedawanego po zakupie planu. Na produkcji bez niego dopłata nie jest oferowana.
+const UPSELL_VIDEO_URL = (process.env.UPSELL_VIDEO_URL || '').trim()
 // Logowanie bez Google — wyłącznie do testów lokalnych, nigdy na produkcji.
 const DEV_AUTH = process.env.DEV_AUTH === '1'
 const DIST = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../dist')
@@ -76,6 +83,17 @@ alter table spaces drop constraint if exists spaces_owner_id_key;
 alter table messages add column if not exists mentions jsonb;
 alter table spaces add column if not exists icon text;
 alter table users add column if not exists google_refresh text;
+create table if not exists orders (
+  id text primary key,
+  product text not null,
+  mode text not null,
+  paid boolean not null default false,
+  trial boolean not null default false,
+  upsell boolean not null default false,
+  customer text,
+  payment_method text,
+  created_at timestamptz not null default now()
+);
 alter table space_tasks add column if not exists notes text not null default '';
 create table if not exists reads (
   user_id bigint not null references users(id) on delete cascade,
@@ -101,9 +119,15 @@ create table if not exists plans (
 );
 `
 
+// produkty sklepu: ceny w groszach, brutto
+const PRODUCTS = {
+  'plan-etat': { name: 'Gotowy plan: z etatu na własną firmę (20 tygodni)', amount: 1900, page: '/gotowy-plan' },
+}
+const UPSELL = { name: 'Wideo: jak przejść plan krok po kroku', amount: 9700 }
+
 const ANGLES = ['outcome', 'identity', 'unfinished']
-const EVENTS = ['DoersLandingViewed', 'VSLStarted', 'VSLProgress', 'ChallengeCTAClicked', 'DemoTaskToggled', 'WorkbookStep', 'TaskDraftStarted', 'TaskDraftSubmitted', 'SignupStarted', 'SignupCompleted', 'ChallengeJoined', 'FirstTaskCompleted', 'ChallengeTaskCompleted', 'Day3Active', 'Day7Active', 'ChallengeEnded', 'ChallengeCompleted', 'ProgressShared', 'Day30Active', 'OfferViewed', 'OfferTimerStarted', 'CheckoutStarted', 'PurchaseDemo']
-const PROPS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'angle', 'day', 'total', 'days', 'tasks', 'count', 'pct', 'start', 'account', 'place', 'skipped', 'step', 'expired']
+const EVENTS = ['DoersLandingViewed', 'VSLStarted', 'VSLProgress', 'ChallengeCTAClicked', 'DemoTaskToggled', 'WorkbookStep', 'TaskDraftStarted', 'TaskDraftSubmitted', 'SignupStarted', 'SignupCompleted', 'ChallengeJoined', 'FirstTaskCompleted', 'ChallengeTaskCompleted', 'Day3Active', 'Day7Active', 'ChallengeEnded', 'ChallengeCompleted', 'ProgressShared', 'Day30Active', 'OfferViewed', 'OfferTimerStarted', 'CheckoutStarted', 'PurchaseDemo', 'PlanPageViewed', 'PlanVideoStarted', 'PlanCheckoutStarted', 'PlanPurchased', 'PlanLoaded', 'TrialStarted', 'UpsellViewed', 'UpsellPurchased', 'UpsellDeclined']
+const PROPS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'angle', 'day', 'total', 'days', 'tasks', 'count', 'pct', 'start', 'account', 'place', 'skipped', 'step', 'expired', 'mode', 'trial']
 /** Z właściwości zdarzenia zostają tylko znane klucze i krótkie, bezpieczne wartości — żadnego wolnego tekstu. */
 const cleanProps = (p) => {
   const out = {}
@@ -701,6 +725,155 @@ api.put(
 )
 
 // ——— pomiar lejka DOERS: nazwy zdarzeń i liczby, nigdy treść zadań ———
+// ——— sklep: gotowy plan, dopłata za wideo ———
+
+/** Wywołanie API Stripe (formularz z zagnieżdżonymi kluczami, bez biblioteki). */
+async function stripe(method, url, params) {
+  const body = new URLSearchParams()
+  const put = (key, v) => {
+    if (v === undefined || v === null) return
+    if (typeof v === 'object') for (const [k, x] of Object.entries(v)) put(`${key}[${k}]`, x)
+    else body.append(key, String(v))
+  }
+  for (const [k, v] of Object.entries(params ?? {})) put(k, v)
+  const res = await fetch(`https://api.stripe.com/v1${url}${method === 'GET' && params ? `?${body}` : ''}`, {
+    method,
+    headers: { Authorization: `Bearer ${STRIPE}`, 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: method === 'GET' ? undefined : body,
+  })
+  const data = await res.json().catch(() => ({}))
+  if (!res.ok) throw Object.assign(fail(502, 'Płatność chwilowo niedostępna — spróbuj ponownie.'), { stripe: data.error })
+  return data
+}
+const origin = (req) => `${req.get('x-forwarded-proto')?.split(',')[0] || req.protocol}://${req.get('host')}`
+const upsellOffered = () => SHOP_MODE !== 'live' || Boolean(UPSELL_VIDEO_URL)
+const orderView = (o) => ({
+  id: o.id,
+  product: o.product,
+  mode: o.mode,
+  paid: o.paid,
+  trial: o.trial,
+  upsell: o.upsell,
+  upsellOffered: upsellOffered(),
+  videoUrl: o.upsell ? UPSELL_VIDEO_URL || null : null,
+})
+const lineItem = (p) => ({ quantity: 1, price_data: { currency: 'pln', unit_amount: p.amount, product_data: { name: p.name } } })
+
+/** Zamówienie z bazy; płatność Stripe potwierdzamy u źródła, nie na słowo przeglądarki. */
+async function loadOrder(id) {
+  const [o] = await q('select * from orders where id = $1', [String(id)])
+  if (!o) throw fail(404, 'Nie ma takiego zamówienia.')
+  if (o.mode === 'demo' || !STRIPE) return o
+  if (!o.paid) {
+    const cs = await stripe('GET', `/checkout/sessions/${encodeURIComponent(o.id)}`, { expand: { 0: 'payment_intent' } })
+    if (cs.payment_status === 'paid') {
+      o.paid = true
+      o.customer = typeof cs.customer === 'string' ? cs.customer : null
+      o.payment_method = typeof cs.payment_intent?.payment_method === 'string' ? cs.payment_intent.payment_method : null
+      await q('update orders set paid = true, customer = $2, payment_method = $3 where id = $1', [o.id, o.customer, o.payment_method])
+    }
+  }
+  if (!o.upsell && o.paid) {
+    // dopłata mogła przejść osobnym oknem płatności
+    const [extra] = await q("select id from orders where product = $1 and paid = false and mode <> 'demo'", [`upsell:${o.id}`])
+    if (extra) {
+      const cs = await stripe('GET', `/checkout/sessions/${encodeURIComponent(extra.id)}`)
+      if (cs.payment_status === 'paid') {
+        await q('update orders set paid = true where id = $1', [extra.id])
+        await q('update orders set upsell = true where id = $1', [o.id])
+        o.upsell = true
+      }
+    }
+  }
+  return o
+}
+
+api.get('/shop/config', (_req, res) => res.json({ mode: SHOP_MODE, products: PRODUCTS, upsell: UPSELL, upsellOffered: upsellOffered() }))
+
+api.post(
+  '/shop/checkout',
+  wrap(async (req, res) => {
+    const key = String(req.body?.product ?? '')
+    const product = PRODUCTS[key]
+    if (!product) throw fail(400, 'Nie ma takiego produktu.')
+    const trial = req.body?.trial === true
+    if (!STRIPE) {
+      const id = `demo_${code(12)}`
+      await q("insert into orders (id, product, mode, trial) values ($1, $2, 'demo', $3)", [id, key, trial])
+      return res.json({ id, mode: 'demo' })
+    }
+    const back = `${origin(req)}${product.page}`
+    const cs = await stripe('POST', '/checkout/sessions', {
+      mode: 'payment',
+      locale: 'pl',
+      line_items: { 0: lineItem(product) },
+      customer_creation: 'always',
+      // karta zostaje przy kliencie Stripe, żeby dopłata za wideo nie wymagała wpisywania jej drugi raz
+      payment_intent_data: { setup_future_usage: 'off_session' },
+      success_url: `${back}?order={CHECKOUT_SESSION_ID}`,
+      cancel_url: back,
+    })
+    await q('insert into orders (id, product, mode, trial) values ($1, $2, $3, $4)', [cs.id, key, SHOP_MODE, trial])
+    res.json({ id: cs.id, mode: SHOP_MODE, url: cs.url })
+  }),
+)
+
+// Tryb demo: „płatność” bez pobierania pieniędzy i bez danych karty.
+api.post(
+  '/shop/order/:id/demo-pay',
+  wrap(async (req, res) => {
+    const o = await loadOrder(req.params.id)
+    if (o.mode !== 'demo') throw fail(400, 'To zamówienie nie jest w trybie demo.')
+    await q('update orders set paid = true where id = $1', [o.id])
+    res.json(orderView({ ...o, paid: true }))
+  }),
+)
+
+api.get('/shop/order/:id', wrap(async (req, res) => res.json(orderView(await loadOrder(req.params.id)))))
+
+api.post(
+  '/shop/order/:id/upsell',
+  wrap(async (req, res) => {
+    const o = await loadOrder(req.params.id)
+    if (!o.paid) throw fail(402, 'Najpierw opłać plan.')
+    if (!upsellOffered()) throw fail(409, 'Wideo nie jest jeszcze dostępne.')
+    if (o.upsell) return res.json(orderView(o))
+    const done = async () => {
+      await q('update orders set upsell = true where id = $1', [o.id])
+      res.json(orderView({ ...o, upsell: true }))
+    }
+    if (o.mode === 'demo') return done()
+    if (o.customer && o.payment_method) {
+      try {
+        const pi = await stripe('POST', '/payment_intents', {
+          amount: UPSELL.amount,
+          currency: 'pln',
+          customer: o.customer,
+          payment_method: o.payment_method,
+          off_session: true,
+          confirm: true,
+          description: UPSELL.name,
+          metadata: { order: o.id },
+        })
+        if (pi.status === 'succeeded') return done()
+      } catch {
+        /* karta wymaga potwierdzenia albo płatność nie była kartą — niżej zwykłe okno płatności */
+      }
+    }
+    const back = `${origin(req)}${PRODUCTS[o.product]?.page ?? '/'}?order=${encodeURIComponent(o.id)}`
+    const cs = await stripe('POST', '/checkout/sessions', {
+      mode: 'payment',
+      locale: 'pl',
+      line_items: { 0: lineItem(UPSELL) },
+      customer: o.customer ?? undefined,
+      success_url: back,
+      cancel_url: back,
+    })
+    await q('insert into orders (id, product, mode) values ($1, $2, $3)', [cs.id, `upsell:${o.id}`, SHOP_MODE])
+    res.json({ ...orderView(o), url: cs.url })
+  }),
+)
+
 const hits = new Map()
 setInterval(() => hits.clear(), 60_000).unref()
 api.post(
@@ -780,6 +953,11 @@ if (existsSync(DIST)) {
       .replace('<meta name="theme-color" content="#ffffff" />', '')
       .replace('background: #fff;', 'background: #0d0e2b;')
     res.set('Cache-Control', 'no-cache').type('html').send(html)
+  })
+  // /gotowy-plan: strona sprzedażowa planu — poza wyszukiwarkami, dopóki działa w trybie demo/testowym
+  app.get(/^\/gotowy-plan\/?$/i, (_req, res) => {
+    const meta = ['<title>Gotowy plan: z etatu na własną firmę | Planline</title>', ...(SHOP_MODE === 'live' ? [] : ['<meta name="robots" content="noindex" />'])].join('\n    ')
+    res.set('Cache-Control', 'no-cache').type('html').send(readFileSync(path.join(DIST, 'index.html'), 'utf8').replace(/<title>.*?<\/title>/, meta))
   })
   app.get(/.*/, (_req, res) => res.sendFile(path.join(DIST, 'index.html'), { headers: { 'Cache-Control': 'no-cache' } }))
 }

@@ -11,6 +11,9 @@ const isOffer = /^\/metoda\/?$/i.test(location.pathname)
 // /doers: landing wyzwania 7 Days of Doing
 const Doers = lazy(() => import('./doers/Doers'))
 const isDoers = /^\/doers\/?$/i.test(location.pathname)
+// /gotowy-plan: strona sprzedażowa gotowego planu (płatność, wczytanie planu, dopłata za wideo)
+const PlanPage = lazy(() => import('./shop/PlanPage'))
+const isPlan = /^\/gotowy-plan\/?$/i.test(location.pathname)
 // /privacy i /terms: publiczne dokumenty, dostępne bez logowania
 const Legal = lazy(() => import('./legal/Legal'))
 const legal = location.pathname.match(/^\/(privacy|terms)\/?$/i)?.[1].toLowerCase() as 'privacy' | 'terms' | undefined
@@ -20,6 +23,10 @@ createRoot(document.getElementById('root')!).render(
     {legal ? (
       <Suspense fallback={null}>
         <Legal doc={legal} />
+      </Suspense>
+    ) : isPlan ? (
+      <Suspense fallback={null}>
+        <PlanPage />
       </Suspense>
     ) : isDoers ? (
       <Suspense fallback={null}>

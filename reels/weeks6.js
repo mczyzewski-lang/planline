@@ -6,7 +6,7 @@ import { LISTS } from './weeks-lists.js'
 // Full-screen clips of the presenter (talking, or silently working on the plan) cut in between.
 const q = new URLSearchParams(location.search)
 const rid = q.get('r') || 'w1'
-const plan = plan6(rid)
+const plan = plan6(rid, q.get('vsl') === '1')
 const weeks = LISTS[rid]
 const world = document.getElementById('world')
 const cap = document.getElementById('cap')
@@ -16,6 +16,10 @@ const P = plan.phases.length
 const at = plan.at
 let counts = {}
 document.getElementById('cta2').textContent = `i ${plan.cta}`
+if (plan.vsl) {
+  cta.querySelector('.l1').innerHTML = 'Cały plan: <em>19 zł</em>'
+  document.getElementById('cta2').textContent = 'Po zakupie od razu w Planline'
+}
 
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x))
 const k = (t, a, d) => clamp((t - a) / d)
@@ -186,7 +190,7 @@ window.setT = (t) => {
   cta.style.transform = `translateY(${(1 - io(k(t, plan.tCta - 0.1, 0.6))) * 260}px)`
   setCap(t)
   const seg = plan.talk.find((x) => t >= x.a && t < x.b && counts[x.clip])
-  cap.style.top = seg ? '636px' : '790px'
+  cap.style.top = seg || (plan.vsl && t >= plan.tCta - 0.1) ? '636px' : '790px'
   talk.style.display = seg ? 'block' : 'none'
   if (!seg) return
   const f = Math.min(counts[seg.clip], Math.max(1, Math.floor((t - seg.t0) * 30) + 1))

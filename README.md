@@ -58,6 +58,19 @@ Serwer (`server/index.js`, Express + WebSocket + Postgres) sam zakłada tabele p
 | `DATABASE_URL` | Adres bazy Postgres. Na Railway: w usłudze aplikacji dodaj zmienną z referencją `${{Postgres.DATABASE_URL}}`. Bez niej aplikacja działa, ale przestrzenie są wyłączone. |
 | `GOOGLE_CLIENT_ID` | Opcjonalnie; domyślnie brany z `VITE_GOOGLE_CLIENT_ID`. Gdy ustawiony, serwer przyjmuje tylko tokeny Google wydane dla tego Client ID. |
 | `GOOGLE_CLIENT_SECRET` | Opcjonalnie; sekret klienta OAuth (Google Cloud Console → Klienty → ten sam klient co Client ID). Z nim serwer sam odnawia dostęp do Kalendarza Google — użytkownik łączy kalendarz raz. Bez niego dostęp wygasa po godzinie i trzeba go odnawiać kliknięciem. Token odświeżania leży w bazie zaszyfrowany kluczem z tego sekretu; zmiana sekretu oznacza ponowne połączenie kalendarza przez każdego użytkownika. |
+| `STRIPE_SECRET_KEY` | Opcjonalnie; klucz Stripe dla strony `/gotowy-plan`. Bez niego sklep działa w trybie demo (płatność udawana, nic nie jest pobierane). Klucz testowy `sk_test_…` włącza tryb testowy Stripe. Klucz `sk_live_…` jest ignorowany, dopóki nie ustawisz też `STRIPE_LIVE=1`. |
+| `UPSELL_VIDEO_URL` | Opcjonalnie; adres wideo sprzedawanego po zakupie planu. Na produkcji (`STRIPE_LIVE=1`) bez niego dopłata za wideo nie jest oferowana. |
 | `DEV_AUTH` | Tylko do testów lokalnych (`DEV_AUTH=1` włącza logowanie bez Google). **Nigdy nie ustawiaj na produkcji.** |
 
 Lokalnie: `DATABASE_URL=… DEV_AUTH=1 PORT=3001 npm start` i obok `npm run dev` (Vite przekazuje `/api` i `/ws` na port 3001); wejście z `?devuser=ala@x.pl&devname=Ala` loguje testowego użytkownika.
+
+## Gotowy plan (`/gotowy-plan`)
+
+Strona sprzedażowa planu „Z etatu na własną firmę”: film, zawartość, płatność, a po niej wczytanie planu do Planline, start okresu próbnego i okno z dopłatą za wideo.
+
+- Treść planu: `src/shop/planEtat.ts` (wygenerowana z `reels/weeks-lists.js`). Ceny: `PRODUCTS` i `UPSELL` w `server/index.js`.
+- Po zapłacie zadania planu trafiają do planu w tej przeglądarce (`src/shop/plan.ts`); po zalogowaniu przez Google synchronizują się z kontem.
+- Okres próbny jest na razie tylko zapisem daty w przeglądarce — niczego nie odblokowuje ani nie pobiera.
+- Dopłata za wideo: jedno kliknięcie tą samą kartą (Stripe, płatność poza sesją); gdy karta wymaga potwierdzenia albo płacono inaczej niż kartą, otwiera się zwykłe okno płatności.
+- Film: `public/plan-media/vsl-etat.mp4`, budowany ze strony `reels/weeks6.html?r=w3&vsl=1`.
+

@@ -233,6 +233,14 @@ export function addTask(raw: string, date: ISODate | null): Task | null {
   return task
 }
 
+/** Dodaje gotowe zadania (np. kupiony plan). Pomija te, które już są albo zostały usunięte — można wołać wielokrotnie. */
+export function importTasks(tasks: Task[]): number {
+  const have = new Set(state.tasks.map((t) => t.id))
+  const fresh = tasks.filter((t) => !have.has(t.id) && !deleted[t.id])
+  if (fresh.length) set({ ...state, tasks: [...state.tasks, ...fresh] })
+  return fresh.length
+}
+
 /** Zadanie przyjęte z propozycji innej osoby. */
 export function addProposedTask(p: { title: string; date: ISODate | null; time: string | null; duration: number | null; proposalId?: number; spaceTaskId?: number; proposedBy: string; notes?: string }): string | null {
   if (p.proposalId && state.tasks.some((t) => t.proposalId === p.proposalId)) return null
