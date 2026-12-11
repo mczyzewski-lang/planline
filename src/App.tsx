@@ -19,7 +19,7 @@ import { flushUploads } from './files'
 import { slideIn, slideSwap, useSwipe } from './swipe'
 import { restoreOwnedPlans } from './shop/plan'
 import { preloadFx } from './fx'
-import { Chat, ChevLeft, ChevRight, Gear, Inbox, Logo, Pause, Play, Plus, Star, Timer } from './icons'
+import { ChevLeft, ChevRight, Gear, Inbox, Logo, Pause, Play, Plus, Spaces, Star, Timer } from './icons'
 import { Login } from './Login'
 import { setNotifier } from './notify'
 import { QuickAdd } from './QuickAdd'
@@ -310,7 +310,7 @@ export default function App() {
               </button>
             )}
             <button className="iconbtn social-btn" onClick={() => (social.open ? closeSocial() : openSocial())} aria-label={unread ? `Przestrzenie, nieprzeczytane: ${unread}` : 'Przestrzenie'} title="Przestrzenie — rozmowy i propozycje zadań">
-              <Chat />
+              <Spaces />
               {unread > 0 && <span className="social-badge">{unread > 99 ? '99+' : unread}</span>}
             </button>
             <button className="iconbtn" onClick={() => setShowSettings(true)} aria-label="Ustawienia i konto">
@@ -429,9 +429,9 @@ export default function App() {
               variant="bar"
               placeholder="Dodaj zadanie · np. 13:00 60m Call"
             />
-            {/* telefon: przestrzenie jak dymek czatu obok pola; chowa się, gdy piszesz zadanie */}
+            {/* telefon: przestrzenie jako przycisk obok pola; chowa się, gdy piszesz zadanie */}
             <button className="composer-chat" onClick={() => (social.open ? closeSocial() : openSocial())} aria-label={unread ? `Przestrzenie, nieprzeczytane: ${unread}` : 'Przestrzenie — rozmowy i wspólne zadania'}>
-              <Chat width={24} height={24} />
+              <Spaces width={24} height={24} />
               {unread > 0 && <span className="social-badge">{unread > 99 ? '99+' : unread}</span>}
             </button>
           </div>

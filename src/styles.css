@@ -6206,3 +6206,24 @@ button.matrix-row.is-picked:hover,
     border-radius: 48px;
   }
 }
+
+/* przycisk przestrzeni: zaokrąglony kwadrat w stylu pola obok, nie koło */
+.composer-row {
+  align-items: stretch;
+}
+.composer-chat {
+  width: 54px;
+  height: auto;
+  min-height: 52px;
+  border-radius: 16px;
+}
+/* klawiatura na telefonie: iOS przesuwa widok w dół strony, a przyklejony nagłówek zostaje nad ekranem —
+   trzymamy pasek górny i dni tygodnia przy górnej krawędzi tego, co faktycznie widać */
+@media (max-width: 959px) {
+  .kb-open .topbar {
+    top: var(--vv-top, 0px);
+  }
+  .kb-open .strip {
+    top: calc(var(--topbar-h) + env(safe-area-inset-top) + var(--vv-top, 0px));
+  }
+}
