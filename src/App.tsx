@@ -173,6 +173,8 @@ export default function App() {
     const next = addDays(selected, delta)
     setSelected(next)
     setWeek(weekStart(next))
+    // przejście przez granicę tygodnia (np. z niedzieli na poniedziałek): dni na pasku też wjeżdżają z boku
+    if (weekStart(next) !== week) queueMicrotask(() => slideIn(Array.from(stripRef.current?.querySelectorAll<HTMLElement>(STRIP_DAYS) ?? []), delta > 0 ? 1 : -1))
   }
   // telefon: przesunięcie planu zmienia dzień, przesunięcie paska dni — tydzień
   const goalText = settings.mainGoal?.text || ''
