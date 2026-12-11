@@ -4,7 +4,6 @@ import { builtInClientId, clientId, signIn, signOut } from './auth'
 import * as g from './google'
 import { GoogleG } from './Login'
 import { Close } from './icons'
-import { setTakingPart, takingPart } from './doers/challenge'
 import { install, useInstall } from './install'
 import { updateSettings, useStore } from './store'
 import { syncNow, useSyncStatus } from './sync'
@@ -83,13 +82,6 @@ export function SettingsSheet({ onClose, onSync, syncing, toast }: Props) {
               <small>Krótki sygnał przy oznaczeniu North Star i ukończeniu zadania.</small>
             </span>
             <input type="checkbox" role="switch" className="switch" checked={settings.sounds !== false} onChange={(e) => updateSettings({ sounds: e.target.checked })} />
-          </label>
-          <label className="switch-row">
-            <span>
-              <strong>Wyzwanie DOERS</strong>
-              <small>7 dni: jeden cel i trzy kluczowe zadania. Wyłączenie chowa pasek wyzwania — cel i zadania zostają w planie.</small>
-            </span>
-            <input type="checkbox" role="switch" className="switch" checked={takingPart(settings.doers)} onChange={(e) => setTakingPart(e.target.checked)} />
           </label>
         </section>
 

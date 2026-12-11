@@ -148,11 +148,6 @@ export function TaskItem({ task, selected, picked, selecting, dragIds, onOpen, o
             {checklistDone}/{task.checklist.length}
           </span>
         )}
-        {task.doers && (
-          <span className="task-doers" title="Zadanie wyzwania DOERS">
-            D.
-          </span>
-        )}
         {task.repeat && (
           <span className="task-repeat" title="Zadanie powtarzane">
             <Repeat width={13} height={13} />

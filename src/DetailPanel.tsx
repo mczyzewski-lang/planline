@@ -2,8 +2,6 @@ import { useEffect, useRef, useState } from 'react'
 import { clearable } from './clearable'
 import { addDays, endTime, formatDuration, longDate, today, weekStart } from './dates'
 import { toggleDone, toggleStar } from './actions'
-import { toggleDoers } from './doers/challenge'
-import { progress } from './doers/core'
 import { openFocus } from './focus'
 import * as g from './google'
 import {
@@ -50,7 +48,6 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
   const titleRef = useRef<HTMLTextAreaElement>(null)
   const locked = !!task.gSynced
   // oznaczanie zadań wyzwania ma sens tylko w trakcie udziału i w jego siedmiu dniach
-  const challenge = !!settings.doers && !!task.date && progress([], settings.doers, today()).state !== 'ended' && progress([], settings.doers, task.date).state === 'active'
   const patch = (p: Partial<Task>) => updateTask(task.id, p)
 
   // Escape zamyka najpierw pytanie o usunięcie, a nie cały panel.
@@ -216,23 +213,6 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
                       Nie powtarzaj
                     </button>
                   )}
-                  <hr />
-                </>
-              )}
-              {challenge && task.date && !locked && (
-                <>
-                  <button
-                    role="menuitemcheckbox"
-                    aria-checked={!!task.doers}
-                    onClick={() => {
-                      setMenu(false)
-                      const r = toggleDoers(task.id)
-                      toast(r === 'limit' ? 'Wyzwanie ma już 3 kluczowe zadania.' : r === 'on' ? 'To teraz kluczowe zadanie wyzwania DOERS.' : 'Zadanie nie liczy się już do wyzwania.')
-                    }}
-                  >
-                    Kluczowe zadanie wyzwania DOERS
-                    {task.doers && <Check width={16} height={16} />}
-                  </button>
                   <hr />
                 </>
               )}
