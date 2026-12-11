@@ -42,6 +42,8 @@ interface ToastState {
 }
 
 const STRIP_DAYS = '.strip-day:not(.strip-later)'
+// główny cel nad dniem jest ten sam każdego dnia, więc przy przesuwaniu zostaje na miejscu
+const BOARD_PARTS = '.col--active > :not(.col-goal)'
 
 export default function App() {
   const { tasks, settings } = useStore()
@@ -156,8 +158,9 @@ export default function App() {
     setSelected(now)
   }
   // zmiana tygodnia przyciskami: stare dni odlatują, nowe wjeżdżają z drugiej strony
-  // „później” stoi w miejscu — jadą tylko dni tygodnia i lista zadań
-  const sliders = () => [...Array.from(stripRef.current?.querySelectorAll<HTMLElement>(STRIP_DAYS) ?? []), boardRef.current]
+  // „później” i główny cel stoją w miejscu — jadą tylko dni tygodnia i lista zadań
+  const boardParts = () => Array.from(boardRef.current?.querySelectorAll<HTMLElement>(BOARD_PARTS) ?? [])
+  const sliders = () => [...Array.from(stripRef.current?.querySelectorAll<HTMLElement>(STRIP_DAYS) ?? []), ...boardParts()]
   const slideWeek = (delta: 1 | -1) => slideSwap(sliders, delta, () => goWeek(delta))
   const slideToday = () => {
     const target = weekStart(now)
@@ -173,10 +176,10 @@ export default function App() {
   // telefon: przesunięcie planu zmienia dzień, przesunięcie paska dni — tydzień
   const boardRef = useRef<HTMLElement>(null)
   const stripRef = useRef<HTMLElement>(null)
-  useSwipe(boardRef, stepDay)
+  useSwipe(boardRef, stepDay, BOARD_PARTS)
   useSwipe(stripRef, (delta) => {
     goWeek(delta)
-    slideIn(boardRef.current, delta)
+    slideIn(boardParts(), delta)
   }, STRIP_DAYS)
 
   useEffect(() => {

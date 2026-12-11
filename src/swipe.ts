@@ -26,8 +26,12 @@ export function useSwipe(ref: RefObject<HTMLElement | null>, onStep: (delta: 1 |
     let axis: 'x' | 'y' | null = null
     let dx = 0
     let busy = false
+    let moved: HTMLElement[] = []
     const place = (x: number, animate: number) => {
       const targets = movers ? Array.from(el.querySelectorAll<HTMLElement>(movers)) : [el]
+      // po zmianie zawartości jadą już inne elementy — poprzednie wracają na miejsce
+      for (const t of moved) if (!targets.includes(t)) t.style.transition = t.style.transform = t.style.opacity = ''
+      moved = x ? targets : []
       for (const t of targets) {
         t.style.transition = animate ? `transform ${animate}ms cubic-bezier(0.2, 0.7, 0.2, 1), opacity ${animate}ms` : 'none'
         t.style.transform = x ? `translateX(${x}px)` : ''
@@ -68,10 +72,10 @@ export function useSwipe(ref: RefObject<HTMLElement | null>, onStep: (delta: 1 |
       place(-dir * w, 140)
       setTimeout(() => {
         // od razu w dokumencie, żeby nowe elementy dało się ustawić przed wjazdem
-        let moved = true
-        flushSync(() => void (moved = step.current(dir) !== false))
+        let ok = true
+        flushSync(() => void (ok = step.current(dir) !== false))
         // nowa zawartość wjeżdża z przeciwnej strony (albo stara wraca, gdy nie było dokąd przejść)
-        place((moved ? dir : -dir) * w * 0.6, 0)
+        place((ok ? dir : -dir) * w * 0.6, 0)
         requestAnimationFrame(() =>
           requestAnimationFrame(() => {
             place(0, 200)
@@ -118,7 +122,7 @@ export function slideSwap(pick: () => (HTMLElement | null)[], dir: 1 | -1, apply
 }
 
 /** Sama nowa zawartość wjeżdża z boku (gdy starą wyprowadził już gest). */
-export function slideIn(el: HTMLElement | null, dir: 1 | -1) {
-  if (!el?.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return
-  el.animate([{ transform: `translateX(${dir * Math.min(140, el.offsetWidth * 0.3)}px)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 200, easing: 'cubic-bezier(0.2, 0.7, 0.2, 1)' })
+export function slideIn(els: HTMLElement[], dir: 1 | -1) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  for (const el of els) el.animate?.([{ transform: `translateX(${dir * Math.min(140, innerWidth * 0.3)}px)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 200, easing: 'cubic-bezier(0.2, 0.7, 0.2, 1)' })
 }
