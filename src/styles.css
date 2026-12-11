@@ -6133,3 +6133,76 @@ button.matrix-row.is-picked:hover,
 .files li {
   min-width: 0;
 }
+
+/* telefon: przestrzenie jako dymek czatu obok pola dodawania zadania */
+.composer-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  max-width: 656px;
+  margin: 0 auto;
+}
+.composer-row .quickadd {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+.composer-chat {
+  position: relative;
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  color: var(--accent);
+  box-shadow: 0 6px 24px rgba(27, 29, 77, 0.14);
+  transition:
+    width 0.18s ease,
+    opacity 0.14s ease,
+    margin 0.18s ease;
+}
+.composer-chat .social-badge {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  box-shadow: 0 0 0 2px var(--bg);
+}
+/* przy pisaniu zadania dymek ustępuje miejsca polu */
+.composer-row:has(.quickadd:focus-within) .composer-chat {
+  width: 0;
+  margin-left: -8px;
+  border-width: 0;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+@media (max-width: 959px) {
+  .topbar .social-btn {
+    display: none;
+  }
+  /* panel przestrzeni wyrasta z dymka w prawym dolnym rogu, jak okno czatu */
+  .social {
+    transform-origin: calc(100% - 40px) calc(100% - 44px);
+    animation: chat-pop 0.26s cubic-bezier(0.2, 0.9, 0.25, 1);
+  }
+  .social.panel--leaving {
+    animation: chat-fold 0.18s cubic-bezier(0.4, 0, 1, 1) forwards;
+  }
+}
+@keyframes chat-pop {
+  from {
+    transform: scale(0.12);
+    opacity: 0;
+    border-radius: 48px;
+  }
+}
+@keyframes chat-fold {
+  to {
+    transform: scale(0.12);
+    opacity: 0;
+    border-radius: 48px;
+  }
+}

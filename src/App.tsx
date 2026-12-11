@@ -422,12 +422,19 @@ export default function App() {
         </main>
 
         <div className="composer" hidden={pickedTasks.length > 0}>
-          <QuickAdd
-            key={selected}
-            date={selected === 'later' ? null : selected}
-            variant="bar"
-            placeholder="Dodaj zadanie · np. 13:00 60m Call"
-          />
+          <div className="composer-row">
+            <QuickAdd
+              key={selected}
+              date={selected === 'later' ? null : selected}
+              variant="bar"
+              placeholder="Dodaj zadanie · np. 13:00 60m Call"
+            />
+            {/* telefon: przestrzenie jak dymek czatu obok pola; chowa się, gdy piszesz zadanie */}
+            <button className="composer-chat" onClick={() => (social.open ? closeSocial() : openSocial())} aria-label={unread ? `Przestrzenie, nieprzeczytane: ${unread}` : 'Przestrzenie — rozmowy i wspólne zadania'}>
+              <Chat width={24} height={24} />
+              {unread > 0 && <span className="social-badge">{unread > 99 ? '99+' : unread}</span>}
+            </button>
+          </div>
         </div>
       </div>
 
