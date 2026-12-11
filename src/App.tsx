@@ -41,6 +41,8 @@ interface ToastState {
   open?: () => void
 }
 
+const STRIP_DAYS = '.strip-day:not(.strip-later)'
+
 export default function App() {
   const { tasks, settings } = useStore()
   const focus = useFocus()
@@ -154,11 +156,13 @@ export default function App() {
     setSelected(now)
   }
   // zmiana tygodnia przyciskami: stare dni odlatują, nowe wjeżdżają z drugiej strony
-  const slideWeek = (delta: 1 | -1) => slideSwap([stripRef.current, boardRef.current], delta, () => goWeek(delta))
+  // „później” stoi w miejscu — jadą tylko dni tygodnia i lista zadań
+  const sliders = () => [...Array.from(stripRef.current?.querySelectorAll<HTMLElement>(STRIP_DAYS) ?? []), boardRef.current]
+  const slideWeek = (delta: 1 | -1) => slideSwap(sliders, delta, () => goWeek(delta))
   const slideToday = () => {
     const target = weekStart(now)
     if (target === week) return goToday()
-    slideSwap([stripRef.current, boardRef.current], target > week ? 1 : -1, goToday)
+    slideSwap(sliders, target > week ? 1 : -1, goToday)
   }
   const stepDay = (delta: number) => {
     if (selected === 'later') return false
@@ -173,7 +177,7 @@ export default function App() {
   useSwipe(stripRef, (delta) => {
     goWeek(delta)
     slideIn(boardRef.current, delta)
-  })
+  }, STRIP_DAYS)
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {

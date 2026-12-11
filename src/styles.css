@@ -5847,3 +5847,24 @@ button.matrix-row.is-picked:hover,
   background: var(--bg);
   box-shadow: inset 0 0 0 1px var(--line);
 }
+
+/* telefon: lista zadań sięga dołu ekranu, żeby przesuwanie palcem działało też pod zadaniami */
+@media (max-width: 959px) {
+  .main {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+  }
+  .main > .board {
+    flex: 1 0 auto;
+  }
+  /* „później” nie jedzie z dniami tygodnia — dni chowają się pod nim */
+  .strip-later {
+    position: relative;
+    z-index: 1;
+    box-shadow: -6px 0 0 var(--bg);
+  }
+  .strip-later:not(.is-active) {
+    background: var(--bg);
+  }
+}
