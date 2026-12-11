@@ -5559,3 +5559,38 @@ button.matrix-row:hover .matrix-cell:not(.has-stars):not(.is-goal) {
 .social-bottom > .hint {
   margin: 0 0 10px;
 }
+
+/* dzień wolny: nieaktywny, jakby wciśnięty w tło — także gdy to dzisiaj */
+.col.col--off .col-long,
+.col.col--off .col-num,
+.col.col--off .col-wd {
+  color: var(--faint);
+}
+.col.col--off .col-head {
+  border-color: var(--line);
+}
+@media (min-width: 960px) {
+  .col.col--off {
+    border-radius: 12px;
+    background: var(--surface);
+    box-shadow:
+      inset 0 2px 6px rgba(25, 29, 69, 0.1),
+      inset 0 0 0 1px rgba(25, 29, 69, 0.04);
+  }
+  .col.col--off .col-head {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+  .col.col--off .col-ghost {
+    background: none;
+  }
+  .col.col--off .quickadd--inline {
+    opacity: 0.5;
+  }
+}
+@media (max-width: 959px) {
+  .strip-day.is-off:not(.is-active) {
+    background: var(--surface);
+    box-shadow: inset 0 2px 5px rgba(25, 29, 69, 0.12);
+  }
+}
