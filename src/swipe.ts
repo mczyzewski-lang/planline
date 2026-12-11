@@ -1,4 +1,5 @@
 import { useEffect, useRef, type RefObject } from 'react'
+import { flushSync } from 'react-dom'
 
 /**
  * Przesuwanie palcem w poziomie (telefon): element jedzie za palcem, a po puszczeniu albo wraca,
@@ -82,4 +83,28 @@ export function useSwipe(ref: RefObject<HTMLElement | null>, onStep: (delta: 1 |
     }
     // element pojawia się dopiero po zalogowaniu, więc podpinamy się, gdy faktycznie jest w dokumencie
   }, [ref, ref.current])
+}
+
+/**
+ * Zmiana zawartości z przesunięciem: stara odlatuje w stronę przeciwną do kierunku (dir 1 = dalej, w lewo),
+ * nowa wjeżdża z drugiej strony. `apply` podmienia zawartość (stan Reacta).
+ */
+export function slideSwap(els: (HTMLElement | null)[], dir: 1 | -1, apply: () => void) {
+  const list = els.filter((el): el is HTMLElement => !!el)
+  if (!list.length || matchMedia('(prefers-reduced-motion: reduce)').matches || !list[0].animate) return apply()
+  const far = (el: HTMLElement) => Math.min(140, el.offsetWidth * 0.3)
+  const out = list.map((el) => el.animate([{ transform: 'none', opacity: 1 }, { transform: `translateX(${-dir * far(el)}px)`, opacity: 0 }], { duration: 110, easing: 'ease-in', fill: 'forwards' }))
+  out[0].finished
+    .catch(() => {})
+    .then(() => {
+      flushSync(apply)
+      out.forEach((a) => a.cancel())
+      list.forEach((el) => el.animate([{ transform: `translateX(${dir * far(el)}px)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 190, easing: 'cubic-bezier(0.2, 0.7, 0.2, 1)' }))
+    })
+}
+
+/** Sama nowa zawartość wjeżdża z boku (gdy starą wyprowadził już gest). */
+export function slideIn(el: HTMLElement | null, dir: 1 | -1) {
+  if (!el?.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  el.animate([{ transform: `translateX(${dir * Math.min(140, el.offsetWidth * 0.3)}px)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 200, easing: 'cubic-bezier(0.2, 0.7, 0.2, 1)' })
 }

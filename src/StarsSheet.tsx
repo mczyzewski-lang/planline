@@ -314,6 +314,7 @@ export function StarsSheet({ onClose, onOpenTask }: Props) {
                                 {weekdayShort(t.date!)} {dayMonth(t.date!)}
                                 <input type="date" value={t.date!} min={now} onChange={(e) => e.target.value && moveTask(t.id, e.target.value)} aria-label={`Dzień zadania: ${t.title}`} />
                               </label>
+                              <Star filled width={18} height={18} className="starsheet-star" aria-hidden="true" />
                             </li>
                           ))}
                         </ul>

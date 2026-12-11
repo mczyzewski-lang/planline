@@ -15,7 +15,7 @@ import { DoersCard } from './doers/DoersCard'
 import { formatClock, isRunning, openFocus, secondsLeft, setPeek, setPlaying, useFocus } from './focus'
 import { FocusView } from './FocusView'
 import * as g from './google'
-import { useSwipe } from './swipe'
+import { slideIn, slideSwap, useSwipe } from './swipe'
 import { restoreOwnedPlans } from './shop/plan'
 import { preloadFx } from './fx'
 import { Chat, ChevLeft, ChevRight, Gear, Inbox, Logo, Music, Pause, Play, Plus, Star, Timer } from './icons'
@@ -153,6 +153,13 @@ export default function App() {
     setWeek(weekStart(now))
     setSelected(now)
   }
+  // zmiana tygodnia przyciskami: stare dni odlatują, nowe wjeżdżają z drugiej strony
+  const slideWeek = (delta: 1 | -1) => slideSwap([stripRef.current, boardRef.current], delta, () => goWeek(delta))
+  const slideToday = () => {
+    const target = weekStart(now)
+    if (target === week) return goToday()
+    slideSwap([stripRef.current, boardRef.current], target > week ? 1 : -1, goToday)
+  }
   const stepDay = (delta: number) => {
     if (selected === 'later') return false
     const next = addDays(selected, delta)
@@ -163,7 +170,10 @@ export default function App() {
   const boardRef = useRef<HTMLElement>(null)
   const stripRef = useRef<HTMLElement>(null)
   useSwipe(boardRef, stepDay)
-  useSwipe(stripRef, goWeek)
+  useSwipe(stripRef, (delta) => {
+    goWeek(delta)
+    slideIn(boardRef.current, delta)
+  })
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -250,13 +260,13 @@ export default function App() {
             </span>
           </a>
           <nav className="weeknav" aria-label="Nawigacja po tygodniach">
-            <button className="iconbtn" onClick={() => goWeek(-1)} aria-label="Poprzedni tydzień">
+            <button className="iconbtn" onClick={() => slideWeek(-1)} aria-label="Poprzedni tydzień">
               <ChevLeft />
             </button>
-            <button className="btn btn--ghost weeknav-today" onClick={goToday}>
+            <button className="btn btn--ghost weeknav-today" onClick={slideToday}>
               Dziś
             </button>
-            <button className="iconbtn" onClick={() => goWeek(1)} aria-label="Następny tydzień">
+            <button className="iconbtn" onClick={() => slideWeek(1)} aria-label="Następny tydzień">
               <ChevRight />
             </button>
             <span className="weeknav-label">{monthLabel(days[3])}</span>

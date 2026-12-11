@@ -5775,3 +5775,75 @@ button.matrix-row.is-picked:hover {
     touch-action: pan-y;
   }
 }
+
+/* Droga do celu: każdy tydzień to lekka karta; wybrany jest wciśnięty zamiast obwiedziony na czarno */
+.matrix {
+  gap: 8px;
+}
+button.matrix-row {
+  padding: 8px;
+  background: var(--bg);
+  box-shadow:
+    inset 0 0 0 1px var(--line),
+    0 2px 6px rgba(25, 29, 69, 0.07);
+}
+button.matrix-row:hover {
+  background: var(--bg);
+}
+button.matrix-row .matrix-cell:not(.has-stars):not(.is-goal),
+button.matrix-row:hover .matrix-cell:not(.has-stars):not(.is-goal) {
+  background: var(--surface);
+}
+.matrix-head {
+  padding: 0 8px;
+}
+.matrix-row.is-picked,
+button.matrix-row.is-picked:hover,
+.matrix-row.is-picked:has(+ .matrix-open) {
+  background: var(--surface);
+  box-shadow:
+    inset 0 0 0 1px var(--line),
+    inset 0 3px 7px rgba(25, 29, 69, 0.12);
+}
+.matrix-row.is-picked:has(+ .matrix-open) {
+  border-radius: 10px 10px 0 0;
+}
+.matrix-row.is-picked .matrix-cell:not(.has-stars):not(.is-goal) {
+  background: var(--bg);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.matrix-open {
+  margin-top: -8px;
+  margin-bottom: 0;
+  padding: 2px 12px 4px;
+  background: var(--surface);
+  box-shadow:
+    inset 1px 0 0 var(--line),
+    inset -1px 0 0 var(--line),
+    inset 0 -1px 0 var(--line);
+}
+.matrix-open .starsheet-add input {
+  background: none;
+}
+/* kluczowe zadania wyglądają tak samo jak w planie: mocny tytuł z przejściem koloru i gwiazdka na końcu */
+.starsheet-task span {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.starsheet-list li:not(.is-done) .starsheet-task span {
+  background: linear-gradient(105deg, var(--ink) 30%, #a16207 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.starsheet-star {
+  flex: none;
+  color: var(--star);
+}
+.starsheet-list li.is-done .starsheet-star {
+  opacity: 0.45;
+}
+.starsheet-date {
+  background: var(--bg);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
