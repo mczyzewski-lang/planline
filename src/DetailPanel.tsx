@@ -10,6 +10,7 @@ import {
   Calendar,
   Check,
   ChevLeft,
+  Clip,
   Clock,
   Close,
   Copy,
@@ -24,6 +25,8 @@ import {
   Trash,
   Video,
 } from './icons'
+import { addFiles, fileSize, openFile, removeFile } from './files'
+import { RichNotes } from './RichNotes'
 import { SpaceOrigin } from './SocialPanel'
 import { deleteTask, moveTask, REPEATS, updateTask, useStore, type Repeat as RepeatKind, type Task } from './store'
 
@@ -543,16 +546,46 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
         </section>
 
         <section className="field-group">
-          <label className="field field--stack">
+          <div className="field field--stack">
             <span className="field-label field-label--head">Notatki</span>
-            <textarea
-              className="input notes"
-              rows={5}
-              placeholder="Kontekst, linki, ustalenia…"
-              value={task.notes}
-              onChange={(e) => patch({ notes: e.target.value })}
-            />
-          </label>
+            <RichNotes id={task.id} value={task.notes} onChange={(notes) => patch({ notes })} placeholder="Kontekst, linki, ustalenia…" />
+          </div>
+        </section>
+
+        <section className="field-group">
+          <div className="files-head">
+            <span className="field-label field-label--head">Pliki</span>
+            <label className="files-add">
+              <Clip width={16} height={16} /> Dodaj plik
+              <input
+                type="file"
+                multiple
+                onChange={async (e) => {
+                  const list = Array.from(e.target.files ?? [])
+                  e.target.value = ''
+                  const problem = await addFiles(task.id, list)
+                  if (problem) toast(problem)
+                }}
+              />
+            </label>
+          </div>
+          {!!task.files?.length && (
+            <ul className="files">
+              {task.files.map((f) => (
+                <li key={f.id}>
+                  <button className="files-open" onClick={() => openFile(f).catch((err) => toast(err instanceof Error ? err.message : 'Nie udało się otworzyć pliku.'))} title="Otwórz plik">
+                    <Clip width={16} height={16} />
+                    <span>{f.name}</span>
+                    <small>{fileSize(f.size)}</small>
+                  </button>
+                  <button className="iconbtn" onClick={() => removeFile(task.id, f.id)} aria-label={`Usuń plik ${f.name}`}>
+                    <Close width={16} height={16} />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+          {!settings.user && !!task.files?.length && <p className="files-note">Bez logowania pliki są tylko w tej przeglądarce.</p>}
         </section>
         {task.spaceTaskId && (
           <section className="field-group">

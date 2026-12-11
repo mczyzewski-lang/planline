@@ -19,6 +19,14 @@ export const REPEATS: [Repeat, string][] = [
   ['monthly', 'Co miesiąc'],
 ]
 
+/** Opis pliku dodanego do zadania — sama treść leży w pamięci przeglądarki i (po zalogowaniu) na serwerze. */
+export interface TaskFile {
+  id: string
+  name: string
+  size: number
+  type: string
+}
+
 export interface Task {
   id: string
   title: string
@@ -30,6 +38,7 @@ export interface Task {
   northStar: boolean
   kind: 'task' | 'meet'
   notes: string
+  files?: TaskFile[]
   checklist: ChecklistItem[]
   order: number
   /** Zadanie powtarzane — kolejne wystąpienie powstaje, gdy to zostanie ukończone. */

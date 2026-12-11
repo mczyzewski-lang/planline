@@ -15,6 +15,7 @@ import { DoersCard } from './doers/DoersCard'
 import { formatClock, isRunning, openFocus, quickOn, quickToggle, secondsLeft, setPeek, useFocus } from './focus'
 import { FocusView } from './FocusView'
 import * as g from './google'
+import { flushUploads } from './files'
 import { slideIn, slideSwap, useSwipe } from './swipe'
 import { restoreOwnedPlans } from './shop/plan'
 import { preloadFx } from './fx'
@@ -63,6 +64,8 @@ export default function App() {
   const firstWeek = useRef(true)
   // plan kupiony jako gość trafia do zadań konta po zalogowaniu
   useEffect(() => restoreOwnedPlans(), [settings.user?.email])
+  // pliki dodane bez sieci albo przed zalogowaniem idą na serwer przy pierwszej okazji
+  useEffect(() => void flushUploads(), [settings.user?.email])
 
   useEffect(() => {
     if (firstWeek.current) return void (firstWeek.current = false)

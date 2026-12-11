@@ -111,6 +111,16 @@ create table if not exists events (
   props jsonb not null default '{}'
 );
 create index if not exists events_name_at on events (name, at);
+create table if not exists files (
+  id text primary key,
+  user_id bigint not null references users(id) on delete cascade,
+  name text not null,
+  type text not null,
+  size integer not null,
+  data bytea not null,
+  created_at timestamptz not null default now()
+);
+create index if not exists files_user on files (user_id);
 create table if not exists plans (
   user_id bigint primary key references users(id) on delete cascade,
   version bigint not null default 0,
@@ -672,6 +682,58 @@ api.post(
     const message = messageRow(row)
     push(await audience(message), { type: 'update', message })
     res.json(message)
+  }),
+)
+
+// ——— pliki przy zadaniach: dostępne tylko dla właściciela konta ———
+
+const FILE_MAX = 10 * 1024 * 1024
+const FILES_QUOTA = 300 * 1024 * 1024
+const FILE_ID = /^[0-9a-f-]{36}$/
+
+api.put(
+  '/files/:id',
+  requireAuth,
+  express.raw({ type: 'application/octet-stream', limit: FILE_MAX }),
+  wrap(async (req, res) => {
+    if (!FILE_ID.test(req.params.id) || !Buffer.isBuffer(req.body) || !req.body.length) throw fail(400, 'Nieprawidłowy plik.')
+    let name = 'plik'
+    try {
+      name = decodeURIComponent(req.get('x-file-name') ?? '').slice(0, 200) || 'plik'
+    } catch {
+      /* zostaje nazwa domyślna */
+    }
+    const type = /^[\w.+-]+\/[\w.+-]+$/.test(req.get('x-file-type') ?? '') ? req.get('x-file-type') : 'application/octet-stream'
+    const [own] = await q('select user_id from files where id = $1', [req.params.id])
+    if (own && String(own.user_id) !== String(req.user.id)) throw fail(403, 'Ten plik należy do innego konta.')
+    const [{ used }] = await q('select coalesce(sum(size), 0) as used from files where user_id = $1 and id <> $2', [req.user.id, req.params.id])
+    if (Number(used) + req.body.length > FILES_QUOTA) throw fail(413, 'Brak miejsca na pliki (limit 300 MB na konto).')
+    await q(
+      'insert into files (id, user_id, name, type, size, data) values ($1, $2, $3, $4, $5, $6) on conflict (id) do update set name = excluded.name, type = excluded.type, size = excluded.size, data = excluded.data',
+      [req.params.id, req.user.id, name, type, req.body.length, req.body],
+    )
+    res.json({ ok: true })
+  }),
+)
+
+api.get(
+  '/files/:id',
+  requireAuth,
+  wrap(async (req, res) => {
+    const [file] = await q('select type, data from files where id = $1 and user_id = $2', [req.params.id, req.user.id])
+    if (!file) throw fail(404, 'Nie ma takiego pliku.')
+    // treść idzie zawsze jako załącznik bez zgadywania typu — przeglądarka nie wykona jej jako strony
+    res.set({ 'Content-Type': 'application/octet-stream', 'Content-Disposition': 'attachment', 'X-Content-Type-Options': 'nosniff', 'Cache-Control': 'private, no-store' })
+    res.send(file.data)
+  }),
+)
+
+api.delete(
+  '/files/:id',
+  requireAuth,
+  wrap(async (req, res) => {
+    await q('delete from files where id = $1 and user_id = $2', [req.params.id, req.user.id])
+    res.json({ ok: true })
   }),
 )
 

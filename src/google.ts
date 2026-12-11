@@ -256,7 +256,7 @@ export async function createMeet(task: Task): Promise<GoogleEvent> {
     method: 'POST',
     body: JSON.stringify({
       summary: task.title,
-      description: task.notes || undefined,
+      description: task.notes || undefined, // Kalendarz Google przyjmuje proste formatowanie HTML
       start: { dateTime: toRFC3339(task.date, task.time), timeZone },
       end: { dateTime: toRFC3339(endDate, end), timeZone },
       conferenceData: {

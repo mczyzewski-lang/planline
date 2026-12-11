@@ -74,3 +74,8 @@ Strona sprzedażowa planu „Z etatu na własną firmę”: film, zawartość, p
 - Dopłata za wideo: jedno kliknięcie tą samą kartą (Stripe, płatność poza sesją); gdy karta wymaga potwierdzenia albo płacono inaczej niż kartą, otwiera się zwykłe okno płatności.
 - Film: `public/plan-media/vsl-etat.mp4`, budowany ze strony `reels/weeks6.html?r=w3&vsl=1`.
 
+
+## Notatki i pliki przy zadaniach
+
+- Notatki zadania mają prosty pasek formatowania (pogrubienie, kursywa, przekreślenie, listy). Notatka bez formatowania zostaje zwykłym tekstem; z formatowaniem zapisywany jest HTML ograniczony do kilku znaczników (`src/rich.ts`) i czyszczony przy każdym wyświetleniu.
+- Pliki (do 10 MB każdy, do 10 na zadanie) leżą w pamięci przeglądarki (IndexedDB), a po zalogowaniu także w tabeli `files` w bazie (limit 300 MB na konto), żeby były dostępne na innych urządzeniach. Dostęp ma tylko właściciel konta. Usunięcie zadania nie usuwa jego plików z serwera.

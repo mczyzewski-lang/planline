@@ -108,7 +108,7 @@ export const useSocial = () =>
     () => state,
   )
 
-const session = () => localStorage.getItem(SESSION)
+export const session = () => localStorage.getItem(SESSION)
 
 export async function api<T>(method: string, url: string, body?: unknown): Promise<T> {
   const token = session()
