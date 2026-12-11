@@ -88,7 +88,7 @@ export function disconnect() {
 
 export class AuthExpired extends Error {
   constructor() {
-    super('Sesja Google wygasła — połącz ponownie.')
+    super('Dostęp do Kalendarza Google wygasł — odnów go w ustawieniach.')
   }
 }
 

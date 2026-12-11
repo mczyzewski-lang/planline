@@ -246,8 +246,8 @@ export default function App() {
           </nav>
           <div className="topbar-right">
             {needsReconnect && (
-              <button className="chip chip--warn" onClick={relogin}>
-                Zaloguj ponownie
+              <button className="chip chip--warn" onClick={relogin} title="Dostęp do Kalendarza Google wygasł — odnów go, żeby pobrać nowe spotkania">
+                Odnów kalendarz
               </button>
             )}
             {syncing && <img className="syncgif" src="./logo-loader.gif" alt="Synchronizuję" width={28} height={28} />}

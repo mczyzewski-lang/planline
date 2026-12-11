@@ -178,7 +178,10 @@ export function SettingsSheet({ onClose, onSync, syncing, toast }: Props) {
                     ` · synchronizacja ${new Date(settings.lastSync).toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' })}`}
                 </p>
               ) : (
-                <p className="status status--warn">Sesja Google wygasła — zaloguj się ponownie, aby odświeżyć kalendarz.</p>
+                <p className="status">
+                  Jesteś zalogowany, zadania synchronizują się normalnie. Wygasł tylko dostęp do Kalendarza Google (Google przyznaje go na godzinę) —
+                  odnów go, żeby pobrać nowe spotkania.
+                </p>
               )}
               <div className="btn-row">
                 {live ? (
@@ -187,7 +190,7 @@ export function SettingsSheet({ onClose, onSync, syncing, toast }: Props) {
                   </button>
                 ) : (
                   <button className="btn btn--google" onClick={connect} disabled={busy}>
-                    <GoogleG /> {busy ? 'Logowanie…' : 'Zaloguj ponownie'}
+                    <GoogleG /> {busy ? 'Łączę…' : 'Odnów dostęp do kalendarza'}
                   </button>
                 )}
                 <button
