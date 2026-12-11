@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react'
+import { guessCountry, holidayName, type Country } from './holidays'
 import type { Enrollment } from './doers/core'
 import { addDays, dayMonth, fromISO, toISO, today, weekStart, type ISODate } from './dates'
 import { notify } from './notify'
@@ -101,6 +102,10 @@ export interface Settings {
   hiddenEvents: string[]
   /** Dni oznaczone jako wolne — zaległe zadania ich nie zajmują, tylko przechodzą na następny dzień roboczy. */
   daysOff?: ISODate[]
+  /** Święta ustawowe jako dni wolne: kod kraju albo 'off'; brak = kraj zgadnięty z urządzenia. */
+  holidays?: Country | 'off'
+  /** Święta, które użytkownik sam oznaczył jako dni pracy. */
+  daysOn?: ISODate[]
 }
 
 export interface State {
@@ -410,22 +415,39 @@ export function runRollover() {
   if (changed) set({ ...state, tasks })
 }
 
-export const isDayOff = (date: ISODate, settings: Settings = state.settings) => (settings.daysOff ?? []).includes(date)
+let guessed: Country | null | undefined
+/** Kraj, którego święta są dniami wolnymi (null = wyłączone albo nieznany). */
+export const holidayCountry = (settings: Settings = state.settings): Country | null =>
+  settings.holidays === 'off' ? null : (settings.holidays ?? (guessed === undefined ? (guessed = guessCountry()) : guessed))
+
+/** Nazwa święta, przez które dzień jest wolny (o ile użytkownik nie oznaczył go jako dnia pracy). */
+export const holidayOn = (date: ISODate, settings: Settings = state.settings): string | null =>
+  (settings.daysOn ?? []).includes(date) ? null : holidayName(date, holidayCountry(settings))
+
+export const isDayOff = (date: ISODate, settings: Settings = state.settings) => (settings.daysOff ?? []).includes(date) || !!holidayOn(date, settings)
 
 /** Pierwszy dzień od `from` włącznie, który nie jest wolny. */
-export function nextWorkday(from: ISODate, off: ISODate[] = state.settings.daysOff ?? []): ISODate {
+export function nextWorkday(from: ISODate, settings: Settings = state.settings): ISODate {
   let day = from
-  for (let i = 0; i < 366 && off.includes(day); i++) day = addDays(day, 1)
+  for (let i = 0; i < 366 && isDayOff(day, settings); i++) day = addDays(day, 1)
   return day
 }
 
 /** Oznacza dzień jako wolny albo zdejmuje to oznaczenie. Zwraca nowy stan (true = wolny). Zadań nie rusza. */
 export function toggleDayOff(date: ISODate): boolean {
   const off = state.settings.daysOff ?? []
-  if (off.includes(date)) {
-    updateSettings({ daysOff: off.filter((d) => d !== date) })
+  const on = state.settings.daysOn ?? []
+  if (isDayOff(date)) {
+    // święto zostaje dniem pracy tylko dlatego, że użytkownik tak zdecydował — zapamiętujemy to
+    const holiday = !!holidayName(date, holidayCountry())
+    updateSettings({ daysOff: off.filter((d) => d !== date), ...(holiday ? { daysOn: [...on.filter((d) => d >= today()), date].sort() } : {}) })
     runRollover()
     return false
+  }
+  if (on.includes(date)) {
+    // święto wraca do bycia dniem wolnym
+    updateSettings({ daysOn: on.filter((d) => d !== date) })
+    return true
   }
   // minione wolne dni nie są już potrzebne
   updateSettings({ daysOff: [...off.filter((d) => d >= today()), date].sort() })

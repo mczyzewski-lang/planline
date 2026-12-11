@@ -23,6 +23,7 @@ import { setNotifier } from './notify'
 import { QuickAdd } from './QuickAdd'
 import { SettingsSheet } from './SettingsSheet'
 import {
+  isDayOff,
   mergeGoogleEvents,
   northStarsOfWeek,
   restoreTask,
@@ -142,7 +143,7 @@ export default function App() {
   }, [settings.googleConnected, sync])
 
   const days = weekDays(week)
-  const isOff = (d: ISODate) => (settings.daysOff ?? []).includes(d)
+  const isOff = (d: ISODate) => isDayOff(d, settings)
   const openTask = tasks.find((t) => t.id === openId) ?? null
   const stars = northStarsOfWeek(tasks, week)
   const starsDone = stars.filter((t) => t.done).length

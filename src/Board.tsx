@@ -4,7 +4,7 @@ import { toggleDone } from './actions'
 import { flyStar, mountStar } from './star3d'
 import { Check, Clock, MeetLogo, Repeat, Rollover, Star, Video } from './icons'
 import { QuickAdd } from './QuickAdd'
-import { isDayOff, moveTasks, nextWorkday, openTasksOn, plannedMinutes, tasksFor, toggleDayOff, useStore, type Task } from './store'
+import { holidayOn, isDayOff, moveTasks, nextWorkday, openTasksOn, plannedMinutes, tasksFor, toggleDayOff, useStore, type Task } from './store'
 
 interface ItemProps {
   task: Task
@@ -208,13 +208,14 @@ export function DayColumn({ date, tasks, selectedId, picked, picking, active, on
   const isToday = date === today()
   const { settings } = useStore()
   const off = !!date && isDayOff(date, settings)
+  const holiday = date ? holidayOn(date, settings) : null
   // sąsiednie wolne dni łączą się w jeden szary blok
   const offPrev = off && isDayOff(addDays(date, -1), settings)
   const offNext = off && isDayOff(addDays(date, 1), settings)
   // dzień właśnie oznaczony jako wolny, a ma zadania: pytamy, co z nimi zrobić
   const [ask, setAsk] = useState(false)
   const open = date ? openTasksOn(date, tasks) : []
-  const moveTo = off && date ? nextWorkday(addDays(date, 1), settings.daysOff ?? []) : null
+  const moveTo = off && date ? nextWorkday(addDays(date, 1), settings) : null
   const moveOpen = (to: ISODate) => {
     moveTasks(open.map((t) => t.id), to)
     setAsk(false)
@@ -266,7 +267,7 @@ export function DayColumn({ date, tasks, selectedId, picked, picking, active, on
             <span className="col-num">{dayNum(date)}</span>
             <span className="col-long">{longDate(date)}</span>
             <span className="col-wd">{isToday ? 'dziś' : weekdayShort(date)}</span>
-            {off && <span className="chip chip--off">wolne</span>}
+            {off && <span className="chip chip--off">{holiday ? `wolne · ${holiday}` : 'wolne'}</span>}
           </button>
         ) : (
           <span className="col-long col-later">Później</span>

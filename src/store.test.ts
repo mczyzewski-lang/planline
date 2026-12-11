@@ -73,3 +73,18 @@ test('zaległe zadania omijają dni wolne', async () => {
   expect(toggleDayOff(now)).toBe(false)
   expect(getState().settings.daysOff).toEqual([addDays(now, 1)])
 })
+
+test('święto jest dniem wolnym, dopóki użytkownik nie oznaczy go jako dnia pracy', async () => {
+  const { isDayOff, nextWorkday, toggleDayOff, updateSettings } = await import('./store')
+  updateSettings({ holidays: 'PL', daysOff: [], daysOn: [] })
+  expect(isDayOff('2030-12-25')).toBe(true)
+  expect(isDayOff('2030-12-23')).toBe(false)
+  // Wigilia, dwa dni świąt, potem piątek
+  expect(nextWorkday('2030-12-24')).toBe('2030-12-27')
+  expect(toggleDayOff('2030-12-25')).toBe(false)
+  expect(isDayOff('2030-12-25')).toBe(false)
+  expect(toggleDayOff('2030-12-25')).toBe(true)
+  expect(isDayOff('2030-12-25')).toBe(true)
+  updateSettings({ holidays: 'off' })
+  expect(isDayOff('2030-12-25')).toBe(false)
+})

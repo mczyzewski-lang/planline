@@ -5,7 +5,8 @@ import * as g from './google'
 import { GoogleG } from './Login'
 import { Close } from './icons'
 import { install, useInstall } from './install'
-import { updateSettings, useStore } from './store'
+import { COUNTRIES, type Country } from './holidays'
+import { holidayCountry, updateSettings, useStore } from './store'
 import { syncNow, useSyncStatus } from './sync'
 
 interface Props {
@@ -75,6 +76,20 @@ export function SettingsSheet({ onClose, onSync, syncing, toast }: Props) {
               checked={settings.rollover}
               onChange={(e) => updateSettings({ rollover: e.target.checked })}
             />
+          </label>
+          <label className="switch-row">
+            <span>
+              <strong>Święta jako dni wolne</strong>
+              <small>Dni ustawowo wolne od pracy są od razu oznaczone jako wolne. Pojedyncze święto przywrócisz kliknięciem w nazwę dnia.</small>
+            </span>
+            <select className="input holidays-select" value={holidayCountry(settings) ?? 'off'} onChange={(e) => updateSettings({ holidays: e.target.value as Country | 'off' })} aria-label="Kraj świąt">
+              {Object.entries(COUNTRIES).map(([code, name]) => (
+                <option key={code} value={code}>
+                  {name}
+                </option>
+              ))}
+              <option value="off">Wyłączone</option>
+            </select>
           </label>
           <label className="switch-row">
             <span>

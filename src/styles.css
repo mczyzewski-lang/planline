@@ -5746,3 +5746,10 @@ button.matrix-row.is-picked:hover,
     top: calc(var(--topbar-h) + env(safe-area-inset-top) + var(--vv-top, 0px));
   }
 }
+
+.holidays-select {
+  width: auto;
+  flex: none;
+  min-height: 40px;
+  padding: 6px 10px;
+}
