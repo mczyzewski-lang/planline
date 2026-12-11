@@ -57,6 +57,8 @@ export function FocusView() {
     let id = requestAnimationFrame(() => (id = requestAnimationFrame(() => setShown(true))))
     return () => cancelAnimationFrame(id)
   }, [f.open])
+  // telefon: muzyka to pasek przyklejony do dołu, rozwijany po stuknięciu
+  const [musicOpen, setMusicOpen] = useState(false)
   const [link, setLink] = useState('')
   const [adding, setAdding] = useState(false)
   const [linkError, setLinkError] = useState(false)
@@ -68,6 +70,7 @@ export function FocusView() {
   const options = tasksFor(tasks, today()).filter((t) => !t.done || t.id === f.taskId)
   const stations = [...STATIONS, ...f.custom]
   const current = stations.find((s) => s.key === f.station) ?? null
+  const miniThumb = current ? thumbUrl(current.key) : null
   const presets = PRESETS[f.mode]
   const minutes = f.mode === 'focus' ? f.focusMin : f.breakMin
 
@@ -272,19 +275,25 @@ export function FocusView() {
 
         </section>
 
-        <section className="focus-music" aria-label="Muzyka do koncentracji">
+        <section className={`focus-music ${musicOpen ? 'focus-music--open' : ''}`} aria-label="Muzyka do koncentracji">
           <header>
-            <Music width={18} height={18} />
-            <div className="focus-music-title">
-              <strong>Muzyka</strong>
-              <small>{current ? current.label : 'Wybierz, co ma grać w tle'}</small>
-            </div>
+            <button
+              className="focus-music-toggle"
+              onClick={() => setMusicOpen(!musicOpen)}
+              aria-expanded={musicOpen}
+              aria-label={musicOpen ? 'Zwiń muzykę' : 'Rozwiń muzykę'}
+            >
+              <span className="focus-thumb focus-mini-thumb">
+                <Music width={18} height={18} />
+                {miniThumb && <img key={miniThumb} src={miniThumb} alt="" onError={(e) => (e.currentTarget.hidden = true)} />}
+              </span>
+              <span className="focus-music-title">
+                <strong>{current ? current.label : 'Muzyka'}</strong>
+                <small>{current ? 'Muzyka do skupienia' : 'Wybierz, co ma grać w tle'}</small>
+              </span>
+            </button>
             {current && (
               <>
-                <button className="focus-chip" onClick={() => setPlaying(!f.playing)}>
-                  {f.playing ? <Pause width={16} height={16} /> : <Play width={16} height={16} />}
-                  {f.playing ? 'Pauza' : 'Graj'}
-                </button>
                 <input
                   type="range"
                   min={0}
@@ -293,8 +302,15 @@ export function FocusView() {
                   onChange={(e) => setVolume(Number(e.target.value))}
                   aria-label="Głośność"
                 />
+                <button className="focus-chip focus-music-play" onClick={() => setPlaying(!f.playing)} aria-label={f.playing ? 'Pauza' : 'Graj'}>
+                  {f.playing ? <Pause width={18} height={18} /> : <Play width={18} height={18} />}
+                  <span>{f.playing ? 'Pauza' : 'Graj'}</span>
+                </button>
               </>
             )}
+            <button className="focus-music-chev" onClick={() => setMusicOpen(!musicOpen)} aria-hidden="true" tabIndex={-1}>
+              <ChevDown width={20} height={20} />
+            </button>
           </header>
 
           <ul className="focus-stations">

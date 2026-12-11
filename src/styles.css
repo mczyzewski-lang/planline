@@ -1960,9 +1960,12 @@ span.focus-round--sm {
   align-items: center;
   gap: 4px;
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
-  color: rgba(255, 255, 255, 0.85);
+  color: #fff;
   font-size: 14px;
   font-weight: 500;
+  background: rgba(16, 18, 52, 0.38);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3);
+  backdrop-filter: blur(14px) saturate(1.3);
 }
 .focus-pills button[aria-pressed='true'],
 .focus-pills label.is-on {
@@ -2043,10 +2046,93 @@ span.focus-round--sm {
   position: relative;
   z-index: 1;
 }
+.focus-music-toggle {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  text-align: left;
+}
+.focus-thumb.focus-mini-thumb {
+  flex: none;
+  width: 44px;
+  aspect-ratio: 1;
+  border-radius: 8px;
+}
 .focus-music-title {
-  margin-right: auto;
   min-width: 0;
   display: grid;
+}
+.focus-music-title strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+}
+.focus-music-chev {
+  flex: none;
+  width: 36px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  color: rgba(255, 255, 255, 0.8);
+  transform: rotate(180deg);
+  transition: transform 0.2s;
+}
+.focus-music--open .focus-music-chev {
+  transform: none;
+}
+@media (max-width: 959px) {
+  /* telefon: muzyka jako pasek przyklejony do dołu (jak w odtwarzaczach), rozwijany w górę */
+  .focus-body {
+    padding-bottom: 0;
+  }
+  .focus-music {
+    position: sticky;
+    bottom: calc(8px + env(safe-area-inset-bottom));
+    z-index: 3;
+    margin-top: auto;
+    margin-bottom: calc(8px + env(safe-area-inset-bottom));
+    max-width: none;
+    max-height: calc(100dvh - 120px);
+    overflow-y: auto;
+    padding: 8px;
+    border-radius: 16px;
+    background: rgba(16, 18, 52, 0.82);
+  }
+  .focus-music:not(.focus-music--open) {
+    gap: 0;
+  }
+  .focus-music:not(.focus-music--open) > :not(header):not(.focus-player),
+  .focus-music:not(.focus-music--open) header input[type='range'] {
+    display: none;
+  }
+  /* zwinięty pasek: odtwarzacz zostaje w dokumencie, żeby muzyka grała dalej */
+  .focus-music:not(.focus-music--open) .focus-player:not(.focus-player--peek) {
+    position: absolute;
+    left: -200vw;
+    width: 320px;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .focus-music:not(.focus-music--open) .focus-music-play {
+    width: 40px;
+    padding: 0;
+    justify-content: center;
+    background: #fff;
+    color: var(--ink);
+  }
+  .focus-music:not(.focus-music--open) .focus-music-play span {
+    display: none;
+  }
+  .focus-music--open {
+    padding: 12px;
+  }
+  .focus-music--open .focus-mini-thumb {
+    display: none;
+  }
 }
 .focus-music-title small {
   overflow: hidden;
@@ -2073,9 +2159,6 @@ span.focus-round--sm {
   align-items: center;
   gap: 8px;
   min-height: 40px;
-}
-.focus-music header strong {
-  margin-right: auto;
 }
 .focus-music input[type='range'] {
   width: 84px;
@@ -2251,11 +2334,14 @@ span.focus-round--sm {
     gap: 8px;
     align-content: center;
   }
-  .focus-music header > svg {
+  .focus-mini-thumb,
+  .focus-music-chev {
     display: none;
   }
-  .focus-music-title {
+  .focus-music-toggle {
+    flex: none;
     width: 100%;
+    cursor: default;
   }
   .focus-music header input[type='range'] {
     flex: 1;
