@@ -52,3 +52,26 @@ test('kolejny termin trzyma rytm i nie wypada w przeszłości', async () => {
   expect(nextRepeatDate('weekly', '2026-11-30', '2026-12-10')).toBe('2026-12-14')
   expect(nextRepeatDate('monthly', '2027-01-31', '2027-01-31')).toBe('2027-02-28')
 })
+
+test('zaległe zadania omijają dni wolne', async () => {
+  const { addTask, getState, runRollover, toggleDayOff, updateTask } = await import('./store')
+  const { addDays, today } = await import('./dates')
+  const now = today()
+  const late = addTask('Zaległe', addDays(now, -2))!
+  const planned = addTask('Zaplanowane na dziś', now)!
+  runRollover()
+  const find = (id: string) => getState().tasks.find((t) => t.id === id)!
+  expect(find(late.id).date).toBe(now)
+  // dziś i jutro wolne: przeniesione zadanie idzie na pojutrze, ręcznie zaplanowane zostaje
+  toggleDayOff(addDays(now, 1))
+  expect(toggleDayOff(now)).toBe(1)
+  expect(find(late.id).date).toBe(addDays(now, 2))
+  expect(find(planned.id).date).toBe(now)
+  // kolejne zaległe też omija wolne dni
+  updateTask(planned.id, { date: addDays(now, -1) })
+  runRollover()
+  expect(find(planned.id).date).toBe(addDays(now, 2))
+  // zdjęcie oznaczenia przywraca zwykłe zachowanie
+  expect(toggleDayOff(now)).toBeNull()
+  expect(getState().settings.daysOff).toEqual([addDays(now, 1)])
+})

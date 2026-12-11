@@ -4,7 +4,7 @@ import { toggleDone } from './actions'
 import { flyStar, mountStar } from './star3d'
 import { Check, ChevRight, Clock, MeetLogo, Repeat, Rollover, Star, Video } from './icons'
 import { QuickAdd } from './QuickAdd'
-import { moveTasks, plannedMinutes, tasksFor, type Task } from './store'
+import { isDayOff, moveTasks, plannedMinutes, tasksFor, toggleDayOff, useStore, type Task } from './store'
 
 interface ItemProps {
   task: Task
@@ -216,6 +216,8 @@ export function DayColumn({ date, tasks, selectedId, picked, picking, active, on
   const minutes = plannedMinutes(items)
   const left = items.filter((t) => !t.done).length
   const isToday = date === today()
+  const { settings } = useStore()
+  const off = !!date && isDayOff(date, settings)
 
   // telefon: po wejściu w dzień gwiazdy kluczowych zadań wlatują jedna po drugiej
   const root = useRef<HTMLElement>(null)
@@ -235,7 +237,7 @@ export function DayColumn({ date, tasks, selectedId, picked, picking, active, on
   return (
     <section
       ref={root}
-      className={`col ${active ? 'col--active' : ''} ${isToday ? 'col--today' : ''} ${over ? 'col--over' : ''}`}
+      className={`col ${active ? 'col--active' : ''} ${isToday ? 'col--today' : ''} ${over ? 'col--over' : ''} ${off ? 'col--off' : ''}`}
       aria-label={date ? longDate(date) : 'Później'}
       onDragOver={(e) => {
         e.preventDefault()
@@ -262,11 +264,17 @@ export function DayColumn({ date, tasks, selectedId, picked, picking, active, on
       </button>
       <header className="col-head">
         {date ? (
-          <>
+          <button
+            className="col-day"
+            onClick={() => toggleDayOff(date)}
+            aria-pressed={off}
+            title={off ? 'Dzień wolny — kliknij, żeby przywrócić' : 'Kliknij, żeby oznaczyć dzień jako wolny'}
+          >
             <span className="col-num">{dayNum(date)}</span>
             <span className="col-long">{longDate(date)}</span>
             <span className="col-wd">{isToday ? 'dziś' : weekdayShort(date)}</span>
-          </>
+            {off && <span className="chip chip--off">wolne</span>}
+          </button>
         ) : (
           <span className="col-long col-later">Później</span>
         )}
@@ -291,7 +299,9 @@ export function DayColumn({ date, tasks, selectedId, picked, picking, active, on
       </ul>
       {items.length === 0 && (
         <p className="col-empty">
-          {date
+          {off
+            ? 'Dzień wolny. Zaległe zadania omijają go i przechodzą na następny dzień roboczy. Stuknij datę, żeby go przywrócić.'
+            : date
             ? 'Nic nie zaplanowano. Dodaj zadanie poniżej, np. „13:00 60m Call”.'
             : 'Tu trafiają zadania bez daty — pomysły i rzeczy „kiedyś”.'}
         </p>

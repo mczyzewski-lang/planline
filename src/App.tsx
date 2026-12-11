@@ -303,7 +303,7 @@ export default function App() {
             return (
               <button
                 key={d}
-                className={`strip-day ${d === selected ? 'is-active' : ''} ${d === now ? 'is-today' : ''}`}
+                className={`strip-day ${d === selected ? 'is-active' : ''} ${d === now ? 'is-today' : ''} ${(settings.daysOff ?? []).includes(d) ? 'is-off' : ''}`}
                 aria-current={d === selected ? 'date' : undefined}
                 onClick={() => setSelected(d)}
               >

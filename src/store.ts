@@ -90,6 +90,8 @@ export interface Settings {
   doers?: Enrollment | null
   /** Wydarzenia Google usunięte w Planline — synchronizacja ich nie przywraca. */
   hiddenEvents: string[]
+  /** Dni oznaczone jako wolne — zaległe zadania ich nie zajmują, tylko przechodzą na następny dzień roboczy. */
+  daysOff?: ISODate[]
 }
 
 export interface State {
@@ -388,13 +390,49 @@ export function updateSettings(patch: Partial<Settings>) {
 export function runRollover() {
   if (!state.settings.rollover) return
   const now = today()
+  // dzień wolny jest omijany: zaległe zadania lądują w najbliższym dniu roboczym
+  const target = nextWorkday(now)
   let changed = false
   const tasks = state.tasks.map((t) => {
     if (t.kind !== 'task' || t.done || !t.date || t.date >= now) return t
     changed = true
-    return { ...t, date: now, time: null, rolledFrom: t.rolledFrom ?? t.date }
+    return { ...t, date: target, time: null, rolledFrom: t.rolledFrom ?? t.date }
   })
   if (changed) set({ ...state, tasks })
+}
+
+export const isDayOff = (date: ISODate, settings: Settings = state.settings) => (settings.daysOff ?? []).includes(date)
+
+/** Pierwszy dzień od `from` włącznie, który nie jest wolny. */
+export function nextWorkday(from: ISODate, off: ISODate[] = state.settings.daysOff ?? []): ISODate {
+  let day = from
+  for (let i = 0; i < 366 && off.includes(day); i++) day = addDays(day, 1)
+  return day
+}
+
+/**
+ * Oznacza dzień jako wolny albo zdejmuje to oznaczenie. Zadania, które same przeszły na ten dzień
+ * z wcześniejszych dni, idą dalej; to, co ktoś zaplanował na ten dzień ręcznie, zostaje.
+ * Zwraca liczbę przesuniętych zadań (albo null, gdy dzień przestał być wolny).
+ */
+export function toggleDayOff(date: ISODate): number | null {
+  const off = state.settings.daysOff ?? []
+  if (off.includes(date)) {
+    updateSettings({ daysOff: off.filter((d) => d !== date) })
+    runRollover()
+    return null
+  }
+  // minione wolne dni nie są już potrzebne
+  const daysOff = [...off.filter((d) => d >= today()), date].sort()
+  const target = nextWorkday(date, daysOff)
+  let moved = 0
+  const tasks = state.tasks.map((t) => {
+    if (t.kind !== 'task' || t.done || t.date !== date || !t.rolledFrom || date < today()) return t
+    moved++
+    return { ...t, date: target }
+  })
+  set({ tasks, settings: { ...state.settings, daysOff } })
+  return moved
 }
 
 export interface GoogleEvent {

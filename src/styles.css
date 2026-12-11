@@ -364,6 +364,40 @@ textarea::placeholder {
   gap: 8px;
   padding: 14px 4px 8px;
 }
+.col-day {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
+}
+.chip--off {
+  align-self: center;
+  background: var(--surface);
+  color: var(--muted);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+/* dzień wolny: wyszarzony, z przekreślonym numerem na pasku */
+.col--off .col-long,
+.col--off .col-num,
+.col--off .col-wd {
+  color: var(--faint);
+}
+.col--off .col-list {
+  opacity: 0.55;
+}
+.strip-day.is-off:not(.is-active) {
+  background: repeating-linear-gradient(135deg, transparent 0 5px, var(--surface) 5px 10px);
+}
+.strip-day.is-off strong {
+  color: var(--faint);
+  text-decoration: line-through;
+}
+.strip-day.is-off.is-active strong {
+  color: #8f93b8;
+}
 .col-num,
 .col-wd {
   display: none;
