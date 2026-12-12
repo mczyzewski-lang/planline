@@ -1,0 +1,144 @@
+.adm {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 20px 16px 64px;
+  display: grid;
+  gap: 16px;
+}
+.adm-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.adm-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.adm-card {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 20px;
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+  min-width: 0;
+}
+.adm-card h1,
+.adm-card h2 {
+  margin: 0;
+  font-size: 18px;
+  color: var(--ink);
+}
+.adm-muted {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+.adm-error {
+  margin: 0;
+  color: var(--danger);
+  font-size: 13px;
+}
+.adm-keys {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+  width: 100%;
+}
+.adm-key {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px;
+  display: grid;
+  gap: 8px;
+}
+.adm-key-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.adm-pill {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+.adm-pill.is-on {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.adm-key-form {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.adm input {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+.adm input:focus {
+  outline: 0;
+  border-color: var(--accent);
+}
+.adm-key-form input {
+  flex: 1;
+  min-width: 200px;
+}
+.adm-users-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  width: 100%;
+}
+.adm-users-head input {
+  margin-left: auto;
+  width: 260px;
+  max-width: 100%;
+}
+.adm-table {
+  width: 100%;
+  overflow-x: auto;
+}
+.adm table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.adm th,
+.adm td {
+  text-align: left;
+  padding: 10px 12px 10px 0;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+  vertical-align: top;
+}
+.adm th {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+.adm .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}

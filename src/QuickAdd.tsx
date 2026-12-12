@@ -1,8 +1,12 @@
-import { useState, type Ref } from 'react'
+import { useEffect, useState, type Ref } from 'react'
 import { formatDuration, type ISODate } from './dates'
-import { ArrowUp, Clock, Plus, Star } from './icons'
+import { ArrowUp, Clock, Mic, Plus, Star } from './icons'
 import { parseInput } from './parse'
+import { notify } from './notify'
+import { useSocial } from './social'
 import { addTask } from './store'
+import { checkVoice, useVoiceEnabled } from './voice'
+import { VoiceSheet } from './VoiceSheet'
 
 interface Props {
   date: ISODate | null
@@ -55,6 +59,13 @@ export function QuickAdd({ date, variant, placeholder, inputRef }: Props) {
   const [value, setValue] = useState('')
   const [meta, setMeta] = useState<Meta>(EMPTY)
   const hasMeta = meta.northStar || meta.time || meta.duration
+  const voice = useVoiceEnabled() && variant === 'bar'
+  const [recording, setRecording] = useState(false)
+  // konto może się zalogować już po otwarciu aplikacji — wtedy pytamy serwer jeszcze raz
+  const signedIn = Boolean(useSocial().me)
+  useEffect(() => {
+    if (variant === 'bar') checkVoice()
+  }, [variant, signedIn])
 
   const change = (text: string) => {
     const [rest, next] = absorb(text, meta, !!date)
@@ -132,12 +143,20 @@ export function QuickAdd({ date, variant, placeholder, inputRef }: Props) {
           enterKeyHint="done"
           autoComplete="off"
         />
-        {variant === 'bar' && (
+        {voice && !value.trim() && !hasMeta && (
+          <button type="button" className="quickadd-send quickadd-mic" onClick={() => setRecording(true)} aria-label="Dodaj zadania notatką głosową">
+            <Mic />
+          </button>
+        )}
+        {variant === 'bar' && !(voice && !value.trim() && !hasMeta) && (
           <button type="submit" className="quickadd-send" disabled={!value.trim()} aria-label="Dodaj zadanie">
             <ArrowUp />
           </button>
         )}
       </div>
+      {recording && (
+        <VoiceSheet day={date} onClose={() => setRecording(false)} onAdded={(n) => notify(n === 1 ? 'Dodano zadanie z notatki głosowej.' : `Dodano zadania z notatki głosowej: ${n}.`)} />
+      )}
     </form>
   )
 }

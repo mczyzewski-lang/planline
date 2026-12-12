@@ -225,6 +225,28 @@ export const getState = () => state
 
 const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36)
 
+/** Zadania z notatki głosowej: gotowe pola, bez rozbioru tekstu. */
+export function addVoiceTasks(list: { title: string; date: ISODate | null; time: string | null; duration: number | null; notes: string }[]): Task[] {
+  const now = Date.now()
+  const tasks: Task[] = list
+    .filter((t) => t.title.trim())
+    .map((t, i) => ({
+      id: uid(),
+      title: t.title.trim(),
+      date: t.date,
+      time: t.date ? t.time : null,
+      duration: t.duration,
+      done: false,
+      northStar: false,
+      kind: 'task',
+      notes: t.notes.trim(),
+      checklist: [],
+      order: now + i,
+    }))
+  if (tasks.length) set({ ...state, tasks: [...state.tasks, ...tasks] })
+  return tasks
+}
+
 export function addTask(raw: string, date: ISODate | null): Task | null {
   const p = parseInput(raw)
   if (!p.title) return null

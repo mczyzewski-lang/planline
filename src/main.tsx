@@ -18,9 +18,17 @@ const isPlan = /^\/gotowy-plan\/?$/i.test(location.pathname)
 const Legal = lazy(() => import('./legal/Legal'))
 const legal = location.pathname.match(/^\/(privacy|terms)\/?$/i)?.[1].toLowerCase() as 'privacy' | 'terms' | undefined
 
+// /admin: panel administratora (lista kont, klucze API)
+const Admin = lazy(() => import('./admin/Admin'))
+const isAdmin = /^\/admin\/?$/i.test(location.pathname)
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    {legal ? (
+    {isAdmin ? (
+      <Suspense fallback={null}>
+        <Admin />
+      </Suspense>
+    ) : legal ? (
       <Suspense fallback={null}>
         <Legal doc={legal} />
       </Suspense>

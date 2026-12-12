@@ -5778,3 +5778,175 @@ button.matrix-row.is-picked:hover,
   border-top-right-radius: 0;
   border-bottom-right-radius: 0;
 }
+
+/* ——— notatka głosowa ——— */
+.quickadd-mic {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.voice-rec {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  padding: 20px 0 28px;
+  text-align: center;
+}
+.voice-pulse {
+  position: relative;
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--surface);
+  color: var(--faint);
+}
+.voice-pulse.is-on {
+  background: var(--accent);
+  color: #fff;
+}
+.voice-pulse.is-on::after,
+.voice-pulse.is-busy::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  animation: voice-ring 1.4s ease-out infinite;
+}
+.voice-pulse.is-busy {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+@keyframes voice-ring {
+  from {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  to {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .voice-pulse::after {
+    animation: none !important;
+    opacity: 0.4;
+  }
+}
+.voice-time {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.voice-time span {
+  color: var(--faint);
+  font-weight: 500;
+  font-size: 15px;
+}
+.voice-hint {
+  max-width: 420px;
+}
+.voice-stop {
+  min-width: 180px;
+}
+.voice-transcript,
+.voice-note {
+  margin: 0 0 12px;
+}
+.voice-transcript {
+  font-size: 13px;
+  color: var(--muted);
+}
+.voice-transcript summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.voice-transcript p {
+  margin: 8px 0 0;
+  white-space: pre-wrap;
+}
+.voice-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+.voice-task {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px;
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.voice-task-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.voice-task input,
+.voice-task textarea {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  padding: 8px 10px;
+  box-sizing: border-box;
+}
+.voice-task input:focus,
+.voice-task textarea:focus {
+  outline: 0;
+  border-color: var(--accent);
+}
+.voice-title {
+  flex: 1;
+  font-weight: 600 !important;
+}
+.voice-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 0.8fr);
+  gap: 8px;
+}
+.voice-fields label {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.voice-fields span {
+  font-size: 12px;
+  color: var(--muted);
+}
+.voice-fields input {
+  width: 100%;
+  min-height: 40px;
+}
+.voice-when {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+.voice-notes {
+  resize: vertical;
+  width: 100%;
+}
+.voice-actions {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 14px 0 calc(14px + env(safe-area-inset-bottom));
+  margin-top: 12px;
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+}
+.voice-actions .btn {
+  white-space: nowrap;
+}
