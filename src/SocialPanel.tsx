@@ -134,12 +134,11 @@ export function SocialPanel({ toast }: Props) {
           >
             <header className="panel-bar">
               <button
-                className="iconbtn social-back"
+                className={`iconbtn social-back ${inDm ? '' : 'social-back--space'}`}
                 onClick={() => (inDm ? openThread({ spaceId: space!.id, peer: CHANNEL }) : leaveLayer())}
                 aria-label={inDm ? 'Wróć do przestrzeni' : 'Wróć do listy przestrzeni'}
               >
-                {/* lista zwija się w dół, więc strzałka też pokazuje w dół; z rozmowy 1:1 wraca się w bok */}
-                <ChevLeft style={inDm ? undefined : { transform: 'rotate(-90deg)' }} />
+                <ChevLeft />
               </button>
               {peer ? <Avatar user={peer} size={30} /> : <SpaceIcon space={space!} />}
               <div className="social-title">
@@ -171,6 +170,12 @@ export function SocialPanel({ toast }: Props) {
                 </span>
               )}
               {inSpace && <SpaceMenu key={space!.id} space={space!} me={s.me!} toast={toast} />}
+              {/* telefon: przestrzeń zamyka się krzyżykiem po prawej (zwija się w dół), bez strzałki po lewej */}
+              {!inDm && (
+                <button className="iconbtn layer-close" onClick={leaveLayer} aria-label="Wróć do listy przestrzeni">
+                  <Close />
+                </button>
+              )}
               <button className="iconbtn panel-close" onClick={leavePanel} aria-label="Zamknij">
                 <Close />
               </button>

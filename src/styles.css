@@ -6329,3 +6329,19 @@ button.matrix-row.is-picked:hover,
   font-weight: 650;
   white-space: nowrap;
 }
+
+.layer-close {
+  display: none;
+}
+@media (max-width: 959px) {
+  .social-back--space {
+    display: none;
+  }
+  .social-back--space + * {
+    margin-left: 10px;
+  }
+  .layer-close {
+    display: inline-grid;
+    margin-right: 4px;
+  }
+}
