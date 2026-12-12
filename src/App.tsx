@@ -18,6 +18,7 @@ import { slideIn, slideSwap, useSwipe } from './swipe'
 import { restoreOwnedPlans } from './shop/plan'
 import { preloadFx } from './fx'
 import { ChevLeft, ChevRight, Close, Gear, Inbox, Logo, Pause, Play, Plus, Spaces, Star, Timer } from './icons'
+import { Landing } from './landing/Landing'
 import { Login } from './Login'
 import { setNotifier } from './notify'
 import { QuickAdd } from './QuickAdd'
@@ -237,7 +238,8 @@ export default function App() {
     }
   }
 
-  if (!settings.user && !settings.skippedLogin) return <Login />
+  // zaproszenie do przestrzeni prowadzi prosto do logowania; pozostali niezalogowani widzą stronę główną
+  if (!settings.user && !settings.skippedLogin) return social.invite ? <Login /> : <Landing />
 
   const col = (date: ISODate | null) => (
     <DayColumn
