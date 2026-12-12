@@ -113,6 +113,7 @@ export function SocialPanel({ toast }: Props) {
           <strong>Przestrzenie</strong>
         </div>
         <span className="panel-bar-spacer" />
+        <HomeMenu />
         <button className="iconbtn panel-close" onClick={leavePanel} aria-label="Zamknij">
           <Close />
         </button>
@@ -652,6 +653,40 @@ function HowItWorks({ onClose }: { onClose: () => void }) {
       </div>
     </div>,
     document.body,
+  )
+}
+
+/** Trzy kropki na liście przestrzeni: na razie film „Jak to działa”. */
+function HomeMenu() {
+  const [open, setOpen] = useState(false)
+  const [how, setHow] = useState(false)
+  const wrap = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (!open) return
+    const away = (e: PointerEvent) => !wrap.current?.contains(e.target as Node) && setOpen(false)
+    document.addEventListener('pointerdown', away)
+    return () => document.removeEventListener('pointerdown', away)
+  }, [open])
+  return (
+    <div className="menu-wrap" ref={wrap}>
+      <button className="iconbtn" onClick={() => setOpen(!open)} aria-label="Więcej" aria-haspopup="menu" aria-expanded={open}>
+        <More />
+      </button>
+      {open && (
+        <div className="menu menu--icons" role="menu">
+          <button
+            role="menuitem"
+            onClick={() => {
+              setOpen(false)
+              setHow(true)
+            }}
+          >
+            <Play width={18} height={18} /> Jak to działa
+          </button>
+        </div>
+      )}
+      {how && <HowItWorks onClose={() => setHow(false)} />}
+    </div>
   )
 }
 
