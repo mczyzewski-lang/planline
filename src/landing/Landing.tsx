@@ -73,7 +73,25 @@ export function Landing() {
           </p>
           <Cta />
         </div>
-        <Phone />
+        <div className="lp-vsl">
+          <HowVideo
+            src="/landing-media/vsl.mp4"
+            poster="/landing-media/vsl.jpg"
+            autoPlay={false}
+            label="Odtwórz film: jak działa Planline"
+            after={(replay) => (
+              <>
+                <button className="lp-btn lp-btn--yellow" onClick={guest}>
+                  Zacznij teraz — bez konta <ArrowUp width={18} height={18} className="lp-arrow" />
+                </button>
+                <button className="lp-replay" onClick={replay}>
+                  Obejrzyj jeszcze raz
+                </button>
+              </>
+            )}
+          />
+          <small>Film · 1 min · z dźwiękiem</small>
+        </div>
       </section>
 
       <section className="lp-band lp-problem">
@@ -102,6 +120,7 @@ export function Landing() {
             Tryb skupienia z minutnikiem pokazuje tylko to, nad czym teraz siedzisz. Czego nie skończysz, przechodzi na następny dzień — nic nie ginie.
           </Step>
         </ol>
+        <Phone />
       </section>
 
       <section className="lp-sec lp-why">

@@ -545,3 +545,69 @@
     animation: none;
   }
 }
+
+/* film na górze strony */
+.lp-vsl {
+  justify-self: center;
+  width: min(100%, 460px);
+  display: grid;
+  gap: 8px;
+  text-align: center;
+}
+.lp-vsl .howvideo {
+  border-radius: 26px;
+  overflow: hidden;
+  background: #191d45;
+  box-shadow: 0 30px 70px rgba(27, 29, 77, 0.28);
+}
+.lp-vsl .howvideo-play {
+  width: 88px;
+  height: 88px;
+  background: #f9d905;
+  color: var(--ink);
+  box-shadow: 0 0 0 10px rgba(249, 217, 5, 0.25), 0 14px 36px rgba(0, 0, 0, 0.35);
+}
+.lp-vsl .howvideo-bar::before {
+  background: rgba(255, 255, 255, 0.18);
+}
+.lp-vsl .howvideo-bar i {
+  background: #f9d905;
+}
+.lp-vsl small {
+  color: var(--muted);
+  font-size: 13px;
+}
+.lp-btn--yellow {
+  background: #f9d905;
+  color: var(--ink);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+}
+.lp-replay {
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.lp-sec > .lp-phone {
+  margin-top: 26px;
+}
+/* telefon: film stoi zaraz pod nagłówkiem, przed opisem i przyciskami */
+@media (max-width: 859px) {
+  .lp-hero {
+    gap: 18px;
+  }
+  .lp-hero-text {
+    display: contents;
+  }
+  .lp-hero .lp-vsl {
+    order: 1;
+  }
+  .lp-hero .lp-sub {
+    order: 2;
+  }
+  .lp-hero .lp-cta {
+    order: 3;
+  }
+}
