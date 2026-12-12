@@ -77,7 +77,7 @@ code {
   overflow-wrap: anywhere;
 }
 
-/* ——— elementy wspólne ——— */
+/* --- elementy wspólne --- */
 .iconbtn {
   width: 44px;
   height: 44px;
@@ -201,7 +201,7 @@ textarea::placeholder {
   }
 }
 
-/* ——— układ ——— */
+/* --- układ --- */
 .app {
   min-height: 100dvh;
 }
@@ -528,7 +528,7 @@ textarea::placeholder {
 .task--selected {
   background: var(--accent-soft);
 }
-/* North Star: mocniejszy tekst i gwiazda 3D — bez tła */
+/* North Star: mocniejszy tekst i gwiazda 3D - bez tła */
 .task--star .task-title {
   color: var(--ink);
   font-weight: 700;
@@ -557,7 +557,7 @@ textarea::placeholder {
   padding: 8px 12px calc(10px + env(safe-area-inset-bottom));
   background: linear-gradient(to top, var(--bg) 78%, transparent);
 }
-/* klawiatura na telefonie zasłania dół strony — pasek staje tuż nad nią */
+/* klawiatura na telefonie zasłania dół strony - pasek staje tuż nad nią */
 .kb-open .composer {
   bottom: var(--kb-inset, 0px);
   padding-bottom: 8px;
@@ -632,7 +632,7 @@ textarea::placeholder {
   color: var(--muted);
 }
 
-/* ——— panel zadania: pełny ekran na telefonie ——— */
+/* --- panel zadania: pełny ekran na telefonie --- */
 .panel {
   position: fixed;
   inset: 0;
@@ -960,7 +960,7 @@ label.when-block {
   line-height: 1.5;
 }
 
-/* ——— ustawienia: bottom sheet ——— */
+/* --- ustawienia: bottom sheet --- */
 .sheet-backdrop {
   position: fixed;
   inset: 0;
@@ -1123,7 +1123,7 @@ label.when-block {
   min-height: 28px;
 }
 
-/* ——— desktop: cały tydzień + panel z prawej ——— */
+/* --- desktop: cały tydzień + panel z prawej --- */
 @media (min-width: 960px) {
   .main {
     max-width: none;
@@ -1161,7 +1161,7 @@ label.when-block {
     grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 22px;
     padding: 12px 20px 16px;
-    /* kolumny sięgają dołu ekranu — cała ich wysokość reaguje na kursor i upuszczanie zadań */
+    /* kolumny sięgają dołu ekranu - cała ich wysokość reaguje na kursor i upuszczanie zadań */
     align-items: stretch;
     min-height: calc(100dvh - 136px);
   }
@@ -1217,7 +1217,7 @@ label.when-block {
   .col-empty {
     display: none;
   }
-  /* ledwo widoczne linie na kolejne zadania — także w pustych dniach */
+  /* ledwo widoczne linie na kolejne zadania - także w pustych dniach */
   .col,
   .col--active {
     display: flex;
@@ -1255,7 +1255,7 @@ label.when-block {
   .task-action {
     width: 26px;
   }
-  /* gwiazdka widoczna dopiero przy najechaniu, ale miejsce ma zawsze — wiersz nie zmienia wysokości */
+  /* gwiazdka widoczna dopiero przy najechaniu, ale miejsce ma zawsze - wiersz nie zmienia wysokości */
   .task:hover:not(.task--selected) {
     background: var(--surface);
   }
@@ -1263,7 +1263,7 @@ label.when-block {
     display: block;
     border-bottom: 1px solid var(--line);
   }
-  /* pole dodawania pojawia się dopiero nad kolumną (albo gdy coś w nim jest) — miejsce ma zawsze */
+  /* pole dodawania pojawia się dopiero nad kolumną (albo gdy coś w nim jest) - miejsce ma zawsze */
   @media (hover: hover) {
     .quickadd--inline {
       border-bottom-color: rgba(27, 29, 77, 0.045);
@@ -1358,7 +1358,7 @@ label.when-block {
   }
 }
 
-/* ——— logowanie i konto ——— */
+/* --- logowanie i konto --- */
 .login {
   min-height: 100dvh;
   display: grid;
@@ -1444,7 +1444,7 @@ label.when-block {
   text-overflow: ellipsis;
 }
 
-/* ——— godzina + czas trwania: jeden miękki znacznik w kolorze akcentu ——— */
+/* --- godzina + czas trwania: jeden miękki znacznik w kolorze akcentu --- */
 .timechip {
   display: inline-flex;
   align-items: center;
@@ -1467,7 +1467,7 @@ label.when-block {
   font-weight: 600;
   opacity: 0.72;
 }
-/* sam szacowany czas, bez godziny — pełna siła koloru i bez zegara */
+/* sam szacowany czas, bez godziny - pełna siła koloru i bez zegara */
 .timechip--est i {
   opacity: 1;
 }
@@ -1478,7 +1478,7 @@ label.when-block {
   opacity: 0.5;
 }
 
-/* ——— link do spotkania ——— */
+/* --- link do spotkania --- */
 .task-main {
   cursor: pointer;
 }
@@ -1527,7 +1527,7 @@ a.meetlink:hover {
   }
 }
 
-/* ——— limit North Star ——— */
+/* --- limit North Star --- */
 .stepper {
   display: flex;
   align-items: center;
@@ -1548,7 +1548,7 @@ a.meetlink:hover {
   font-variant-numeric: tabular-nums;
 }
 
-/* ——— animacje North Star ——— */
+/* --- animacje North Star --- */
 .fx-canvas {
   position: fixed;
   inset: 0;
@@ -1573,7 +1573,7 @@ a.meetlink:hover {
   }
 }
 
-/* ——— potwierdzenie usunięcia ——— */
+/* --- potwierdzenie usunięcia --- */
 .confirm-backdrop {
   align-items: center;
   padding: 20px;
@@ -1613,7 +1613,7 @@ a.meetlink:hover {
   background: var(--danger);
 }
 
-/* ——— tryb skupienia: przycisk w pasku ——— */
+/* --- tryb skupienia: przycisk w pasku --- */
 .focusbtn {
   display: inline-flex;
   align-items: center;
@@ -1640,7 +1640,7 @@ a.meetlink:hover {
   color: var(--star);
 }
 @media (max-width: 430px) {
-  /* na telefonie liczy się miejsce: sama ikona, a po uruchomieniu — czas */
+  /* na telefonie liczy się miejsce: sama ikona, a po uruchomieniu - czas */
   .focusbtn:not(.is-active) span {
     display: none;
   }
@@ -1658,7 +1658,7 @@ a.meetlink:hover {
   }
 }
 
-/* ——— tryb skupienia: widok ——— */
+/* --- tryb skupienia: widok --- */
 .focus {
   position: fixed;
   inset: 0;
@@ -1706,7 +1706,7 @@ a.meetlink:hover {
     radial-gradient(90% 60% at 50% 38%, rgba(31, 157, 98, 0.34), transparent 70%),
     radial-gradient(60% 40% at 85% 100%, rgba(255, 210, 63, 0.12), transparent 70%), #10261f;
 }
-/* zwinięty: poza ekranem, ale wciąż w dokumencie — odtwarzacz gra dalej */
+/* zwinięty: poza ekranem, ale wciąż w dokumencie - odtwarzacz gra dalej */
 .focus--hidden {
   visibility: hidden;
   pointer-events: none;
@@ -1848,7 +1848,7 @@ a.meetlink:hover {
 .focus-ring--3d svg {
   visibility: hidden;
 }
-/* w 3D cyfry rysuje three.js — tekst zostaje dla czytników i trzyma miejsce pod podpis */
+/* w 3D cyfry rysuje three.js - tekst zostaje dla czytników i trzyma miejsce pod podpis */
 .focus-ring--3d .focus-clock span {
   visibility: hidden;
 }
@@ -2413,7 +2413,7 @@ span.focus-round--sm {
   }
 }
 
-/* ——— zaznaczanie wielu zadań ——— */
+/* --- zaznaczanie wielu zadań --- */
 .task {
   -webkit-touch-callout: none;
   user-select: none;
@@ -2548,7 +2548,7 @@ span.focus-round--sm {
   }
 }
 
-/* ——— muzyka: play/pauza obok licznika skupienia ——— */
+/* --- muzyka: play/pauza obok licznika skupienia --- */
 .musicbtn {
   display: inline-flex;
   align-items: center;
@@ -2607,7 +2607,7 @@ span.focus-round--sm {
   }
 }
 
-/* ——— warsztat North Star ——— */
+/* --- warsztat North Star --- */
 .ws {
   max-width: 620px;
   display: flex;
@@ -2842,7 +2842,7 @@ span.focus-round--sm {
   margin-right: auto;
 }
 
-/* ——— North Star tygodnia: sloty zamiast paska ——— */
+/* --- North Star tygodnia: sloty zamiast paska --- */
 .stars {
   margin: 14px 12px 6px;
   border-radius: 14px;
@@ -2996,7 +2996,7 @@ span.focus-round--sm {
   }
 }
 
-/* ——— przestrzenie: rozmowy i propozycje zadań ——— */
+/* --- przestrzenie: rozmowy i propozycje zadań --- */
 .social-btn {
   position: relative;
 }
@@ -4183,7 +4183,7 @@ button.social-settings {
   flex: 1;
 }
 
-/* znacznik zadania w przestrzeni — tylko do patrzenia */
+/* znacznik zadania w przestrzeni - tylko do patrzenia */
 .stask {
   align-items: flex-start;
   gap: 10px;
@@ -5079,7 +5079,7 @@ button.matrix-row:hover .matrix-cell:not(.has-stars):not(.is-goal) {
   margin: 0 0 10px;
 }
 
-/* dzień wolny: nieaktywny, jakby wciśnięty w tło — także gdy to dzisiaj */
+/* dzień wolny: nieaktywny, jakby wciśnięty w tło - także gdy to dzisiaj */
 .col.col--off .col-long,
 .col.col--off .col-num,
 .col.col--off .col-wd {
@@ -5377,7 +5377,7 @@ button.matrix-row.is-picked:hover,
   .main > .board {
     flex: 1 0 auto;
   }
-  /* „później” nie jedzie z dniami tygodnia — dni chowają się pod nim */
+  /* „później” nie jedzie z dniami tygodnia - dni chowają się pod nim */
   .strip-later {
     position: relative;
     z-index: 1;
@@ -5736,7 +5736,7 @@ button.matrix-row.is-picked:hover,
   min-height: 52px;
   border-radius: 16px;
 }
-/* klawiatura na telefonie: iOS przesuwa widok w dół strony, a przyklejony nagłówek zostaje nad ekranem —
+/* klawiatura na telefonie: iOS przesuwa widok w dół strony, a przyklejony nagłówek zostaje nad ekranem -
    trzymamy pasek górny i dni tygodnia przy górnej krawędzi tego, co faktycznie widać */
 @media (max-width: 959px) {
   .kb-open .topbar {
@@ -5761,7 +5761,7 @@ button.matrix-row.is-picked:hover,
   transform: translateX(-50%);
 }
 
-/* wybrany dzień wolny: zostaje częścią szarego ciągu, tylko ciemniejszą i mocniej wciśniętą — bez granatu */
+/* wybrany dzień wolny: zostaje częścią szarego ciągu, tylko ciemniejszą i mocniej wciśniętą - bez granatu */
 .strip-day.is-off.is-active {
   background: #dcdeee;
   color: var(--text);
@@ -5779,7 +5779,7 @@ button.matrix-row.is-picked:hover,
   border-bottom-right-radius: 0;
 }
 
-/* ——— notatka głosowa ——— */
+/* --- notatka głosowa --- */
 .quickadd-mic {
   background: var(--accent-soft);
   color: var(--accent);
@@ -5951,7 +5951,7 @@ button.matrix-row.is-picked:hover,
   white-space: nowrap;
 }
 
-/* ikona przestrzeni: kropki zapalają się po kolei kolorami z logo — przy starcie i co kilkanaście sekund */
+/* ikona przestrzeni: kropki zapalają się po kolei kolorami z logo - przy starcie i co kilkanaście sekund */
 .spaces-dot {
   animation: spaces-dot 14s ease-in-out 0.8s infinite;
 }
@@ -5985,7 +5985,7 @@ button.matrix-row.is-picked:hover,
   }
 }
 
-/* ——— lista przestrzeni: karty ——— */
+/* --- lista przestrzeni: karty --- */
 .social-list.space-cards {
   margin: 0;
   display: grid;
@@ -6100,7 +6100,7 @@ button.matrix-row.is-picked:hover,
   white-space: normal;
 }
 
-/* ——— telefon: przestrzenie jako okno nad kalendarzem (jak czat na stronie) ——— */
+/* --- telefon: przestrzenie jako okno nad kalendarzem (jak czat na stronie) --- */
 @media (max-width: 959px) {
   .social {
     inset: calc(env(safe-area-inset-top) + 10px) 8px calc(env(safe-area-inset-bottom) + 78px) 8px;
@@ -6128,7 +6128,7 @@ button.matrix-row.is-picked:hover,
   .social .social-layer {
     top: 40px;
   }
-  /* przy klawiaturze okno wypełnia widoczny obszar — liczy się miejsce na pisanie */
+  /* przy klawiaturze okno wypełnia widoczny obszar - liczy się miejsce na pisanie */
   .kb-open .social {
     left: 0;
     right: 0;
@@ -6154,7 +6154,7 @@ button.matrix-row.is-picked:hover,
   grid-template-columns: minmax(0, 1fr);
 }
 
-/* ——— wnętrze przestrzeni: zadania jako karty ——— */
+/* --- wnętrze przestrzeni: zadania jako karty --- */
 .stasks h4 {
   margin: 4px 2px 10px;
 }
@@ -6232,7 +6232,7 @@ button.matrix-row.is-picked:hover,
   .social .panel-body {
     padding-bottom: 16px;
   }
-  /* w nagłówku przestrzeni liczy się nazwa — twarze są w zakładce „Ludzie” */
+  /* w nagłówku przestrzeni liczy się nazwa - twarze są w zakładce „Ludzie” */
   .social-layer .social-faces > .avatar,
   .social-layer .social-faces > small {
     display: none;
@@ -6244,13 +6244,13 @@ button.matrix-row.is-picked:hover,
 }
 
 @media (max-width: 959px) {
-  /* „Dodaj osoby” jest już pod nazwą — drugi przycisk obok tylko zabiera miejsce */
+  /* „Dodaj osoby” jest już pod nazwą - drugi przycisk obok tylko zabiera miejsce */
   .social-layer .social-faces {
     display: none;
   }
 }
 
-/* ——— „Jak to działa”: film o przestrzeniach ——— */
+/* --- „Jak to działa”: film o przestrzeniach --- */
 .how-backdrop {
   z-index: 80;
 }
@@ -6289,7 +6289,7 @@ button.matrix-row.is-picked:hover,
   text-underline-offset: 3px;
 }
 
-/* lista przestrzeni: zamiast „wstecz” stoi znak przestrzeni — okno zamyka wiszący przycisk */
+/* lista przestrzeni: zamiast „wstecz” stoi znak przestrzeni - okno zamyka wiszący przycisk */
 .panel-mark {
   display: grid;
   place-items: center;

@@ -165,7 +165,7 @@ export default function App() {
     setSelected(now)
   }
   // zmiana tygodnia przyciskami: stare dni odlatują, nowe wjeżdżają z drugiej strony
-  // „później” i główny cel stoją w miejscu — jadą tylko dni tygodnia i lista zadań
+  // „później” i główny cel stoją w miejscu - jadą tylko dni tygodnia i lista zadań
   const boardParts = () => Array.from(boardRef.current?.querySelectorAll<HTMLElement>(BOARD_PARTS) ?? [])
   const sliders = () => [...Array.from(stripRef.current?.querySelectorAll<HTMLElement>(STRIP_DAYS) ?? []), ...boardParts()]
   const slideWeek = (delta: 1 | -1) => slideSwap(sliders, delta, () => goWeek(delta))
@@ -182,7 +182,7 @@ export default function App() {
     // przejście przez granicę tygodnia (np. z niedzieli na poniedziałek): dni na pasku też wjeżdżają z boku
     if (weekStart(next) !== week) queueMicrotask(() => slideIn(Array.from(stripRef.current?.querySelectorAll<HTMLElement>(STRIP_DAYS) ?? []), delta > 0 ? 1 : -1))
   }
-  // telefon: przesunięcie planu zmienia dzień, przesunięcie paska dni — tydzień
+  // telefon: przesunięcie planu zmienia dzień, przesunięcie paska dni - tydzień
   const goalText = settings.mainGoal?.text || ''
   const boardRef = useRef<HTMLElement>(null)
   const stripRef = useRef<HTMLElement>(null)
@@ -288,7 +288,7 @@ export default function App() {
           </nav>
           <div className="topbar-right">
             {needsReconnect && (
-              <button className="chip chip--warn" onClick={relogin} title="Dostęp do Kalendarza Google wygasł — odnów go, żeby pobrać nowe spotkania">
+              <button className="chip chip--warn" onClick={relogin} title="Dostęp do Kalendarza Google wygasł - odnów go, żeby pobrać nowe spotkania">
                 Odnów kalendarz
               </button>
             )}
@@ -316,7 +316,7 @@ export default function App() {
                 <span>Fokus</span>
               </button>
             )}
-            <button className="iconbtn social-btn" onClick={() => (social.open ? window.dispatchEvent(new Event('planline:social-leave')) : openSocial())} aria-label={unread ? `Przestrzenie, nieprzeczytane: ${unread}` : 'Przestrzenie'} title="Przestrzenie — rozmowy i propozycje zadań">
+            <button className="iconbtn social-btn" onClick={() => (social.open ? window.dispatchEvent(new Event('planline:social-leave')) : openSocial())} aria-label={unread ? `Przestrzenie, nieprzeczytane: ${unread}` : 'Przestrzenie'} title="Przestrzenie - rozmowy i propozycje zadań">
               <Spaces />
               {unread > 0 && <span className="social-badge">{unread > 99 ? '99+' : unread}</span>}
             </button>
@@ -404,7 +404,7 @@ export default function App() {
           className="board"
           ref={boardRef}
         >
-          {/* główny cel jest jeden dla wszystkich dni — stoi nad dniem i nie zmienia się przy przesuwaniu */}
+          {/* główny cel jest jeden dla wszystkich dni - stoi nad dniem i nie zmienia się przy przesuwaniu */}
           <button className="col-goal" onClick={() => setShowStars(true)} aria-label={goalText ? `North Star: ${goalText}` : 'North Star: nazwij swój główny cel'}>
             <span className={`task-starmark ${starFly ? 'is-flying' : ''}`}>
               <Star filled width={15} height={15} />
@@ -430,7 +430,7 @@ export default function App() {
               placeholder="Dodaj zadanie · np. 13:00 60m Call"
             />
             {/* telefon: przestrzenie jako przycisk obok pola; chowa się, gdy piszesz zadanie */}
-            <button className="composer-chat" onClick={() => (social.open ? window.dispatchEvent(new Event('planline:social-leave')) : openSocial())} aria-label={unread ? `Przestrzenie, nieprzeczytane: ${unread}` : 'Przestrzenie — rozmowy i wspólne zadania'}>
+            <button className="composer-chat" onClick={() => (social.open ? window.dispatchEvent(new Event('planline:social-leave')) : openSocial())} aria-label={unread ? `Przestrzenie, nieprzeczytane: ${unread}` : 'Przestrzenie - rozmowy i wspólne zadania'}>
               {social.open ? <Close width={24} height={24} /> : <Spaces width={24} height={24} />}
               {unread > 0 && !social.open && <span className="social-badge">{unread > 99 ? '99+' : unread}</span>}
             </button>

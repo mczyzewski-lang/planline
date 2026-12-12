@@ -52,8 +52,8 @@ interface Key {
   updated_at: string | null
 }
 
-const day = (s: string | null) => (s ? new Date(s).toLocaleDateString('pl-PL', { day: 'numeric', month: 'short', year: 'numeric' }) : '—')
-const size = (n: number) => (n <= 0 ? '—' : n < 1024 * 1024 ? `${Math.max(1, Math.round(n / 1024))} KB` : `${(n / 1024 / 1024).toFixed(1)} MB`)
+const day = (s: string | null) => (s ? new Date(s).toLocaleDateString('pl-PL', { day: 'numeric', month: 'short', year: 'numeric' }) : '-')
+const size = (n: number) => (n <= 0 ? '-' : n < 1024 * 1024 ? `${Math.max(1, Math.round(n / 1024))} KB` : `${(n / 1024 / 1024).toFixed(1)} MB`)
 
 const zl = (grosze: number) => `${(grosze / 100).toLocaleString('pl-PL')} zł`
 const moment = (s: string) => new Date(s).toLocaleString('pl-PL', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })
@@ -90,7 +90,7 @@ const EVENT: Record<string, string> = {
 const KEY_EVENTS = ['PlanPurchased', 'UpsellPurchased', 'TrialStarted', 'SignupCompleted', 'PlanLoaded']
 
 function Badges({ shop }: { shop: Shop }) {
-  if (!shop.plan && !shop.paid) return <span className="adm-muted">—</span>
+  if (!shop.plan && !shop.paid) return <span className="adm-muted">-</span>
   return (
     <>
       {shop.paid > 0 && <strong>{zl(shop.paid)}</strong>} {shop.plan && <span className="adm-pill is-on">plan</span>}
@@ -121,7 +121,7 @@ function UserDetail({ id }: { id: string }) {
         </div>
         <div>
           <dt>Ostatnie logowanie</dt>
-          <dd>{d.last_login ? moment(d.last_login) : '—'}</dd>
+          <dd>{d.last_login ? moment(d.last_login) : '-'}</dd>
         </div>
         <div>
           <dt>Kalendarz Google</dt>
@@ -135,7 +135,7 @@ function UserDetail({ id }: { id: string }) {
         </div>
         <div>
           <dt>Notatki głosowe</dt>
-          <dd>{d.voice.total ? `${d.voice.total} · ostatnio ${day(d.voice.last)}` : '—'}</dd>
+          <dd>{d.voice.total ? `${d.voice.total} · ostatnio ${day(d.voice.last)}` : '-'}</dd>
         </div>
       </dl>
 
@@ -293,7 +293,7 @@ export default function Admin() {
   return (
     <div className="adm">
       <header className="adm-top">
-        <a href="/" className="adm-brand" aria-label="Planline — wróć do aplikacji">
+        <a href="/" className="adm-brand" aria-label="Planline - wróć do aplikacji">
           <Logo size={26} />
           <span>Administracja</span>
         </a>
@@ -330,7 +330,7 @@ export default function Admin() {
         <>
           <section className="adm-card">
             <h2>Klucze API</h2>
-            <p className="adm-muted">Klucze są szyfrowane w bazie i nigdy nie wracają do przeglądarki — widać tylko cztery ostatnie znaki.</p>
+            <p className="adm-muted">Klucze są szyfrowane w bazie i nigdy nie wracają do przeglądarki - widać tylko cztery ostatnie znaki.</p>
             <ul className="adm-keys">
               {keys.map((k) => (
                 <KeyRow key={k.name} k={k} onChanged={loadKeys} />

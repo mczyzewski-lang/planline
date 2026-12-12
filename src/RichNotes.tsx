@@ -9,7 +9,7 @@ const TOOLS = [
   { cmd: 'insertOrderedList', label: 'Lista numerowana', mark: '1.' },
 ] as const
 
-/** Co zapisać: bez formatowania zwykły tekst (jak dotąd), z formatowaniem — oczyszczony HTML. */
+/** Co zapisać: bez formatowania zwykły tekst (jak dotąd), z formatowaniem - oczyszczony HTML. */
 function serialize(el: HTMLElement): string {
   const html = cleanHtml(el.innerHTML)
   if (isRich(html)) return html
@@ -19,7 +19,7 @@ function serialize(el: HTMLElement): string {
 /** Minimalny edytor notatek: pisze się jak w zwykłym polu, a pasek nad nim dodaje formatowanie. */
 export function RichNotes({ id, value, onChange, placeholder }: { id: string; value: string; onChange: (notes: string) => void; placeholder: string }) {
   const box = useRef<HTMLDivElement>(null)
-  // ostatnia wartość, którą sami wysłaliśmy — po niej poznajemy zmianę z zewnątrz (inne urządzenie)
+  // ostatnia wartość, którą sami wysłaliśmy - po niej poznajemy zmianę z zewnątrz (inne urządzenie)
   const sent = useRef(value)
   const [on, setOn] = useState<Record<string, boolean>>({})
 
@@ -92,7 +92,7 @@ export function RichNotes({ id, value, onChange, placeholder }: { id: string; va
         onInput={push}
         onBlur={push}
         onPaste={(e) => {
-          // wklejamy sam tekst — bez stylów z innych stron
+          // wklejamy sam tekst - bez stylów z innych stron
           e.preventDefault()
           document.execCommand('insertText', false, e.clipboardData.getData('text/plain'))
         }}

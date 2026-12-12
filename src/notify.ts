@@ -5,5 +5,5 @@ let handler: Handler = () => {}
 export const setNotifier = (h: Handler) => {
   handler = h
 }
-/** open — akcja pod przyciskiem „Otwórz” (np. przejście do rozmowy). */
+/** open - akcja pod przyciskiem „Otwórz” (np. przejście do rozmowy). */
 export const notify = (msg: string, open?: () => void) => handler(msg, undefined, open)

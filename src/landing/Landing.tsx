@@ -8,7 +8,7 @@ import './landing.css'
 
 /**
  * Strona główna dla niezalogowanych: tłumaczy, po co jest Planline i jak działa,
- * w tonie „konkretna oferta” — problem, mechanizm, co dostajesz, obiekcje, wezwanie do działania.
+ * w tonie „konkretna oferta” - problem, mechanizm, co dostajesz, obiekcje, wezwanie do działania.
  * Zasady: żadnych zmyślonych liczb, opinii ani odliczania; tylko to, co aplikacja naprawdę robi.
  */
 export function Landing() {
@@ -37,12 +37,12 @@ export function Landing() {
   const Cta = ({ dark }: { dark?: boolean }) => (
     <div className={`lp-cta ${dark ? 'lp-cta--dark' : ''}`}>
       <button className="lp-btn lp-btn--main" onClick={guest}>
-        Zacznij teraz — bez konta <ArrowUp width={18} height={18} className="lp-arrow" />
+        Zacznij teraz - bez konta <ArrowUp width={18} height={18} className="lp-arrow" />
       </button>
       <button className="lp-btn lp-btn--google" onClick={login} disabled={busy}>
         <GoogleG /> {busy ? 'Logowanie…' : 'Zaloguj się przez Google'}
       </button>
-      <small>Bez karty. Bez logowania zadania zostają w tej przeglądarce — konto dodaje synchronizację i kalendarz.</small>
+      <small>Bez karty. Bez logowania zadania zostają w tej przeglądarce - konto dodaje synchronizację i kalendarz.</small>
       {error && (
         <p className="lp-error" role="alert">
           {error}
@@ -69,7 +69,7 @@ export function Landing() {
             Nie masz problemu z czasem. Masz problem z tym, że <mark>wszystko jest „ważne”</mark>.
           </h1>
           <p className="lp-sub">
-            Planline każe Ci wybrać najwyżej 3 zadania, które naprawdę ruszają tydzień — i układa wokół nich całą resztę. Otwierasz, wpisujesz, robisz.
+            Planline każe Ci wybrać najwyżej 3 zadania, które naprawdę ruszają tydzień - i układa wokół nich całą resztę. Otwierasz, wpisujesz, robisz.
           </p>
           <Cta />
         </div>
@@ -82,7 +82,7 @@ export function Landing() {
             after={(replay) => (
               <>
                 <button className="lp-btn lp-btn--yellow" onClick={guest}>
-                  Zacznij teraz — bez konta <ArrowUp width={18} height={18} className="lp-arrow" />
+                  Zacznij teraz - bez konta <ArrowUp width={18} height={18} className="lp-arrow" />
                 </button>
                 <button className="lp-replay" onClick={replay}>
                   Obejrzyj jeszcze raz
@@ -114,10 +114,10 @@ export function Landing() {
             Najwyżej 3 kluczowe zadania. Limit jest celowy: jeśli wszystko jest priorytetem, nic nim nie jest. Czwarta gwiazdka? Najpierw zdejmij którąś z poprzednich.
           </Step>
           <Step n={2} title="Wrzuć resztę jednym zdaniem">
-            Piszesz <code>13:00 60m Call z klientem</code> — godzina i czas trwania ustawiają się same. Bez formularzy, bez klikania po polach.
+            Piszesz <code>13:00 60m Call z klientem</code> - godzina i czas trwania ustawiają się same. Bez formularzy, bez klikania po polach.
           </Step>
           <Step n={3} title="Rób jedną rzecz naraz">
-            Tryb skupienia z minutnikiem pokazuje tylko to, nad czym teraz siedzisz. Czego nie skończysz, przechodzi na następny dzień — nic nie ginie.
+            Tryb skupienia z minutnikiem pokazuje tylko to, nad czym teraz siedzisz. Czego nie skończysz, przechodzi na następny dzień - nic nie ginie.
           </Step>
         </ol>
         <Phone />
@@ -127,10 +127,10 @@ export function Landing() {
         <p className="lp-eyebrow">Dlaczego warto</p>
         <h2>Duży wynik. Mały wysiłek. Bez czekania.</h2>
         <div className="lp-grid4">
-          <Tile k="Wynik" v="Tydzień, w którym wiesz, co musi być zrobione — i widzisz, czy to robisz." />
+          <Tile k="Wynik" v="Tydzień, w którym wiesz, co musi być zrobione - i widzisz, czy to robisz." />
           <Tile k="Dlaczego to działa" v="Limit gwiazdek wymusza wybór. Nie da się go „obejść dobrymi chęciami”." />
           <Tile k="Ile to trwa" v="Start to jedno kliknięcie. Pierwsze zadanie dodajesz od razu, bez rejestracji." />
-          <Tile k="Ile to kosztuje wysiłku" v="Jedno pole do pisania. Resztę — daty, godziny, przenoszenie — robi aplikacja." />
+          <Tile k="Ile to kosztuje wysiłku" v="Jedno pole do pisania. Resztę - daty, godziny, przenoszenie - robi aplikacja." />
         </div>
       </section>
 
@@ -144,7 +144,7 @@ export function Landing() {
           <Item title="Tryb skupienia">Minutnik, jedno zadanie i muzyka do koncentracji.</Item>
           <Item title="Kalendarz Google i Meet">Po zalogowaniu spotkania pojawiają się w planie obok zadań.</Item>
           <Item title="Synchronizacja i telefon">Zalogowany masz ten sam plan na każdym urządzeniu. Na telefonie instalujesz Planline jak aplikację.</Item>
-          <Item title="Dni wolne i święta">Zaznaczasz wolne — zadania możesz jednym ruchem przenieść na najbliższy dzień pracy.</Item>
+          <Item title="Dni wolne i święta">Zaznaczasz wolne - zadania możesz jednym ruchem przenieść na najbliższy dzień pracy.</Item>
         </ul>
       </section>
 
@@ -154,7 +154,7 @@ export function Landing() {
         </span>
         <h2>Robisz coś z ludźmi? Są przestrzenie.</h2>
         <p>
-          Wrzucasz zadania do wspólnej przestrzeni, wysyłasz link. Każdy bierze zadanie jednym kliknięciem albo dostaje je od Ciebie — i wszyscy widzą, kto co robi. Obok jest czat. Twój własny plan zostaje
+          Wrzucasz zadania do wspólnej przestrzeni, wysyłasz link. Każdy bierze zadanie jednym kliknięciem albo dostaje je od Ciebie - i wszyscy widzą, kto co robi. Obok jest czat. Twój własny plan zostaje
           prywatny.
         </p>
         <p className="lp-free">Dla zaproszonych osób przestrzenie są i zawsze będą bezpłatne.</p>
@@ -169,7 +169,7 @@ export function Landing() {
 
       <section className="lp-sec">
         <p className="lp-eyebrow">Zanim powiesz „nie”</p>
-        <h2>Najczęstsze wymówki — i uczciwe odpowiedzi</h2>
+        <h2>Najczęstsze wymówki - i uczciwe odpowiedzi</h2>
         <div className="lp-faq">
           <Faq q="„Mam już aplikację do zadań.”">
             Dobrze. Ona przechowuje zadania. Planline każe wybrać, które z nich mają znaczenie w tym tygodniu. To inna robota.
@@ -184,7 +184,7 @@ export function Landing() {
 
       <section className="lp-final">
         <h2>Najgorszy scenariusz: tracisz dwie minuty.</h2>
-        <p>Najlepszy: w poniedziałek rano wiesz, co ma być zrobione do piątku — i w piątek to jest zrobione.</p>
+        <p>Najlepszy: w poniedziałek rano wiesz, co ma być zrobione do piątku - i w piątek to jest zrobione.</p>
         <Cta dark />
       </section>
 
@@ -241,7 +241,7 @@ function Faq({ q, children }: { q: string; children: ReactNode }) {
   )
 }
 
-/** Poglądowy ekran aplikacji — przykład, nie zrzut z czyjegoś konta. */
+/** Poglądowy ekran aplikacji - przykład, nie zrzut z czyjegoś konta. */
 function Phone() {
   const days = [
     ['pon', 7],

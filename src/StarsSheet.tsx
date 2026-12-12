@@ -20,13 +20,13 @@ const fmtBy = (d: ISODate) =>
 
 /** Trzy pytania, z których Planline składa nazwę celu. */
 export function GoalForm({ initial, onDone, onCancel, submitLabel, examples }: { initial: { text: string; by: ISODate | null } | null; onDone: () => void; onCancel?: () => void; submitLabel?: string; examples?: [string, string][] }) {
-  // zapisany cel to „wynik — miara”; przy edycji rozdzielamy go z powrotem na dwa pola
-  const [savedResult, ...savedMeasure] = (initial?.text ?? '').split(' — ')
+  // zapisany cel to „wynik - miara”; przy edycji rozdzielamy go z powrotem na dwa pola
+  const [savedResult, ...savedMeasure] = (initial?.text ?? '').split(' - ')
   const [result, setResult] = useState(savedResult)
-  const [measure, setMeasure] = useState(savedMeasure.join(' — '))
+  const [measure, setMeasure] = useState(savedMeasure.join(' - '))
   const [by, setBy] = useState<ISODate | ''>(initial?.by ?? '')
-  // „Uruchomić sprzedaż DUO — 10 płacących klientów”
-  const text = [result.trim().replace(/[.\s]+$/, ''), measure.trim().replace(/[.\s]+$/, '')].filter(Boolean).join(' — ')
+  // „Uruchomić sprzedaż DUO - 10 płacących klientów”
+  const text = [result.trim().replace(/[.\s]+$/, ''), measure.trim().replace(/[.\s]+$/, '')].filter(Boolean).join(' - ')
   return (
     <form
       className="goalform"
@@ -121,7 +121,7 @@ function GoalStar() {
   )
 }
 
-/** Dopisanie kluczowego zadania do tygodnia: ląduje w poniedziałek (w bieżącym tygodniu — dziś), dzień zmienia się kliknięciem w datę. */
+/** Dopisanie kluczowego zadania do tygodnia: ląduje w poniedziałek (w bieżącym tygodniu - dziś), dzień zmienia się kliknięciem w datę. */
 function WeekAdd({ week, limit }: { week: ISODate; limit: number }) {
   const [title, setTitle] = useState('')
   const [full, setFull] = useState(false)
@@ -146,7 +146,7 @@ function WeekAdd({ week, limit }: { week: ISODate; limit: number }) {
           setFull(false)
         }}
         onFocus={(e) => {
-          // klawiatura wysuwa się chwilę po dotknięciu pola — pilnujemy, żeby pole zostało nad nią
+          // klawiatura wysuwa się chwilę po dotknięciu pola - pilnujemy, żeby pole zostało nad nią
           const el = e.currentTarget
           const show = () => document.activeElement === el && el.scrollIntoView({ block: 'center', behavior: 'smooth' })
           const vv = window.visualViewport
@@ -168,7 +168,7 @@ function WeekAdd({ week, limit }: { week: ISODate; limit: number }) {
 const ABOUT = (
   <>
     <p>
-      <strong>North Star to jeden główny cel</strong>, który nadaje kierunek całemu planowi. Lista zadań zawsze będzie dłuższa niż tydzień — North Star mówi, które z nich naprawdę się liczą.
+      <strong>North Star to jeden główny cel</strong>, który nadaje kierunek całemu planowi. Lista zadań zawsze będzie dłuższa niż tydzień - North Star mówi, które z nich naprawdę się liczą.
     </p>
     <p>
       Co tydzień wybierasz kilka <strong>kluczowych zadań</strong>, które przybliżają Cię do celu, i oznaczasz je gwiazdką. Jeśli zrobisz tylko je, tydzień był dobry. Reszta może poczekać.

@@ -76,7 +76,7 @@ export const Trash = (p: P) => (
     <path d="M4 7h16M10 11v6M14 11v6M6 7l1 12.500a1.500 1.500 0 0 0 1.500 1.500h7a1.500 1.500 0 0 0 1.500-1.500L18 7M9 7V4.500h6V7" />
   </I>
 )
-/** Przestrzenie: trzy kropki nad łukiem, jak w logo — ludzie wokół jednego planu */
+/** Przestrzenie: trzy kropki nad łukiem, jak w logo - ludzie wokół jednego planu */
 export const Spaces = (p: P) => (
   <I {...p}>
     <circle className="spaces-dot spaces-dot--1" cx="4.800" cy="9.500" r="2.200" />
@@ -174,7 +174,7 @@ export const Calendar = (p: P) => (
   </I>
 )
 
-/** Znak Google Meet — używany wyłącznie przy linkach meet.google.com. */
+/** Znak Google Meet - używany wyłącznie przy linkach meet.google.com. */
 export const MeetLogo = ({ size = 18 }: { size?: number }) => (
   <svg width={size} height={(size * 72) / 87.5} viewBox="0 0 87.5 72" aria-hidden="true">
     <path fill="#00832d" d="M49.5 36l8.53 9.75 11.47 7.33 2-17.02-2-16.64-11.69 6.44z" />

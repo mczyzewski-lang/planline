@@ -21,7 +21,7 @@ When you visit our website or interact with our services, we may automatically c
 * Geo-location data
 Data we collect can depend on the individual settings of your device and software. We recommend checking the policies of your device manufacturer or software provider to learn what information they make available to us.
 ### Personal Information
-We may ask for personal information — for example, when you subscribe to our newsletter or when you contact us — which may include one or more of the following:
+We may ask for personal information - for example, when you subscribe to our newsletter or when you contact us - which may include one or more of the following:
 * Name
 * Email
 * Social media profiles

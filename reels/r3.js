@@ -1,4 +1,4 @@
-// 3 — Forty tasks, three questions, three stars.
+// 3 - Forty tasks, three questions, three stars.
 import { THREE, C, k, eo, io, back, mix, rnd, drop, tint, task, star, box } from './core.js'
 
 export default function (stage) {

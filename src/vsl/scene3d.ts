@@ -2,7 +2,7 @@ import * as T from 'three'
 import type { Scene } from './script'
 
 /**
- * Tło filmu /vsl: jedna scena Three.js, która przechodzi przez kolejne obrazy opowieści —
+ * Tło filmu /vsl: jedna scena Three.js, która przechodzi przez kolejne obrazy opowieści -
  * spokojne niebo z North Star w oddali, a od sceny o metodzie droga z gwiazdek i lot do celu.
  * Samą historię (listę zadań, cel, gwiazdki) pokazuje plansza nad tłem.
  * `state()` podaje bieżącą scenę i czas od jej początku; wartości dochodzą do celu płynnie.
@@ -40,7 +40,7 @@ function glowTexture() {
   return new T.CanvasTexture(c)
 }
 
-/** deterministyczny „los” — niebo jest takie samo przy każdym odtworzeniu */
+/** deterministyczny „los” - niebo jest takie samo przy każdym odtworzeniu */
 const rnd = (n: number) => {
   const x = Math.sin(n * 127.1 + 311.7) * 43758.5453
   return x - Math.floor(x)
@@ -71,7 +71,7 @@ export function mountScene(canvas: HTMLCanvasElement, state: () => Frame): () =>
   const sky = new T.Points(farGeo, new T.PointsMaterial({ color: 0xc9cbff, size: 0.09, sizeAttenuation: true, transparent: true, opacity: 0.85, fog: false }))
   scene.add(sky)
 
-  // North Star — cel na końcu drogi
+  // North Star - cel na końcu drogi
   const goal = new T.Vector3(0, 2.4, -42)
   const starGeo = starShape()
   const gold = new T.MeshStandardMaterial({ color: 0xffc81f, metalness: 0.25, roughness: 0.3, emissive: 0xb37400, emissiveIntensity: 0.6, fog: false })

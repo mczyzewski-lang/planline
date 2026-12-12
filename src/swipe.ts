@@ -4,8 +4,8 @@ import { flushSync } from 'react-dom'
 /**
  * Przesuwanie palcem w poziomie (telefon): element jedzie za palcem, a po puszczeniu albo wraca,
  * albo wyjeżdża i z drugiej strony wjeżdża następna zawartość. `onStep(1)` = dalej (palec w lewo).
- * Zwrócenie `false` z `onStep` oznacza, że nie ma dokąd przejść — element tylko wraca na miejsce.
- * `movers` — selektor elementów wewnątrz, które mają jechać (reszta stoi w miejscu); domyślnie cały element.
+ * Zwrócenie `false` z `onStep` oznacza, że nie ma dokąd przejść - element tylko wraca na miejsce.
+ * `movers` - selektor elementów wewnątrz, które mają jechać (reszta stoi w miejscu); domyślnie cały element.
  */
 export function useSwipe(ref: RefObject<HTMLElement | null>, onStep: (delta: 1 | -1) => boolean | void, movers?: string) {
   const step = useRef(onStep)
@@ -29,7 +29,7 @@ export function useSwipe(ref: RefObject<HTMLElement | null>, onStep: (delta: 1 |
     let moved: HTMLElement[] = []
     const place = (x: number, animate: number) => {
       const targets = movers ? Array.from(el.querySelectorAll<HTMLElement>(movers)) : [el]
-      // po zmianie zawartości jadą już inne elementy — poprzednie wracają na miejsce
+      // po zmianie zawartości jadą już inne elementy - poprzednie wracają na miejsce
       for (const t of moved) if (!targets.includes(t)) t.style.transition = t.style.transform = t.style.opacity = ''
       moved = x ? targets : []
       for (const t of targets) {

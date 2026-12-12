@@ -61,7 +61,7 @@ export function QuickAdd({ date, variant, placeholder, inputRef }: Props) {
   const hasMeta = meta.northStar || meta.time || meta.duration
   const voice = useVoiceEnabled() && variant === 'bar'
   const [recording, setRecording] = useState(false)
-  // konto może się zalogować już po otwarciu aplikacji — wtedy pytamy serwer jeszcze raz
+  // konto może się zalogować już po otwarciu aplikacji - wtedy pytamy serwer jeszcze raz
   const signedIn = Boolean(useSocial().me)
   useEffect(() => {
     if (variant === 'bar') checkVoice()
@@ -83,7 +83,7 @@ export function QuickAdd({ date, variant, placeholder, inputRef }: Props) {
   const submit = () => {
     if (!value.trim()) return
     const added = addTask(`${meta.northStar ? '* ' : ''}${meta.time ? `${meta.time} ` : ''}${meta.duration ? `${meta.duration}m ` : ''}${value}`, date)
-    // nowe zadanie może wylądować poza ekranem (zwłaszcza na telefonie) — pokazujemy, gdzie jest
+    // nowe zadanie może wylądować poza ekranem (zwłaszcza na telefonie) - pokazujemy, gdzie jest
     if (added)
       requestAnimationFrame(() => {
         const el = document.querySelector<HTMLElement>(`[data-task-id="${added.id}"]`)

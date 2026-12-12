@@ -48,7 +48,7 @@ export function parseInput(raw: string): ParsedInput {
     }
   }
 
-  // Sama godzina/czas bez nazwy — traktujemy wpis dosłownie jako tytuł.
+  // Sama godzina/czas bez nazwy - traktujemy wpis dosłownie jako tytuł.
   if (!rest) {
     const literal = raw.trim().replace(/^\*\s*/, '')
     return { title: literal, time: null, duration: null, northStar }

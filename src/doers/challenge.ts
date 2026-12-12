@@ -25,7 +25,7 @@ const inside = (e: Enrollment, date: ISODate | null) => !!date && date >= e.star
 /** Czy wyzwanie ma już komplet kluczowych zadań. */
 const full = (e: Enrollment) => getState().tasks.filter((t) => t.doers && inside(e, t.date)).length >= TOTAL
 
-/** Dodaje kluczowe zadanie wyzwania do zwykłego planu (z gwiazdką North Star, jeśli tydzień ma miejsce). Ponad 3 — zostaje zwykłym zadaniem. */
+/** Dodaje kluczowe zadanie wyzwania do zwykłego planu (z gwiazdką North Star, jeśli tydzień ma miejsce). Ponad 3 - zostaje zwykłym zadaniem. */
 export function addDoersTask(title: string, date: ISODate): boolean {
   const e = enrollment()
   const key = !!e && inside(e, date) && !full(e)
@@ -72,7 +72,7 @@ export function joinDoers(draft: Draft, angle: Angle, src: Record<string, string
   }
   let added = 0
   if (!e.drafts.includes(draft.id)) {
-    // najpierw zapisujemy, że szkic jest wzięty — przerwany import nie doda zadań drugi raz
+    // najpierw zapisujemy, że szkic jest wzięty - przerwany import nie doda zadań drugi raz
     save({ ...e, drafts: [...e.drafts, draft.id] })
     const first = e.start > now ? e.start : now
     if (draft.goal.trim()) setMainGoal(draft.goal, getState().settings.mainGoal?.by ?? null)
@@ -124,7 +124,7 @@ export function initDoers() {
   check()
 }
 
-/** Karta postępu 9:16 — tylko liczby i hasło, żadnych treści zadań. */
+/** Karta postępu 9:16 - tylko liczby i hasło, żadnych treści zadań. */
 function card(p: Progress): Promise<Blob | null> {
   const c = document.createElement('canvas')
   c.width = 1080
@@ -160,10 +160,10 @@ function card(p: Progress): Promise<Blob | null> {
   return new Promise((res) => c.toBlob(res, 'image/png'))
 }
 
-/** Dobrowolne udostępnienie wyniku: systemowe okno z kartą, a gdy go nie ma — skopiowany tekst z linkiem. */
+/** Dobrowolne udostępnienie wyniku: systemowe okno z kartą, a gdy go nie ma - skopiowany tekst z linkiem. */
 export async function shareProgress(p: Progress): Promise<'shared' | 'copied' | 'failed'> {
   const url = `${location.origin}/doers`
-  const text = `DOERS. Jeden cel, trzy kluczowe zadania, 7 dni — ${p.state === 'ended' ? 'tydzień za mną' : `dzień ${p.day}/${DOERS.days}`}, ${p.total}/${TOTAL} zrobione. #DoersChallenge`
+  const text = `DOERS. Jeden cel, trzy kluczowe zadania, 7 dni - ${p.state === 'ended' ? 'tydzień za mną' : `dzień ${p.day}/${DOERS.days}`}, ${p.total}/${TOTAL} zrobione. #DoersChallenge`
   const e = enrollment()
   track('ProgressShared', { day: p.day, total: p.total }, e ? attrOf(e) : {})
   try {

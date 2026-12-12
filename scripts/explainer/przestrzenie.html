@@ -117,7 +117,7 @@ svg.i{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke
 
 <div class="scene" id="s8"><div class="center">
   <div class="free"><div id="f1"><div class="av a-ola">O</div><div class="zero">0 zł</div></div><div id="f2"><div class="av a-kuba">K</div><div class="zero">0 zł</div></div></div>
-  <div class="pill" id="fp">Zaproszeni — bezpłatnie, zawsze</div>
+  <div class="pill" id="fp">Zaproszeni - bezpłatnie, zawsze</div>
 </div></div>
 
 <div class="scene" id="s9"><div class="center">
@@ -129,7 +129,7 @@ svg.i{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke
 <div class="cap" id="cap"></div>
 <script>
 const S=[0.5,7.58,10.98,15.5,22.4,26.4,29.95,36.4,41.7], TOTAL=46.3
-const CAP=['Przestrzeń to wspólne miejsce dla ludzi, z którymi coś robisz.','Wrzucasz do niej zadania, które są do zrobienia.','Wysyłasz link. Kto go otworzy, dołącza do przestrzeni.','Każdy bierze zadanie jednym kliknięciem — i wszyscy widzą, kto co robi.','Możesz też od razu przypisać zadanie konkretnej osobie.','Obok jest czat, żeby szybko coś ustalić.','Twój plan zostaje prywatny. Inni widzą tylko przestrzeń.','Dla zaproszonych osób przestrzenie są i zawsze będą bezpłatne.','Utwórz przestrzeń i udostępnij ją innym.']
+const CAP=['Przestrzeń to wspólne miejsce dla ludzi, z którymi coś robisz.','Wrzucasz do niej zadania, które są do zrobienia.','Wysyłasz link. Kto go otworzy, dołącza do przestrzeni.','Każdy bierze zadanie jednym kliknięciem - i wszyscy widzą, kto co robi.','Możesz też od razu przypisać zadanie konkretnej osobie.','Obok jest czat, żeby szybko coś ustalić.','Twój plan zostaje prywatny. Inni widzą tylko przestrzeń.','Dla zaproszonych osób przestrzenie są i zawsze będą bezpłatne.','Utwórz przestrzeń i udostępnij ją innym.']
 const $=(id)=>document.getElementById(id)
 const A=(el,kf,at,dur=0.45,easing='cubic-bezier(.2,.9,.25,1)')=>el.animate(kf,{delay:at*1000,duration:dur*1000,fill:'both',easing})
 const win=(el,from,to)=>el.animate([{opacity:0,offset:0},{opacity:1,offset:.35/(to-from)},{opacity:1,offset:1-.3/(to-from)},{opacity:0,offset:1}],{delay:from*1000,duration:(to-from)*1000,fill:'both'})

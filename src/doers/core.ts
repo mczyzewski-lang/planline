@@ -1,7 +1,7 @@
 import { addDays, fromISO, type ISODate } from '../dates'
 
 /**
- * DOERS — 7 dni: jeden cel i trzy kluczowe zadania tygodnia. Konfiguracja kampanii i czyste reguły postępu.
+ * DOERS - 7 dni: jeden cel i trzy kluczowe zadania tygodnia. Konfiguracja kampanii i czyste reguły postępu.
  * Wyzwanie nie ma własnej listy: cel to główny cel Planline, a kluczowe zadania to zwykłe zadania z flagą `doers`.
  */
 export const DOERS = {
@@ -26,14 +26,14 @@ export interface Enrollment {
   start: ISODate
   /** kiedy dołączono (ms) */
   at: number
-  /** czas ostatniej zmiany — do synchronizacji */
+  /** czas ostatniej zmiany - do synchronizacji */
   u: number
   angle?: Angle
   /** dozwolona atrybucja kampanii (utm_*), bez danych osobowych */
   src?: Record<string, string>
-  /** zdarzenia już zgłoszone do analityki — każde najwyżej raz na udział */
+  /** zdarzenia już zgłoszone do analityki - każde najwyżej raz na udział */
   marks: string[]
-  /** szkice z landingu już zaimportowane — ponowne wejście nie dubluje zadań */
+  /** szkice z landingu już zaimportowane - ponowne wejście nie dubluje zadań */
   drafts: string[]
   /** podsumowanie po 7 dniach zostało zamknięte */
   closed?: boolean
@@ -66,7 +66,7 @@ export interface Progress {
   planned: number
   /** dni, w których zaliczono choć jedno zadanie */
   activeDays: number
-  /** komplet 3/3 — to nie to samo co „minęło 7 dni” */
+  /** komplet 3/3 - to nie to samo co „minęło 7 dni” */
   complete: boolean
   today: DayProgress | null
 }
@@ -74,7 +74,7 @@ export interface Progress {
 const diff = (a: ISODate, b: ISODate) => Math.round((fromISO(b).getTime() - fromISO(a).getTime()) / 86_400_000)
 
 /**
- * Liczą się kluczowe zadania leżące w 7 dniach wyzwania — najwyżej trzy na cały tydzień.
+ * Liczą się kluczowe zadania leżące w 7 dniach wyzwania - najwyżej trzy na cały tydzień.
  * Dzień bez zrobionego zadania niczego nie zeruje.
  */
 export function progress(tasks: DoersTask[], e: Pick<Enrollment, 'start'>, now: ISODate): Progress {
@@ -112,7 +112,7 @@ export function mergeEnrollments(a: Enrollment | null | undefined, b: Enrollment
   return { ...newer, marks: uniq(a.marks, b.marks), drafts: uniq(a.drafts, b.drafts), u: Math.max(a.u, b.u) }
 }
 
-/** Zdarzenia, które wynikają z samego stanu zadań — każde zgłaszamy raz (klucz trafia do `marks`). */
+/** Zdarzenia, które wynikają z samego stanu zadań - każde zgłaszamy raz (klucz trafia do `marks`). */
 export function dueMarks(tasks: DoersTask[], e: Enrollment, now: ISODate): { mark: string; event: string; props?: Record<string, number> }[] {
   const p = progress(tasks, e, now)
   const out: { mark: string; event: string; props?: Record<string, number> }[] = []

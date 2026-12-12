@@ -61,7 +61,7 @@ test('zaległe zadania omijają dni wolne', async () => {
   runRollover()
   const find = (id: string) => getState().tasks.find((t) => t.id === id)!
   expect(find(late.id).date).toBe(now)
-  // oznaczenie dnia jako wolnego nie rusza zadań — o to pyta interfejs
+  // oznaczenie dnia jako wolnego nie rusza zadań - o to pyta interfejs
   expect(toggleDayOff(addDays(now, 1))).toBe(true)
   expect(toggleDayOff(now)).toBe(true)
   expect(openTasksOn(now).map((t) => t.id)).toEqual([late.id])

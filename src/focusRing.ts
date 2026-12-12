@@ -290,7 +290,7 @@ export async function mountRing(canvas: HTMLCanvasElement, getState: () => RingS
     const s = getState()
     speed += ((s.running ? 1 : 0) - speed) * Math.min(1, dt * 2)
     t += dt * speed
-    // postęp przychodzi co sekundę — wygładzamy go między klatkami
+    // postęp przychodzi co sekundę - wygładzamy go między klatkami
     shown += (s.elapsed - shown) * Math.min(1, dt * 6)
     elapsed.value = Math.min(0.9995, Math.max(0, shown))
     color.lerp(target.setRGB(...COLORS[s.mode]), Math.min(1, dt * 3))

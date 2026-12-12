@@ -19,7 +19,7 @@ export interface VoiceResult {
 /** Najdłuższe nagranie; dłuższe zatrzymuje się samo. */
 export const VOICE_MAX_SECONDS = 120
 
-// ——— czy notatki głosowe są włączone na serwerze (klucz wklejony w /admin) ———
+// --- czy notatki głosowe są włączone na serwerze (klucz wklejony w /admin) ---
 
 let enabled = false
 let checkedAt = 0
@@ -36,7 +36,7 @@ export function checkVoice() {
       listeners.forEach((l) => l())
     })
     .catch(() => {
-      /* brak serwera albo sesji — mikrofon zostaje ukryty */
+      /* brak serwera albo sesji - mikrofon zostaje ukryty */
     })
 }
 

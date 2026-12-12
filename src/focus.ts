@@ -175,7 +175,7 @@ export function setMinutes(minutes: number) {
   })
 }
 
-// ——— muzyka ———
+// --- muzyka ---
 
 export const playStation = (key: string) => set({ station: key, playing: true })
 let peekTimer: ReturnType<typeof setTimeout> | undefined
@@ -250,7 +250,7 @@ export const embedUrl = (key: string, autoplay = true) => {
 }
 export const thumbUrl = (key: string) => (key.startsWith('v:') ? `https://i.ytimg.com/vi/${key.slice(2)}/mqdefault.jpg` : null)
 
-// ——— zegar ———
+// --- zegar ---
 
 function chime() {
   try {
@@ -269,12 +269,12 @@ function chime() {
     })
     setTimeout(() => ctx.close(), 2000)
   } catch {
-    /* brak dźwięku — zostaje komunikat */
+    /* brak dźwięku - zostaje komunikat */
   }
 }
 
 const baseTitle = document.title
-// tytuł przywracamy tylko po własnym odliczaniu — /vsl, /privacy i /terms mają swoje tytuły
+// tytuł przywracamy tylko po własnym odliczaniu - /vsl, /privacy i /terms mają swoje tytuły
 let titled = false
 
 setInterval(() => {
@@ -298,9 +298,9 @@ setInterval(() => {
       endsAt: null,
       remaining: state.breakMin * 60,
     })
-    notify('Sesja skupienia zakończona — czas na przerwę.')
+    notify('Sesja skupienia zakończona - czas na przerwę.')
   } else {
     set({ mode: 'focus', endsAt: null, remaining: state.focusMin * 60 })
-    notify('Koniec przerwy — wracamy do pracy.')
+    notify('Koniec przerwy - wracamy do pracy.')
   }
 }, 500)

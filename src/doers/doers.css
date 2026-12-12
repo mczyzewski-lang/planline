@@ -677,7 +677,7 @@
   }
 }
 
-/* ——— film ——— */
+/* --- film --- */
 .fm {
   position: relative;
   width: min(100%, 520px);
@@ -1214,7 +1214,7 @@
   font-weight: 800;
 }
 
-/* ——— układ po przebudowie: wyśrodkowane hero z filmem, jak /vsl ——— */
+/* --- układ po przebudowie: wyśrodkowane hero z filmem, jak /vsl --- */
 .dz-hero {
   display: block;
   max-width: 720px;
@@ -1389,7 +1389,7 @@
   }
 }
 
-/* ——— film: metoda „cel → 3 kluczowe zadania” ——— */
+/* --- film: metoda „cel → 3 kluczowe zadania” --- */
 .fm-fade {
   opacity: 0;
   transform: translateY(2cqw);
@@ -1631,7 +1631,7 @@
   text-transform: uppercase;
 }
 
-/* ——— arkusz: cel → tydzień → 3 zadania → plan ——— */
+/* --- arkusz: cel → tydzień → 3 zadania → plan --- */
 .dz-tabs {
   list-style: none;
   display: grid;

@@ -131,7 +131,7 @@ export function mountStar(canvas: HTMLCanvasElement) {
 }
 
 /**
- * Gwiazda wlatuje z losowego brzegu ekranu — duża, w obrocie — i ląduje na swoim miejscu przy zadaniu.
+ * Gwiazda wlatuje z losowego brzegu ekranu - duża, w obrocie - i ląduje na swoim miejscu przy zadaniu.
  * Zwraca funkcję przerywającą lot.
  */
 export function flyStar(target: HTMLElement, delay = 0): () => void {
@@ -164,7 +164,7 @@ export function flyStar(target: HTMLElement, delay = 0): () => void {
     { duration: 1000, delay, easing: 'cubic-bezier(0.25, 0.7, 0.3, 1)', fill: 'backwards' },
   )
   let over = false
-  // dzień potrafi jeszcze wjeżdżać z boku — gwiazda celuje w aktualne miejsce przy zadaniu, nie w to sprzed chwili
+  // dzień potrafi jeszcze wjeżdżać z boku - gwiazda celuje w aktualne miejsce przy zadaniu, nie w to sprzed chwili
   const follow = () => {
     if (over) return
     const now = target.getBoundingClientRect()

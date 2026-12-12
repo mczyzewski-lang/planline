@@ -10,7 +10,7 @@ import type { GoogleEvent, Task, User } from './store'
 const SCOPE = 'openid email profile https://www.googleapis.com/auth/calendar.events'
 const API = 'https://www.googleapis.com/calendar/v3/calendars/primary/events'
 const TOKEN_KEY = 'planline:gtoken'
-/** Serwer ma token odświeżania tego konta — dostęp do kalendarza odnawia się sam. */
+/** Serwer ma token odświeżania tego konta - dostęp do kalendarza odnawia się sam. */
 const RENEWABLE_KEY = 'planline:grenew'
 const SESSION_KEY = 'planline:session'
 
@@ -56,7 +56,7 @@ const saveToken = (value: string, expiresIn: number) =>
   sessionStorage.setItem(TOKEN_KEY, JSON.stringify({ value, exp: Date.now() + expiresIn * 1000 } satisfies Token))
 
 let offlineMode: Promise<boolean> | null = null
-/** Czy serwer obsługuje logowanie kodem (ma sekret klienta). Pytamy raz, zawczasu — okno logowania musi otworzyć się od razu po kliknięciu. */
+/** Czy serwer obsługuje logowanie kodem (ma sekret klienta). Pytamy raz, zawczasu - okno logowania musi otworzyć się od razu po kliknięciu. */
 export const offlineAvailable = () =>
   (offlineMode ??= fetch('/api/auth/config')
     .then((r) => (r.ok ? r.json() : null))
@@ -71,7 +71,7 @@ async function freshToken(): Promise<string | null> {
   renewing ??= (async () => {
     try {
       const res = await fetch('/api/auth/google/token', { method: 'POST', headers: { Authorization: `Bearer ${localStorage.getItem(SESSION_KEY)}` } })
-      // 401: sesja Planline wygasła, 409: Google cofnęło dostęp — w obu przypadkach potrzebne jest ponowne połączenie
+      // 401: sesja Planline wygasła, 409: Google cofnęło dostęp - w obu przypadkach potrzebne jest ponowne połączenie
       if (res.status === 401 || res.status === 409) localStorage.removeItem(RENEWABLE_KEY)
       if (!res.ok) return null
       const d = await res.json()
@@ -85,7 +85,7 @@ async function freshToken(): Promise<string | null> {
   })()
   return renewing
 }
-/** Ważny token Google (albo null) — serwer Planline potwierdza nim tożsamość. */
+/** Ważny token Google (albo null) - serwer Planline potwierdza nim tożsamość. */
 export const accessToken = () => storedToken()
 
 /**
@@ -100,7 +100,7 @@ export async function connect(clientId: string, hint?: string): Promise<{ user: 
         e?.type === 'popup_closed'
           ? 'Okno logowania zostało zamknięte.'
           : e?.type === 'popup_failed_to_open'
-            ? 'Przeglądarka zablokowała okno logowania — zezwól na wyskakujące okna.'
+            ? 'Przeglądarka zablokowała okno logowania - zezwól na wyskakujące okna.'
             : 'Logowanie Google nie powiodło się.',
       ),
     )
@@ -152,13 +152,13 @@ export function disconnect() {
   const keep = localStorage.getItem(RENEWABLE_KEY) === '1'
   sessionStorage.removeItem(TOKEN_KEY)
   localStorage.removeItem(RENEWABLE_KEY)
-  // cofnięcie tokenu unieważnia też token odświeżania, z którego korzystają inne urządzenia — wtedy tylko zapominamy lokalny
+  // cofnięcie tokenu unieważnia też token odświeżania, z którego korzystają inne urządzenia - wtedy tylko zapominamy lokalny
   if (t && !keep && typeof google !== 'undefined') google.accounts.oauth2.revoke(t, () => {})
 }
 
 export class AuthExpired extends Error {
   constructor() {
-    super('Dostęp do Kalendarza Google wygasł — odnów go w ustawieniach.')
+    super('Dostęp do Kalendarza Google wygasł - odnów go w ustawieniach.')
   }
 }
 
@@ -170,7 +170,7 @@ async function call(url: string, init?: RequestInit) {
   }
   let res = await send()
   if (res.status === 401) {
-    // token odrzucony przed czasem — jedna próba z nowym od serwera
+    // token odrzucony przed czasem - jedna próba z nowym od serwera
     sessionStorage.removeItem(TOKEN_KEY)
     res = await send()
     if (res.status === 401) {

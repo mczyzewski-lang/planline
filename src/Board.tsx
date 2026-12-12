@@ -12,7 +12,7 @@ interface ItemProps {
   selected: boolean
   /** zaznaczone do akcji masowej */
   picked: boolean
-  /** trwa zaznaczanie — kliknięcia zaznaczają zamiast otwierać */
+  /** trwa zaznaczanie - kliknięcia zaznaczają zamiast otwierać */
   selecting: boolean
   /** identyfikatory przeciągane razem z tym zadaniem */
   dragIds: string[]
@@ -89,7 +89,7 @@ export function TaskItem({ task, selected, picked, selecting, dragIds, onOpen, o
       }}
       onPointerUp={cancelPress}
       onPointerCancel={cancelPress}
-      // macOS: Ctrl+klik to „prawy przycisk” — traktujemy go jak zaznaczenie
+      // macOS: Ctrl+klik to „prawy przycisk” - traktujemy go jak zaznaczenie
       onContextMenu={(e) => {
         if (e.ctrlKey || longPressed.current) {
           e.preventDefault()
@@ -192,7 +192,7 @@ interface ColumnProps {
   tasks: Task[]
   selectedId: string | null
   picked: Set<string>
-  /** przytrzymany Ctrl/⌘ — pokazujemy pola zaznaczania, zanim cokolwiek wybrano */
+  /** przytrzymany Ctrl/⌘ - pokazujemy pola zaznaczania, zanim cokolwiek wybrano */
   picking?: boolean
   active: boolean
   onOpen: (id: string) => void
@@ -262,7 +262,7 @@ export function DayColumn({ date, tasks, selectedId, picked, picking, active, on
             className="col-day"
             onClick={() => setAsk(toggleDayOff(date) && open.length > 0)}
             aria-pressed={off}
-            title={off ? 'Dzień wolny — kliknij, żeby przywrócić' : 'Kliknij, żeby oznaczyć dzień jako wolny'}
+            title={off ? 'Dzień wolny - kliknij, żeby przywrócić' : 'Kliknij, żeby oznaczyć dzień jako wolny'}
           >
             <span className="col-num">{dayNum(date)}</span>
             <span className="col-long">{longDate(date)}</span>
@@ -316,7 +316,7 @@ export function DayColumn({ date, tasks, selectedId, picked, picking, active, on
             ? 'Dzień wolny. Zaległe zadania omijają go i przechodzą na następny dzień roboczy. Stuknij datę, żeby go przywrócić.'
             : date
             ? 'Nic nie zaplanowano. Dodaj zadanie poniżej, np. „13:00 60m Call”.'
-            : 'Tu trafiają zadania bez daty — pomysły i rzeczy „kiedyś”.'}
+            : 'Tu trafiają zadania bez daty - pomysły i rzeczy „kiedyś”.'}
         </p>
       )}
       <QuickAdd date={date} variant="inline" />

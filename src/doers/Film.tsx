@@ -20,7 +20,7 @@ const JUNK = [
   'Odświeżyć LinkedIn',
   'Posprzątać pulpit',
 ]
-/** pozycje, które naprawdę coś zmieniają — zostają nietknięte, gdy odhaczamy łatwe */
+/** pozycje, które naprawdę coś zmieniają - zostają nietknięte, gdy odhaczamy łatwe */
 const KEY = new Set([2, 6, 9, 13])
 const GOAL = 'Pierwszych 10 klientów'
 const KEYS: [string, string][] = [
@@ -41,7 +41,7 @@ const StarMark = () => (
   </svg>
 )
 
-/** Karta celu — wraca w kilku ujęciach. */
+/** Karta celu - wraca w kilku ujęciach. */
 function GoalCard({ note, bar, className = '' }: { note?: string; bar?: number; className?: string }) {
   return (
     <div className={`fm-goal ${className}`}>
@@ -55,7 +55,7 @@ function GoalCard({ note, bar, className = '' }: { note?: string; bar?: number; 
   )
 }
 
-/** Jedno ujęcie filmu. `t` to sekundy od wejścia ujęcia — elementy pojawiają się w rytm lektora. */
+/** Jedno ujęcie filmu. `t` to sekundy od wejścia ujęcia - elementy pojawiają się w rytm lektora. */
 function Shot({ id, t }: { id: ShotId; t: number }) {
   const on = (s: number) => (t >= s ? 'is-on' : '')
   switch (id) {
@@ -319,7 +319,7 @@ export function Film({ attr, onCta }: { attr: Record<string, string>; onCta: () 
                 </span>
               ))}
             </span>
-            {state === 'paused' && <span className="fm-paused">Wstrzymano — kliknij, żeby wznowić</span>}
+            {state === 'paused' && <span className="fm-paused">Wstrzymano - kliknij, żeby wznowić</span>}
           </>
         )}
       </button>

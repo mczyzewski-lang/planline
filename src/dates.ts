@@ -1,4 +1,4 @@
-/** Daty trzymamy jako lokalne stringi YYYY-MM-DD — bez stref czasowych, łatwe do porównań. */
+/** Daty trzymamy jako lokalne stringi YYYY-MM-DD - bez stref czasowych, łatwe do porównań. */
 export type ISODate = string
 
 const pad = (n: number) => String(n).padStart(2, '0')
@@ -53,7 +53,7 @@ export const endTime = (time: string, duration: number): string => {
   return `${pad(Math.floor(t / 60))}:${pad(t % 60)}`
 }
 
-/** Lokalny czas z offsetem strefy — format wymagany przez Google Calendar API. */
+/** Lokalny czas z offsetem strefy - format wymagany przez Google Calendar API. */
 export const toRFC3339 = (date: ISODate, time: string): string => {
   const d = new Date(`${date}T${time}:00`)
   const off = -d.getTimezoneOffset()

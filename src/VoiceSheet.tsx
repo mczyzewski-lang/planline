@@ -103,7 +103,7 @@ export function VoiceSheet({ day, onClose, onAdded }: { day: ISODate | null; onC
               {clock(seconds)} <span>/ {clock(VOICE_MAX_SECONDS)}</span>
             </p>
             <p className="sheet-text voice-hint">
-              Powiedz, co masz do zrobienia — możesz podać kilka zadań naraz, z dniem, godziną i czasem trwania. Np. „Jutro o dziesiątej godzinny call z Anią o
+              Powiedz, co masz do zrobienia - możesz podać kilka zadań naraz, z dniem, godziną i czasem trwania. Np. „Jutro o dziesiątej godzinny call z Anią o
               ofercie, a w piątek wysłać fakturę”.
             </p>
             <button className="btn voice-stop" onClick={() => void finish()} disabled={phase !== 'recording' || seconds < 1}>
@@ -140,7 +140,7 @@ export function VoiceSheet({ day, onClose, onAdded }: { day: ISODate | null; onC
               <summary>Co usłyszałem</summary>
               <p>{result.transcript}</p>
             </details>
-            {!result.smart && <p className="sheet-text voice-note">Notatka trafiła do jednego zadania — podziel ją lub popraw przed dodaniem.</p>}
+            {!result.smart && <p className="sheet-text voice-note">Notatka trafiła do jednego zadania - podziel ją lub popraw przed dodaniem.</p>}
             {tasks.length === 0 && <p className="sheet-text voice-note">W nagraniu nie znalazłem żadnego zadania.</p>}
             <ul className="voice-list">
               {tasks.map((t, i) => (
@@ -169,7 +169,7 @@ export function VoiceSheet({ day, onClose, onAdded }: { day: ISODate | null; onC
                         max={1440}
                         step={5}
                         value={t.duration ?? ''}
-                        placeholder="—"
+                        placeholder="-"
                         onChange={(e) => {
                           const n = Math.round(Number(e.target.value))
                           patch(i, { duration: n > 0 && n <= 1440 ? n : null })

@@ -1,6 +1,6 @@
 /**
  * Notatki zadania z prostym formatowaniem (pogrubienie, kursywa, przekreślenie, listy).
- * Notatka bez formatowania zostaje zwykłym tekstem — tak jak dotąd; z formatowaniem zapisujemy
+ * Notatka bez formatowania zostaje zwykłym tekstem - tak jak dotąd; z formatowaniem zapisujemy
  * oczyszczony HTML. Notatki mogą przyjść z zewnątrz (propozycje z przestrzeni, opisy z Kalendarza Google),
  * więc przed pokazaniem zawsze przechodzą przez `cleanHtml`.
  */
@@ -35,7 +35,7 @@ export function cleanHtml(html: string): string {
   return Array.from(doc.body.childNodes).map(walk).join('')
 }
 
-/** HTML do pokazania w edytorze — zwykły tekst dostaje znaki końca linii jako <br>. */
+/** HTML do pokazania w edytorze - zwykły tekst dostaje znaki końca linii jako <br>. */
 export const notesToHtml = (notes: string) => (isRich(notes) ? cleanHtml(notes) : escape(notes).replace(/\n/g, '<br>'))
 
 /** Sam tekst notatki, bez znaczników (podglądy, wyszukiwanie). */

@@ -1,4 +1,4 @@
-// 1 — Sailors watched one star, not the waves. The sea is made of tasks.
+// 1 - Sailors watched one star, not the waves. The sea is made of tasks.
 import { THREE, C, k, eo, io, back, mix, rnd, tint, task, star, ball, mat } from './core.js'
 
 function boat(hullColor, sailColor) {

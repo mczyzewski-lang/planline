@@ -111,10 +111,10 @@ const FREE = SCENES
 /** Od ostatniej sceny przy filmie widać przycisk do formularza. */
 export const CTA_FROM = SCENES[4].at
 
-/** Wersja z ofertą (/metoda): te same cztery sceny, inne zakończenie — od metody do narzędzia i zegara. */
+/** Wersja z ofertą (/metoda): te same cztery sceny, inne zakończenie - od metody do narzędzia i zegara. */
 export const OFFER_AUDIO = '/vsl-media/north-star-offer.mp3'
 export const OFFER_DURATION = 104.6
-/** Sekunda ostatniej sceny, w której lektor ogłasza ofertę — od niej liczy się zegar. */
+/** Sekunda ostatniej sceny, w której lektor ogłasza ofertę - od niej liczy się zegar. */
 export const OFFER_CLOCK_AT = 34.24
 export const OFFER_SCENES: Scene[] = [
   ...SCENES.slice(0, 4),
@@ -151,7 +151,7 @@ export function at(time: number, SCENES: Scene[] = FREE, DURATION: number = FREE
   for (let i = 0; i < scene.lines.length; i++) if (local >= scene.lines[i][0]) n = i
   const [from, line, shot] = scene.lines[n]
   const to = scene.lines[n + 1]?.[0] ?? (SCENES[index + 1]?.at ?? DURATION) - scene.at
-  // ujęcie może obejmować kilka napisów z rzędu — liczymy czas od pierwszego z nich
+  // ujęcie może obejmować kilka napisów z rzędu - liczymy czas od pierwszego z nich
   let first = n
   while (first > 0 && scene.lines[first - 1][2] === shot) first--
   return { scene, index, local, line, from, to, shot, shotTime: local - scene.lines[first][0] }

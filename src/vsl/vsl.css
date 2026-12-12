@@ -1,4 +1,4 @@
-/* ——— /vsl: film o metodzie North Star ——— */
+/* --- /vsl: film o metodzie North Star --- */
 html.vsl-page,
 html.vsl-page body {
   background: #0d0e2b;
@@ -79,7 +79,7 @@ html.vsl-page body {
 /* odtwarzacz */
 .vsl-player {
   position: relative;
-  /* kwadrat 1:1 — na dużym ekranie nie wyższy niż okno */
+  /* kwadrat 1:1 - na dużym ekranie nie wyższy niż okno */
   width: min(calc(100% - 24px), 640px, 82dvh);
   aspect-ratio: 1 / 1;
   border-radius: 22px;
@@ -916,7 +916,7 @@ html.vsl-page body {
   padding-top: 58px;
 }
 
-/* ——— ruch na ekranie: napisy słowo po słowie, pasek scen, błysk przy zmianie sceny ——— */
+/* --- ruch na ekranie: napisy słowo po słowie, pasek scen, błysk przy zmianie sceny --- */
 .vsl-caption {
   font-size: clamp(19px, 5.6cqw, 28px);
   font-weight: 800;
@@ -1128,7 +1128,7 @@ html.vsl-page body {
   padding-top: 40px;
 }
 
-/* ——— ujęcia: każde zdanie lektora ma własny obraz ——— */
+/* --- ujęcia: każde zdanie lektora ma własny obraz --- */
 .vsl-player.is-paused .sh,
 .vsl-player.is-paused .sh * {
   animation-play-state: paused !important;
@@ -1871,7 +1871,7 @@ html.vsl-page body {
   line-height: 2.4;
 }
 
-/* ——— /metoda: oferta z zegarem (prototyp) ——— */
+/* --- /metoda: oferta z zegarem (prototyp) --- */
 .vsl-north {
   display: grid;
   justify-items: center;

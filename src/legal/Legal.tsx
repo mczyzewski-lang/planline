@@ -26,7 +26,7 @@ function inline(text: string): ReactNode[] {
   })
 }
 
-/** Publiczne strony /privacy i /terms — dostępne bez logowania. */
+/** Publiczne strony /privacy i /terms - dostępne bez logowania. */
 export default function Legal({ doc }: { doc: keyof typeof DOCS }) {
   const lines = DOCS[doc].trim().split('\n')
   const title = lines[0].slice(2)

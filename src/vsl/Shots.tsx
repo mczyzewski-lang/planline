@@ -4,7 +4,7 @@ import type { ShotId } from './script'
 
 /**
  * Ujęcia filmu /vsl: każde zdanie lektora ma własny obraz, a zmiana ujęcia co 2–3 sekundy
- * trzyma uwagę. `t` to czas od początku ujęcia — z niego wynikają liczniki i kolejne kroki,
+ * trzyma uwagę. `t` to czas od początku ujęcia - z niego wynikają liczniki i kolejne kroki,
  * więc przewijanie filmu pokazuje właściwy stan. Wejścia elementów to animacje CSS z opóźnieniem `--d`.
  */
 
@@ -59,7 +59,7 @@ function Meter({ label, value, tone, delay = 0 }: { label: string; value: number
 export function Shot({ id, t }: { id: ShotId; t: number }) {
   const count = (to: number, from: number, dur: number) => Math.round(to * clamp((t - from) / dur))
   switch (id) {
-    // ——— hak ———
+    // --- hak ---
     case 'list40':
       return (
         <div className="sh sh--zoom">
@@ -128,7 +128,7 @@ export function Shot({ id, t }: { id: ShotId; t: number }) {
         </div>
       )
 
-    // ——— ja ———
+    // --- ja ---
     case 'firms':
       return (
         <div className="sh sh--up">
@@ -212,7 +212,7 @@ export function Shot({ id, t }: { id: ShotId; t: number }) {
       )
     }
 
-    // ——— pułapka ———
+    // --- pułapka ---
     case 'trapTitle':
       return (
         <div className="sh sh--zoom">
@@ -285,7 +285,7 @@ export function Shot({ id, t }: { id: ShotId; t: number }) {
         </div>
       )
 
-    // ——— metoda ———
+    // --- metoda ---
     case 'different':
       return (
         <div className="sh sh--flip">

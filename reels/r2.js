@@ -1,4 +1,4 @@
-// 2 — Five goals pull in five directions. Pick the one that makes the rest easier.
+// 2 - Five goals pull in five directions. Pick the one that makes the rest easier.
 import { THREE, C, k, eo, io, back, mix, tint, star, ball, rope, mat } from './core.js'
 
 export default function (stage) {

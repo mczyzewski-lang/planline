@@ -50,7 +50,7 @@ async function upload(id: string): Promise<boolean> {
     headers: { 'Content-Type': 'application/octet-stream', Authorization: `Bearer ${token}`, 'X-File-Name': encodeURIComponent(meta.name), 'X-File-Type': meta.type },
     body: blob,
   })
-  // 4xx (np. brak miejsca) nie naprawi się samo — nie ponawiamy w kółko
+  // 4xx (np. brak miejsca) nie naprawi się samo - nie ponawiamy w kółko
   return res.ok || (res.status >= 400 && res.status < 500 && res.status !== 401)
 }
 
@@ -81,7 +81,7 @@ export async function addFiles(taskId: string, list: File[]): Promise<string | n
       break
     }
     if (file.size > MAX_FILE) {
-      problem = `„${file.name}” ma ponad 10 MB — tak dużego pliku nie da się dodać.`
+      problem = `„${file.name}” ma ponad 10 MB - tak dużego pliku nie da się dodać.`
       continue
     }
     const meta: TaskFile = { id: crypto.randomUUID(), name: file.name.slice(0, 200), size: file.size, type: file.type || 'application/octet-stream' }
@@ -106,7 +106,7 @@ export async function removeFile(taskId: string, id: string) {
   if (session()) await api('DELETE', `/files/${id}`).catch(() => {})
 }
 
-/** Treść pliku: z pamięci przeglądarki, a gdy jej tu nie ma — z serwera (plik dodany na innym urządzeniu). */
+/** Treść pliku: z pamięci przeglądarki, a gdy jej tu nie ma - z serwera (plik dodany na innym urządzeniu). */
 export async function fileBlob(meta: TaskFile): Promise<Blob> {
   const local = await store<Blob | undefined>('readonly', (s) => s.get(meta.id)).catch(() => undefined)
   if (local) return local

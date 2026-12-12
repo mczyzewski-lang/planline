@@ -3,12 +3,12 @@ import { track } from '../doers/track'
 import { Check, Close, Star } from '../icons'
 
 /**
- * Oferta pod filmem /metoda. PROTOTYP: płatność nie jest podłączona — „zakup” niczego nie pobiera
+ * Oferta pod filmem /metoda. PROTOTYP: płatność nie jest podłączona - „zakup” niczego nie pobiera
  * i nie zbiera danych karty, tylko odblokowuje dalszy krok w tej przeglądarce.
  * Wszystkie liczby i skład pakietu są w jednym miejscu, żeby dało się je zmienić bez szukania po kodzie.
  */
 export const OFFER = {
-  name: 'Planline — system i społeczność doersów',
+  name: 'Planline - system i społeczność doersów',
   /** cena regularna za rok, netto (zł) */
   full: 1970,
   /** rabat w oknie czasowym (%) */
@@ -18,7 +18,7 @@ export const OFFER = {
   includes: [
     ['Roczny dostęp do Planline', 'Cel na górze planu, gwiazdki tygodnia, tryb skupienia, Kalendarz Google, synchronizacja między urządzeniami.'],
     ['Metoda Gwiazdy Północnej krok po kroku', 'Warsztat tygodnia: od celu, przez ocenę zadań, do trzech kluczowych.'],
-    ['Społeczność doersów', 'Ludzie, przy których głupio odpuścić — wspólne tygodnie i rozliczanie się z kluczowych zadań. W przygotowaniu.'],
+    ['Społeczność doersów', 'Ludzie, przy których głupio odpuścić - wspólne tygodnie i rozliczanie się z kluczowych zadań. W przygotowaniu.'],
   ] as [string, string][],
 }
 const price = (expired: boolean) => (expired ? OFFER.full : Math.round(OFFER.full * (1 - OFFER.off / 100)))
@@ -59,7 +59,7 @@ export function useOfferClock(): OfferClock {
       try {
         localStorage.setItem(UNTIL, String(next))
       } catch {
-        /* tryb prywatny — zegar żyje do zamknięcia strony */
+        /* tryb prywatny - zegar żyje do zamknięcia strony */
       }
       track('OfferTimerStarted', { place: from })
       return next
@@ -171,7 +171,7 @@ export function Offer({ clock, attr, onPaid }: { clock: OfferClock; attr: Record
       <p className="vsl-eyebrow vsl-eyebrow--dark">
         <Star filled width={14} height={14} /> {OFFER.name}
       </p>
-      <h2>{clock.expired ? 'Okno 10 minut minęło. Dostęp jest w cenie regularnej.' : `System i społeczność na rok o połowę taniej — przez ${OFFER.minutes} minut.`}</h2>
+      <h2>{clock.expired ? 'Okno 10 minut minęło. Dostęp jest w cenie regularnej.' : `System i społeczność na rok o połowę taniej - przez ${OFFER.minutes} minut.`}</h2>
       {!clock.expired && (
         <div className="vsl-timer" role="timer" aria-label="Czas do końca oferty">
           <b>{mmss(clock.left ?? OFFER.minutes * 60_000)}</b>
@@ -179,7 +179,7 @@ export function Offer({ clock, attr, onPaid }: { clock: OfferClock; attr: Record
         </div>
       )}
       <p>
-        <strong>Dlaczego zegar?</strong> Bo samo obejrzenie filmu niczego nie zmienia. Najłatwiej zacząć teraz, kiedy wiesz, co robić — a kto zapłacił z góry, ten naprawdę zaczyna korzystać.
+        <strong>Dlaczego zegar?</strong> Bo samo obejrzenie filmu niczego nie zmienia. Najłatwiej zacząć teraz, kiedy wiesz, co robić - a kto zapłacił z góry, ten naprawdę zaczyna korzystać.
       </p>
       <ul className="vsl-includes">
         {OFFER.includes.map(([t, d]) => (
@@ -208,7 +208,7 @@ export function Offer({ clock, attr, onPaid }: { clock: OfferClock; attr: Record
       >
         Kupuję roczny dostęp
       </button>
-      <small className="vsl-fine">Prototyp oferty: płatność nie jest jeszcze podłączona — nic nie zostanie pobrane i nie podajesz danych karty.</small>
+      <small className="vsl-fine">Prototyp oferty: płatność nie jest jeszcze podłączona - nic nie zostanie pobrane i nie podajesz danych karty.</small>
 
       {checkout && (
         <div className="sheet-backdrop" onClick={() => !done && setCheckout(false)}>
@@ -229,7 +229,7 @@ export function Offer({ clock, attr, onPaid }: { clock: OfferClock; attr: Record
                     <Close />
                   </button>
                 </header>
-                <p className="vsl-demo">Tryb testowy — płatność nie jest podłączona. Kliknięcie niczego nie pobiera.</p>
+                <p className="vsl-demo">Tryb testowy - płatność nie jest podłączona. Kliknięcie niczego nie pobiera.</p>
                 <dl>
                   <dt>{OFFER.name} · 12 miesięcy</dt>
                   <dd>{zl(OFFER.full)}</dd>

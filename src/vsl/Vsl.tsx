@@ -181,7 +181,7 @@ export default function Vsl({ offer = false }: { offer?: boolean }) {
 
   useEffect(() => {
     const title = document.title
-    document.title = offer ? 'Osiąganie celów metodą Gwiazdy Północnej | Planline' : 'Jak planować, żeby osiągać — metoda North Star | Planline'
+    document.title = offer ? 'Osiąganie celów metodą Gwiazdy Północnej | Planline' : 'Jak planować, żeby osiągać - metoda North Star | Planline'
     if (offer) track('OfferViewed', {}, attr)
     document.documentElement.classList.add('vsl-page')
     return () => {
@@ -208,7 +208,7 @@ export default function Vsl({ offer = false }: { offer?: boolean }) {
       const a = audio.current
       if (!a) return
       const now = at(a.currentTime, SCENES, DURATION)
-      // lektor ogłasza ofertę — od tej chwili liczy się 10 minut
+      // lektor ogłasza ofertę - od tej chwili liczy się 10 minut
       if (offer && now.index === 4 && now.local >= OFFER_CLOCK_AT) timer.start('film')
       frame.current = { id: now.scene.id, local: now.local }
       if (Math.abs(a.currentTime - shown) > 0.12) {
@@ -253,8 +253,8 @@ export default function Vsl({ offer = false }: { offer?: boolean }) {
         <h1>{offer ? 'Osiąganie celów metodą Gwiazdy Północnej' : 'Jeden cel. Trzy zadania w tygodniu. Reszta może poczekać.'}</h1>
         <p className="vsl-lead">
           {offer
-            ? 'Ludzie, którzy osiągają, mają tyle samo czasu co Ty. Różni ich to, że robią właściwe rzeczy. Zobacz w niecałe dwie minuty, jak wybierać te, które prowadzą do celu — i co dają system oraz społeczność doersów.'
-            : 'Masz długą listę, a cel stoi w miejscu? Zobacz w 80 sekund, jak planuję, żeby robić to, co naprawdę do niego prowadzi — i ustaw swój cel w minutę.'}
+            ? 'Ludzie, którzy osiągają, mają tyle samo czasu co Ty. Różni ich to, że robią właściwe rzeczy. Zobacz w niecałe dwie minuty, jak wybierać te, które prowadzą do celu - i co dają system oraz społeczność doersów.'
+            : 'Masz długą listę, a cel stoi w miejscu? Zobacz w 80 sekund, jak planuję, żeby robić to, co naprawdę do niego prowadzi - i ustaw swój cel w minutę.'}
         </p>
       </section>
 
@@ -344,7 +344,7 @@ export default function Vsl({ offer = false }: { offer?: boolean }) {
               <li>Bez karty</li>
             </ul>
           )}
-          <p>Odpowiedz konkretnie — z tych odpowiedzi Planline składa Twój główny cel i ustawia go na górze planu. Potem co tydzień wybierasz zadania, które do niego prowadzą.</p>
+          <p>Odpowiedz konkretnie - z tych odpowiedzi Planline składa Twój główny cel i ustawia go na górze planu. Potem co tydzień wybierasz zadania, które do niego prowadzą.</p>
           <GoalForm
             initial={goal?.text ? { text: goal.text, by: goal.by } : null}
             examples={EXAMPLES}
@@ -370,9 +370,9 @@ export default function Vsl({ offer = false }: { offer?: boolean }) {
             <TypeCard key={x.key} type={x} />
           ))}
         </div>
-        <p className="vsl-note">Wartości poglądowe — pokazują wzorzec, a nie pomiar. Kategorie mogą się nakładać: zadanie bywa jednocześnie strategiczne i satysfakcjonujące.</p>
+        <p className="vsl-note">Wartości poglądowe - pokazują wzorzec, a nie pomiar. Kategorie mogą się nakładać: zadanie bywa jednocześnie strategiczne i satysfakcjonujące.</p>
         <p>
-          <strong>Paradoks:</strong> zadania strategiczne najtrudniej <em>zacząć</em>, a stymulujące najtrudniej <em>skończyć</em>. Dlatego sama lista zadań nie wystarcza — potrzebny jest sposób,
+          <strong>Paradoks:</strong> zadania strategiczne najtrudniej <em>zacząć</em>, a stymulujące najtrudniej <em>skończyć</em>. Dlatego sama lista zadań nie wystarcza - potrzebny jest sposób,
           który codziennie wyciąga na wierzch to, co strategiczne.
         </p>
         <ValueMap />
@@ -380,25 +380,25 @@ export default function Vsl({ offer = false }: { offer?: boolean }) {
         <h2>Co mówią badania</h2>
         <ul className="vsl-sources">
           <li>
-            <strong>47 sekund</strong> — tyle średnio utrzymujemy uwagę na jednym ekranie, a powrót do przerwanego zadania zajmuje około 25 minut (prof. Gloria Mark, UC Irvine).{' '}
+            <strong>47 sekund</strong> - tyle średnio utrzymujemy uwagę na jednym ekranie, a powrót do przerwanego zadania zajmuje około 25 minut (prof. Gloria Mark, UC Irvine).{' '}
             <a href="https://www.universityofcalifornia.edu/news/how-sharpen-your-attention-and-meet-your-goals-2024" target="_blank" rel="noreferrer">
               Źródło
             </a>
           </li>
           <li>
-            <strong>Osad uwagi</strong> — po przejściu do innego zadania część uwagi zostaje przy poprzednim, więc nowe robimy gorzej (Sophie Leroy, 2009).{' '}
+            <strong>Osad uwagi</strong> - po przejściu do innego zadania część uwagi zostaje przy poprzednim, więc nowe robimy gorzej (Sophie Leroy, 2009).{' '}
             <a href="https://www.uwb.edu/business/faculty/sophie-leroy/attention-residue" target="_blank" rel="noreferrer">
               Źródło
             </a>
           </li>
           <li>
-            <strong>Konkretny, trudny cel</strong> daje lepsze wyniki niż ogólne „postaram się” — wniosek z 35 lat badań nad wyznaczaniem celów (Locke i Latham, 2002).{' '}
+            <strong>Konkretny, trudny cel</strong> daje lepsze wyniki niż ogólne „postaram się” - wniosek z 35 lat badań nad wyznaczaniem celów (Locke i Latham, 2002).{' '}
             <a href="https://doi.org/10.1037/0003-066X.57.9.705" target="_blank" rel="noreferrer">
               Źródło
             </a>
           </li>
           <li>
-            <strong>Plan „kiedy i co”</strong> wyraźnie zwiększa szansę, że cel zostanie zrealizowany — metaanaliza 94 testów (Gollwitzer i Sheeran, 2006).{' '}
+            <strong>Plan „kiedy i co”</strong> wyraźnie zwiększa szansę, że cel zostanie zrealizowany - metaanaliza 94 testów (Gollwitzer i Sheeran, 2006).{' '}
             <a href="https://doi.org/10.1016/S0065-2601(06)38002-1" target="_blank" rel="noreferrer">
               Źródło
             </a>
@@ -408,7 +408,7 @@ export default function Vsl({ offer = false }: { offer?: boolean }) {
         <h2>Duże rzeczy, małe zespoły</h2>
         <p>
           Najlepsze firmy porównują każdą decyzję do jednej liczby: Airbnb patrzy na zarezerwowane noce, Spotify na czas słuchania. Instagram miał 13 osób, kiedy został kupiony za miliard dolarów, a
-          WhatsApp 55 pracowników przy 19 miliardach. Do dużych rzeczy nie potrzeba wielkich systemów — potrzeba właściwej metody.
+          WhatsApp 55 pracowników przy 19 miliardach. Do dużych rzeczy nie potrzeba wielkich systemów - potrzeba właściwej metody.
         </p>
 
         <h2>Metoda w trzech krokach</h2>

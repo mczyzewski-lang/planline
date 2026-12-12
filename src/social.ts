@@ -7,7 +7,7 @@ import type { ISODate } from './dates'
 
 /**
  * Przestrzenie: czat i propozycje zadań między ludźmi.
- * Serwer nie zna niczyjego planu — przechowuje wyłącznie rozmowy i propozycje.
+ * Serwer nie zna niczyjego planu - przechowuje wyłącznie rozmowy i propozycje.
  */
 
 export interface Person {
@@ -16,7 +16,7 @@ export interface Person {
   email: string
   picture: string | null
 }
-/** Zadanie wystawione w przestrzeni — każdy może je wziąć do swojego planu. */
+/** Zadanie wystawione w przestrzeni - każdy może je wziąć do swojego planu. */
 export interface SpaceTask {
   id: number
   spaceId: number
@@ -123,7 +123,7 @@ export async function api<T>(method: string, url: string, body?: unknown): Promi
   return data as T
 }
 
-// ——— sesja ———
+// --- sesja ---
 
 let socket: WebSocket | null = null
 let retry = 0
@@ -135,7 +135,7 @@ function connectSocket() {
   const ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/ws?token=${encodeURIComponent(token)}`)
   socket = ws
   ws.onopen = () => {
-    // po przerwie w połączeniu mogły przyjść wiadomości — odświeżamy stan
+    // po przerwie w połączeniu mogły przyjść wiadomości - odświeżamy stan
     if (retry) refresh().then(() => state.view && loadThread(state.view))
     // plan też mógł się zmienić na innym urządzeniu, gdy nie było połączenia
     if (retry) planHandler?.()
@@ -242,7 +242,7 @@ export async function initSocial() {
     if (session()) await start()
     else if (g.accessToken()) await connectSocial()
   } catch {
-    /* brak serwera albo sesji — panel pokaże odpowiedni stan */
+    /* brak serwera albo sesji - panel pokaże odpowiedni stan */
   }
 }
 
@@ -261,13 +261,13 @@ async function acceptInvite() {
   }
 }
 
-// ——— zdarzenia na żywo ———
+// --- zdarzenia na żywo ---
 
 const threadOf = (m: Message, me: number): ThreadRef => ({
   spaceId: m.spaceId,
   peer: m.recipientId === null ? CHANNEL : m.senderId === me ? m.recipientId : m.senderId,
 })
-/** Czat przestrzeni jest widoczny tylko na swojej zakładce — dopiero wtedy wiadomości liczą się jako przeczytane. */
+/** Czat przestrzeni jest widoczny tylko na swojej zakładce - dopiero wtedy wiadomości liczą się jako przeczytane. */
 let channelVisible = false
 export function setChannelVisible(v: boolean) {
   channelVisible = v
@@ -350,7 +350,7 @@ function markRead(t: ThreadRef, lastId: number) {
   api('POST', '/read', { spaceId: t.spaceId, peer: t.peer, lastId }).catch(() => {})
 }
 
-// ——— akcje ———
+// --- akcje ---
 
 export const person = (spaceId: number, id: number | null) => state.spaces.find((s) => s.id === spaceId)?.members.find((m) => m.id === id)
 export const offeredToMe = (sp: Space, meId: number | undefined) => sp.tasks.filter((t) => t.status === 'offered' && t.assigneeId === meId).length
@@ -359,7 +359,7 @@ export const totalUnread = (s: SocialState) => s.spaces.reduce((sum, sp) => sum 
 
 export const openSocial = () => set({ open: true })
 export const setSpaceTab = (tab: SpaceTab) => set({ tab })
-/** Otwiera przestrzeń na wybranej zakładce — np. z powiadomienia. */
+/** Otwiera przestrzeń na wybranej zakładce - np. z powiadomienia. */
 export const openSpace = (spaceId: number, tab: SpaceTab) => {
   set({ tab })
   openThread({ spaceId, peer: CHANNEL })
@@ -401,7 +401,7 @@ export function spaceTaskOf(s: SocialState, spaceTaskId: number | undefined) {
 }
 export const proposeTask = (t: ThreadRef, task: ProposedTask) => post(t, { kind: 'task', task })
 
-/** Odpowiedź na propozycję. Przyjęcie dodaje zadanie do planu odbiorcy — lokalnie, jak każde inne. */
+/** Odpowiedź na propozycję. Przyjęcie dodaje zadanie do planu odbiorcy - lokalnie, jak każde inne. */
 export async function respond(m: Message, action: 'accept' | 'decline' | 'withdraw', date?: ISODate) {
   const updated = await api<Message>('POST', `/messages/${m.id}/status`, { action, date })
   if (action === 'accept' && updated.task) {
@@ -413,7 +413,7 @@ export async function addSpaceTask(spaceId: number, task: { title: string; time:
   await api('POST', `/spaces/${spaceId}/tasks`, task)
   await refresh()
 }
-/** Wzięcie zadania dodaje je do planu biorącego — lokalnie, na dziś. */
+/** Wzięcie zadania dodaje je do planu biorącego - lokalnie, na dziś. */
 export async function assignSpaceTask(t: SpaceTask, assigneeId: number) {
   await api('POST', `/space-tasks/${t.id}`, { action: 'assign', assigneeId })
   await refresh()
@@ -463,11 +463,11 @@ export async function removeMember(spaceId: number, userId: number) {
 }
 export const inviteUrl = (code: string) => `${location.origin}${location.pathname}?join=${code}`
 
-// ——— ukończenie przyjętego zadania wraca do proponującego ———
+// --- ukończenie przyjętego zadania wraca do proponującego ---
 
 const reported = new Map<number, boolean>()
 const spaceReported = new Map<number, boolean>()
-/** Zadania przestrzeni usunięte z planu — po „Cofnij” bierzemy je z powrotem. */
+/** Zadania przestrzeni usunięte z planu - po „Cofnij” bierzemy je z powrotem. */
 const released = new Set<number>()
 let trackedFor: string | undefined
 subscribeStore(() => {
@@ -528,7 +528,7 @@ if (typeof document !== 'undefined') {
 }
 
 const plTasks = (n: number) => (n === 1 ? '1 zadania' : `${n} zadań`)
-/** Nagłówek zaproszenia — z liczbą zadań, które czekają na chętnych. */
+/** Nagłówek zaproszenia - z liczbą zadań, które czekają na chętnych. */
 export const inviteTitle = (i: { owner?: string; tasks?: number }) => {
   const who = i.owner ? i.owner.split(' ')[0] : 'Ktoś'
   return i.tasks ? `${who} zaprasza Cię do realizacji ${plTasks(i.tasks)}` : `${who} zaprasza Cię do swojej przestrzeni`

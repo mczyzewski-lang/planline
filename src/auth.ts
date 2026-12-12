@@ -9,10 +9,10 @@ export const clientId = () => builtInClientId || getState().settings.googleClien
 
 export async function signIn() {
   const id = clientId()
-  if (!id) throw new Error('Brak Client ID — uzupełnij konfigurację Google.')
+  if (!id) throw new Error('Brak Client ID - uzupełnij konfigurację Google.')
   const { user, session } = await g.connect(id, getState().settings.user?.email)
   setUser(user)
-  // przestrzenie są dodatkiem — ich niedostępność nie może zepsuć logowania
+  // przestrzenie są dodatkiem - ich niedostępność nie może zepsuć logowania
   ;(session ? adoptSession(session) : connectSocial()).catch(() => {})
 }
 

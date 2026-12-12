@@ -4,7 +4,7 @@ import { angleOf, dueMarks, mergeEnrollments, progress, type DoersTask, type Enr
 const t = (id: string, date: string, done: boolean, extra: Partial<DoersTask> = {}): DoersTask => ({ id, date, done, doers: true, ...extra })
 const e = (extra: Partial<Enrollment> = {}): Enrollment => ({ id: 'e1', start: '2026-12-10', at: 1000, u: 1000, marks: [], drafts: [], ...extra })
 
-test('liczą się kluczowe zadania tygodnia — najwyżej 3, zwykłe zadania nie', () => {
+test('liczą się kluczowe zadania tygodnia - najwyżej 3, zwykłe zadania nie', () => {
   const tasks = [t('a', '2026-12-10', true), t('e', '2026-12-12', true), t('f', '2026-12-12', false), t('x', '2026-12-11', true, { doers: false })]
   const p = progress(tasks, e(), '2026-12-12')
   expect(p.days.map((d) => d.done)).toEqual([1, 0, 1, 0, 0, 0, 0])
@@ -15,7 +15,7 @@ test('liczą się kluczowe zadania tygodnia — najwyżej 3, zwykłe zadania nie
   expect(dueMarks(many, e(), '2026-12-10').filter((d) => d.event === 'ChallengeTaskCompleted')).toHaveLength(3)
 })
 
-test('przed startem, w trakcie i po siedmiu dniach — koniec to nie to samo co 3/3', () => {
+test('przed startem, w trakcie i po siedmiu dniach - koniec to nie to samo co 3/3', () => {
   expect(progress([], e(), '2026-12-09')).toMatchObject({ state: 'before', day: 0 })
   expect(progress([], e(), '2026-12-16')).toMatchObject({ state: 'active', day: 7 })
   const after = progress([t('a', '2026-12-10', true), t('late', '2026-12-17', true)], e(), '2026-12-17')

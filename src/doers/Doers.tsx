@@ -18,8 +18,8 @@ const HERO: Record<Angle, string> = {
 const GET: [string, string][] = [
   ['Arkusz, który prowadzi za rękę', 'Trzy pytania z podpowiedziami i przykładami. Około 5 minut.'],
   ['Cel zapisany jednym zdaniem', 'Zostaje na górze Twojego planu, żeby każda decyzja miała punkt odniesienia.'],
-  ['Trzy kluczowe zadania na konkretne dni', 'Lądują w planie tygodnia z gwiazdką — nie giną między drobiazgami.'],
-  ['Podsumowanie po 7 dniach', 'Ile z trzech jest zrobione — czarno na białym.'],
+  ['Trzy kluczowe zadania na konkretne dni', 'Lądują w planie tygodnia z gwiazdką - nie giną między drobiazgami.'],
+  ['Podsumowanie po 7 dniach', 'Ile z trzech jest zrobione - czarno na białym.'],
   ['Planline na później', 'Plan tygodnia, Kalendarz Google i tryb skupienia zostają z Tobą po wyzwaniu.'],
 ]
 
@@ -28,15 +28,15 @@ const SHEET = [
   {
     tab: 'Cel',
     q: 'Co chcesz osiągnąć?',
-    why: 'Jedna rzecz, która zmieni najwięcej. Nie lista — jedno zdanie, po którym poznasz, że się udało.',
-    hints: ['Co odkładasz najdłużej, choć wiesz, że jest ważne?', 'Gdyby w tym kwartale udała się tylko jedna rzecz — która?', 'Po czym poznasz, że to już?'],
+    why: 'Jedna rzecz, która zmieni najwięcej. Nie lista - jedno zdanie, po którym poznasz, że się udało.',
+    hints: ['Co odkładasz najdłużej, choć wiesz, że jest ważne?', 'Gdyby w tym kwartale udała się tylko jedna rzecz - która?', 'Po czym poznasz, że to już?'],
     examples: ['Zdobyć pierwszych 10 klientów', 'Uruchomić sklep internetowy', 'Zmienić pracę do wakacji'],
     placeholder: 'np. Zdobyć pierwszych 10 klientów',
   },
   {
     tab: 'Tydzień',
     q: 'Co musi być gotowe za 7 dni, żeby ten cel był bliżej?',
-    why: 'Cel jest daleko, tydzień jest blisko. Nazwij jeden konkretny efekt — coś, co da się pokazać albo wysłać.',
+    why: 'Cel jest daleko, tydzień jest blisko. Nazwij jeden konkretny efekt - coś, co da się pokazać albo wysłać.',
     hints: ['Wyobraź sobie koniec tygodnia. Co już istnieje, czego dziś nie ma?', 'Na co ktoś czeka i bez Ciebie nie ruszy?', 'Uczciwie: co da się zrobić w 7 dni, a nie w 7 tygodni?'],
     examples: ['Oferta wysłana do 5 firm', 'Strona produktu gotowa do pokazania', 'CV i 3 wysłane zgłoszenia'],
     placeholder: 'np. Oferta wysłana do 5 firm',
@@ -47,7 +47,7 @@ const SHEET = [
     why: 'Kluczowe zadanie to takie, bez którego tydzień się nie uda. Zaczyna się od czasownika i da się je skończyć w jeden dzień.',
     hints: [
       'Co trzeba zrobić najpierw, żeby reszta miała sens?',
-      'Które zadanie odkładasz, bo jest trudne — a nie dlatego, że jest nieważne?',
+      'Które zadanie odkładasz, bo jest trudne - a nie dlatego, że jest nieważne?',
       'Czy da się to skończyć w jeden dzień? Jeśli nie, podziel.',
     ],
     examples: [],
@@ -58,27 +58,27 @@ const TASK_HINTS = ['np. Napisać ofertę i wysłać do 5 firm', 'np. Nagrać kr
 
 const FAQ: [string, string][] = [
   ['Czy to naprawdę darmowe?', 'Tak. Udział w wyzwaniu jest bezpłatny i nie wymaga karty. Jeśli Planline będzie mieć płatne funkcje, pozostaną opcjonalne i na osobnych warunkach.'],
-  ['Na czym polega metoda?', 'Jeden cel, a pod nim najwyżej trzy kluczowe zadania na tydzień — te, bez których cel nie ruszy. Reszta listy może poczekać. W Planline ta metoda nazywa się North Star.'],
-  ['Nie wiem, jaki mam cel. Co wtedy?', 'Arkusz ma pytania pomocnicze i przykłady. Wpisz to, co odkładasz najdłużej — cel i zadania możesz potem zmienić w aplikacji.'],
+  ['Na czym polega metoda?', 'Jeden cel, a pod nim najwyżej trzy kluczowe zadania na tydzień - te, bez których cel nie ruszy. Reszta listy może poczekać. W Planline ta metoda nazywa się North Star.'],
+  ['Nie wiem, jaki mam cel. Co wtedy?', 'Arkusz ma pytania pomocnicze i przykłady. Wpisz to, co odkładasz najdłużej - cel i zadania możesz potem zmienić w aplikacji.'],
   ['Co, jeśli nie zrobię wszystkich trzech?', 'Nic się nie kasuje. Po 7 dniach zobaczysz uczciwy wynik: ile z trzech jest zrobione. Niezrobione zadania zostają w planie.'],
   [
     'Czy potrzebuję dodatkowej aplikacji?',
-    'Nie. Planline działa w przeglądarce na telefonie i komputerze i można go dodać do ekranu głównego. Konto Google jest opcjonalne — służy do synchronizacji między urządzeniami.',
+    'Nie. Planline działa w przeglądarce na telefonie i komputerze i można go dodać do ekranu głównego. Konto Google jest opcjonalne - służy do synchronizacji między urządzeniami.',
   ],
   [
     'Kiedy zaczynamy?',
-    DOERS.cohortStart && DOERS.cohortStart > today() ? `Wspólny start: ${dayMonth(DOERS.cohortStart)}. Arkusz możesz wypełnić już teraz.` : 'Dziś albo jutro — wybierasz na końcu arkusza.',
+    DOERS.cohortStart && DOERS.cohortStart > today() ? `Wspólny start: ${dayMonth(DOERS.cohortStart)}. Arkusz możesz wypełnić już teraz.` : 'Dziś albo jutro - wybierasz na końcu arkusza.',
   ],
   [
     'Czy mój cel i zadania są publiczne?',
-    'Nie. Bez konta zostają w tej przeglądarce, a z kontem synchronizują się tylko między Twoimi urządzeniami. Udostępnić możesz wyłącznie liczbowy wynik — i tylko jeśli zechcesz.',
+    'Nie. Bez konta zostają w tej przeglądarce, a z kontem synchronizują się tylko między Twoimi urządzeniami. Udostępnić możesz wyłącznie liczbowy wynik - i tylko jeśli zechcesz.',
   ],
 ]
 
 const DRAFT = 'planline:doers-draft'
 const SPREAD = [0, 2, 4]
 const uid = () => Math.random().toString(36).slice(2, 12) + Date.now().toString(36)
-/** Szkic żyje tylko w tej karcie (sessionStorage) — nie zostaje na współdzielonym urządzeniu. */
+/** Szkic żyje tylko w tej karcie (sessionStorage) - nie zostaje na współdzielonym urządzeniu. */
 function loadDraft(): Draft {
   try {
     const d = JSON.parse(sessionStorage.getItem(DRAFT) ?? 'null')
@@ -92,7 +92,7 @@ function loadDraft(): Draft {
         when: d.when === 'tomorrow' ? 'tomorrow' : 'today',
       }
   } catch {
-    /* uszkodzony szkic — zaczynamy od pustego */
+    /* uszkodzony szkic - zaczynamy od pustego */
   }
   return { id: uid(), goal: '', week: '', titles: ['', '', ''], days: [...SPREAD], when: 'today' }
 }
@@ -105,7 +105,7 @@ const Tick = () => (
 
 type StepId = 0 | 1 | 2 | 3 | 'save' | 'going'
 
-/** Publiczny landing wyzwania DOERS — /doers. */
+/** Publiczny landing wyzwania DOERS - /doers. */
 export default function Doers() {
   const { tasks, settings } = useStore()
   const attr = useMemo(() => captureAttribution(), [])
@@ -130,7 +130,7 @@ export default function Doers() {
 
   useEffect(() => {
     const before = document.title
-    document.title = 'Jeden cel, trzy zadania, 7 dni — darmowe wyzwanie DOERS | Planline'
+    document.title = 'Jeden cel, trzy zadania, 7 dni - darmowe wyzwanie DOERS | Planline'
     track('DoersLandingViewed', {}, attr)
     return () => void (document.title = before)
   }, [attr])
@@ -154,7 +154,7 @@ export default function Doers() {
     try {
       sessionStorage.setItem(DRAFT, JSON.stringify(next))
     } catch {
-      /* tryb prywatny — szkic zostaje w pamięci strony */
+      /* tryb prywatny - szkic zostaje w pamięci strony */
     }
     if (!started.current && (next.goal.trim() || next.titles.some((t) => t.trim()))) {
       started.current = true
@@ -169,7 +169,7 @@ export default function Doers() {
     form.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
 
-  /** Zapis do planu i przejście do aplikacji — cel i zadania czekają w planie. */
+  /** Zapis do planu i przejście do aplikacji - cel i zadania czekają w planie. */
   const enter = (d: Draft) => {
     setStep('going')
     joinDoers(d, angle, Object.fromEntries(Object.entries(attr).filter(([k]) => k !== 'angle')))
@@ -199,7 +199,7 @@ export default function Doers() {
       track('SignupCompleted', {}, attr)
       enter(draft)
     } catch (e) {
-      setError(`${(e as Error).message} Możesz zacząć bez konta — albo otworzyć tę stronę w przeglądarce (Safari, Chrome) i spróbować ponownie.`)
+      setError(`${(e as Error).message} Możesz zacząć bez konta - albo otworzyć tę stronę w przeglądarce (Safari, Chrome) i spróbować ponownie.`)
     } finally {
       setBusy(false)
     }
@@ -274,7 +274,7 @@ export default function Doers() {
           ) : step === 'save' ? (
             <div className="dz-save">
               <h2>Gdzie zapisać Twój plan?</h2>
-              <p>Z kontem Google plan jest na każdym urządzeniu. Bez konta zostaje w tej przeglądarce — zalogować się możesz później.</p>
+              <p>Z kontem Google plan jest na każdym urządzeniu. Bez konta zostaje w tej przeglądarce - zalogować się możesz później.</p>
               <button className="dz-btn dz-btn--light" onClick={google} disabled={busy}>
                 {busy ? 'Logowanie…' : 'Kontynuuj z Google'}
               </button>
@@ -420,7 +420,7 @@ export default function Doers() {
                         )}
                       </ul>
                     ) : (
-                      <p className="dz-plan-empty">Jeszcze puste — dopiszesz je w Planline.</p>
+                      <p className="dz-plan-empty">Jeszcze puste - dopiszesz je w Planline.</p>
                     )}
                   </div>
                   {DOERS.cohortStart && DOERS.cohortStart > now ? (
@@ -438,7 +438,7 @@ export default function Doers() {
                   <button type="button" className="dz-skip" onClick={() => go(2)}>
                     Popraw
                   </button>
-                  <p className="dz-micro">Cel trafi na górę planu, a zadania na wybrane dni — z gwiazdką. Wszystko da się potem zmienić.</p>
+                  <p className="dz-micro">Cel trafi na górę planu, a zadania na wybrane dni - z gwiazdką. Wszystko da się potem zmienić.</p>
                 </>
               )}
             </form>
@@ -457,7 +457,7 @@ export default function Doers() {
               Te, bez których cel nie ruszy. Najwyżej trzy, każde na konkretny dzień. Reszta listy może poczekać.
             </Step>
             <Step n="3" title="Dzień zaczynasz od kluczowego zadania.">
-              W Planline mają gwiazdkę, więc widać je od razu. Zrobisz tylko je — tydzień był dobry.
+              W Planline mają gwiazdkę, więc widać je od razu. Zrobisz tylko je - tydzień był dobry.
             </Step>
           </ol>
         </section>
@@ -481,7 +481,7 @@ export default function Doers() {
           <div className="dz-price">
             <b>0 zł</b>
             <p>
-              <strong>Dlaczego za darmo?</strong> Bo jeśli ten tydzień ruszy Twój cel z miejsca, zostaniesz w Planline na dłużej. Jeśli nie — nic nie tracisz: nie podajesz karty ani nawet adresu
+              <strong>Dlaczego za darmo?</strong> Bo jeśli ten tydzień ruszy Twój cel z miejsca, zostaniesz w Planline na dłużej. Jeśli nie - nic nie tracisz: nie podajesz karty ani nawet adresu
               e-mail.
             </p>
           </div>

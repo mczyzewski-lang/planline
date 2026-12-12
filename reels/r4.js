@@ -1,4 +1,4 @@
-// 4 — The task that moves the goal is the hardest to start. Start the day with the star.
+// 4 - The task that moves the goal is the hardest to start. Start the day with the star.
 import { THREE, C, k, eo, io, back, mix, drop, tint, task, star, box, disc, pawn } from './core.js'
 
 export default function (stage) {

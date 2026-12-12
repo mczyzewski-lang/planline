@@ -93,7 +93,7 @@ export function BulkBar({ tasks, onClear, toast }: Props) {
             </h2>
             <p>
               Zaznaczone pozycje zostaną usunięte razem z notatkami i podzadaniami.
-              {locked > 0 && ' Wydarzenia z Kalendarza Google znikną tylko z Planline — w Kalendarzu zostaną.'}
+              {locked > 0 && ' Wydarzenia z Kalendarza Google znikną tylko z Planline - w Kalendarzu zostaną.'}
             </p>
             <div className="confirm-actions">
               <button className="btn btn--ghost" autoFocus onClick={() => setConfirming(false)}>

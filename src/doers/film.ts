@@ -264,7 +264,7 @@ export const LINES: [ShotId, [string, number][]][] = [
   ],
 ]
 
-/** Początek każdego ujęcia — do animacji liczonych od wejścia ujęcia. */
+/** Początek każdego ujęcia - do animacji liczonych od wejścia ujęcia. */
 export const SHOT_STARTS: [ShotId, number][] = LINES.reduce<[ShotId, number][]>((acc, [shot, words]) => (acc.length && acc[acc.length - 1][0] === shot ? acc : [...acc, [shot, words[0][1]]]), [])
 
 export function frame(t: number) {

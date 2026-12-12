@@ -1,6 +1,6 @@
 /**
  * iOS: „Wyzeruj” w selektorze daty/godziny przywraca wartość z atrybutu `value`, a React trzyma w nim
- * bieżącą wartość — więc nic się nie zmieniało. Pusty atrybut sprawia, że zerowanie naprawdę czyści pole.
+ * bieżącą wartość - więc nic się nie zmieniało. Pusty atrybut sprawia, że zerowanie naprawdę czyści pole.
  * Użycie: <input type="time" ref={clearable} … />
  */
 export function clearable(el: HTMLInputElement | null) {

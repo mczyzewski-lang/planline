@@ -26,16 +26,16 @@ export function SettingsSheet({ onClose, onSync, syncing, toast }: Props) {
   const syncText =
     sync.state === 'off'
       ? {
-          guest: 'Wyłączona — zaloguj się przez Google, żeby mieć te same zadania na telefonie i komputerze.',
-          session: 'Wyłączona na tym urządzeniu — zaloguj się ponownie, żeby połączyć je z kontem.',
-          account: 'Wyłączona — to urządzenie jest połączone z innym kontem. Wyloguj się i zaloguj ponownie.',
-          server: 'Niedostępna — serwer nie ma skonfigurowanej bazy danych.',
+          guest: 'Wyłączona - zaloguj się przez Google, żeby mieć te same zadania na telefonie i komputerze.',
+          session: 'Wyłączona na tym urządzeniu - zaloguj się ponownie, żeby połączyć je z kontem.',
+          account: 'Wyłączona - to urządzenie jest połączone z innym kontem. Wyloguj się i zaloguj ponownie.',
+          server: 'Niedostępna - serwer nie ma skonfigurowanej bazy danych.',
         }[sync.reason]
       : sync.state === 'error'
         ? `Nie udało się połączyć z serwerem${hhmm(sync.at) ? ` (ostatnio: ${hhmm(sync.at)})` : ''}. Spróbuję ponownie przy następnej zmianie.`
         : sync.state === 'syncing'
           ? 'Synchronizuję…'
-          : `Działa — ostatnio ${hhmm(sync.at)}. Zmiany pojawiają się na innych urządzeniach po chwili.`
+          : `Działa - ostatnio ${hhmm(sync.at)}. Zmiany pojawiają się na innych urządzeniach po chwili.`
 
   const connect = async () => {
     setBusy(true)
@@ -142,7 +142,7 @@ export function SettingsSheet({ onClose, onSync, syncing, toast }: Props) {
                   : installMode === 'ios'
                     ? 'W Safari dotknij „Udostępnij”, a potem „Do ekranu początkowego”.'
                     : installMode === 'prompt'
-                      ? 'Otwiera się jak zwykła aplikacja — z własną ikoną, bez paska przeglądarki.'
+                      ? 'Otwiera się jak zwykła aplikacja - z własną ikoną, bez paska przeglądarki.'
                       : 'W menu przeglądarki wybierz „Zainstaluj aplikację” albo „Dodaj do ekranu głównego”.'}
               </small>
             </span>
@@ -200,7 +200,7 @@ export function SettingsSheet({ onClose, onSync, syncing, toast }: Props) {
                 </p>
               ) : (
                 <p className="status">
-                  Jesteś zalogowany, zadania synchronizują się normalnie. Wygasł tylko dostęp do Kalendarza Google (Google przyznaje go na godzinę) —
+                  Jesteś zalogowany, zadania synchronizują się normalnie. Wygasł tylko dostęp do Kalendarza Google (Google przyznaje go na godzinę) -
                   odnów go, żeby pobrać nowe spotkania.
                 </p>
               )}

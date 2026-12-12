@@ -123,7 +123,7 @@ export function SocialPanel({ toast }: Props) {
 
       {layer && (
         <>
-          {/* telefon: pasek listy przestrzeni nad arkuszem — dotknięcie wraca do niej */}
+          {/* telefon: pasek listy przestrzeni nad arkuszem - dotknięcie wraca do niej */}
           <button className={`social-scrim ${leaving === 'layer' ? 'social-scrim--leaving' : ''}`} onClick={leaveLayer} aria-label="Wróć do listy przestrzeni" />
           <div
             className={`social-layer ${leaving === 'layer' ? 'social-layer--leaving' : ''}`}
@@ -235,13 +235,13 @@ function Home({ spaces, toast }: { spaces: Space[]; toast: Props['toast'] }) {
         <p>Przestrzeń to wspólna lista zadań i czat dla ludzi, z którymi coś robisz. Twój własny plan zostaje prywatny.</p>
         <ol className="social-steps">
           <li>
-            <strong>Nazwij przestrzeń</strong> — projekt, zespół albo dom.
+            <strong>Nazwij przestrzeń</strong> - projekt, zespół albo dom.
           </li>
           <li>
             <strong>Dodaj zadania</strong>, które są do zrobienia.
           </li>
           <li>
-            <strong>Wyślij link</strong> — kto dołączy, bierze zadanie do swojego planu, a wszyscy widzą, kto co robi.
+            <strong>Wyślij link</strong> - kto dołączy, bierze zadanie do swojego planu, a wszyscy widzą, kto co robi.
           </li>
         </ol>
         <button className="how-link" onClick={() => setHow(true)}>
@@ -602,10 +602,10 @@ async function shareInvite(space: Space, toast: Props['toast']): Promise<boolean
       return true
     }
     await navigator.clipboard.writeText(url)
-    toast('Link skopiowany — wyślij go osobom, które mają dołączyć.')
+    toast('Link skopiowany - wyślij go osobom, które mają dołączyć.')
     return true
   } catch (e) {
-    if ((e as Error).name !== 'AbortError') toast('Nie udało się skopiować — link znajdziesz w „Edytuj”.')
+    if ((e as Error).name !== 'AbortError') toast('Nie udało się skopiować - link znajdziesz w „Edytuj”.')
     return false
   }
 }
@@ -627,7 +627,7 @@ function InviteRow({ space, toast }: { space: Space; toast: Props['toast'] }) {
         </span>
         <span className="social-name">
           {sent ? 'Zaproszenie gotowe' : 'Zaproś osoby'}
-          <small>{sent ? 'Wyślij link — kto go otworzy, dołączy do przestrzeni.' : 'Kto dołączy, widzi zadania i bierze je jednym kliknięciem.'}</small>
+          <small>{sent ? 'Wyślij link - kto go otworzy, dołączy do przestrzeni.' : 'Kto dołączy, widzi zadania i bierze je jednym kliknięciem.'}</small>
         </span>
         <Share width={16} height={16} />
       </button>
@@ -804,7 +804,7 @@ function InviteLink({ space, run, toast }: { space: Space; run: (p: Promise<unkn
       await navigator.clipboard.writeText(inviteUrl(space.inviteCode!))
       toast('Link z zaproszeniem skopiowany.')
     } catch {
-      toast('Nie udało się skopiować — zaznacz link ręcznie.')
+      toast('Nie udało się skopiować - zaznacz link ręcznie.')
     }
   }
   return (
@@ -817,7 +817,7 @@ function InviteLink({ space, run, toast }: { space: Space; run: (p: Promise<unkn
         className="iconbtn"
         onClick={() => run(resetInvite(space.id).then(() => toast('Stary link przestał działać.')))}
         aria-label="Wygeneruj nowy link"
-        title="Nowy link — stary przestanie działać"
+        title="Nowy link - stary przestanie działać"
       >
         <Reset width={18} height={18} />
       </button>
@@ -915,7 +915,7 @@ function Gate({ toast }: Props) {
       ) : (
         <>
           <h3>Oddawaj zadania jednym linkiem</h3>
-          <p>Wypisz w przestrzeni zadania do zrobienia i wyślij link. Kto dołączy, bierze zadanie do swojego planu — a Ty widzisz, kto co robi i kiedy skończył. Plan każdego zostaje prywatny.</p>
+          <p>Wypisz w przestrzeni zadania do zrobienia i wyślij link. Kto dołączy, bierze zadanie do swojego planu - a Ty widzisz, kto co robi i kiedy skończył. Plan każdego zostaje prywatny.</p>
         </>
       )}
       {s.status === 'unavailable' ? (
@@ -935,7 +935,7 @@ function Gate({ toast }: Props) {
 function take(t: SpaceTask, from: Element | null, run: (p: Promise<unknown>) => Promise<unknown>, toast: Props['toast'], action: 'take' | 'accept' = 'take') {
   const src = from?.getBoundingClientRect()
   const fly = src && matchMedia('(min-width: 960px)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches
-  // Zadanie pojawia się w planie od razu — chowamy je, zanim przeglądarka je narysuje, i odsłaniamy po locie.
+  // Zadanie pojawia się w planie od razu - chowamy je, zanim przeglądarka je narysuje, i odsłaniamy po locie.
   const animate = (localId: string) => {
     const hide = document.createElement('style')
     if (fly) {
@@ -1220,7 +1220,7 @@ function SpaceTasks({ space, me, run, toast, onOpen }: { space: Space; me: Perso
             ) : t.status === 'offered' ? (
               <small className="stask-who stask-who--offered">
                 {who && <Avatar user={who} size={16} />}
-                {own ? 'Przypisane Tobie — przyjmujesz?' : `${who ? first(who.name) : 'Ktoś'} · czeka na akceptację`}
+                {own ? 'Przypisane Tobie - przyjmujesz?' : `${who ? first(who.name) : 'Ktoś'} · czeka na akceptację`}
               </small>
             ) : (
               <small className="stask-who">
@@ -1382,7 +1382,7 @@ function Thread({ view, me, peer, space, toast, onOpenTasks }: { view: ThreadRef
   useEffect(() => {
     end.current?.scrollIntoView({ block: 'end' })
   }, [list?.length])
-  // Na telefonie samo wejście w czat nie otwiera klawiatury (przesuwała ekran, zanim było widać rozmowę) — pole łapie fokus dopiero po zmianie trybu.
+  // Na telefonie samo wejście w czat nie otwiera klawiatury (przesuwała ekran, zanim było widać rozmowę) - pole łapie fokus dopiero po zmianie trybu.
   const mounted = useRef(false)
   useEffect(() => {
     const first = !mounted.current

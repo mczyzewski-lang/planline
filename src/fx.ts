@@ -1,6 +1,6 @@
 /**
  * Animacje North Star w three.js, na przezroczystym płótnie nad całą aplikacją.
- * Biblioteka ładuje się leniwie — nie obciąża startu aplikacji.
+ * Biblioteka ładuje się leniwie - nie obciąża startu aplikacji.
  */
 let lib: Promise<typeof import('three')> | null = null
 export const preloadFx = () => (lib ??= import('three'))
@@ -19,8 +19,8 @@ const center = (el: Element | null | undefined, fallback: [number, number]): [nu
 }
 
 /**
- * mark     — gwiazda wyskakuje z zadania i leci do paska North Star,
- * complete — gwiazda wzlatuje na środek ekranu i rozpryskuje się w deszcz gwiazdek.
+ * mark     - gwiazda wyskakuje z zadania i leci do paska North Star,
+ * complete - gwiazda wzlatuje na środek ekranu i rozpryskuje się w deszcz gwiazdek.
  */
 export async function starFx(kind: 'mark' | 'complete', origin: Element | null) {
   if (running || matchMedia('(prefers-reduced-motion: reduce)').matches) return
@@ -189,7 +189,7 @@ export async function starFx(kind: 'mark' | 'complete', origin: Element | null) 
       requestAnimationFrame(frame)
     })
   } catch {
-    /* brak WebGL — po prostu bez animacji */
+    /* brak WebGL - po prostu bez animacji */
   } finally {
     dispose()
     canvas?.remove()

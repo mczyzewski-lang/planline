@@ -82,8 +82,8 @@ export default function PlanPage() {
       {mode && mode !== 'live' && (
         <p className="shop-mode" role="note">
           {mode === 'demo'
-            ? 'Tryb demo — płatność jest udawana, nic nie pobieramy i nie zbieramy danych karty.'
-            : 'Tryb testowy Stripe — nic nie jest pobierane. Karta testowa: 4242 4242 4242 4242, dowolna przyszła data i CVC.'}
+            ? 'Tryb demo - płatność jest udawana, nic nie pobieramy i nie zbieramy danych karty.'
+            : 'Tryb testowy Stripe - nic nie jest pobierane. Karta testowa: 4242 4242 4242 4242, dowolna przyszła data i CVC.'}
         </p>
       )}
       {order?.paid ? (
@@ -184,7 +184,7 @@ function Landing({ price, consent, setConsent, trial, setTrial, buy, busy, error
         <h2>Jak to działa</h2>
         <ol className="shop-steps">
           <li>
-            <b>1</b>Płacisz {zl(price)} — jednorazowo.
+            <b>1</b>Płacisz {zl(price)} - jednorazowo.
           </li>
           <li>
             <b>2</b>Plan od razu ląduje w Planline: zadania rozłożone na {PLAN_ETAT.weeks.length} tygodni, start w poniedziałek {dayMonth(planStart())}.
@@ -205,7 +205,7 @@ function Landing({ price, consent, setConsent, trial, setTrial, buy, busy, error
         <label className="shop-check">
           <input type="checkbox" checked={trial} onChange={(e) => setTrial(e.target.checked)} />
           <span>
-            Zacznij też {TRIAL_DAYS} dni Planline za darmo. Bez karty — po okresie próbnym nic nie pobierzemy.
+            Zacznij też {TRIAL_DAYS} dni Planline za darmo. Bez karty - po okresie próbnym nic nie pobierzemy.
           </span>
         </label>
         <label className="shop-check">
@@ -343,7 +343,7 @@ function Confirmation({ order, setOrder, upsellPrice }: { order: Order; setOrder
         </li>
         {trialUntil && (
           <li>
-            Okres próbny Planline do <strong>{dayMonth(trialUntil)}</strong> — bez karty, nic nie pobierzemy
+            Okres próbny Planline do <strong>{dayMonth(trialUntil)}</strong> - bez karty, nic nie pobierzemy
           </li>
         )}
         {order.upsell && (
@@ -377,7 +377,7 @@ function Confirmation({ order, setOrder, upsellPrice }: { order: Order; setOrder
             </button>
             <p className="shop-kicker">Dodatek do Twojego planu</p>
             <h2 id="upsell-title">Wideo: jak przejść ten plan krok po kroku</h2>
-            <p>Nagranie twórcy Planline — jak działać według planu, na podstawie własnych doświadczeń.</p>
+            <p>Nagranie twórcy Planline - jak działać według planu, na podstawie własnych doświadczeń.</p>
             <ul>
               <li>
                 <Check width={16} height={16} /> Jak ułożyć tydzień, gdy pracujesz jeszcze na etacie
@@ -398,10 +398,10 @@ function Confirmation({ order, setOrder, upsellPrice }: { order: Order; setOrder
               {busy ? 'Chwila…' : `Dodaj wideo za ${zl(upsellPrice)}`}
             </button>
             <p className="shop-note">
-              {order.mode === 'demo' ? 'Tryb demo — nic nie pobieramy.' : 'Zapłacisz tą samą kartą, bez wpisywania jej ponownie. Jeśli to niemożliwe, otworzy się okno płatności.'}
+              {order.mode === 'demo' ? 'Tryb demo - nic nie pobieramy.' : 'Zapłacisz tą samą kartą, bez wpisywania jej ponownie. Jeśli to niemożliwe, otworzy się okno płatności.'}
             </p>
             <button className="shop-link" onClick={() => close(true)}>
-              Nie, dziękuję — przejdź do planu
+              Nie, dziękuję - przejdź do planu
             </button>
           </div>
         </div>

@@ -1,8 +1,8 @@
 import { ANGLES } from './core'
 
 /**
- * Pomiar lejka DOERS. Zdarzenia idą do własnego serwera (/api/e) i — jeśli na stronie jest
- * menedżer tagów — do `window.dataLayer`. Nigdy nie wysyłamy treści zadań: tylko nazwy zdarzeń i liczby.
+ * Pomiar lejka DOERS. Zdarzenia idą do własnego serwera (/api/e) i - jeśli na stronie jest
+ * menedżer tagów - do `window.dataLayer`. Nigdy nie wysyłamy treści zadań: tylko nazwy zdarzeń i liczby.
  */
 export type EventName =
   | 'DoersLandingViewed'
@@ -64,7 +64,7 @@ export function captureAttribution(search = location.search): Record<string, str
   }
 }
 
-/** Losowy identyfikator przeglądarki — łączy zdarzenia jednej osoby bez danych osobowych. */
+/** Losowy identyfikator przeglądarki - łączy zdarzenia jednej osoby bez danych osobowych. */
 export function anonId(): string {
   try {
     let id = localStorage.getItem('planline:aid')
@@ -75,7 +75,7 @@ export function anonId(): string {
   }
 }
 
-/** `id` ustawiaj dla zdarzeń, które mogą przyjść z dwóch urządzeń — serwer przyjmie je raz. */
+/** `id` ustawiaj dla zdarzeń, które mogą przyjść z dwóch urządzeń - serwer przyjmie je raz. */
 export function track(name: EventName, props: Props = {}, attr: Record<string, string> = captureAttribution(), id: string = crypto.randomUUID()) {
   const event = { id, name, aid: anonId(), props: { ...attr, ...props } }
   try {

@@ -45,10 +45,10 @@ export function Login() {
         <h1>Planline</h1>
         {invite ? (
           <p className="login-invite">
-            <strong>{inviteTitle(invite)}.</strong> Zaloguj się, żeby dołączyć — weźmiesz zadania do swojego planu jednym kliknięciem, a Twojego planu nikt nie zobaczy.
+            <strong>{inviteTitle(invite)}.</strong> Zaloguj się, żeby dołączyć - weźmiesz zadania do swojego planu jednym kliknięciem, a Twojego planu nikt nie zobaczy.
           </p>
         ) : (
-          <p className="login-lead">Twój tydzień w jednym miejscu — zadania, North Star i spotkania z Kalendarza Google.</p>
+          <p className="login-lead">Twój tydzień w jednym miejscu - zadania, North Star i spotkania z Kalendarza Google.</p>
         )}
 
         {!builtInClientId && (

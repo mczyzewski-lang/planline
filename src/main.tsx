@@ -4,10 +4,10 @@ import App from './App'
 import './arrows'
 import './styles.css'
 
-// /vsl to osobna strona (film o metodzie North Star) — ładuje się tylko tam
+// /vsl to osobna strona (film o metodzie North Star) - ładuje się tylko tam
 const Vsl = lazy(() => import('./vsl/Vsl'))
 const isVsl = /^\/vsl\/?$/i.test(location.pathname)
-// /metoda: ten sam film z ofertą na końcu (prototyp — płatność niepodłączona)
+// /metoda: ten sam film z ofertą na końcu (prototyp - płatność niepodłączona)
 const isOffer = /^\/metoda\/?$/i.test(location.pathname)
 // /doers: landing wyzwania 7 Days of Doing
 const Doers = lazy(() => import('./doers/Doers'))
@@ -68,11 +68,11 @@ if (vv) {
     const open = full - vv.height > 120
     root.style.setProperty('--vv-h', `${vv.height}px`)
     root.style.setProperty('--vv-top', `${vv.offsetTop}px`)
-    // ile dołu strony zasłania klawiatura — o tyle podnosimy pasek dodawania zadania
+    // ile dołu strony zasłania klawiatura - o tyle podnosimy pasek dodawania zadania
     const covered = Math.max(0, root.clientHeight - vv.height - vv.offsetTop)
     root.style.setProperty('--kb-inset', `${open ? covered : 0}px`)
     root.classList.toggle('kb-open', open)
-    // iOS przewija stronę pod klawiaturą i chowa górę panelu rozmów — wracamy na początek.
+    // iOS przewija stronę pod klawiaturą i chowa górę panelu rozmów - wracamy na początek.
     // Tylko przy otwartym panelu: na liście zadań przewijanie musi działać, żeby pokazać dodane zadanie.
     if (open && document.querySelector('.social') && (window.scrollY || document.documentElement.scrollTop)) window.scrollTo(0, 0)
   }

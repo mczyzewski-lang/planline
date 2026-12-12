@@ -32,7 +32,7 @@ export function mergePlans(local: Plan, remote: Plan, now = Date.now()): Plan {
     if (deleted[id] !== undefined && deleted[id] >= (t.u ?? 0)) byId.delete(id)
     else delete deleted[id]
   }
-  // to samo wydarzenie Google pobrane osobno na dwóch urządzeniach — zostaje jedno
+  // to samo wydarzenie Google pobrane osobno na dwóch urządzeniach - zostaje jedno
   const byEvent = new Map<string, Task>()
   for (const t of byId.values()) {
     if (!t.gEventId) continue
@@ -51,7 +51,7 @@ export function mergePlans(local: Plan, remote: Plan, now = Date.now()): Plan {
   return { tasks: [...byId.values()], deleted, goal, doers: mergeEnrollments(local.doers, remote.doers) }
 }
 
-/** JSON z kluczami w stałej kolejności — serwer (jsonb) oddaje je posortowane inaczej niż zapisaliśmy. */
+/** JSON z kluczami w stałej kolejności - serwer (jsonb) oddaje je posortowane inaczej niż zapisaliśmy. */
 const stable = (v: unknown): string =>
   Array.isArray(v)
     ? `[${v.map(stable).join(',')}]`
@@ -132,12 +132,12 @@ export async function syncNow() {
         await api('PUT', '/plan', { base: remote.version, tasks: merged.tasks, deleted: merged.deleted, goal: merged.goal ?? null, doers: merged.doers ?? null })
         return void (ok = true)
       } catch (e) {
-        // ktoś zapisał w międzyczasie — pobieramy i scalamy jeszcze raz
+        // ktoś zapisał w międzyczasie - pobieramy i scalamy jeszcze raz
         if ((e as { status?: number }).status !== 409) throw e
       }
     }
   } catch {
-    /* brak sieci lub serwera — spróbujemy przy następnej zmianie */
+    /* brak sieci lub serwera - spróbujemy przy następnej zmianie */
   } finally {
     busy = false
     if (ok) lastOk = Date.now()

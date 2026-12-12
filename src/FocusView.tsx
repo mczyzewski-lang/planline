@@ -77,7 +77,7 @@ export function FocusView() {
 
   skyState.current = { running, mode: f.mode, theme: f.scene }
   ringState.current = { elapsed: total ? 1 - left / total : 0, running, mode: f.mode, text: formatClock(left) }
-  // Tarcza 3D — tylko przy otwartym widoku; bez WebGL albo przy ograniczonym ruchu zostaje płaski pierścień.
+  // Tarcza 3D - tylko przy otwartym widoku; bez WebGL albo przy ograniczonym ruchu zostaje płaski pierścień.
   useEffect(() => {
     if (!f.open || !ring.current || matchMedia('(prefers-reduced-motion: reduce)').matches) return
     let dispose: (() => void) | undefined
@@ -172,7 +172,7 @@ export function FocusView() {
             />
           ))}
         </div>
-        <button className="focus-chip" onClick={fold} title="Zwiń — minutnik i muzyka działają dalej">
+        <button className="focus-chip" onClick={fold} title="Zwiń - minutnik i muzyka działają dalej">
           <ChevDown width={18} height={18} /> Zwiń
         </button>
       </header>
@@ -223,7 +223,7 @@ export function FocusView() {
             >
               {running ? <Pause width={30} height={30} /> : <Play width={30} height={30} />}
             </button>
-            <button className="focus-round focus-round--sm" onClick={stopFocus} aria-label="Zakończ sesję" title="Zakończ sesję — zatrzymuje minutnik i wyłącza muzykę">
+            <button className="focus-round focus-round--sm" onClick={stopFocus} aria-label="Zakończ sesję" title="Zakończ sesję - zatrzymuje minutnik i wyłącza muzykę">
               <Stop />
             </button>
           </div>

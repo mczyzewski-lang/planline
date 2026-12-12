@@ -69,7 +69,7 @@ export function StarWorkshop({ week, onClose, toast }: Props) {
   const toggleChosen = (id: string) => {
     const next = new Set(chosen)
     if (next.has(id)) next.delete(id)
-    else if (next.size >= max) return toast(`Limit to ${max} — odznacz coś, żeby wybrać inne.`)
+    else if (next.size >= max) return toast(`Limit to ${max} - odznacz coś, żeby wybrać inne.`)
     else next.add(id)
     setChosen(next)
   }
@@ -119,7 +119,7 @@ export function StarWorkshop({ week, onClose, toast }: Props) {
           <section className="ws-body">
             <h3>Co ma się udać w tym tygodniu?</h3>
             <p className="sheet-text">
-              Wyobraź sobie piątek po południu. Co musi być zrobione, żeby ten tydzień był udany — nawet jeśli reszta się posypie?
+              Wyobraź sobie piątek po południu. Co musi być zrobione, żeby ten tydzień był udany - nawet jeśli reszta się posypie?
             </p>
             <textarea
               className="input ws-goal"
@@ -159,7 +159,7 @@ export function StarWorkshop({ week, onClose, toast }: Props) {
                 ))}
               </ul>
             ) : (
-              <p className="ws-empty">W tym tygodniu nie ma jeszcze zadań — dopisz poniżej to, co prowadzi do celu.</p>
+              <p className="ws-empty">W tym tygodniu nie ma jeszcze zadań - dopisz poniżej to, co prowadzi do celu.</p>
             )}
             <form
               className="ws-add"
@@ -183,7 +183,7 @@ export function StarWorkshop({ week, onClose, toast }: Props) {
               Twoje North Star <span className="ws-count">{chosen.size}/{max}</span>
             </h3>
             <p className="sheet-text">
-              Zadania są ułożone od najmocniejszego. Zostaw tylko te, bez których tydzień się nie uda — maksymalnie {max}.
+              Zadania są ułożone od najmocniejszego. Zostaw tylko te, bez których tydzień się nie uda - maksymalnie {max}.
             </p>
             {ranked.length ? (
               <ul className="ws-list ws-list--pick">
@@ -202,7 +202,7 @@ export function StarWorkshop({ week, onClose, toast }: Props) {
                 ))}
               </ul>
             ) : (
-              <p className="ws-empty">Brak zadań do wyboru — wróć i dopisz kandydatów.</p>
+              <p className="ws-empty">Brak zadań do wyboru - wróć i dopisz kandydatów.</p>
             )}
           </section>
         )}

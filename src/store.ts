@@ -20,7 +20,7 @@ export const REPEATS: [Repeat, string][] = [
   ['monthly', 'Co miesiąc'],
 ]
 
-/** Opis pliku dodanego do zadania — sama treść leży w pamięci przeglądarki i (po zalogowaniu) na serwerze. */
+/** Opis pliku dodanego do zadania - sama treść leży w pamięci przeglądarki i (po zalogowaniu) na serwerze. */
 export interface TaskFile {
   id: string
   name: string
@@ -42,7 +42,7 @@ export interface Task {
   files?: TaskFile[]
   checklist: ChecklistItem[]
   order: number
-  /** Zadanie powtarzane — kolejne wystąpienie powstaje, gdy to zostanie ukończone. */
+  /** Zadanie powtarzane - kolejne wystąpienie powstaje, gdy to zostanie ukończone. */
   repeat?: Repeat
   /** Jedno z trzech ważnych zadań dnia w wyzwaniu DOERS. */
   doers?: boolean
@@ -54,14 +54,14 @@ export interface Task {
   attendees?: string[]
   gEventId?: string
   gHtmlLink?: string
-  /** Wydarzenie pobrane z Google — tytuł i termin są tylko do odczytu. */
+  /** Wydarzenie pobrane z Google - tytuł i termin są tylko do odczytu. */
   gSynced?: boolean
-  /** Zadanie przyjęte z propozycji w przestrzeni — id propozycji i kto ją wysłał. */
+  /** Zadanie przyjęte z propozycji w przestrzeni - id propozycji i kto ją wysłał. */
   proposalId?: number
   /** zadanie wzięte z listy przestrzeni */
   spaceTaskId?: number
   proposedBy?: string
-  /** Czas ostatniej zmiany (ms) — rozstrzyga, która wersja wygrywa przy synchronizacji urządzeń. */
+  /** Czas ostatniej zmiany (ms) - rozstrzyga, która wersja wygrywa przy synchronizacji urządzeń. */
   u?: number
 }
 
@@ -75,7 +75,7 @@ export interface MainGoal {
   text: string
   /** termin, jeśli cel go ma */
   by: ISODate | null
-  /** czas zmiany — do synchronizacji między urządzeniami */
+  /** czas zmiany - do synchronizacji między urządzeniami */
   u: number
 }
 
@@ -86,7 +86,7 @@ export interface Settings {
   lastSync: number | null
   /** Zalogowane konto Google. */
   user: User | null
-  /** Użytkownik wybrał pracę bez logowania — nie pokazujemy ekranu powitalnego. */
+  /** Użytkownik wybrał pracę bez logowania - nie pokazujemy ekranu powitalnego. */
   skippedLogin: boolean
   /** Dźwięki przy oznaczeniu North Star i ukończeniu zadania (domyślnie włączone). */
   sounds?: boolean
@@ -98,9 +98,9 @@ export interface Settings {
   mainGoal?: MainGoal | null
   /** Udział w wyzwaniu DOERS (7 dni, 3 zadania dziennie). */
   doers?: Enrollment | null
-  /** Wydarzenia Google usunięte w Planline — synchronizacja ich nie przywraca. */
+  /** Wydarzenia Google usunięte w Planline - synchronizacja ich nie przywraca. */
   hiddenEvents: string[]
-  /** Dni oznaczone jako wolne — zaległe zadania ich nie zajmują, tylko przechodzą na następny dzień roboczy. */
+  /** Dni oznaczone jako wolne - zaległe zadania ich nie zajmują, tylko przechodzą na następny dzień roboczy. */
   daysOff?: ISODate[]
   /** Święta ustawowe jako dni wolne: kod kraju albo 'off'; brak = kraj zgadnięty z urządzenia. */
   holidays?: Country | 'off'
@@ -123,7 +123,7 @@ const defaults: State = {
   settings: { rollover: true, googleClientId: '', googleConnected: false, lastSync: null, user: null, skippedLogin: false, maxNorthStars: 3, weekGoals: {}, hiddenEvents: [] },
 }
 
-/** Każde konto ma własny zestaw zadań w tej przeglądarce; bez logowania — zestaw „guest”. */
+/** Każde konto ma własny zestaw zadań w tej przeglądarce; bez logowania - zestaw „guest”. */
 const tasksKey = (email?: string | null) => `planline:tasks:${email ?? 'guest'}`
 
 function readTasks(email?: string | null): Task[] | null {
@@ -139,7 +139,7 @@ function load(): State {
   try {
     const data = JSON.parse(localStorage.getItem(KEY) ?? '{}')
     const settings: Settings = { ...defaults.settings, ...data.settings }
-    // data.tasks — starszy format, w którym zadania leżały razem z ustawieniami
+    // data.tasks - starszy format, w którym zadania leżały razem z ustawieniami
     return { tasks: readTasks(settings.user?.email) ?? data.tasks ?? [], settings }
   } catch {
     return defaults
@@ -198,7 +198,7 @@ function set(next: State, synced = false) {
     localStorage.setItem(tasksKey(state.settings.user?.email), JSON.stringify(state.tasks))
     localStorage.setItem(deletedKey(state.settings.user?.email), JSON.stringify(deleted))
   } catch {
-    /* brak miejsca / tryb prywatny — działamy dalej w pamięci */
+    /* brak miejsca / tryb prywatny - działamy dalej w pamięci */
   }
   listeners.forEach((l) => l())
 }
@@ -206,7 +206,7 @@ function set(next: State, synced = false) {
 /** Wynik scalenia z serwerem: zastępuje zadania bez oznaczania ich jako zmienione tutaj. */
 export function applySynced(tasks: Task[], nextDeleted: Record<string, number>, mainGoal: MainGoal | null = state.settings.mainGoal ?? null, doers: Enrollment | null = state.settings.doers ?? null) {
   const kept = new Set(tasks.map((t) => t.id))
-  // wydarzenie Google usunięte na innym urządzeniu — tutaj kalendarz też nie może go przywrócić
+  // wydarzenie Google usunięte na innym urządzeniu - tutaj kalendarz też nie może go przywrócić
   const hide = state.tasks.filter((t) => t.gSynced && t.gEventId && !kept.has(t.id) && nextDeleted[t.id]).map((t) => t.gEventId!)
   const hiddenEvents = hide.length ? [...state.settings.hiddenEvents, ...hide].slice(-1000) : state.settings.hiddenEvents
   deleted = nextDeleted
@@ -274,7 +274,7 @@ export function addTask(raw: string, date: ISODate | null): Task | null {
   return task
 }
 
-/** Dodaje gotowe zadania (np. kupiony plan). Pomija te, które już są albo zostały usunięte — można wołać wielokrotnie. */
+/** Dodaje gotowe zadania (np. kupiony plan). Pomija te, które już są albo zostały usunięte - można wołać wielokrotnie. */
 export function importTasks(tasks: Task[]): number {
   const have = new Set(state.tasks.map((t) => t.id))
   const fresh = tasks.filter((t) => !have.has(t.id) && !deleted[t.id])
@@ -316,7 +316,7 @@ export function nextRepeatDate(repeat: Repeat, from: ISODate, now: ISODate = tod
       while ([0, 6].includes(fromISO(d).getDay())) d = addDays(d, 1)
       return d
     }
-    // co miesiąc: ten sam dzień miesiąca, a gdy go nie ma (np. 31.) — ostatni
+    // co miesiąc: ten sam dzień miesiąca, a gdy go nie ma (np. 31.) - ostatni
     const d = fromISO(s)
     const last = new Date(d.getFullYear(), d.getMonth() + 2, 0).getDate()
     return toISO(new Date(d.getFullYear(), d.getMonth() + 1, Math.min(d.getDate(), last)))
@@ -349,7 +349,7 @@ function patchTasks(ids: Set<string>, patch: Partial<Task>): Task[] {
       room: t.room,
       meetLink: t.gEventId ? undefined : t.meetLink,
     })
-    // rytm przechodzi na nowe zadanie — ponowne odhaczenie tego samego niczego nie dubluje
+    // rytm przechodzi na nowe zadanie - ponowne odhaczenie tego samego niczego nie dubluje
     return { ...t, ...patch, repeat: undefined }
   })
   if (spawned.length === 1) notify(`Powtarzane zadanie wróci ${dayMonth(spawned[0].date!)}.`)
@@ -361,7 +361,7 @@ export function updateTask(id: string, patch: Partial<Task>) {
   set({ ...state, tasks: patchTasks(new Set([id]), patch) })
 }
 
-/** Ręczna zmiana dnia — zadanie przestaje być oznaczone jako „przeniesione”. */
+/** Ręczna zmiana dnia - zadanie przestaje być oznaczone jako „przeniesione”. */
 export function moveTask(id: string, date: ISODate | null) {
   set({
     ...state,
@@ -381,7 +381,7 @@ export function restoreTask(task: Task) {
   restoreTasks([task])
 }
 
-// ——— akcje masowe ———
+// --- akcje masowe ---
 
 /** Przenosi zadania na dzień; wydarzenia z Google zostają w swoim terminie. Zwraca liczbę przeniesionych. */
 export function moveTasks(ids: Iterable<string>, date: ISODate | null): number {
@@ -424,7 +424,7 @@ export function updateSettings(patch: Partial<Settings>) {
 
 /**
  * Nieukończone zadania z minionych dni przeskakują na dziś.
- * Spotkania zostają w swoim dniu — spotkanie, które minęło, nie „przechodzi” na jutro.
+ * Spotkania zostają w swoim dniu - spotkanie, które minęło, nie „przechodzi” na jutro.
  */
 export function runRollover() {
   if (!state.settings.rollover) return
@@ -471,7 +471,7 @@ export function toggleDayOff(date: ISODate): boolean {
   const off = state.settings.daysOff ?? []
   const on = state.settings.daysOn ?? []
   if (isDayOff(date)) {
-    // święto zostaje dniem pracy tylko dlatego, że użytkownik tak zdecydował — zapamiętujemy to
+    // święto zostaje dniem pracy tylko dlatego, że użytkownik tak zdecydował - zapamiętujemy to
     const holiday = !!holidayName(date, holidayCountry()) || weekendRule(date, state.settings)
     updateSettings({ daysOff: off.filter((d) => d !== date), ...(holiday ? { daysOn: [...on.filter((d) => d >= today()), date].sort() } : {}) })
     runRollover()
@@ -487,7 +487,7 @@ export function toggleDayOff(date: ISODate): boolean {
   return true
 }
 
-/** Nieukończone zadania dnia (bez spotkań) — to o nie pytamy, gdy dzień staje się wolny. */
+/** Nieukończone zadania dnia (bez spotkań) - to o nie pytamy, gdy dzień staje się wolny. */
 export const openTasksOn = (date: ISODate, tasks: Task[] = state.tasks) => tasks.filter((t) => t.date === date && t.kind === 'task' && !t.done && !t.gSynced)
 
 export interface GoogleEvent {
@@ -516,7 +516,7 @@ export function mergeGoogleEvents(from: ISODate, to: ISODate, events: GoogleEven
     known.add(t.gEventId)
     const e = byId.get(t.gEventId)
     if (!t.gSynced) {
-      tasks.push(t) // Meet utworzony z zadania — właścicielem jest zadanie
+      tasks.push(t) // Meet utworzony z zadania - właścicielem jest zadanie
     } else if (e) {
       tasks.push({
         ...t,
@@ -531,7 +531,7 @@ export function mergeGoogleEvents(from: ISODate, to: ISODate, events: GoogleEven
         gHtmlLink: e.htmlLink,
       })
     } else if (!t.date || t.date < from || t.date >= to) {
-      tasks.push(t) // poza synchronizowanym zakresem — nie ruszamy
+      tasks.push(t) // poza synchronizowanym zakresem - nie ruszamy
     }
   }
   const hidden = new Set(state.settings.hiddenEvents)
@@ -579,7 +579,7 @@ export function setUser(user: User | null) {
   runRollover()
 }
 
-// ——— North Star ———
+// --- North Star ---
 
 const limitMessage = () =>
   `Limit North Star na ten tydzień: ${state.settings.maxNorthStars}. Zdejmij gwiazdkę z innego zadania albo zmień limit w Ustawieniach.`
@@ -624,7 +624,7 @@ export function setWeekStars(start: ISODate, ids: Set<string>) {
   })
 }
 
-// ——— selektory ———
+// --- selektory ---
 
 /** Z godziną na górze (chronologicznie), potem reszta: North Star, dalej kolejność dodania. */
 export function sortTasks(tasks: Task[]): Task[] {

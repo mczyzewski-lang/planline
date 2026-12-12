@@ -91,7 +91,7 @@ function yearOf(country: Country, year: number) {
 /** Nazwa święta ustawowo wolnego od pracy w danym dniu albo null. */
 export const holidayName = (date: ISODate, country: Country | null): string | null => (country ? (yearOf(country, Number(date.slice(0, 4))).get(date) ?? null) : null)
 
-/** Kraj zgadywany z ustawień urządzenia: region języka, a w razie braku — strefa czasowa. */
+/** Kraj zgadywany z ustawień urządzenia: region języka, a w razie braku - strefa czasowa. */
 export function guessCountry(): Country | null {
   try {
     const langs = typeof navigator !== 'undefined' ? [...(navigator.languages ?? []), navigator.language] : []

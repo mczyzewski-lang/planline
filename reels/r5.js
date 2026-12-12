@@ -1,4 +1,4 @@
-// 5 — A good week is three stars done, not fifty ticks.
+// 5 - A good week is three stars done, not fifty ticks.
 import { THREE, C, k, eo, io, back, mix, rnd, drop, tint, task, star, box, disc, pawn } from './core.js'
 
 export default function (stage) {

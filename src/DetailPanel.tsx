@@ -79,7 +79,7 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
     }
   }, [menu])
 
-  // Powtarzanie potrzebuje dnia, od którego liczy się rytm — zadanie bez daty trafia na dziś.
+  // Powtarzanie potrzebuje dnia, od którego liczy się rytm - zadanie bez daty trafia na dziś.
   const setRepeat = (repeat: RepeatKind | undefined) => {
     if (repeat && !task.date) moveTask(task.id, today())
     patch({ repeat })
@@ -375,7 +375,7 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
 
         {locked && (
           <p className="note">
-            Wydarzenie z Kalendarza Google — nazwę i termin zmienisz w Kalendarzu.{' '}
+            Wydarzenie z Kalendarza Google - nazwę i termin zmienisz w Kalendarzu.{' '}
             {task.gHtmlLink && (
               <a href={task.gHtmlLink} target="_blank" rel="noreferrer">
                 Otwórz <External width={13} height={13} />
@@ -384,7 +384,7 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
           </p>
         )}
 
-        {/* ——— Spotkanie ——— */}
+        {/* --- Spotkanie --- */}
         {task.kind === 'meet' ? (
           <section className="field-group">
             <div className="field field--stack">
@@ -465,7 +465,7 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
           </button>
         )}
 
-        {/* ——— Podzadania ——— */}
+        {/* --- Podzadania --- */}
         <section className="field-group">
           <span className="field-label field-label--head">Podzadania</span>
           <ul className="checklist">

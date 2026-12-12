@@ -16,7 +16,7 @@ function fixField(el: HTMLInputElement | HTMLTextAreaElement) {
   const before = swap(el.value.slice(0, caret))
   const next = before + el.value.slice(caret)
   if (next === el.value) return
-  // React pilnuje wartości pól — ustawiamy ją natywnie i zgłaszamy zmianę, żeby stan aplikacji poszedł za nią
+  // React pilnuje wartości pól - ustawiamy ją natywnie i zgłaszamy zmianę, żeby stan aplikacji poszedł za nią
   const proto = el instanceof HTMLInputElement ? HTMLInputElement.prototype : HTMLTextAreaElement.prototype
   Object.getOwnPropertyDescriptor(proto, 'value')!.set!.call(el, next)
   el.setSelectionRange(before.length, before.length)

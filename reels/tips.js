@@ -55,7 +55,7 @@ function road(stage, n = 3, z = -2.6) {
   }
 }
 
-// 1 — Plan the week in five minutes: one goal, three tasks, a day for each
+// 1 - Plan the week in five minutes: one goal, three tasks, a day for each
 export function t1(stage) {
   const { world } = stage
   stage.cam(28, 38); stage.zoom = 0.78
@@ -108,7 +108,7 @@ export function t1(stage) {
   }
 }
 
-// 2 — Three questions: three yeses = star, two = waits, one or none = background
+// 2 - Three questions: three yeses = star, two = waits, one or none = background
 export function t2(stage) {
   const { world } = stage
   stage.cam(20, 40); stage.zoom = 1.2
@@ -167,7 +167,7 @@ export function t2(stage) {
 }
 const clamp01 = (x) => Math.min(1, Math.max(0, x))
 
-// 3 — The first ninety minutes belong to the star task
+// 3 - The first ninety minutes belong to the star task
 export function t3(stage) {
   const { world } = stage
   stage.cam(24, 38); stage.zoom = 0.86
@@ -231,12 +231,12 @@ export function t3(stage) {
     if (t >= 5.2) { text = 'pierwsze <b>90 min</b> = <em>★</em>'; o = eo(k(t, 5.2, 0.3)) }
     if (t >= 14) { text = 'potem reszta'; o = eo(k(t, 14, 0.3)) }
     if (t >= 16.9) { text = 'siła: rano <b>najwięcej</b>'; o = eo(k(t, 16.9, 0.3)) }
-    if (t >= 22.4) { text = '<b>15:00</b> — już nie zaczniesz'; o = eo(k(t, 22.4, 0.3)) }
+    if (t >= 22.4) { text = '<b>15:00</b> - już nie zaczniesz'; o = eo(k(t, 22.4, 0.3)) }
     stage.chip(text, o)
   }
 }
 
-// 4 — The "not this week" list
+// 4 - The "not this week" list
 export function t4(stage) {
   const { world } = stage
   stage.cam(30, 40); stage.zoom = 0.95
@@ -282,13 +282,13 @@ export function t4(stage) {
     if (t >= 3.6) { text = 'druga lista: <b>nie w tym tygodniu</b>'; o = eo(k(t, 3.6, 0.3)) }
     if (t >= 8.4) { text = 'wybierz <b>3</b> <em>★</em>'; o = eo(k(t, 8.4, 0.3)) }
     if (t >= 10) { text = 'resztę <b>odłóż</b>'; o = eo(k(t, 10, 0.3)) }
-    if (t >= 15) { text = 'nie usuwasz — odkładasz'; o = eo(k(t, 15, 0.3)) }
+    if (t >= 15) { text = 'nie usuwasz - odkładasz'; o = eo(k(t, 15, 0.3)) }
     if (t >= 17.7) { text = 'głowa ma spokój'; o = eo(k(t, 17.7, 0.3)) }
     stage.chip(text, o)
   }
 }
 
-// 5 — A goal in one sentence: what, how much, by when
+// 5 - A goal in one sentence: what, how much, by when
 export function t5(stage) {
   const { world } = stage
   stage.cam(0, 42); stage.zoom = 0.95
@@ -335,7 +335,7 @@ export function t5(stage) {
   }
 }
 
-// 6 — Ten minutes on Friday
+// 6 - Ten minutes on Friday
 export function t6(stage) {
   const { world } = stage
   stage.cam(28, 38); stage.zoom = 0.78
@@ -392,7 +392,7 @@ export function t6(stage) {
   }
 }
 
-// 7 — Too big to start: cut a fifteen-minute first step
+// 7 - Too big to start: cut a fifteen-minute first step
 export function t7(stage) {
   const { world } = stage
   stage.cam(18, 36); stage.zoom = 1.0
@@ -438,7 +438,7 @@ export function t7(stage) {
   }
 }
 
-// 8 — One task a day: even a bad day counts
+// 8 - One task a day: even a bad day counts
 export function t8(stage) {
   const { world } = stage
   stage.cam(28, 38); stage.zoom = 0.78
@@ -488,7 +488,7 @@ export function t8(stage) {
   }
 }
 
-// 9 — Obligations get one fixed window
+// 9 - Obligations get one fixed window
 export function t9(stage) {
   const { world } = stage
   stage.cam(28, 38); stage.zoom = 0.78
@@ -536,7 +536,7 @@ export function t9(stage) {
   }
 }
 
-// 10 — Three signs you are working on the wrong goal
+// 10 - Three signs you are working on the wrong goal
 export function t10(stage) {
   const { world } = stage
   stage.cam(0, 42); stage.zoom = 0.95
@@ -573,7 +573,7 @@ export function t10(stage) {
     let text = 'zły cel? <b>3</b> sygnały', o = eo(k(t, 0.4, 0.3))
     if (t >= 5.2) { text = '<b>1</b> nie znasz trzech zadań'; o = eo(k(t, 5.2, 0.3)) }
     if (t >= 9.9) { text = '<b>2</b> dwa tygodnie: zero'; o = eo(k(t, 9.9, 0.3)) }
-    if (t >= 14.2) { text = '<b>3</b> zniknąłby — ulga'; o = eo(k(t, 14.2, 0.3)) }
+    if (t >= 14.2) { text = '<b>3</b> zniknąłby - ulga'; o = eo(k(t, 14.2, 0.3)) }
     if (t >= 18.1) { text = '2 z 3: <b>zmień cel</b>'; o = eo(k(t, 18.1, 0.3)) }
     stage.chip(text, o)
   }
