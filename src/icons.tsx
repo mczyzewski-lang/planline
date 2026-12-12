@@ -76,13 +76,13 @@ export const Trash = (p: P) => (
     <path d="M4 7h16M10 11v6M14 11v6M6 7l1 12.500a1.500 1.500 0 0 0 1.500 1.500h7a1.500 1.500 0 0 0 1.500-1.500L18 7M9 7V4.500h6V7" />
   </I>
 )
-/** Przestrzenie: cztery pola, jedno zajęte — pokoje, w których pracuje się z innymi */
+/** Przestrzenie: trzy kropki nad łukiem, jak w logo — ludzie wokół jednego planu */
 export const Spaces = (p: P) => (
   <I {...p}>
-    <rect x="3.500" y="3.500" width="7" height="7" rx="2" />
-    <rect x="13.500" y="3.500" width="7" height="7" rx="2" />
-    <rect x="3.500" y="13.500" width="7" height="7" rx="2" />
-    <circle cx="17" cy="17" r="3.600" fill="currentColor" stroke="none" />
+    <circle cx="12" cy="5" r="2.200" />
+    <circle cx="4.800" cy="9.500" r="2.200" />
+    <circle cx="19.200" cy="9.500" r="2.200" />
+    <path d="M5.500 16.500c4 3.600 9 3.600 13 0" />
   </I>
 )
 export const Mic = (p: P) => (
