@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react'
+import { anonId } from './doers/track'
 import * as g from './google'
 import { notify } from './notify'
 import { addProposedTask, getState, subscribeStore } from './store'
@@ -179,6 +180,8 @@ async function start() {
   set({ status: 'loading' })
   await refresh()
   connectSocket()
+  // łączy konto z losowym identyfikatorem tej przeglądarki (historia zakupów w panelu administratora)
+  void api('POST', '/me/aid', { aid: anonId() }).catch(() => {})
   await acceptInvite()
 }
 

@@ -65,7 +65,7 @@ export function captureAttribution(search = location.search): Record<string, str
 }
 
 /** Losowy identyfikator przeglądarki — łączy zdarzenia jednej osoby bez danych osobowych. */
-function anonId(): string {
+export function anonId(): string {
   try {
     let id = localStorage.getItem('planline:aid')
     if (!id) localStorage.setItem('planline:aid', (id = crypto.randomUUID()))

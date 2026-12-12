@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { dayMonth } from '../dates'
-import { track } from '../doers/track'
+import { anonId, track } from '../doers/track'
 import { Check, Close, Star } from '../icons'
 import { getState, updateSettings } from '../store'
 import { loadPlan, ownedStart, planStart, startTrial, TRIAL_DAYS } from './plan'
@@ -29,7 +29,7 @@ const zl = (grosze: number) => `${(grosze / 100).toLocaleString('pl-PL')} zł`
 const TASKS = PLAN_ETAT.weeks.reduce((n, w) => n + w.tasks.length, 0)
 
 async function api<T>(method: string, url: string, body?: unknown): Promise<T> {
-  const res = await fetch(`/api/shop${url}`, { method, headers: { 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined })
+  const res = await fetch(`/api/shop${url}`, { method, headers: { 'Content-Type': 'application/json', ...(localStorage.getItem('planline:session') ? { Authorization: `Bearer ${localStorage.getItem('planline:session')}` } : {}) }, body: body ? JSON.stringify(body) : undefined })
   const data = await res.json().catch(() => null)
   if (!res.ok) throw new Error(data?.error ?? 'Nie udało się połączyć z serwerem.')
   return data as T
@@ -61,7 +61,7 @@ export default function PlanPage() {
     setBusy(true)
     setError('')
     try {
-      const o = await api<{ id: string; mode: Mode; url?: string }>('POST', '/checkout', { product: PRODUCT, trial })
+      const o = await api<{ id: string; mode: Mode; url?: string }>('POST', '/checkout', { product: PRODUCT, trial, aid: anonId() })
       track('PlanCheckoutStarted', { mode: o.mode, trial })
       if (o.url) return location.assign(o.url)
       history.replaceState(null, '', `${location.pathname}?order=${encodeURIComponent(o.id)}`)

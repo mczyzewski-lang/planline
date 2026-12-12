@@ -130,6 +130,14 @@ create table if not exists api_keys (
   hint text not null,
   updated_at timestamptz not null default now()
 );
+alter table orders add column if not exists user_id bigint;
+alter table orders add column if not exists aid text;
+create table if not exists user_aids (
+  user_id bigint not null references users(id) on delete cascade,
+  aid text not null,
+  seen_at timestamptz not null default now(),
+  primary key (user_id, aid)
+);
 create table if not exists voice_uses (
   user_id bigint not null references users(id) on delete cascade,
   day date not null,
@@ -800,6 +808,83 @@ api.get(
   }),
 )
 
+// przeglądarka zalogowanego konta zgłasza swój losowy identyfikator — dzięki temu zakupy i zdarzenia sprzed logowania trafiają do historii konta
+const AID = /^[0-9a-f-]{36}$/
+api.post(
+  '/me/aid',
+  requireAuth,
+  wrap(async (req, res) => {
+    if (AID.test(req.body?.aid ?? '')) await q('insert into user_aids (user_id, aid) values ($1, $2) on conflict (user_id, aid) do update set seen_at = now()', [req.user.id, req.body.aid])
+    res.json({ ok: true })
+  }),
+)
+
+/** Zamówienia przypisane do kont: wprost, przez identyfikator przeglądarki albo przez zdarzenie zakupu. */
+async function ordersByUser() {
+  const [orders, aids, buys] = await Promise.all([
+    q('select id, product, mode, paid, trial, upsell, user_id, aid, created_at from orders order by created_at'),
+    q('select aid, user_id from user_aids union select aid, user_id from events where user_id is not null and aid is not null'),
+    q("select id, aid, user_id from events where name = 'PlanPurchased' and id like 'purchase-%'"),
+  ])
+  const aidUser = new Map(aids.map((a) => [a.aid, String(a.user_id)]))
+  const buyUser = new Map(buys.map((e) => [e.id.slice(9), e.user_id ? String(e.user_id) : (aidUser.get(e.aid) ?? null)]))
+  const owner = (o) => (o.user_id ? String(o.user_id) : (aidUser.get(o.aid) ?? buyUser.get(o.id) ?? null))
+  const out = new Map()
+  for (const o of orders) {
+    if (o.product.startsWith('upsell:')) continue // dopłata jest widoczna jako znacznik na zamówieniu planu
+    const uid = owner(o)
+    if (!uid) continue
+    const amount = o.paid ? (PRODUCTS[o.product]?.amount ?? 0) + (o.upsell ? UPSELL.amount : 0) : 0
+    const view = { id: o.id, product: PRODUCTS[o.product]?.name ?? o.product, mode: o.mode, paid: o.paid, trial: o.trial, upsell: o.upsell, amount, created_at: o.created_at }
+    out.set(uid, [...(out.get(uid) ?? []), view])
+  }
+  return out
+}
+const shopSummary = (orders = []) => {
+  const real = orders.filter((o) => o.paid && o.mode === 'live')
+  return {
+    paid: real.reduce((n, o) => n + o.amount, 0),
+    plan: orders.some((o) => o.paid),
+    video: orders.some((o) => o.paid && o.upsell),
+    trial: orders.some((o) => o.paid && o.trial),
+    test: orders.some((o) => o.paid && o.mode !== 'live'),
+  }
+}
+
+api.get(
+  '/admin/users/:id',
+  requireAuth,
+  requireAdmin,
+  wrap(async (req, res) => {
+    if (!/^\d+$/.test(req.params.id)) throw fail(404, 'Nie ma takiego konta.')
+    const [user] = await q('select id, email, name, created_at, google_refresh is not null as calendar from users where id = $1', [req.params.id])
+    if (!user) throw fail(404, 'Nie ma takiego konta.')
+    const [orders, events, [spaces], [voice], [last]] = await Promise.all([
+      ordersByUser(),
+      q(
+        `select name, at, props from events
+         where user_id = $1 or aid in (select aid from user_aids where user_id = $1 union select aid from events where user_id = $1 and aid is not null)
+         order by at desc limit 300`,
+        [user.id],
+      ),
+      q('select (select count(*) from spaces where owner_id = $1) as owned, (select count(*) from members where user_id = $1) as joined', [user.id]),
+      q('select coalesce(sum(count), 0) as total, max(day) as last from voice_uses where user_id = $1', [user.id]),
+      q('select max(created_at) as at from sessions where user_id = $1', [user.id]),
+    ])
+    const mine = orders.get(String(user.id)) ?? []
+    res.json({
+      user: { ...user, id: String(user.id) },
+      shop: shopSummary(mine),
+      orders: mine,
+      events,
+      spaces: { owned: Number(spaces.owned), joined: Number(spaces.joined) },
+      voice: { total: Number(voice.total), last: voice.last },
+      last_login: last.at,
+      trial_days: 14,
+    })
+  }),
+)
+
 api.get(
   '/admin/users',
   requireAuth,
@@ -816,7 +901,10 @@ api.get(
       left join (select user_id, sum(size) as size from files group by user_id) f on f.user_id = u.id
       order by u.created_at desc
       limit 2000`)
-    res.json({ users: users.map((u) => ({ ...u, id: String(u.id), tasks: Number(u.tasks), files_size: Number(u.files_size), admin: isAdmin(u) })) })
+    const orders = await ordersByUser()
+    res.json({
+      users: users.map((u) => ({ ...u, id: String(u.id), tasks: Number(u.tasks), files_size: Number(u.files_size), admin: isAdmin(u), shop: shopSummary(orders.get(String(u.id))) })),
+    })
   }),
 )
 
@@ -1115,9 +1203,12 @@ api.post(
     const product = PRODUCTS[key]
     if (!product) throw fail(400, 'Nie ma takiego produktu.')
     const trial = req.body?.trial === true
+    // kto kupuje: konto (jeśli zalogowane) i losowy identyfikator przeglądarki — do historii w panelu administratora
+    const buyer = await userFromToken((req.get('authorization') ?? '').replace(/^Bearer /, '') || null).catch(() => null)
+    const aid = AID.test(req.body?.aid ?? '') ? req.body.aid : null
     if (!STRIPE) {
       const id = `demo_${code(12)}`
-      await q("insert into orders (id, product, mode, trial) values ($1, $2, 'demo', $3)", [id, key, trial])
+      await q("insert into orders (id, product, mode, trial, user_id, aid) values ($1, $2, 'demo', $3, $4, $5)", [id, key, trial, buyer?.id ?? null, aid])
       return res.json({ id, mode: 'demo' })
     }
     const back = `${origin(req)}${product.page}`
@@ -1131,7 +1222,7 @@ api.post(
       success_url: `${back}?order={CHECKOUT_SESSION_ID}`,
       cancel_url: back,
     })
-    await q('insert into orders (id, product, mode, trial) values ($1, $2, $3, $4)', [cs.id, key, SHOP_MODE, trial])
+    await q('insert into orders (id, product, mode, trial, user_id, aid) values ($1, $2, $3, $4, $5, $6)', [cs.id, key, SHOP_MODE, trial, buyer?.id ?? null, aid])
     res.json({ id: cs.id, mode: SHOP_MODE, url: cs.url })
   }),
 )

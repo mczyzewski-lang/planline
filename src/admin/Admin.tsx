@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { Fragment, useEffect, useState } from 'react'
 import { Logo } from '../icons'
 import { api, session } from '../social'
 import './admin.css'
@@ -13,6 +13,35 @@ interface User {
   files_size: number
   voice_at: string | null
   admin: boolean
+  shop: Shop
+}
+interface Shop {
+  /** grosze, tylko prawdziwe płatności */
+  paid: number
+  plan: boolean
+  video: boolean
+  trial: boolean
+  test: boolean
+}
+interface Order {
+  id: string
+  product: string
+  mode: 'demo' | 'test' | 'live'
+  paid: boolean
+  trial: boolean
+  upsell: boolean
+  amount: number
+  created_at: string
+}
+interface Detail {
+  user: { id: string; email: string; name: string; created_at: string; calendar: boolean }
+  shop: Shop
+  orders: Order[]
+  events: { name: string; at: string; props: Record<string, string | number | boolean> }[]
+  spaces: { owned: number; joined: number }
+  voice: { total: number; last: string | null }
+  last_login: string | null
+  trial_days: number
 }
 interface Key {
   name: string
@@ -25,6 +54,139 @@ interface Key {
 
 const day = (s: string | null) => (s ? new Date(s).toLocaleDateString('pl-PL', { day: 'numeric', month: 'short', year: 'numeric' }) : '—')
 const size = (n: number) => (n <= 0 ? '—' : n < 1024 * 1024 ? `${Math.max(1, Math.round(n / 1024))} KB` : `${(n / 1024 / 1024).toFixed(1)} MB`)
+
+const zl = (grosze: number) => `${(grosze / 100).toLocaleString('pl-PL')} zł`
+const moment = (s: string) => new Date(s).toLocaleString('pl-PL', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })
+const MODE = { live: '', test: 'płatność testowa', demo: 'demo, bez płatności' }
+
+/** Nazwy zdarzeń po ludzku; nieznane pokazujemy tak, jak przyszły. */
+const EVENT: Record<string, string> = {
+  DoersLandingViewed: 'Wejście na stronę wyzwania',
+  VSLStarted: 'Włączył wideo sprzedażowe',
+  VSLProgress: 'Ogląda wideo sprzedażowe',
+  ChallengeCTAClicked: 'Kliknął przycisk wyzwania',
+  SignupStarted: 'Zaczął zakładać konto',
+  SignupCompleted: 'Założył konto',
+  ChallengeJoined: 'Dołączył do wyzwania',
+  FirstTaskCompleted: 'Ukończył pierwsze zadanie',
+  ChallengeTaskCompleted: 'Ukończył zadanie wyzwania',
+  Day3Active: 'Aktywny 3. dnia',
+  Day7Active: 'Aktywny 7. dnia',
+  Day30Active: 'Aktywny 30. dnia',
+  ChallengeCompleted: 'Ukończył wyzwanie',
+  ProgressShared: 'Udostępnił postęp',
+  OfferViewed: 'Zobaczył ofertę',
+  CheckoutStarted: 'Zaczął płatność',
+  PlanPageViewed: 'Wejście na stronę gotowego planu',
+  PlanVideoStarted: 'Włączył wideo o planie',
+  PlanCheckoutStarted: 'Zaczął kupować plan',
+  PlanPurchased: 'Kupił plan',
+  PlanLoaded: 'Wgrał plan do kalendarza',
+  TrialStarted: 'Rozpoczął okres próbny',
+  UpsellViewed: 'Zobaczył ofertę wideo',
+  UpsellPurchased: 'Kupił wideo do planu',
+  UpsellDeclined: 'Odrzucił wideo do planu',
+}
+const KEY_EVENTS = ['PlanPurchased', 'UpsellPurchased', 'TrialStarted', 'SignupCompleted', 'PlanLoaded']
+
+function Badges({ shop }: { shop: Shop }) {
+  if (!shop.plan && !shop.paid) return <span className="adm-muted">—</span>
+  return (
+    <>
+      {shop.paid > 0 && <strong>{zl(shop.paid)}</strong>} {shop.plan && <span className="adm-pill is-on">plan</span>}
+      {shop.video && <span className="adm-pill is-on">wideo</span>}
+      {shop.trial && <span className="adm-pill">trial</span>}
+      {shop.test && <span className="adm-pill">test</span>}
+    </>
+  )
+}
+
+function UserDetail({ id }: { id: string }) {
+  const [d, setD] = useState<Detail | null>(null)
+  const [error, setError] = useState('')
+  useEffect(() => {
+    api<Detail>('GET', `/admin/users/${id}`)
+      .then(setD)
+      .catch((e: Error) => setError(e.message))
+  }, [id])
+  if (error) return <p className="adm-error">{error}</p>
+  if (!d) return <p className="adm-muted">Wczytuję historię…</p>
+  const trialEnd = (o: Order) => new Date(new Date(o.created_at).getTime() + d.trial_days * 86400_000)
+  return (
+    <div className="adm-detail">
+      <dl className="adm-facts">
+        <div>
+          <dt>Zapłacił</dt>
+          <dd>{d.shop.paid ? zl(d.shop.paid) : '0 zł'}</dd>
+        </div>
+        <div>
+          <dt>Ostatnie logowanie</dt>
+          <dd>{d.last_login ? moment(d.last_login) : '—'}</dd>
+        </div>
+        <div>
+          <dt>Kalendarz Google</dt>
+          <dd>{d.user.calendar ? 'połączony na stałe' : 'nie'}</dd>
+        </div>
+        <div>
+          <dt>Przestrzenie</dt>
+          <dd>
+            {d.spaces.owned} własnych · {d.spaces.joined} jako członek
+          </dd>
+        </div>
+        <div>
+          <dt>Notatki głosowe</dt>
+          <dd>{d.voice.total ? `${d.voice.total} · ostatnio ${day(d.voice.last)}` : '—'}</dd>
+        </div>
+      </dl>
+
+      <h3>Zakupy</h3>
+      {d.orders.length === 0 && <p className="adm-muted">Brak zamówień przypisanych do tego konta.</p>}
+      <ul className="adm-list">
+        {d.orders.map((o) => (
+          <li key={o.id}>
+            <span className="adm-when">{moment(o.created_at)}</span>
+            <span>
+              <strong>{o.product}</strong>
+              {o.upsell && <span className="adm-pill is-on">+ wideo</span>}
+              {o.trial && (
+                <span className="adm-pill">
+                  trial do {trialEnd(o).toLocaleDateString('pl-PL', { day: 'numeric', month: 'short' })}
+                  {trialEnd(o).getTime() < Date.now() ? ' (minął)' : ''}
+                </span>
+              )}
+              <br />
+              <span className="adm-muted">
+                {o.paid ? `opłacone ${zl(o.amount)}` : 'nieopłacone (porzucony koszyk)'}
+                {MODE[o.mode] ? ` · ${MODE[o.mode]}` : ''}
+              </span>
+            </span>
+          </li>
+        ))}
+      </ul>
+
+      <h3>Historia</h3>
+      {d.events.length === 0 && <p className="adm-muted">Brak zdarzeń powiązanych z tym kontem.</p>}
+      <ul className="adm-list">
+        {d.events.map((e, i) => (
+          <li key={i} className={KEY_EVENTS.includes(e.name) ? 'is-key' : ''}>
+            <span className="adm-when">{moment(e.at)}</span>
+            <span>
+              {EVENT[e.name] ?? e.name}
+              {Object.keys(e.props).length > 0 && (
+                <span className="adm-muted">
+                  {' · '}
+                  {Object.entries(e.props)
+                    .map(([k, v]) => `${k}: ${v}`)
+                    .join(', ')}
+                </span>
+              )}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
 
 function KeyRow({ k, onChanged }: { k: Key; onChanged: () => void }) {
   const [value, setValue] = useState('')
@@ -102,6 +264,7 @@ export default function Admin() {
   const [users, setUsers] = useState<User[]>([])
   const [keys, setKeys] = useState<Key[]>([])
   const [query, setQuery] = useState('')
+  const [open, setOpen] = useState<string | null>(null)
 
   const loadKeys = () =>
     api<{ keys: Key[] }>('GET', '/admin/keys')
@@ -179,7 +342,7 @@ export default function Admin() {
             <div className="adm-users-head">
               <h2>Użytkownicy</h2>
               <span className="adm-muted">
-                {users.length} kont · {active} aktywnych w ostatnich 7 dniach
+                {users.length} kont · {active} aktywnych w ostatnich 7 dniach · wpłaty {zl(users.reduce((n, u) => n + u.shop.paid, 0))}
               </span>
               <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Szukaj po nazwie lub e-mailu" aria-label="Szukaj użytkownika" />
             </div>
@@ -190,6 +353,7 @@ export default function Admin() {
                     <th>Użytkownik</th>
                     <th>Dołączył</th>
                     <th>Ostatnia zmiana planu</th>
+                    <th>Zakupy</th>
                     <th className="num">Zadania</th>
                     <th className="num">Pliki</th>
                     <th>Głos</th>
@@ -197,23 +361,37 @@ export default function Admin() {
                 </thead>
                 <tbody>
                   {shown.map((u) => (
-                    <tr key={u.id}>
-                      <td>
-                        <strong>{u.name}</strong>
-                        {u.admin && <span className="adm-pill is-on">admin</span>}
-                        <br />
-                        <span className="adm-muted">{u.email}</span>
-                      </td>
-                      <td>{day(u.created_at)}</td>
-                      <td>{day(u.plan_at)}</td>
-                      <td className="num">{u.tasks}</td>
-                      <td className="num">{size(u.files_size)}</td>
-                      <td>{day(u.voice_at)}</td>
-                    </tr>
+                    <Fragment key={u.id}>
+                      <tr className={`adm-row${open === u.id ? ' is-open' : ''}`} onClick={() => setOpen(open === u.id ? null : u.id)}>
+                        <td>
+                          <button className="adm-user" aria-expanded={open === u.id}>
+                            <strong>{u.name}</strong>
+                            {u.admin && <span className="adm-pill is-on">admin</span>}
+                            <br />
+                            <span className="adm-muted">{u.email}</span>
+                          </button>
+                        </td>
+                        <td>{day(u.created_at)}</td>
+                        <td>{day(u.plan_at)}</td>
+                        <td>
+                          <Badges shop={u.shop} />
+                        </td>
+                        <td className="num">{u.tasks}</td>
+                        <td className="num">{size(u.files_size)}</td>
+                        <td>{day(u.voice_at)}</td>
+                      </tr>
+                      {open === u.id && (
+                        <tr className="adm-detail-row">
+                          <td colSpan={7}>
+                            <UserDetail id={u.id} />
+                          </td>
+                        </tr>
+                      )}
+                    </Fragment>
                   ))}
                   {!shown.length && (
                     <tr>
-                      <td colSpan={6} className="adm-muted">
+                      <td colSpan={7} className="adm-muted">
                         Brak wyników.
                       </td>
                     </tr>

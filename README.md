@@ -84,7 +84,7 @@ Strona sprzedażowa planu „Z etatu na własną firmę”: film, zawartość, p
 
 ## Administracja (`/admin`) i notatki głosowe
 
-- **Panel `/admin`** — dostępny dla konta właściciela i kont z `ADMIN_EMAILS`. Pokazuje listę użytkowników (data dołączenia, ostatnia zmiana planu, liczba zadań, zajęte miejsce na pliki, ostatnie użycie notatki głosowej) oraz klucze API do zewnętrznych usług. Treści zadań nie są w panelu widoczne.
+- **Panel `/admin`** — dostępny dla konta właściciela i kont z `ADMIN_EMAILS`. Pokazuje listę użytkowników (data dołączenia, ostatnia zmiana planu, liczba zadań, zajęte miejsce na pliki, ostatnie użycie notatki głosowej) oraz klucze API do zewnętrznych usług. Treści zadań nie są w panelu widoczne. Kliknięcie użytkownika rozwija jego historię: zakupy (plan, wideo, okres próbny, kwoty — tylko prawdziwe płatności liczą się do sumy), ostatnie logowanie, przestrzenie i oś zdarzeń ze ścieżki zakupowej. Zamówienie trafia do konta, gdy kupujący był zalogowany albo gdy później zalogował się w tej samej przeglądarce (konto zgłasza wtedy jej losowy identyfikator).
 - **Klucze API** wkleja się w panelu. Leżą w bazie zaszyfrowane (AES-256-GCM), serwer nigdy ich nie oddaje — panel widzi tylko cztery ostatnie znaki.
   - `ElevenLabs` — transkrypcja nagrań (Speech to Text). Bez tego klucza mikrofon w aplikacji się nie pokazuje.
   - `Anthropic (Claude)` — rozpisanie transkrypcji na zadania (nazwa, dzień, godzina, czas trwania, opis; kilka zadań z jednej notatki). Bez tego klucza cała notatka trafia do jednego zadania.
