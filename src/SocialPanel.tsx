@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { Avatar } from './Avatar'
 import { signIn } from './auth'
 import { addDays, dayMonth, formatDuration, today, weekdayShort, type ISODate } from './dates'
 import { GoogleG } from './Login'
-import { ArrowUp, Calendar, Chat, Check, ChevLeft, ChevRight, Clock, Close, Copy, Hash, ListCheck, More, Pencil, Plus, Share, Reset, Trash, Users } from './icons'
+import { ArrowUp, Calendar, Chat, Check, ChevLeft, ChevRight, Clock, Close, Copy, Hash, ListCheck, More, Pencil, Play, Plus, Share, Reset, Trash, Users } from './icons'
 import { parseInput } from './parse'
 import {
   CHANNEL,
@@ -190,6 +191,7 @@ const sumUnread = (sp: Space, meId?: number) => Object.values(sp.unread).reduce(
 /** Lista przestrzeni i tworzenie nowej. */
 function Home({ spaces, toast }: { spaces: Space[]; toast: Props['toast'] }) {
   const meId = useSocial().me?.id
+  const [how, setHow] = useState(false)
   const [name, setName] = useState('')
   const [busy, setBusy] = useState(false)
   const [adding, setAdding] = useState(false)
@@ -234,6 +236,10 @@ function Home({ spaces, toast }: { spaces: Space[]; toast: Props['toast'] }) {
             <strong>Wyślij link</strong> — kto dołączy, bierze zadanie do swojego planu, a wszyscy widzą, kto co robi.
           </li>
         </ol>
+        <button className="how-link" onClick={() => setHow(true)}>
+          ▶ Zobacz film: jak to działa (30 s)
+        </button>
+        {how && <HowItWorks onClose={() => setHow(false)} />}
         {form}
       </div>
     )
@@ -276,7 +282,13 @@ function Home({ spaces, toast }: { spaces: Space[]; toast: Props['toast'] }) {
         })}
       </ul>
       <div className="social-bottom">
-        <p className="hint">Nikt nie widzi Twojego planu. Inni widzą tylko to, co dzieje się w przestrzeni: zadania, kto je wziął i rozmowy.</p>
+        <p className="hint">
+          Nikt nie widzi Twojego planu. Inni widzą tylko to, co dzieje się w przestrzeni: zadania, kto je wziął i rozmowy.{' '}
+          <button className="how-link" onClick={() => setHow(true)}>
+            Zobacz, jak to działa
+          </button>
+        </p>
+        {how && <HowItWorks onClose={() => setHow(false)} />}
         <ul className="social-list social-spaces">
           <li className="social-add">
             {adding ? (
@@ -615,9 +627,38 @@ function InviteRow({ space, toast }: { space: Space; toast: Props['toast'] }) {
   )
 }
 
+/** Krótki film z narracją: czym są przestrzenie i jak z nich korzystać. */
+function HowItWorks({ onClose }: { onClose: () => void }) {
+  useEffect(() => {
+    const esc = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      e.preventDefault()
+      e.stopPropagation()
+      onClose()
+    }
+    document.addEventListener('keydown', esc, true)
+    return () => document.removeEventListener('keydown', esc, true)
+  }, [onClose])
+  return createPortal(
+    <div className="sheet-backdrop confirm-backdrop how-backdrop" onClick={onClose}>
+      <div className="how" role="dialog" aria-modal="true" aria-label="Jak działają przestrzenie" onClick={(e) => e.stopPropagation()}>
+        <header>
+          <h3>Jak działają przestrzenie</h3>
+          <button className="iconbtn" onClick={onClose} aria-label="Zamknij">
+            <Close />
+          </button>
+        </header>
+        <video src="/spaces-media/jak-to-dziala.mp4" poster="/spaces-media/jak-to-dziala.jpg" controls autoPlay playsInline preload="metadata" />
+      </div>
+    </div>,
+    document.body,
+  )
+}
+
 /** Trzy kropki w nagłówku przestrzeni: udostępnianie, edycja, usunięcie albo wyjście. */
 function SpaceMenu({ space, me, toast }: { space: Space; me: Person; toast: Props['toast'] }) {
   const mine = space.ownerId === me.id
+  const [how, setHow] = useState(false)
   const [open, setOpen] = useState(false)
   const [edit, setEdit] = useState(false)
   const [confirm, setConfirm] = useState(false)
@@ -668,13 +709,17 @@ function SpaceMenu({ space, me, toast }: { space: Space; me: Person; toast: Prop
               <Pencil width={18} height={18} /> Edytuj
             </button>
           )}
-          {(mine || space.inviteCode) && <hr />}
+          <button role="menuitem" onClick={pick(() => setHow(true))}>
+            <Play width={18} height={18} /> Jak to działa
+          </button>
+          <hr />
           <button role="menuitem" className="menu-danger" onClick={pick(() => setConfirm(true))}>
             <Trash width={18} height={18} /> {mine ? 'Usuń' : 'Opuść przestrzeń'}
           </button>
         </div>
       )}
 
+      {how && <HowItWorks onClose={() => setHow(false)} />}
       {edit && (
         <div className="sheet-backdrop confirm-backdrop" onClick={() => setEdit(false)}>
           <div className="confirm space-edit" role="dialog" aria-modal="true" aria-label="Edytuj przestrzeń" onClick={(e) => e.stopPropagation()}>

@@ -6249,3 +6249,42 @@ button.matrix-row.is-picked:hover,
     display: none;
   }
 }
+
+/* ——— „Jak to działa”: film o przestrzeniach ——— */
+.how-backdrop {
+  z-index: 80;
+}
+.how {
+  width: 100%;
+  max-width: 480px;
+  border-radius: 22px;
+  overflow: hidden;
+  background: var(--bg);
+  box-shadow: 0 16px 56px rgba(27, 29, 77, 0.35);
+  animation: sheet-up 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.how header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 8px 10px 18px;
+}
+.how h3 {
+  margin: 0;
+  font-size: 16px;
+  color: var(--ink);
+}
+.how video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  background: #f4f5fa;
+}
+.how-link {
+  color: var(--accent);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

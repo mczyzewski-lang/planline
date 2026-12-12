@@ -1,0 +1,132 @@
+<!doctype html><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1080px;overflow:hidden}
+body{font-family:Inter,system-ui,sans-serif;color:#191d45;background:radial-gradient(1200px 900px at 80% -10%,#e9e9ff 0,#f6f6fb 55%,#f3f4fa 100%);position:relative}
+.top{position:absolute;left:64px;top:52px;display:flex;align-items:center;gap:16px;font-weight:700;font-size:30px}
+.top span{color:#6b6f8a;font-weight:500}
+.top .ic{width:60px;height:60px;border-radius:18px;background:#5b5bf0;color:#fff;display:grid;place-items:center}
+svg.i{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cap{position:absolute;left:80px;right:80px;bottom:56px;height:150px;display:grid;place-items:center;text-align:center;font-size:40px;line-height:1.3;font-weight:650;letter-spacing:-.01em}
+.cap>div{position:absolute;inset:0;display:grid;place-items:center;opacity:0}
+.scene{position:absolute;left:70px;right:70px;top:150px;bottom:230px;opacity:0}
+.center{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:36px}
+.card{background:#fff;border:1.5px solid #e6e7ef;border-radius:28px;box-shadow:0 10px 34px rgba(27,29,77,.09)}
+.big{width:220px;height:220px;border-radius:60px;background:#5b5bf0;color:#fff;display:grid;place-items:center;box-shadow:0 24px 60px rgba(91,91,240,.35)}
+.chips{display:flex;gap:20px}
+.chip{padding:18px 34px;border-radius:999px;background:#fff;border:1.5px solid #e6e7ef;font-size:36px;font-weight:650;box-shadow:0 8px 24px rgba(27,29,77,.08);display:flex;gap:14px;align-items:center}
+.space{position:absolute;left:0;top:0;width:100%;padding:26px 30px;display:flex;align-items:center;gap:22px}
+.tile{width:84px;height:84px;border-radius:24px;background:#ececff;color:#5b5bf0;display:grid;place-items:center;font-size:44px;flex:none}
+.space b{font-size:38px}.space small{display:block;font-size:26px;color:#6b6f8a;font-weight:500;margin-top:4px}
+.faces{margin-left:auto;display:flex}
+.av{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:26px;box-shadow:0 0 0 4px #fff;flex:none}
+.faces .av+.av{margin-left:-16px}
+.a-ty{background:#191d45;color:#f9d905}.a-ola{background:#f9d905;color:#191d45}.a-kuba{background:#76d3f6;color:#191d45}
+.rows{position:absolute;left:0;top:160px;display:grid;gap:18px}
+.row{position:relative;display:flex;align-items:center;gap:20px;padding:22px 24px;min-height:112px}
+.circle{width:44px;height:44px;border-radius:50%;border:3.5px solid #b9bcd0;flex:none}
+.row b{font-size:32px;font-weight:650;display:block}
+.sub{position:relative;height:34px;margin-top:6px;font-size:24px}
+.sub>*{position:absolute;left:0;top:0;white-space:nowrap;display:flex;align-items:center;gap:10px}
+.sub .wait{color:#6b6f8a}.sub .who{color:#5b5bf0;font-weight:650;opacity:0}
+.sub .who .av{width:34px;height:34px;font-size:15px;box-shadow:none}
+.take{margin-left:auto;padding:16px 30px;border-radius:999px;background:#5b5bf0;color:#fff;font-size:28px;font-weight:700;flex:none}
+.tap{position:absolute;width:90px;height:90px;border-radius:50%;background:rgba(91,91,240,.28);border:3px solid #5b5bf0;opacity:0}
+.plan{position:absolute;right:0;top:160px;width:330px;padding:26px}
+.plan h4{font-size:26px;color:#6b6f8a;font-weight:600;display:flex;align-items:center;gap:12px}
+.plan h3{font-size:34px;margin:8px 0 18px}
+.pl{height:58px;border-radius:16px;background:#f4f5fa;margin-top:12px;display:flex;align-items:center;padding:0 16px;font-size:22px;color:#9a9db4;font-weight:600}
+.pl.new{background:#ececff;color:#5b5bf0;height:auto;padding:14px 16px;line-height:1.25}
+.link{display:flex;align-items:center;gap:20px;padding:26px 36px;font-size:36px;font-weight:650}
+.link .u{color:#5b5bf0}
+.link .sh{width:76px;height:76px;border-radius:22px;background:#5b5bf0;color:#fff;display:grid;place-items:center}
+.join{display:flex;gap:26px;align-items:center}
+.join .av{width:120px;height:120px;font-size:46px;box-shadow:0 12px 30px rgba(27,29,77,.16)}
+.join .nm{font-size:26px;color:#6b6f8a;font-weight:600;text-align:center;margin-top:12px}
+.chat{position:absolute;left:0;right:0;top:160px;bottom:0;padding:30px;display:flex;flex-direction:column;gap:20px}
+.msg{max-width:74%;padding:20px 28px;border-radius:30px;font-size:32px;font-weight:500;line-height:1.3}
+.msg.me{align-self:flex-end;background:#5b5bf0;color:#fff;border-bottom-right-radius:10px}
+.msg.o{background:#f4f5fa;border-bottom-left-radius:10px}
+.msg small{display:block;font-size:22px;color:#6b6f8a;font-weight:650;margin-bottom:4px}
+.msg em{font-style:normal;background:rgba(255,255,255,.22);padding:2px 12px;border-radius:999px;font-weight:650}
+.two{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-content:center}
+.col{padding:30px;min-height:500px;position:relative}
+.col h3{font-size:36px;display:flex;align-items:center;gap:14px}
+.col p{font-size:25px;color:#6b6f8a;margin-top:6px;font-weight:500}
+.col .pl{height:64px;font-size:24px}
+.blur .pl{filter:blur(7px)}
+.badge{position:absolute;right:26px;top:26px;width:72px;height:72px;border-radius:22px;display:grid;place-items:center}
+.lock{background:#191d45;color:#f9d905}.eye{background:#ececff;color:#5b5bf0}
+.shade{position:absolute;inset:0;border-radius:28px;background:rgba(246,246,251,.0)}
+</style>
+<div class="top"><div class="ic"><svg class="i" width="36" height="36" viewBox="0 0 24 24"><circle cx="4.800" cy="9.500" r="2.200"/><circle cx="12" cy="5" r="2.200"/><circle cx="19.200" cy="9.500" r="2.200"/><path d="M5.500 16.500c4 3.600 9 3.600 13 0"/></svg></div>Przestrzenie <span>· jak to działa</span></div>
+
+<div class="scene" id="s1"><div class="center">
+  <div class="big" id="big"><svg class="i" width="130" height="130" viewBox="0 0 24 24"><circle id="d1" cx="4.800" cy="9.500" r="2.200"/><circle id="d2" cx="12" cy="5" r="2.200"/><circle id="d3" cx="19.200" cy="9.500" r="2.200"/><path d="M5.500 16.500c4 3.600 9 3.600 13 0"/></svg></div>
+  <div class="chips"><div class="chip" id="c1">💼 Zespół</div><div class="chip" id="c2">🚀 Projekt</div><div class="chip" id="c3">🏠 Dom</div></div>
+</div></div>
+
+<div class="scene" id="s2">
+  <div class="card space"><div class="tile">🚀</div><div><b>Remont biura</b><small>tylko Ty</small></div></div>
+  <div class="rows" style="width:100%" id="rows2"></div>
+</div>
+
+<div class="scene" id="s3"><div class="center">
+  <div class="card link" id="link"><span>🔗</span><span class="u">planline.com/zaproszenie</span><div class="sh"><svg class="i" width="38" height="38" viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg></div></div>
+  <div class="join"><div id="j0"><div class="av a-ty">Ty</div><div class="nm">Ty</div></div><div id="j1"><div class="av a-ola">O</div><div class="nm">Ola</div></div><div id="j2"><div class="av a-kuba">K</div><div class="nm">Kuba</div></div></div>
+</div></div>
+
+<div class="scene" id="s4">
+  <div class="card space"><div class="tile">🚀</div><div><b>Remont biura</b><small>3 osoby</small></div><div class="faces"><div class="av a-ty">Ty</div><div class="av a-ola">O</div><div class="av a-kuba">K</div></div></div>
+  <div class="rows" style="width:580px" id="rows4"></div>
+  <div class="tap" id="tap"></div>
+  <div class="card plan" id="plan"><h4><span class="av a-ola" style="width:40px;height:40px;font-size:17px;box-shadow:none">O</span>Plan Oli</h4><h3>Wtorek</h3><div class="pl">9:00 · Stand-up</div><div class="pl new" id="plnew">Zamówić farby</div><div class="pl">14:00 · Klient</div></div>
+</div>
+
+<div class="scene" id="s5">
+  <div class="card space"><div class="tile">🚀</div><div><b>Remont biura</b><small>czat</small></div><div class="faces"><div class="av a-ty">Ty</div><div class="av a-ola">O</div><div class="av a-kuba">K</div></div></div>
+  <div class="chat"><div class="msg me" id="m1">Kto odbierze <em>✓ Meble</em> ?</div><div class="msg o" id="m2"><small>Kuba</small>Ja, mam auto w piątek 👍</div><div class="msg me" id="m3">Super, dzięki!</div></div>
+</div>
+
+<div class="scene" id="s6"><div class="two">
+  <div class="card col blur" id="colA"><div class="badge lock"><svg class="i" width="38" height="38" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2.500"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><h3>Twój plan</h3><p>prywatny</p><div class="pl" style="margin-top:26px">8:30 · Siłownia</div><div class="pl">10:00 · Call z bankiem</div><div class="pl">Urodziny mamy</div><div class="pl">Zamówić farby</div></div>
+  <div class="card col" id="colB"><div class="badge eye"><svg class="i" width="38" height="38" viewBox="0 0 24 24"><path d="M2.500 12s3.500-6.500 9.500-6.500S21.500 12 21.500 12s-3.500 6.500-9.500 6.500S2.500 12 2.500 12z"/><circle cx="12" cy="12" r="2.800"/></svg></div><h3>Przestrzeń</h3><p>widzą wszyscy w niej</p><div class="pl" style="margin-top:26px;color:#191d45">Zamówić farby · Ola</div><div class="pl" style="color:#191d45">Meble · Kuba</div><div class="pl" style="color:#191d45">Wybrać kolory · Ty</div><div class="pl" style="color:#5b5bf0;background:#ececff">💬 czat</div></div>
+</div></div>
+
+<div class="cap" id="cap"></div>
+<script>
+const S=[0.5,7.58,10.98,15.5,22.4,25.95], TOTAL=33.3
+const CAP=['Przestrzeń to wspólne miejsce dla ludzi, z którymi coś robisz.','Wrzucasz do niej zadania, które są do zrobienia.','Wysyłasz link. Kto go otworzy, dołącza do przestrzeni.','Każdy bierze zadanie jednym kliknięciem — i wszyscy widzą, kto co robi.','Obok jest czat, żeby szybko coś ustalić.','Twój plan zostaje prywatny. Inni widzą tylko przestrzeń.']
+const $=(id)=>document.getElementById(id)
+const A=(el,kf,at,dur=0.45,easing='cubic-bezier(.2,.9,.25,1)')=>el.animate(kf,{delay:at*1000,duration:dur*1000,fill:'both',easing})
+const win=(el,from,to)=>el.animate([{opacity:0,offset:0},{opacity:1,offset:.35/(to-from)},{opacity:1,offset:1-.3/(to-from)},{opacity:0,offset:1}],{delay:from*1000,duration:(to-from)*1000,fill:'both'})
+const pop=(el,at)=>A(el,[{opacity:0,transform:'scale(.5)'},{opacity:1,transform:'scale(1.08)',offset:.7},{opacity:1,transform:'none'}],at)
+const up=(el,at,d=40)=>A(el,[{opacity:0,transform:`translateY(${d}px)`},{opacity:1,transform:'none'}],at)
+const row=(t,btn)=>`<div class="card row"><div class="circle"></div><div><b>${t}</b><div class="sub"><span class="wait">czeka na chętnego</span><span class="who"></span></div></div>${btn?'<div class="take">Biorę</div>':''}</div>`
+const T=['Zamówić farby','Meble','Wybrać kolory']
+$('rows2').innerHTML=T.map(t=>row(t,false)).join(''); $('rows4').innerHTML=T.map(t=>row(t,true)).join('')
+S.forEach((s,i)=>{const from=s-.35,to=(S[i+1]??TOTAL+.4)-.35;win($('s'+(i+1)),from,to);const c=document.createElement('div');c.textContent=CAP[i];$('cap').append(c);win(c,from+.1,to-.05)})
+// 1
+pop($('big'),.3);[['d1','#f9d905',1.0],['d2','#76d3f6',1.35],['d3','#3e56af',1.7]].forEach(([id,c,at])=>$(id).animate([{fill:'transparent',stroke:'#fff'},{fill:c,stroke:c,offset:.3},{fill:c,stroke:c,offset:.75},{fill:'transparent',stroke:'#fff'}],{delay:at*1000,duration:2200,fill:'both'}))
+pop($('c1'),4.7);pop($('c2'),5.5);pop($('c3'),6.4)
+// 2
+;[...$('rows2').children].forEach((r,i)=>up(r,7.75+i*.65))
+// 3
+pop($('link'),11.1);pop($('j0'),11.2);pop($('j1'),12.7);pop($('j2'),13.5)
+// 4
+const r4=[...$('rows4').children]
+const takeBy=(r,at,cls,ini,name)=>{const who=r.querySelector('.who');who.innerHTML=`<span class="av ${cls}">${ini}</span>${name} · w trakcie`;A(who,[{opacity:0},{opacity:1}],at,.3);A(r.querySelector('.wait'),[{opacity:1},{opacity:0}],at,.2);A(r.querySelector('.take'),[{opacity:1,transform:'none'},{opacity:0,transform:'scale(.7)'}],at,.25);A(r,[{borderColor:'#e6e7ef'},{borderColor:'#b9b9f8'}],at,.3)}
+$('tap').style.left='455px';$('tap').style.top='171px'
+$('tap').animate([{opacity:0,transform:'scale(.4)'},{opacity:1,transform:'scale(1)',offset:.35},{opacity:0,transform:'scale(1.5)'}],{delay:16900,duration:650,fill:'both'})
+takeBy(r4[0],17.35,'a-ola','O','Ola')
+A($('plan'),[{opacity:0,transform:'translateX(60px)'},{opacity:1,transform:'none'}],18.0)
+A($('plnew'),[{opacity:0,transform:'translate(-300px,-40px) scale(1.1)'},{opacity:1,transform:'none'}],18.6,.6)
+takeBy(r4[1],19.95,'a-kuba','K','Kuba');takeBy(r4[2],20.6,'a-ty','Ty','Ty')
+// 5
+up($('m1'),22.55,30);up($('m2'),23.55,30);up($('m3'),24.6,30)
+// 6
+up($('colA'),26.0);A($('colB'),[{opacity:0,transform:'translateY(40px)'},{opacity:.35,transform:'none'}],26.3);A($('colB'),[{opacity:.35},{opacity:1}],28.5,.5);A($('colB'),[{boxShadow:'0 10px 34px rgba(27,29,77,.09)',borderColor:'#e6e7ef'},{boxShadow:'0 18px 50px rgba(91,91,240,.28)',borderColor:'#5b5bf0'}],28.6,.5)
+const all=document.getAnimations();all.forEach(a=>a.pause())
+window.seek=(t)=>all.forEach(a=>a.currentTime=t*1000)
+window.seek(0)
+</script>
