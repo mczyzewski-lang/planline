@@ -60,7 +60,7 @@ Serwer (`server/index.js`, Express + WebSocket + Postgres) sam zakłada tabele p
 | `GOOGLE_CLIENT_SECRET` | Opcjonalnie; sekret klienta OAuth (Google Cloud Console → Klienty → ten sam klient co Client ID). Z nim serwer sam odnawia dostęp do Kalendarza Google — użytkownik łączy kalendarz raz. Bez niego dostęp wygasa po godzinie i trzeba go odnawiać kliknięciem. Token odświeżania leży w bazie zaszyfrowany kluczem z tego sekretu; zmiana sekretu oznacza ponowne połączenie kalendarza przez każdego użytkownika. |
 | `STRIPE_SECRET_KEY` | Opcjonalnie; klucz Stripe dla strony `/gotowy-plan`. Bez niego sklep działa w trybie demo (płatność udawana, nic nie jest pobierane). Klucz testowy `sk_test_…` włącza tryb testowy Stripe. Klucz `sk_live_…` jest ignorowany, dopóki nie ustawisz też `STRIPE_LIVE=1`. |
 | `UPSELL_VIDEO_URL` | Opcjonalnie; adres wideo sprzedawanego po zakupie planu. Na produkcji (`STRIPE_LIVE=1`) bez niego dopłata za wideo nie jest oferowana. |
-| `ADMIN_EMAILS` | Adresy kont administratora, po przecinku (np. `ala@firma.pl`). Te konta po zalogowaniu widzą panel `/admin`. Bez tej zmiennej panel jest zamknięty dla wszystkich. |
+| `ADMIN_EMAILS` | Adresy kont administratora, po przecinku (np. `ala@firma.pl`). Opcjonalnie; dodatkowe konta, które po zalogowaniu widzą panel `/admin`. Konto właściciela jest administratorem zawsze (stała `OWNER_EMAIL` w `server/index.js`). |
 | `SECRETS_KEY` | Opcjonalnie; długi losowy tekst, którym szyfrowane są klucze API wklejone w `/admin`. Bez niego używany jest `GOOGLE_CLIENT_SECRET`. Zmiana tej wartości oznacza ponowne wklejenie kluczy. |
 | `DEV_AUTH` | Tylko do testów lokalnych (`DEV_AUTH=1` włącza logowanie bez Google). **Nigdy nie ustawiaj na produkcji.** |
 
@@ -84,7 +84,7 @@ Strona sprzedażowa planu „Z etatu na własną firmę”: film, zawartość, p
 
 ## Administracja (`/admin`) i notatki głosowe
 
-- **Panel `/admin`** — dostępny dla kont z `ADMIN_EMAILS`. Pokazuje listę użytkowników (data dołączenia, ostatnia zmiana planu, liczba zadań, zajęte miejsce na pliki, ostatnie użycie notatki głosowej) oraz klucze API do zewnętrznych usług. Treści zadań nie są w panelu widoczne.
+- **Panel `/admin`** — dostępny dla konta właściciela i kont z `ADMIN_EMAILS`. Pokazuje listę użytkowników (data dołączenia, ostatnia zmiana planu, liczba zadań, zajęte miejsce na pliki, ostatnie użycie notatki głosowej) oraz klucze API do zewnętrznych usług. Treści zadań nie są w panelu widoczne.
 - **Klucze API** wkleja się w panelu. Leżą w bazie zaszyfrowane (AES-256-GCM), serwer nigdy ich nie oddaje — panel widzi tylko cztery ostatnie znaki.
   - `ElevenLabs` — transkrypcja nagrań (Speech to Text). Bez tego klucza mikrofon w aplikacji się nie pokazuje.
   - `Anthropic (Claude)` — rozpisanie transkrypcji na zadania (nazwa, dzień, godzina, czas trwania, opis; kilka zadań z jednej notatki). Bez tego klucza cała notatka trafia do jednego zadania.

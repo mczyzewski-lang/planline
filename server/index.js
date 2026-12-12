@@ -753,9 +753,10 @@ api.delete(
 )
 
 // ——— administracja: lista kont i klucze do zewnętrznych usług ———
-// Administratorem jest konto, którego adres stoi w zmiennej ADMIN_EMAILS (po przecinku) — adresów nie trzymamy w kodzie.
+// Administratorem jest właściciel aplikacji oraz konta, których adresy stoją w zmiennej ADMIN_EMAILS (po przecinku).
 
-const ADMINS = (process.env.ADMIN_EMAILS || '')
+const OWNER_EMAIL = 'mczyzewski@epravna.pl'
+const ADMINS = `${OWNER_EMAIL},${process.env.ADMIN_EMAILS || ''}`
   .split(',')
   .map((e) => e.trim().toLowerCase())
   .filter(Boolean)
