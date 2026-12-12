@@ -5950,3 +5950,37 @@ button.matrix-row.is-picked:hover,
 .voice-actions .btn {
   white-space: nowrap;
 }
+
+/* ikona przestrzeni: kropki zapalają się po kolei kolorami z logo — przy starcie i co kilkanaście sekund */
+.spaces-dot {
+  animation: spaces-dot 14s ease-in-out 0.8s infinite;
+}
+.spaces-dot--1 {
+  --dot: #f9d905;
+}
+.spaces-dot--2 {
+  --dot: #76d3f6;
+  animation-delay: 1.150s;
+}
+.spaces-dot--3 {
+  --dot: #3e56af;
+  animation-delay: 1.500s;
+}
+@keyframes spaces-dot {
+  0%,
+  9%,
+  100% {
+    fill: transparent;
+    stroke: currentColor;
+  }
+  2.500%,
+  5.500% {
+    fill: var(--dot);
+    stroke: var(--dot);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spaces-dot {
+    animation: none;
+  }
+}

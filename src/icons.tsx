@@ -79,9 +79,9 @@ export const Trash = (p: P) => (
 /** Przestrzenie: trzy kropki nad łukiem, jak w logo — ludzie wokół jednego planu */
 export const Spaces = (p: P) => (
   <I {...p}>
-    <circle cx="12" cy="5" r="2.200" />
-    <circle cx="4.800" cy="9.500" r="2.200" />
-    <circle cx="19.200" cy="9.500" r="2.200" />
+    <circle className="spaces-dot spaces-dot--1" cx="4.800" cy="9.500" r="2.200" />
+    <circle className="spaces-dot spaces-dot--2" cx="12" cy="5" r="2.200" />
+    <circle className="spaces-dot spaces-dot--3" cx="19.200" cy="9.500" r="2.200" />
     <path d="M5.500 16.500c4 3.600 9 3.600 13 0" />
   </I>
 )
