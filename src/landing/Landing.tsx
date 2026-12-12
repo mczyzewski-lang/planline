@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from 'react'
 import { clientId, signIn } from '../auth'
 import { ArrowUp, Check, Logo, Play, Spaces, Star } from '../icons'
+import { HowVideo } from '../HowVideo'
 import { GoogleG, Login } from '../Login'
 import { updateSettings } from '../store'
 import './landing.css'
@@ -139,7 +140,7 @@ export function Landing() {
         </p>
         <p className="lp-free">Dla zaproszonych osób przestrzenie są i zawsze będą bezpłatne.</p>
         {film ? (
-          <video className="lp-video" src="/spaces-media/jak-to-dziala.mp4" poster="/spaces-media/jak-to-dziala.jpg" controls autoPlay playsInline />
+          <HowVideo className="lp-video" />
         ) : (
           <button className="lp-btn lp-btn--ghost" onClick={() => setFilm(true)}>
             <Play width={16} height={16} /> Zobacz, jak to działa (46 s)

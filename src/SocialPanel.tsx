@@ -4,6 +4,7 @@ import { Avatar } from './Avatar'
 import { signIn } from './auth'
 import { addDays, dayMonth, formatDuration, today, weekdayShort, type ISODate } from './dates'
 import { GoogleG } from './Login'
+import { HowVideo } from './HowVideo'
 import { ArrowUp, Calendar, Chat, Check, ChevLeft, ChevRight, Clock, Close, Copy, Hash, ListCheck, More, Spaces, Pencil, Play, Plus, Share, Reset, Trash, Users } from './icons'
 import { parseInput } from './parse'
 import {
@@ -655,7 +656,7 @@ function HowItWorks({ onClose }: { onClose: () => void }) {
             <Close />
           </button>
         </header>
-        <video src="/spaces-media/jak-to-dziala.mp4" poster="/spaces-media/jak-to-dziala.jpg" controls autoPlay playsInline preload="metadata" />
+        <HowVideo />
       </div>
     </div>,
     document.body,

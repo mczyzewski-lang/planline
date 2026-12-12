@@ -442,9 +442,8 @@
 }
 .lp-video {
   width: min(100%, 480px);
-  aspect-ratio: 1;
   border-radius: 20px;
-  background: #f4f5fa;
+  overflow: hidden;
 }
 .lp-faq {
   display: grid;

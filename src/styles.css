@@ -6345,3 +6345,52 @@ button.matrix-row.is-picked:hover,
     margin-right: 4px;
   }
 }
+
+/* film „Jak to działa” z własnym sterowaniem (bez systemowej, przyciemniającej nakładki) */
+.howvideo {
+  position: relative;
+  background: #f4f5fa;
+}
+.howvideo video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  cursor: pointer;
+}
+.howvideo-play {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 12px 34px rgba(91, 91, 240, 0.4);
+}
+.howvideo-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 22px;
+  display: flex;
+  align-items: flex-end;
+  cursor: pointer;
+}
+.howvideo-bar::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 5px;
+  background: rgba(25, 29, 69, 0.12);
+}
+.howvideo-bar i {
+  position: relative;
+  height: 5px;
+  background: var(--accent);
+}
