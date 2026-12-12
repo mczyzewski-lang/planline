@@ -66,9 +66,11 @@ Serwer (`server/index.js`, Express + WebSocket + Postgres) sam zakłada tabele p
 
 Lokalnie: `DATABASE_URL=… DEV_AUTH=1 PORT=3001 npm start` i obok `npm run dev` (Vite przekazuje `/api` i `/ws` na port 3001); wejście z `?devuser=ala@x.pl&devname=Ala` loguje testowego użytkownika.
 
-## Gotowy plan (`/gotowy-plan`)
+## Gotowe plany (`/gotowy-plan`, `/plan-firma-uslugowa`, `/plan-klienci-b2b`)
 
-Strona sprzedażowa planu „Z etatu na własną firmę”: film, zawartość, płatność, a po niej wczytanie planu do Planline, start okresu próbnego i okno z dopłatą za wideo.
+Trzy plany po 19 zł: „Z etatu na własną firmę” (`/gotowy-plan`, z filmem i dopłatą za wideo), „Firma usługowa, która zarabia” i „Pierwsi klienci B2B”. Lista planów i ich stron: `OFFERS` w `src/shop/plan.ts`; dane generuje `node scripts/gen-plans.mjs`. Strona główna pokazuje je w sekcji „Gotowe plany” (menu w prawym górnym rogu).
+
+Strona sprzedażowa planu: film, zawartość, płatność, a po niej wczytanie planu do Planline, start okresu próbnego i okno z dopłatą za wideo.
 
 - Treść planu: `src/shop/planEtat.ts` (wygenerowana z `reels/weeks-lists.js`). Ceny: `PRODUCTS` i `UPSELL` w `server/index.js`.
 - Po zapłacie zadania planu trafiają do planu w tej przeglądarce (`src/shop/plan.ts`); po zalogowaniu przez Google synchronizują się z kontem.

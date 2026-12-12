@@ -14,7 +14,7 @@ const Doers = lazy(() => import('./doers/Doers'))
 const isDoers = /^\/doers\/?$/i.test(location.pathname)
 // /gotowy-plan: strona sprzedażowa gotowego planu (płatność, wczytanie planu, dopłata za wideo)
 const PlanPage = lazy(() => import('./shop/PlanPage'))
-const isPlan = /^\/gotowy-plan\/?$/i.test(location.pathname)
+const isPlan = /^\/(gotowy-plan|plan-firma-uslugowa|plan-klienci-b2b)\/?$/i.test(location.pathname)
 // /privacy i /terms: publiczne dokumenty, dostępne bez logowania
 const Legal = lazy(() => import('./legal/Legal'))
 const legal = location.pathname.match(/^\/(privacy|terms)\/?$/i)?.[1].toLowerCase() as 'privacy' | 'terms' | undefined

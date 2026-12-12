@@ -155,6 +155,8 @@ create table if not exists plans (
 // produkty sklepu: ceny w groszach, brutto
 const PRODUCTS = {
   'plan-etat': { name: 'Gotowy plan: z etatu na własną firmę (20 tygodni)', amount: 1900, page: '/gotowy-plan' },
+  'plan-firma': { name: 'Gotowy plan: firma usługowa, która zarabia (24 tygodnie)', amount: 1900, page: '/plan-firma-uslugowa' },
+  'plan-b2b': { name: 'Gotowy plan: pierwsi klienci B2B (12 tygodni)', amount: 1900, page: '/plan-klienci-b2b' },
 }
 const UPSELL = { name: 'Wideo: jak przejść plan krok po kroku', amount: 9700 }
 
@@ -1153,6 +1155,8 @@ async function stripe(method, url, params) {
 }
 const origin = (req) => `${req.get('x-forwarded-proto')?.split(',')[0] || req.protocol}://${req.get('host')}`
 const upsellOffered = () => SHOP_MODE !== 'live' || Boolean(UPSELL_VIDEO_URL)
+// wideo „krok po kroku” nagrano tylko do planu „z etatu na własną firmę”
+const upsellFor = (o) => o.product === 'plan-etat' && upsellOffered()
 const orderView = (o) => ({
   id: o.id,
   product: o.product,
@@ -1160,7 +1164,7 @@ const orderView = (o) => ({
   paid: o.paid,
   trial: o.trial,
   upsell: o.upsell,
-  upsellOffered: upsellOffered(),
+  upsellOffered: upsellFor(o),
   videoUrl: o.upsell ? UPSELL_VIDEO_URL || null : null,
 })
 const lineItem = (p) => ({ quantity: 1, price_data: { currency: 'pln', unit_amount: p.amount, product_data: { name: p.name } } })
@@ -1245,7 +1249,7 @@ api.post(
   wrap(async (req, res) => {
     const o = await loadOrder(req.params.id)
     if (!o.paid) throw fail(402, 'Najpierw opłać plan.')
-    if (!upsellOffered()) throw fail(409, 'Wideo nie jest jeszcze dostępne.')
+    if (!upsellFor(o)) throw fail(409, 'Wideo nie jest dostępne do tego planu.')
     if (o.upsell) return res.json(orderView(o))
     const done = async () => {
       await q('update orders set upsell = true where id = $1', [o.id])
@@ -1364,8 +1368,9 @@ if (existsSync(DIST)) {
     res.set('Cache-Control', 'no-cache').type('html').send(html)
   })
   // /gotowy-plan: strona sprzedażowa planu - poza wyszukiwarkami, dopóki działa w trybie demo/testowym
-  app.get(/^\/gotowy-plan\/?$/i, (_req, res) => {
-    const meta = ['<title>Gotowy plan: z etatu na własną firmę | Planline</title>', ...(SHOP_MODE === 'live' ? [] : ['<meta name="robots" content="noindex" />'])].join('\n    ')
+  app.get(/^\/(gotowy-plan|plan-firma-uslugowa|plan-klienci-b2b)\/?$/i, (req, res) => {
+    const product = Object.values(PRODUCTS).find((p) => p.page === req.path.replace(/\/$/, '').toLowerCase())
+    const meta = [`<title>${(product?.name ?? 'Gotowy plan').replace(/ \(.*\)$/, '')} | Planline</title>`, ...(SHOP_MODE === 'live' ? [] : ['<meta name="robots" content="noindex" />'])].join('\n    ')
     res.set('Cache-Control', 'no-cache').type('html').send(readFileSync(path.join(DIST, 'index.html'), 'utf8').replace(/<title>.*?<\/title>/, meta))
   })
   // panel administratora: ta sama aplikacja, ale poza wyszukiwarkami

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { planStart, planTasks } from './plan'
+import { offerAt, OFFERS, planStart, planTaskCount, planTasks } from './plan'
 import { PLAN_ETAT } from './planEtat'
 
 describe('gotowy plan', () => {
@@ -17,5 +17,14 @@ describe('gotowy plan', () => {
     expect(tasks.every((t) => !t.title.startsWith('*'))).toBe(true)
     const last = tasks[tasks.length - 1].date!
     expect(last >= '2027-04-26' && last <= '2027-04-30').toBe(true)
+  })
+  it('każdy plan ma własną stronę i zadania o niepowtarzalnych identyfikatorach', () => {
+    expect(OFFERS.map((o) => o.plan.id)).toEqual(['plan-etat', 'plan-firma', 'plan-b2b'])
+    expect(offerAt('/plan-klienci-b2b/')?.plan.id).toBe('plan-b2b')
+    expect(offerAt('/inna')).toBeNull()
+    const all = OFFERS.flatMap((o) => planTasks('2026-12-14', o.plan))
+    expect(all).toHaveLength(OFFERS.reduce((n, o) => n + planTaskCount(o.plan), 0))
+    expect(new Set(all.map((t) => t.id)).size).toBe(all.length)
+    expect(OFFERS.filter((o) => o.upsell).map((o) => o.plan.id)).toEqual(['plan-etat'])
   })
 })

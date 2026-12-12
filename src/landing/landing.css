@@ -611,3 +611,129 @@
     order: 3;
   }
 }
+
+/* menu */
+.lp-top-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.lp-menu {
+  position: relative;
+}
+.lp-burger {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 4.5px;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+.lp-burger i {
+  width: 18px;
+  height: 2.2px;
+  border-radius: 2px;
+  background: var(--ink);
+}
+.lp-menu-list {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  min-width: 210px;
+  padding: 6px;
+  border-radius: 16px;
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: 0 16px 44px rgba(27, 29, 77, 0.18);
+  display: grid;
+}
+.lp-menu-list button {
+  padding: 12px 14px;
+  border-radius: 11px;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 650;
+  color: var(--ink);
+  text-align: left;
+}
+.lp-menu-list button:hover {
+  background: var(--surface);
+}
+.lp [id] {
+  scroll-margin-top: 70px;
+}
+/* gotowe plany */
+.lp-plans {
+  background: var(--surface);
+}
+.lp-plans-lead {
+  color: var(--muted);
+  font-size: 17px;
+  max-width: 44em;
+}
+.lp-plan-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  margin-top: 10px;
+}
+.lp-plan {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  padding: 22px;
+  border-radius: 22px;
+  background: #fff;
+  border: 1.5px solid var(--line);
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.lp-plan:hover {
+  border-color: var(--accent);
+  box-shadow: 0 14px 36px rgba(91, 91, 240, 0.16);
+}
+.lp-plan small {
+  font-size: 12.5px;
+  font-weight: 750;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.lp-plan h3 {
+  font-size: 24px;
+  line-height: 1.12;
+  font-weight: 800;
+}
+.lp-plan h3 em {
+  font-style: normal;
+  background: linear-gradient(transparent 58%, #f9d905 58%);
+}
+.lp-plan p {
+  color: var(--muted);
+  font-size: 15.5px;
+}
+.lp-plan-go {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  font-weight: 700;
+  color: var(--accent);
+}
+.lp-plan-go b {
+  margin-right: auto;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 15px;
+}
+@media (min-width: 860px) {
+  .lp-plan-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

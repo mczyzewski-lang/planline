@@ -3,8 +3,7 @@ import { dayMonth } from '../dates'
 import { anonId, track } from '../doers/track'
 import { Check, Close, Star } from '../icons'
 import { getState, updateSettings } from '../store'
-import { loadPlan, ownedStart, planStart, startTrial, TRIAL_DAYS } from './plan'
-import { PLAN_ETAT } from './planEtat'
+import { loadPlan, offerAt, OFFERS, ownedStart, planStart, planTaskCount, PLAN_PRICE, startTrial, TRIAL_DAYS, type PlanOffer } from './plan'
 import './shop.css'
 
 type Mode = 'demo' | 'test' | 'live'
@@ -24,9 +23,15 @@ interface Order {
   url?: string
 }
 
-const PRODUCT = 'plan-etat'
+// który plan sprzedaje ta strona, wynika z adresu
+const OFFER: PlanOffer = offerAt(location.pathname) ?? OFFERS[0]
+const PLAN = OFFER.plan
+const PRODUCT = PLAN.id
 const zl = (grosze: number) => `${(grosze / 100).toLocaleString('pl-PL')} zł`
-const TASKS = PLAN_ETAT.weeks.reduce((n, w) => n + w.tasks.length, 0)
+const TASKS = planTaskCount(PLAN)
+/** „12 tygodni”, ale „24 tygodnie” */
+const weeksWord = (n: number) => `${n} ${n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'tygodnie' : 'tygodni'}`
+const WEEKS = weeksWord(PLAN.weeks.length)
 
 async function api<T>(method: string, url: string, body?: unknown): Promise<T> {
   const res = await fetch(`/api/shop${url}`, { method, headers: { 'Content-Type': 'application/json', ...(localStorage.getItem('planline:session') ? { Authorization: `Bearer ${localStorage.getItem('planline:session')}` } : {}) }, body: body ? JSON.stringify(body) : undefined })
@@ -75,7 +80,7 @@ export default function PlanPage() {
     }
   }
 
-  const price = config?.products[PRODUCT]?.amount ?? 1900
+  const price = config?.products[PRODUCT]?.amount ?? PLAN_PRICE
   const mode = order?.mode ?? config?.mode
   return (
     <div className="shop">
@@ -120,28 +125,30 @@ function Landing({ price, consent, setConsent, trial, setTrial, buy, busy, error
         <img src="./logo-full.svg" alt="Planline" height={28} />
         <p className="shop-kicker">Gotowy plan · tydzień po tygodniu</p>
         <h1>
-          Z etatu <em>na własną firmę</em>
+          {OFFER.head} <em>{OFFER.em}</em>
         </h1>
         <p className="shop-lead">
-          {PLAN_ETAT.weeks.length} tygodni, {TASKS} zadań do odhaczenia. Od „{PLAN_ETAT.start.toLowerCase()}” do celu: {PLAN_ETAT.goal.toLowerCase()}.
+          {WEEKS}, {TASKS} zadań do odhaczenia. Od „{PLAN.start.toLowerCase()}” do celu: {PLAN.goal.toLowerCase()}.
         </p>
       </header>
 
-      <figure className="shop-video">
-        <video
-          src="./plan-media/vsl-etat.mp4"
-          poster="./plan-media/vsl-etat.jpg"
-          controls
-          playsInline
-          preload="metadata"
-          onPlay={() => {
-            if (started.current) return
-            started.current = true
-            track('PlanVideoStarted')
-          }}
-        />
-        <figcaption>Prezenter w filmie jest wygenerowany przez AI.</figcaption>
-      </figure>
+      {OFFER.video && (
+        <figure className="shop-video">
+          <video
+            src={OFFER.video.src}
+            poster={OFFER.video.poster}
+            controls
+            playsInline
+            preload="metadata"
+            onPlay={() => {
+              if (started.current) return
+              started.current = true
+              track('PlanVideoStarted')
+            }}
+          />
+          <figcaption>Prezenter w filmie jest wygenerowany przez AI.</figcaption>
+        </figure>
+      )}
 
       <a className="shop-cta" href="#kup">
         Kup plan za {zl(price)}
@@ -150,7 +157,7 @@ function Landing({ price, consent, setConsent, trial, setTrial, buy, busy, error
       <section className="shop-section">
         <h2>Co jest w planie</h2>
         <ol className="shop-phases">
-          {PLAN_ETAT.phases.map((p, i) => {
+          {PLAN.phases.map((p, i) => {
             const first = week
             week += p.weeks
             return (
@@ -163,7 +170,7 @@ function Landing({ price, consent, setConsent, trial, setTrial, buy, busy, error
                   </small>
                 </header>
                 <ul>
-                  {PLAN_ETAT.weeks.slice(first, week).map((w, j) => (
+                  {PLAN.weeks.slice(first, week).map((w, j) => (
                     <li key={j}>
                       <Star filled width={14} height={14} />
                       <span>
@@ -187,14 +194,14 @@ function Landing({ price, consent, setConsent, trial, setTrial, buy, busy, error
             <b>1</b>Płacisz {zl(price)} - jednorazowo.
           </li>
           <li>
-            <b>2</b>Plan od razu ląduje w Planline: zadania rozłożone na {PLAN_ETAT.weeks.length} tygodni, start w poniedziałek {dayMonth(planStart())}.
+            <b>2</b>Plan od razu ląduje w Planline: zadania rozłożone na {WEEKS}, start w poniedziałek {dayMonth(planStart())}.
           </li>
           <li>
             <b>3</b>Odhaczasz tydzień po tygodniu. Zadanie z gwiazdką robisz najpierw.
           </li>
         </ol>
         <p className="shop-note">
-          Plan to lista kroków, nie porada prawna ani podatkowa. Sprawy takie jak zakaz konkurencji, forma działalności i składki sprawdź z prawnikiem lub księgowym.
+          {OFFER.note}
         </p>
       </section>
 
@@ -261,7 +268,7 @@ function DemoPay({ order, price, setOrder }: { order: Order; price: number; setO
   return (
     <main className="shop-main shop-center">
       <p className="shop-kicker">Płatność · tryb demo</p>
-      <h1>Plan „{PLAN_ETAT.title}”</h1>
+      <h1>Plan „{PLAN.title}”</h1>
       <p>
         W tym miejscu będzie okno płatności Stripe. W trybie demo przycisk tylko udaje zapłatę {zl(price)}.
       </p>
@@ -289,7 +296,7 @@ function Confirmation({ order, setOrder, upsellPrice }: { order: Order; setOrder
 
   // plan trafia do Planline od razu po potwierdzeniu płatności
   useEffect(() => {
-    const added = loadPlan(order.id)
+    const added = loadPlan(order.id, PLAN)
     if (!getState().settings.user) updateSettings({ skippedLogin: true })
     if (added) {
       track('PlanPurchased', { mode: order.mode, trial: order.trial }, undefined, `purchase-${order.id}`)
@@ -299,7 +306,7 @@ function Confirmation({ order, setOrder, upsellPrice }: { order: Order; setOrder
       setTrialUntil(startTrial())
       if (added) track('TrialStarted')
     }
-    if (order.upsell || !order.upsellOffered || sessionStorage.getItem(dismissed)) return
+    if (order.upsell || !order.upsellOffered || !OFFER.upsell || sessionStorage.getItem(dismissed)) return
     const id = setTimeout(() => {
       setPopup(true)
       track('UpsellViewed')
@@ -336,10 +343,10 @@ function Confirmation({ order, setOrder, upsellPrice }: { order: Order; setOrder
       <h1>Plan jest już w Twoim Planline</h1>
       <ul className="shop-summary">
         <li>
-          <strong>{TASKS} zadań</strong> rozłożonych na {PLAN_ETAT.weeks.length} tygodni
+          <strong>{TASKS} zadań</strong> rozłożonych na {WEEKS}
         </li>
         <li>
-          Start: <strong>poniedziałek {dayMonth(ownedStart() ?? planStart())}</strong>
+          Start: <strong>poniedziałek {dayMonth(ownedStart(PLAN) ?? planStart())}</strong>
         </li>
         {trialUntil && (
           <li>
@@ -359,11 +366,11 @@ function Confirmation({ order, setOrder, upsellPrice }: { order: Order; setOrder
           </li>
         )}
       </ul>
-      <a className="shop-cta" href={`./?day=${ownedStart() ?? ''}`}>
+      <a className="shop-cta" href={`./?day=${ownedStart(PLAN) ?? ''}`}>
         Otwórz mój plan
       </a>
       <p className="shop-note">Plan jest zapisany w tej przeglądarce. Zaloguj się w Planline przez Google, żeby mieć go także na innych urządzeniach.</p>
-      {!order.upsell && order.upsellOffered && !popup && (
+      {!order.upsell && order.upsellOffered && OFFER.upsell && !popup && (
         <button className="shop-link" onClick={() => setPopup(true)}>
           Dodaj wideo do planu ({zl(upsellPrice)})
         </button>

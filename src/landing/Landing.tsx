@@ -1,8 +1,9 @@
-import { useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { clientId, signIn } from '../auth'
 import { ArrowUp, Check, Logo, Play, Spaces, Star } from '../icons'
 import { HowVideo } from '../HowVideo'
 import { GoogleG, Login } from '../Login'
+import { OFFERS, PLAN_PRICE, planTaskCount } from '../shop/plan'
 import { updateSettings } from '../store'
 import './landing.css'
 
@@ -57,9 +58,12 @@ export function Landing() {
         <span className="lp-brand">
           <Logo size={34} /> Planline
         </span>
-        <button className="lp-login" onClick={login} disabled={busy}>
-          Zaloguj się
-        </button>
+        <span className="lp-top-right">
+          <button className="lp-login" onClick={login} disabled={busy}>
+            Zaloguj się
+          </button>
+          <Menu />
+        </span>
       </header>
 
       <section className="lp-hero">
@@ -106,7 +110,7 @@ export function Landing() {
         </p>
       </section>
 
-      <section className="lp-sec">
+      <section className="lp-sec" id="jak-to-dziala">
         <p className="lp-eyebrow">Jak to działa</p>
         <h2>Trzy kroki. Żadnego „systemu” do nauczenia.</h2>
         <ol className="lp-steps">
@@ -148,7 +152,7 @@ export function Landing() {
         </ul>
       </section>
 
-      <section className="lp-band lp-spaces">
+      <section className="lp-band lp-spaces" id="przestrzenie">
         <span className="lp-spaces-mark">
           <Spaces />
         </span>
@@ -165,6 +169,31 @@ export function Landing() {
             <Play width={16} height={16} /> Zobacz, jak to działa (46 s)
           </button>
         )}
+      </section>
+
+      <section className="lp-sec lp-plans" id="gotowe-plany">
+        <p className="lp-eyebrow">Gotowe plany</p>
+        <h2>Nie wiesz, od czego zacząć? Weź gotowy plan.</h2>
+        <p className="lp-plans-lead">
+          Tydzień po tygodniu, z zadaniem priorytetowym na każdy tydzień. Po zakupie plan od razu ląduje w Twoim Planline - odhaczasz i idziesz dalej. Każdy plan kosztuje{' '}
+          {(PLAN_PRICE / 100).toLocaleString('pl-PL')} zł, jednorazowo.
+        </p>
+        <div className="lp-plan-grid">
+          {OFFERS.map(({ plan, path, head, em }) => (
+            <a key={plan.id} className="lp-plan" href={path}>
+              <small>{plan.weeks.length} tyg. · {planTaskCount(plan)} zadań</small>
+              <h3>
+                {head} <em>{em}</em>
+              </h3>
+              <p>
+                Od „{plan.start.toLowerCase()}” do celu: {plan.goal.toLowerCase()}.
+              </p>
+              <span className="lp-plan-go">
+                <b>{(PLAN_PRICE / 100).toLocaleString('pl-PL')} zł</b> Zobacz plan <ArrowUp width={16} height={16} className="lp-arrow" />
+              </span>
+            </a>
+          ))}
+        </div>
       </section>
 
       <section className="lp-sec">
@@ -193,6 +222,49 @@ export function Landing() {
         <a href="/privacy">Privacy Policy</a>
         <a href="/terms">Terms of Service</a>
       </footer>
+    </div>
+  )
+}
+
+/** Menu w prawym górnym rogu: skoki do sekcji strony. */
+function Menu() {
+  const [open, setOpen] = useState(false)
+  const wrap = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (!open) return
+    const away = (e: PointerEvent) => !wrap.current?.contains(e.target as Node) && setOpen(false)
+    const esc = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
+    document.addEventListener('pointerdown', away)
+    document.addEventListener('keydown', esc)
+    return () => {
+      document.removeEventListener('pointerdown', away)
+      document.removeEventListener('keydown', esc)
+    }
+  }, [open])
+  const go = (id: string) => {
+    setOpen(false)
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
+  return (
+    <div className="lp-menu" ref={wrap}>
+      <button className="lp-burger" onClick={() => setOpen(!open)} aria-label="Menu" aria-haspopup="menu" aria-expanded={open}>
+        <i />
+        <i />
+        <i />
+      </button>
+      {open && (
+        <div className="lp-menu-list" role="menu">
+          <button role="menuitem" onClick={() => go('gotowe-plany')}>
+            Gotowe plany
+          </button>
+          <button role="menuitem" onClick={() => go('jak-to-dziala')}>
+            Jak to działa
+          </button>
+          <button role="menuitem" onClick={() => go('przestrzenie')}>
+            Przestrzenie
+          </button>
+        </div>
+      )}
     </div>
   )
 }
