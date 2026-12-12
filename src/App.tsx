@@ -17,7 +17,7 @@ import { flushUploads } from './files'
 import { slideIn, slideSwap, useSwipe } from './swipe'
 import { restoreOwnedPlans } from './shop/plan'
 import { preloadFx } from './fx'
-import { ChevLeft, ChevRight, Gear, Inbox, Logo, Pause, Play, Plus, Spaces, Star, Timer } from './icons'
+import { ChevLeft, ChevRight, Close, Gear, Inbox, Logo, Pause, Play, Plus, Spaces, Star, Timer } from './icons'
 import { Login } from './Login'
 import { setNotifier } from './notify'
 import { QuickAdd } from './QuickAdd'
@@ -420,7 +420,7 @@ export default function App() {
         </main>
 
         <div className="composer" hidden={pickedTasks.length > 0}>
-          <div className="composer-row">
+          <div className={`composer-row${social.open ? ' is-social' : ''}`}>
             <QuickAdd
               key={selected}
               date={selected === 'later' ? null : selected}
@@ -429,8 +429,8 @@ export default function App() {
             />
             {/* telefon: przestrzenie jako przycisk obok pola; chowa się, gdy piszesz zadanie */}
             <button className="composer-chat" onClick={() => (social.open ? closeSocial() : openSocial())} aria-label={unread ? `Przestrzenie, nieprzeczytane: ${unread}` : 'Przestrzenie — rozmowy i wspólne zadania'}>
-              <Spaces width={24} height={24} />
-              {unread > 0 && <span className="social-badge">{unread > 99 ? '99+' : unread}</span>}
+              {social.open ? <Close width={24} height={24} /> : <Spaces width={24} height={24} />}
+              {unread > 0 && !social.open && <span className="social-badge">{unread > 99 ? '99+' : unread}</span>}
             </button>
           </div>
         </div>
