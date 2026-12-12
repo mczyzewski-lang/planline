@@ -1,6 +1,7 @@
 import { lazy, StrictMode, Suspense } from 'react'
 import { createRoot } from 'react-dom/client'
 import App from './App'
+import './arrows'
 import './styles.css'
 
 // /vsl to osobna strona (film o metodzie North Star) — ładuje się tylko tam
