@@ -5760,3 +5760,21 @@ button.matrix-row.is-picked:hover,
   top: -4px;
   transform: translateX(-50%);
 }
+
+/* wybrany dzień wolny: zostaje częścią szarego ciągu, tylko ciemniejszą i mocniej wciśniętą — bez granatu */
+.strip-day.is-off.is-active {
+  background: #dcdeee;
+  color: var(--text);
+  box-shadow: inset 0 3px 6px -2px rgba(25, 29, 69, 0.32);
+}
+.strip-day.is-off.is-active strong {
+  color: var(--muted);
+}
+.strip-day.is-off.is-active.is-off-prev {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+.strip-day.is-off.is-active.is-off-next {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}

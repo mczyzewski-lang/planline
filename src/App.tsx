@@ -144,10 +144,10 @@ export default function App() {
 
   const days = weekDays(week)
   const isOff = (d: ISODate) => isDayOff(d, settings)
-  // sąsiednie wolne dni łączą się w jeden szary blok — ale nie z wybranym dniem, który ma własny, zaokrąglony kafelek
+  // sąsiednie wolne dni łączą się w jeden szary blok (wybrany wolny dzień jest jego ciemniejszą częścią)
   const joins = (d: ISODate, side: 1 | -1) => {
     const other = addDays(d, side)
-    return d !== selected && other !== selected && isOff(other) && d !== (side < 0 ? days[0] : days[6])
+    return isOff(other) && d !== (side < 0 ? days[0] : days[6])
   }
   const openTask = tasks.find((t) => t.id === openId) ?? null
   const stars = northStarsOfWeek(tasks, week)
