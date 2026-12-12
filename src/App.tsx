@@ -144,6 +144,11 @@ export default function App() {
 
   const days = weekDays(week)
   const isOff = (d: ISODate) => isDayOff(d, settings)
+  // sąsiednie wolne dni łączą się w jeden szary blok — ale nie z wybranym dniem, który ma własny, zaokrąglony kafelek
+  const joins = (d: ISODate, side: 1 | -1) => {
+    const other = addDays(d, side)
+    return d !== selected && other !== selected && isOff(other) && d !== (side < 0 ? days[0] : days[6])
+  }
   const openTask = tasks.find((t) => t.id === openId) ?? null
   const stars = northStarsOfWeek(tasks, week)
   const starsDone = stars.filter((t) => t.done).length
@@ -327,7 +332,7 @@ export default function App() {
             return (
               <button
                 key={d}
-                className={`strip-day ${d === selected ? 'is-active' : ''} ${d === now ? 'is-today' : ''} ${isOff(d) ? `is-off ${isOff(addDays(d, -1)) && d !== days[0] ? 'is-off-prev' : ''} ${isOff(addDays(d, 1)) && d !== days[6] ? 'is-off-next' : ''}` : ''}`}
+                className={`strip-day ${d === selected ? 'is-active' : ''} ${d === now ? 'is-today' : ''} ${isOff(d) ? `is-off ${joins(d, -1) ? 'is-off-prev' : ''} ${joins(d, 1) ? 'is-off-next' : ''}` : ''}`}
                 aria-current={d === selected ? 'date' : undefined}
                 onClick={() => setSelected(d)}
               >
