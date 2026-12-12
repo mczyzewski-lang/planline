@@ -135,10 +135,14 @@ function readTasks(email?: string | null): Task[] | null {
   }
 }
 
+/** Długi myślnik w zapisanym celu zamieniamy na zwykły - także w celach zapisanych wcześniej albo na innym urządzeniu. */
+const plainGoal = <G extends MainGoal | null | undefined>(g: G): G => (g && g.text.includes('\u2014') ? { ...g, text: g.text.replace(/\u2014/g, '-') } : g)
+
 function load(): State {
   try {
     const data = JSON.parse(localStorage.getItem(KEY) ?? '{}')
     const settings: Settings = { ...defaults.settings, ...data.settings }
+    settings.mainGoal = plainGoal(settings.mainGoal)
     // data.tasks - starszy format, w którym zadania leżały razem z ustawieniami
     return { tasks: readTasks(settings.user?.email) ?? data.tasks ?? [], settings }
   } catch {
@@ -210,7 +214,7 @@ export function applySynced(tasks: Task[], nextDeleted: Record<string, number>, 
   const hide = state.tasks.filter((t) => t.gSynced && t.gEventId && !kept.has(t.id) && nextDeleted[t.id]).map((t) => t.gEventId!)
   const hiddenEvents = hide.length ? [...state.settings.hiddenEvents, ...hide].slice(-1000) : state.settings.hiddenEvents
   deleted = nextDeleted
-  set({ tasks, settings: { ...state.settings, hiddenEvents, mainGoal, doers } }, true)
+  set({ tasks, settings: { ...state.settings, hiddenEvents, mainGoal: plainGoal(mainGoal), doers } }, true)
 }
 
 const subscribe = (l: () => void) => {
@@ -603,7 +607,7 @@ export function toggleNorthStar(id: string): 'on' | 'off' | 'limit' {
 
 /** Ustawia główny cel (North Star); pusty tekst go usuwa. */
 export function setMainGoal(text: string, by: ISODate | null) {
-  updateSettings({ mainGoal: { text: text.trim().slice(0, 240), by: text.trim() ? by : null, u: Date.now() } })
+  updateSettings({ mainGoal: { text: text.replace(/\u2014/g, '-').trim().slice(0, 240), by: text.trim() ? by : null, u: Date.now() } })
 }
 
 export function setWeekGoal(start: ISODate, goal: string) {

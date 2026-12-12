@@ -7,6 +7,7 @@ const swap = (text: string) =>
     .replace(/<-{1,2}(?!>)/g, '←')
     .replace(/←-/g, '←')
     .replace(/-{1,2}>/g, '→')
+    .replace(/\u2014/g, '-')
 
 const skip = (el: Element) => /^\/admin\/?$/i.test(location.pathname) || !!el.closest('[data-noarrows], .login-config')
 
