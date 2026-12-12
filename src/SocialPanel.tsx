@@ -138,7 +138,8 @@ export function SocialPanel({ toast }: Props) {
                 onClick={() => (inDm ? openThread({ spaceId: space!.id, peer: CHANNEL }) : leaveLayer())}
                 aria-label={inDm ? 'Wróć do przestrzeni' : 'Wróć do listy przestrzeni'}
               >
-                <ChevLeft />
+                {/* lista zwija się w dół, więc strzałka też pokazuje w dół; z rozmowy 1:1 wraca się w bok */}
+                <ChevLeft style={inDm ? undefined : { transform: 'rotate(-90deg)' }} />
               </button>
               {peer ? <Avatar user={peer} size={30} /> : <SpaceIcon space={space!} />}
               <div className="social-title">
@@ -656,37 +657,16 @@ function HowItWorks({ onClose }: { onClose: () => void }) {
   )
 }
 
-/** Trzy kropki na liście przestrzeni: na razie film „Jak to działa”. */
+/** Lista przestrzeni: przycisk od razu otwiera film „Jak to działa”. */
 function HomeMenu() {
-  const [open, setOpen] = useState(false)
   const [how, setHow] = useState(false)
-  const wrap = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    if (!open) return
-    const away = (e: PointerEvent) => !wrap.current?.contains(e.target as Node) && setOpen(false)
-    document.addEventListener('pointerdown', away)
-    return () => document.removeEventListener('pointerdown', away)
-  }, [open])
   return (
-    <div className="menu-wrap" ref={wrap}>
-      <button className="iconbtn" onClick={() => setOpen(!open)} aria-label="Więcej" aria-haspopup="menu" aria-expanded={open}>
-        <More />
+    <>
+      <button className="how-btn" onClick={() => setHow(true)}>
+        <Play width={15} height={15} /> Jak to działa?
       </button>
-      {open && (
-        <div className="menu menu--icons" role="menu">
-          <button
-            role="menuitem"
-            onClick={() => {
-              setOpen(false)
-              setHow(true)
-            }}
-          >
-            <Play width={18} height={18} /> Jak to działa
-          </button>
-        </div>
-      )}
       {how && <HowItWorks onClose={() => setHow(false)} />}
-    </div>
+    </>
   )
 }
 
