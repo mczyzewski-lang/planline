@@ -164,6 +164,17 @@ export function flyStar(target: HTMLElement, delay = 0): () => void {
     { duration: 1000, delay, easing: 'cubic-bezier(0.25, 0.7, 0.3, 1)', fill: 'backwards' },
   )
   let over = false
+  // dzień potrafi jeszcze wjeżdżać z boku — gwiazda celuje w aktualne miejsce przy zadaniu, nie w to sprzed chwili
+  const follow = () => {
+    if (over) return
+    const now = target.getBoundingClientRect()
+    if (now.width) {
+      ghost.style.left = `${now.left}px`
+      ghost.style.top = `${now.top}px`
+    }
+    requestAnimationFrame(follow)
+  }
+  requestAnimationFrame(follow)
   const end = () => {
     if (over) return
     over = true

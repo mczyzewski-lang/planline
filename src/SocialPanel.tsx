@@ -4,7 +4,7 @@ import { Avatar } from './Avatar'
 import { signIn } from './auth'
 import { addDays, dayMonth, formatDuration, today, weekdayShort, type ISODate } from './dates'
 import { GoogleG } from './Login'
-import { ArrowUp, Calendar, Chat, Check, ChevLeft, ChevRight, Clock, Close, Copy, Hash, ListCheck, More, Pencil, Play, Plus, Share, Reset, Trash, Users } from './icons'
+import { ArrowUp, Calendar, Chat, Check, ChevLeft, ChevRight, Clock, Close, Copy, Hash, ListCheck, More, Spaces, Pencil, Play, Plus, Share, Reset, Trash, Users } from './icons'
 import { parseInput } from './parse'
 import {
   CHANNEL,
@@ -106,9 +106,9 @@ export function SocialPanel({ toast }: Props) {
       }}
     >
       <header className="panel-bar">
-        <button className="iconbtn panel-back" onClick={leavePanel} aria-label="Wróć">
-          <ChevLeft />
-        </button>
+        <span className="panel-mark" aria-hidden="true">
+          <Spaces />
+        </span>
         <div className="social-title social-title--home">
           <strong>Przestrzenie</strong>
         </div>
@@ -238,7 +238,7 @@ function Home({ spaces, toast }: { spaces: Space[]; toast: Props['toast'] }) {
           </li>
         </ol>
         <button className="how-link" onClick={() => setHow(true)}>
-          ▶ Zobacz film: jak to działa (30 s)
+          ▶ Zobacz film: jak to działa (45 s)
         </button>
         {how && <HowItWorks onClose={() => setHow(false)} />}
         {form}

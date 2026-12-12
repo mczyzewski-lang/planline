@@ -6288,3 +6288,20 @@ button.matrix-row.is-picked:hover,
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+/* lista przestrzeni: zamiast „wstecz” stoi znak przestrzeni — okno zamyka wiszący przycisk */
+.panel-mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  margin: 0 6px 0 4px;
+  border-radius: 13px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.panel-mark svg {
+  width: 22px;
+  height: 22px;
+}

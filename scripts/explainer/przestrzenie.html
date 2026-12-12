@@ -58,6 +58,20 @@ svg.i{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke
 .badge{position:absolute;right:26px;top:26px;width:72px;height:72px;border-radius:22px;display:grid;place-items:center}
 .lock{background:#191d45;color:#f9d905}.eye{background:#ececff;color:#5b5bf0}
 .shade{position:absolute;inset:0;border-radius:28px;background:rgba(246,246,251,.0)}
+.assign{position:absolute;left:0;right:0;top:160px;padding:34px}
+.assign .row{padding:0;min-height:0;border:0;box-shadow:none}
+.assign h5{font-size:26px;color:#6b6f8a;font-weight:600;margin:30px 0 16px}
+.people{display:flex;gap:18px}
+.person{display:flex;align-items:center;gap:14px;padding:12px 26px 12px 12px;border-radius:999px;border:2.5px solid #e6e7ef;font-size:30px;font-weight:650;background:#fff}
+.person .av{width:56px;height:56px;font-size:22px;box-shadow:none}
+.note{margin-top:30px;font-size:28px;font-weight:650;color:#5b5bf0;display:flex;align-items:center;gap:12px;opacity:0}
+.free{display:flex;gap:44px;align-items:center}
+.free .av{width:150px;height:150px;font-size:58px;box-shadow:0 12px 30px rgba(27,29,77,.16)}
+.free>div{position:relative}
+.zero{position:absolute;right:-22px;bottom:-14px;padding:8px 18px;border-radius:999px;background:#191d45;color:#f9d905;font-size:28px;font-weight:800;box-shadow:0 0 0 5px #f6f6fb}
+.pill{padding:20px 40px;border-radius:999px;background:#ececff;color:#5b5bf0;font-size:38px;font-weight:700}
+.cta{padding:30px 54px;border-radius:999px;background:#5b5bf0;color:#fff;font-size:44px;font-weight:750;box-shadow:0 20px 50px rgba(91,91,240,.38);display:flex;align-items:center;gap:18px}
+.url{font-size:34px;font-weight:650;color:#6b6f8a}
 </style>
 <div class="top"><div class="ic"><svg class="i" width="36" height="36" viewBox="0 0 24 24"><circle cx="4.800" cy="9.500" r="2.200"/><circle cx="12" cy="5" r="2.200"/><circle cx="19.200" cy="9.500" r="2.200"/><path d="M5.500 16.500c4 3.600 9 3.600 13 0"/></svg></div>Przestrzenie <span>· jak to działa</span></div>
 
@@ -84,19 +98,38 @@ svg.i{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke
 </div>
 
 <div class="scene" id="s5">
+  <div class="card space"><div class="tile">🚀</div><div><b>Remont biura</b><small>nowe zadanie</small></div><div class="faces"><div class="av a-ty">Ty</div><div class="av a-ola">O</div><div class="av a-kuba">K</div></div></div>
+  <div class="card assign" id="asg"><div class="row"><div class="circle"></div><div><b>Odebrać klucze</b></div></div><h5>Przypisz do</h5>
+  <div class="people"><div class="person"><span class="av a-ty">Ty</span>Ty</div><div class="person"><span class="av a-ola">O</span>Ola</div><div class="person" id="pk"><span class="av a-kuba">K</span>Kuba</div></div>
+  <div class="note" id="note">✓ Kuba dostanie prośbę o przyjęcie zadania</div></div>
+  <div class="tap" id="tap2"></div>
+</div>
+
+<div class="scene" id="s6">
   <div class="card space"><div class="tile">🚀</div><div><b>Remont biura</b><small>czat</small></div><div class="faces"><div class="av a-ty">Ty</div><div class="av a-ola">O</div><div class="av a-kuba">K</div></div></div>
   <div class="chat"><div class="msg me" id="m1">Kto odbierze <em>✓ Meble</em> ?</div><div class="msg o" id="m2"><small>Kuba</small>Ja, mam auto w piątek 👍</div><div class="msg me" id="m3">Super, dzięki!</div></div>
 </div>
 
-<div class="scene" id="s6"><div class="two">
+<div class="scene" id="s7"><div class="two">
   <div class="card col blur" id="colA"><div class="badge lock"><svg class="i" width="38" height="38" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2.500"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><h3>Twój plan</h3><p>prywatny</p><div class="pl" style="margin-top:26px">8:30 · Siłownia</div><div class="pl">10:00 · Call z bankiem</div><div class="pl">Urodziny mamy</div><div class="pl">Zamówić farby</div></div>
   <div class="card col" id="colB"><div class="badge eye"><svg class="i" width="38" height="38" viewBox="0 0 24 24"><path d="M2.500 12s3.500-6.500 9.500-6.500S21.500 12 21.500 12s-3.500 6.500-9.500 6.500S2.500 12 2.500 12z"/><circle cx="12" cy="12" r="2.800"/></svg></div><h3>Przestrzeń</h3><p>widzą wszyscy w niej</p><div class="pl" style="margin-top:26px;color:#191d45">Zamówić farby · Ola</div><div class="pl" style="color:#191d45">Meble · Kuba</div><div class="pl" style="color:#191d45">Wybrać kolory · Ty</div><div class="pl" style="color:#5b5bf0;background:#ececff">💬 czat</div></div>
 </div></div>
 
+<div class="scene" id="s8"><div class="center">
+  <div class="free"><div id="f1"><div class="av a-ola">O</div><div class="zero">0 zł</div></div><div id="f2"><div class="av a-kuba">K</div><div class="zero">0 zł</div></div></div>
+  <div class="pill" id="fp">Zaproszeni — bezpłatnie, zawsze</div>
+</div></div>
+
+<div class="scene" id="s9"><div class="center">
+  <div class="big" id="big2"><svg class="i" width="130" height="130" viewBox="0 0 24 24"><circle cx="4.800" cy="9.500" r="2.200" fill="#f9d905" stroke="#f9d905"/><circle cx="12" cy="5" r="2.200" fill="#76d3f6" stroke="#76d3f6"/><circle cx="19.200" cy="9.500" r="2.200" fill="#3e56af" stroke="#3e56af"/><path d="M5.500 16.500c4 3.600 9 3.600 13 0"/></svg></div>
+  <div class="cta" id="cta">＋ Utwórz przestrzeń</div>
+  <div class="url" id="url">planline.com</div>
+</div></div>
+
 <div class="cap" id="cap"></div>
 <script>
-const S=[0.5,7.58,10.98,15.5,22.4,25.95], TOTAL=33.3
-const CAP=['Przestrzeń to wspólne miejsce dla ludzi, z którymi coś robisz.','Wrzucasz do niej zadania, które są do zrobienia.','Wysyłasz link. Kto go otworzy, dołącza do przestrzeni.','Każdy bierze zadanie jednym kliknięciem — i wszyscy widzą, kto co robi.','Obok jest czat, żeby szybko coś ustalić.','Twój plan zostaje prywatny. Inni widzą tylko przestrzeń.']
+const S=[0.5,7.58,10.98,15.5,22.4,26.4,29.95,36.4,41.7], TOTAL=46.3
+const CAP=['Przestrzeń to wspólne miejsce dla ludzi, z którymi coś robisz.','Wrzucasz do niej zadania, które są do zrobienia.','Wysyłasz link. Kto go otworzy, dołącza do przestrzeni.','Każdy bierze zadanie jednym kliknięciem — i wszyscy widzą, kto co robi.','Możesz też od razu przypisać zadanie konkretnej osobie.','Obok jest czat, żeby szybko coś ustalić.','Twój plan zostaje prywatny. Inni widzą tylko przestrzeń.','Dla zaproszonych osób przestrzenie są i zawsze będą bezpłatne.','Utwórz przestrzeń i udostępnij ją innym.']
 const $=(id)=>document.getElementById(id)
 const A=(el,kf,at,dur=0.45,easing='cubic-bezier(.2,.9,.25,1)')=>el.animate(kf,{delay:at*1000,duration:dur*1000,fill:'both',easing})
 const win=(el,from,to)=>el.animate([{opacity:0,offset:0},{opacity:1,offset:.35/(to-from)},{opacity:1,offset:1-.3/(to-from)},{opacity:0,offset:1}],{delay:from*1000,duration:(to-from)*1000,fill:'both'})
@@ -122,10 +155,21 @@ takeBy(r4[0],17.35,'a-ola','O','Ola')
 A($('plan'),[{opacity:0,transform:'translateX(60px)'},{opacity:1,transform:'none'}],18.0)
 A($('plnew'),[{opacity:0,transform:'translate(-300px,-40px) scale(1.1)'},{opacity:1,transform:'none'}],18.6,.6)
 takeBy(r4[1],19.95,'a-kuba','K','Kuba');takeBy(r4[2],20.6,'a-ty','Ty','Ty')
-// 5
-up($('m1'),22.55,30);up($('m2'),23.55,30);up($('m3'),24.6,30)
-// 6
-up($('colA'),26.0);A($('colB'),[{opacity:0,transform:'translateY(40px)'},{opacity:.35,transform:'none'}],26.3);A($('colB'),[{opacity:.35},{opacity:1}],28.5,.5);A($('colB'),[{boxShadow:'0 10px 34px rgba(27,29,77,.09)',borderColor:'#e6e7ef'},{boxShadow:'0 18px 50px rgba(91,91,240,.28)',borderColor:'#5b5bf0'}],28.6,.5)
+// przypisanie
+up($('asg'),22.5)
+$('tap2').style.left='415px';$('tap2').style.top='395px'
+$('tap2').animate([{opacity:0,transform:'scale(.4)'},{opacity:1,transform:'scale(1)',offset:.35},{opacity:0,transform:'scale(1.5)'}],{delay:23700,duration:650,fill:'both'})
+A($('pk'),[{borderColor:'#e6e7ef',background:'#fff'},{borderColor:'#5b5bf0',background:'#ececff'}],24.1,.3)
+up($('note'),24.5,20)
+// bezpłatnie
+pop($('f1'),36.5);pop($('f2'),36.9);up($('fp'),38.3,30)
+// cta
+pop($('big2'),41.8);pop($('cta'),42.6);up($('url'),43.6,20)
+$('cta').animate([{transform:'scale(1)'},{transform:'scale(1.06)'},{transform:'scale(1)'}],{delay:44300,duration:700,easing:'ease-in-out'})
+// 5 czat
+up($('m1'),26.55,30);up($('m2'),27.55,30);up($('m3'),32.6,30)
+// 6 prywatność
+up($('colA'),30.0);A($('colB'),[{opacity:0,transform:'translateY(40px)'},{opacity:.35,transform:'none'}],30.3);A($('colB'),[{opacity:.35},{opacity:1}],32.5,.5);A($('colB'),[{boxShadow:'0 10px 34px rgba(27,29,77,.09)',borderColor:'#e6e7ef'},{boxShadow:'0 18px 50px rgba(91,91,240,.28)',borderColor:'#5b5bf0'}],32.6,.5)
 const all=document.getAnimations();all.forEach(a=>a.pause())
 window.seek=(t)=>all.forEach(a=>a.currentTime=t*1000)
 window.seek(0)
