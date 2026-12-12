@@ -5753,3 +5753,10 @@ button.matrix-row.is-picked:hover,
   min-height: 40px;
   padding: 6px 10px;
 }
+
+/* „dziś” siedzi na górnej krawędzi kafelka: trochę nad nią, większość w środku */
+.matrix-row .matrix-cell.is-today::after,
+.matrix-row .matrix-cell.is-today.has-stars::after {
+  top: -4px;
+  transform: translateX(-50%);
+}
