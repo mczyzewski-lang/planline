@@ -3,7 +3,7 @@ import { Avatar } from './Avatar'
 import { signIn } from './auth'
 import { addDays, dayMonth, formatDuration, today, weekdayShort, type ISODate } from './dates'
 import { GoogleG } from './Login'
-import { ArrowUp, Calendar, Chat, Check, ChevLeft, Clock, Close, Copy, Hash, ListCheck, More, Pencil, Plus, Share, Reset, Trash, Users } from './icons'
+import { ArrowUp, Calendar, Chat, Check, ChevLeft, ChevRight, Clock, Close, Copy, Hash, ListCheck, More, Pencil, Plus, Share, Reset, Trash, Users } from './icons'
 import { parseInput } from './parse'
 import {
   CHANNEL,
@@ -233,21 +233,37 @@ function Home({ spaces, toast }: { spaces: Space[]; toast: Props['toast'] }) {
     )
   return (
     <div className="panel-body social-home">
-      <ul className="social-list social-spaces">
+      <ul className="social-list social-spaces space-cards">
         {spaces.map((sp) => {
           const free = sp.tasks.filter((t) => t.status === 'open').length
+          const solo = sp.members.length <= 1
           return (
             <li key={sp.id}>
               <button onClick={() => openThread({ spaceId: sp.id, peer: CHANNEL })}>
-                <SpaceIcon space={sp} size={40} />
+                <SpaceIcon space={sp} size={48} />
                 <span className="social-name">
                   {sp.name}
                   <small>
-                    {people(sp.members.length)}
-                    {sp.tasks.length > 0 && ` · ${free ? `${free} do wzięcia` : 'wszystko rozdane'}`}
+                    {solo ? (
+                      <>
+                        tylko Ty · <em>zaproś kogoś</em>
+                      </>
+                    ) : (
+                      people(sp.members.length)
+                    )}
+                    {sp.tasks.length > 0 && (free ? <span className="space-pill">{free} do wzięcia</span> : ' · wszystko rozdane')}
                   </small>
                 </span>
+                {!solo && (
+                  <span className="space-faces" aria-hidden="true">
+                    {sp.members.slice(0, 3).map((m) => (
+                      <Avatar key={m.id} user={m} size={26} />
+                    ))}
+                    {sp.members.length > 3 && <span className="space-more">+{sp.members.length - 3}</span>}
+                  </span>
+                )}
                 <Badge n={sumUnread(sp, meId)} />
+                <ChevRight className="space-go" width={18} height={18} />
               </button>
             </li>
           )
@@ -283,7 +299,7 @@ function Home({ spaces, toast }: { spaces: Space[]; toast: Props['toast'] }) {
               </form>
             ) : (
               <button onClick={() => setAdding(true)}>
-                <span className="social-hash social-hash--add" style={{ width: 40, height: 40 }}>
+                <span className="social-hash social-hash--add" style={{ width: 32, height: 32 }}>
                   <Plus width={18} height={18} />
                 </span>
                 <span className="social-name">Nowa przestrzeń</span>
