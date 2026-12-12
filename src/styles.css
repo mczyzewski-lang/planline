@@ -6417,3 +6417,7 @@ button.matrix-row.is-picked:hover,
 .social-bottom .hint--below {
   margin-top: 12px;
 }
+/* telefon: aplikacja nie powiększa się od szczypnięcia ani podwójnego dotknięcia - przypadkowy zoom zostawał do ponownego otwarcia */
+html {
+  touch-action: pan-x pan-y;
+}

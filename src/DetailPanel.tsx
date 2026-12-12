@@ -28,7 +28,7 @@ import { RichNotes } from './RichNotes'
 import { SpaceOrigin } from './SocialPanel'
 import { deleteTask, moveTask, REPEATS, updateTask, useStore, type Repeat as RepeatKind, type Task } from './store'
 
-const DURATIONS = [15, 30, 45, 60, 90, 120]
+const DURATIONS = [5, 10, 15, 30, 45, 60, 90, 120]
 
 interface Props {
   task: Task
