@@ -290,12 +290,6 @@ function Home({ spaces, toast }: { spaces: Space[]; toast: Props['toast'] }) {
         })}
       </ul>
       <div className="social-bottom">
-        <p className="hint">
-          Nikt nie widzi Twojego planu. Inni widzą tylko to, co dzieje się w przestrzeni: zadania, kto je wziął i rozmowy.{' '}
-          <button className="how-link" onClick={() => setHow(true)}>
-            Zobacz, jak to działa
-          </button>
-        </p>
         {how && <HowItWorks onClose={() => setHow(false)} />}
         <ul className="social-list social-spaces">
           <li className="social-add">
@@ -333,6 +327,12 @@ function Home({ spaces, toast }: { spaces: Space[]; toast: Props['toast'] }) {
             )}
           </li>
         </ul>
+        <p className="hint hint--below">
+          Nikt nie widzi Twojego planu. Inni widzą tylko to, co dzieje się w przestrzeni: zadania, kto je wziął i rozmowy.{' '}
+          <button className="how-link" onClick={() => setHow(true)}>
+            Zobacz, jak to działa
+          </button>
+        </p>
       </div>
     </div>
   )

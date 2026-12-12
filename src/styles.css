@@ -6414,3 +6414,6 @@ button.matrix-row.is-picked:hover,
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
 }
+.social-bottom .hint--below {
+  margin-top: 12px;
+}
