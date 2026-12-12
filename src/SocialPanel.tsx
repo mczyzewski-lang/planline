@@ -86,6 +86,12 @@ export function SocialPanel({ toast }: Props) {
   const leavePanel = () => (slides() ? setLeaving('panel') : closeSocial())
   const leaveLayer = () => (slides() ? setLeaving('layer') : closeThread())
   const layer = inSpace || inDm
+  // przycisk przestrzeni pod oknem zamyka je tą samą animacją co strzałka wstecz
+  useEffect(() => {
+    const leave = () => (slides() ? setLeaving('panel') : closeSocial())
+    window.addEventListener('planline:social-leave', leave)
+    return () => window.removeEventListener('planline:social-leave', leave)
+  }, [])
 
   return (
     <aside
@@ -106,7 +112,7 @@ export function SocialPanel({ toast }: Props) {
           <strong>Przestrzenie</strong>
         </div>
         <span className="panel-bar-spacer" />
-        <button className="iconbtn panel-close" onClick={closeSocial} aria-label="Zamknij">
+        <button className="iconbtn panel-close" onClick={leavePanel} aria-label="Zamknij">
           <Close />
         </button>
       </header>
@@ -162,7 +168,7 @@ export function SocialPanel({ toast }: Props) {
                 </span>
               )}
               {inSpace && <SpaceMenu key={space!.id} space={space!} me={s.me!} toast={toast} />}
-              <button className="iconbtn panel-close" onClick={closeSocial} aria-label="Zamknij">
+              <button className="iconbtn panel-close" onClick={leavePanel} aria-label="Zamknij">
                 <Close />
               </button>
             </header>

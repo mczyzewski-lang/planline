@@ -314,7 +314,7 @@ export default function App() {
                 <span>Fokus</span>
               </button>
             )}
-            <button className="iconbtn social-btn" onClick={() => (social.open ? closeSocial() : openSocial())} aria-label={unread ? `Przestrzenie, nieprzeczytane: ${unread}` : 'Przestrzenie'} title="Przestrzenie — rozmowy i propozycje zadań">
+            <button className="iconbtn social-btn" onClick={() => (social.open ? window.dispatchEvent(new Event('planline:social-leave')) : openSocial())} aria-label={unread ? `Przestrzenie, nieprzeczytane: ${unread}` : 'Przestrzenie'} title="Przestrzenie — rozmowy i propozycje zadań">
               <Spaces />
               {unread > 0 && <span className="social-badge">{unread > 99 ? '99+' : unread}</span>}
             </button>
@@ -428,7 +428,7 @@ export default function App() {
               placeholder="Dodaj zadanie · np. 13:00 60m Call"
             />
             {/* telefon: przestrzenie jako przycisk obok pola; chowa się, gdy piszesz zadanie */}
-            <button className="composer-chat" onClick={() => (social.open ? closeSocial() : openSocial())} aria-label={unread ? `Przestrzenie, nieprzeczytane: ${unread}` : 'Przestrzenie — rozmowy i wspólne zadania'}>
+            <button className="composer-chat" onClick={() => (social.open ? window.dispatchEvent(new Event('planline:social-leave')) : openSocial())} aria-label={unread ? `Przestrzenie, nieprzeczytane: ${unread}` : 'Przestrzenie — rozmowy i wspólne zadania'}>
               {social.open ? <Close width={24} height={24} /> : <Spaces width={24} height={24} />}
               {unread > 0 && !social.open && <span className="social-badge">{unread > 99 ? '99+' : unread}</span>}
             </button>
