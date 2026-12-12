@@ -93,6 +93,20 @@ export function SettingsSheet({ onClose, onSync, syncing, toast }: Props) {
           </label>
           <label className="switch-row">
             <span>
+              <strong>Soboty wolne</strong>
+              <small>Każda sobota jest od razu dniem wolnym. Pojedynczą sobotę przywrócisz kliknięciem w nazwę dnia.</small>
+            </span>
+            <input type="checkbox" role="switch" className="switch" checked={!!settings.satOff} onChange={(e) => updateSettings({ satOff: e.target.checked })} />
+          </label>
+          <label className="switch-row">
+            <span>
+              <strong>Niedziele wolne</strong>
+              <small>Każda niedziela jest od razu dniem wolnym. Pojedynczą niedzielę przywrócisz kliknięciem w nazwę dnia.</small>
+            </span>
+            <input type="checkbox" role="switch" className="switch" checked={!!settings.sunOff} onChange={(e) => updateSettings({ sunOff: e.target.checked })} />
+          </label>
+          <label className="switch-row">
+            <span>
               <strong>Dźwięki</strong>
               <small>Krótki sygnał przy oznaczeniu North Star i ukończeniu zadania.</small>
             </span>

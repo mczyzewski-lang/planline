@@ -88,3 +88,20 @@ test('święto jest dniem wolnym, dopóki użytkownik nie oznaczy go jako dnia p
   updateSettings({ holidays: 'off' })
   expect(isDayOff('2030-12-25')).toBe(false)
 })
+
+test('soboty i niedziele wolne z ustawień, osobno, z możliwością przywrócenia dnia', async () => {
+  const { isDayOff, nextWorkday, toggleDayOff, updateSettings } = await import('./store')
+  updateSettings({ holidays: 'off', daysOff: [], daysOn: [], satOff: false, sunOff: false })
+  // 2030-06-01 to sobota, 2030-06-02 niedziela
+  expect(isDayOff('2030-06-01')).toBe(false)
+  updateSettings({ satOff: true })
+  expect(isDayOff('2030-06-01')).toBe(true)
+  expect(isDayOff('2030-06-02')).toBe(false)
+  updateSettings({ sunOff: true })
+  expect(nextWorkday('2030-06-01')).toBe('2030-06-03')
+  expect(toggleDayOff('2030-06-01')).toBe(false)
+  expect(isDayOff('2030-06-01')).toBe(false)
+  expect(isDayOff('2030-06-08')).toBe(true)
+  expect(toggleDayOff('2030-06-01')).toBe(true)
+  updateSettings({ satOff: false, sunOff: false, daysOn: [] })
+})

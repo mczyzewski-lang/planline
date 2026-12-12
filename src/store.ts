@@ -104,7 +104,10 @@ export interface Settings {
   daysOff?: ISODate[]
   /** Święta ustawowe jako dni wolne: kod kraju albo 'off'; brak = kraj zgadnięty z urządzenia. */
   holidays?: Country | 'off'
-  /** Święta, które użytkownik sam oznaczył jako dni pracy. */
+  /** Soboty / niedziele są z góry dniami wolnymi (każdą z osobna można przywrócić jak święto). */
+  satOff?: boolean
+  sunOff?: boolean
+  /** Święta i weekendy, które użytkownik sam oznaczył jako dni pracy. */
   daysOn?: ISODate[]
 }
 
@@ -446,7 +449,15 @@ export const holidayCountry = (settings: Settings = state.settings): Country | n
 export const holidayOn = (date: ISODate, settings: Settings = state.settings): string | null =>
   (settings.daysOn ?? []).includes(date) ? null : holidayName(date, holidayCountry(settings))
 
-export const isDayOff = (date: ISODate, settings: Settings = state.settings) => (settings.daysOff ?? []).includes(date) || !!holidayOn(date, settings)
+/** Sobota albo niedziela wolna z ustawień (o ile użytkownik nie oznaczył tego dnia jako dnia pracy). */
+const weekendRule = (date: ISODate, settings: Settings) => {
+  const day = new Date(`${date}T12:00:00`).getDay()
+  return (day === 6 && !!settings.satOff) || (day === 0 && !!settings.sunOff)
+}
+export const weekendOff = (date: ISODate, settings: Settings = state.settings) => !(settings.daysOn ?? []).includes(date) && weekendRule(date, settings)
+
+export const isDayOff = (date: ISODate, settings: Settings = state.settings) =>
+  (settings.daysOff ?? []).includes(date) || !!holidayOn(date, settings) || weekendOff(date, settings)
 
 /** Pierwszy dzień od `from` włącznie, który nie jest wolny. */
 export function nextWorkday(from: ISODate, settings: Settings = state.settings): ISODate {
@@ -461,7 +472,7 @@ export function toggleDayOff(date: ISODate): boolean {
   const on = state.settings.daysOn ?? []
   if (isDayOff(date)) {
     // święto zostaje dniem pracy tylko dlatego, że użytkownik tak zdecydował — zapamiętujemy to
-    const holiday = !!holidayName(date, holidayCountry())
+    const holiday = !!holidayName(date, holidayCountry()) || weekendRule(date, state.settings)
     updateSettings({ daysOff: off.filter((d) => d !== date), ...(holiday ? { daysOn: [...on.filter((d) => d >= today()), date].sort() } : {}) })
     runRollover()
     return false
