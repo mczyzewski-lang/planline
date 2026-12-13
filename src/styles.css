@@ -6421,3 +6421,15 @@ button.matrix-row.is-picked:hover,
 html {
   touch-action: pan-x pan-y;
 }
+
+/* telefon z klawiaturą: panel zadania kończy się nad nią, więc notatkę da się przewinąć do kursora */
+@media (max-width: 959px) {
+  .kb-open .panel {
+    top: var(--vv-top, 0);
+    bottom: auto;
+    height: var(--vv-h, 100dvh);
+  }
+  .kb-open .panel-body {
+    padding-bottom: 24px;
+  }
+}

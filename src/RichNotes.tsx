@@ -16,6 +16,33 @@ function serialize(el: HTMLElement): string {
   return el.innerText.replace(/ /g, ' ').replace(/\n+$/, '')
 }
 
+/** Przewija panel tak, żeby kursor był widoczny nad klawiaturą. */
+function showCaret(el: HTMLElement) {
+  if (document.activeElement !== el) return
+  const scroller = el.closest<HTMLElement>('.panel-body, .sheet')
+  if (!scroller) return
+  const sel = document.getSelection()
+  let rect: DOMRect | undefined
+  if (sel?.rangeCount && el.contains(sel.anchorNode)) {
+    const range = sel.getRangeAt(0)
+    rect = range.getClientRects()[0]
+    // pusty wiersz nie ma prostokąta zaznaczenia - bierzemy wiersz, w którym stoi kursor
+    if (!rect) {
+      const node = sel.anchorNode
+      const line = node instanceof HTMLElement ? node : node?.parentElement
+      if (line && line !== el) rect = line.getBoundingClientRect()
+    }
+  }
+  const box = el.getBoundingClientRect()
+  const top = rect ? rect.top : box.bottom - 24
+  const bottom = rect ? rect.bottom : box.bottom
+  const view = scroller.getBoundingClientRect()
+  const vv = window.visualViewport
+  const limit = Math.min(view.bottom, vv ? vv.offsetTop + vv.height : window.innerHeight) - 16
+  if (bottom > limit) scroller.scrollTop += bottom - limit
+  else if (top < view.top + 8) scroller.scrollTop -= view.top + 8 - top
+}
+
 /** Minimalny edytor notatek: pisze się jak w zwykłym polu, a pasek nad nim dodaje formatowanie. */
 export function RichNotes({ id, value, onChange, placeholder }: { id: string; value: string; onChange: (notes: string) => void; placeholder: string }) {
   const box = useRef<HTMLDivElement>(null)
@@ -89,7 +116,19 @@ export function RichNotes({ id, value, onChange, placeholder }: { id: string; va
         aria-label="Notatki"
         data-placeholder={placeholder}
         data-noswipe
-        onInput={push}
+        onInput={() => {
+          push()
+          if (box.current) showCaret(box.current)
+        }}
+        onFocus={(e) => {
+          // klawiatura wysuwa się chwilę po dotknięciu - gdy już stoi, dosuwamy notatkę nad nią
+          const el = e.currentTarget
+          const show = () => showCaret(el)
+          const vv = window.visualViewport
+          vv?.addEventListener('resize', show)
+          el.addEventListener('blur', () => vv?.removeEventListener('resize', show), { once: true })
+          setTimeout(show, 350)
+        }}
         onBlur={push}
         onPaste={(e) => {
           // wklejamy sam tekst - bez stylów z innych stron
