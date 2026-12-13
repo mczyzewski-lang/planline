@@ -23,7 +23,8 @@ import {
   Trash,
   Video,
 } from './icons'
-import { addFiles, fileSize, openFile, removeFile } from './files'
+import { addFiles, openFile, removeFile } from './files'
+import { FileRow } from './FileRow'
 import { RichNotes } from './RichNotes'
 import { SpaceOrigin } from './SocialPanel'
 import { deleteTask, moveTask, REPEATS, updateTask, useStore, type Repeat as RepeatKind, type Task } from './store'
@@ -552,16 +553,12 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
           {!!task.files?.length && (
             <ul className="files">
               {task.files.map((f) => (
-                <li key={f.id}>
-                  <button className="files-open" onClick={() => openFile(f).catch((err) => toast(err instanceof Error ? err.message : 'Nie udało się otworzyć pliku.'))} title="Otwórz plik">
-                    <Clip width={16} height={16} />
-                    <span>{f.name}</span>
-                    <small>{fileSize(f.size)}</small>
-                  </button>
-                  <button className="iconbtn" onClick={() => removeFile(task.id, f.id)} aria-label={`Usuń plik ${f.name}`}>
-                    <Close width={16} height={16} />
-                  </button>
-                </li>
+                <FileRow
+                  key={f.id}
+                  file={f}
+                  onOpen={() => openFile(f).catch((err) => toast(err instanceof Error ? err.message : 'Nie udało się otworzyć pliku.'))}
+                  onRemove={() => removeFile(task.id, f.id)}
+                />
               ))}
             </ul>
           )}

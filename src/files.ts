@@ -38,6 +38,34 @@ const setPending = (ids: string[]) => localStorage.setItem(PENDING, JSON.stringi
 
 const metaOf = (id: string) => getState().tasks.flatMap((t) => t.files ?? []).find((f) => f.id === id)
 
+/** Stan wysyłki plików na serwer - tylko w pamięci, do paska postępu przy pliku. */
+export type UploadState = { status: 'queued' } | { status: 'sending'; progress: number } | { status: 'failed'; reason: string }
+let uploads: Record<string, UploadState> = {}
+const watchers = new Set<() => void>()
+const setUpload = (id: string, next: UploadState | null) => {
+  const { [id]: _old, ...rest } = uploads
+  uploads = next ? { ...rest, [id]: next } : rest
+  watchers.forEach((w) => w())
+}
+export const subscribeUploads = (w: () => void) => {
+  watchers.add(w)
+  return () => void watchers.delete(w)
+}
+export const getUploads = () => uploads
+
+/** Wysyła plik i zgłasza postęp; zwraca kod odpowiedzi serwera. */
+function send(id: string, blob: Blob, headers: Record<string, string>): Promise<{ status: number; text: string }> {
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest()
+    xhr.open('PUT', `/api/files/${id}`)
+    for (const [k, v] of Object.entries(headers)) xhr.setRequestHeader(k, v)
+    xhr.upload.onprogress = (e) => e.lengthComputable && setUpload(id, { status: 'sending', progress: e.loaded / e.total })
+    xhr.onload = () => resolve({ status: xhr.status, text: xhr.responseText })
+    xhr.onerror = xhr.onabort = xhr.ontimeout = () => reject(new Error('sieć'))
+    xhr.send(blob)
+  })
+}
+
 async function upload(id: string): Promise<boolean> {
   const token = session()
   const meta = metaOf(id)
@@ -45,13 +73,26 @@ async function upload(id: string): Promise<boolean> {
   if (!token) return false
   const blob = await store<Blob | undefined>('readonly', (s) => s.get(id))
   if (!blob) return true
-  const res = await fetch(`/api/files/${id}`, {
-    method: 'PUT',
-    headers: { 'Content-Type': 'application/octet-stream', Authorization: `Bearer ${token}`, 'X-File-Name': encodeURIComponent(meta.name), 'X-File-Type': meta.type },
-    body: blob,
-  })
+  setUpload(id, { status: 'sending', progress: 0 })
+  let res: { status: number; text: string }
+  try {
+    res = await send(id, blob, { 'Content-Type': 'application/octet-stream', Authorization: `Bearer ${token}`, 'X-File-Name': encodeURIComponent(meta.name), 'X-File-Type': meta.type })
+  } catch (err) {
+    // brak sieci - plik zostaje w kolejce i pójdzie przy następnej okazji
+    setUpload(id, null)
+    throw err
+  }
+  const ok = res.status >= 200 && res.status < 300
   // 4xx (np. brak miejsca) nie naprawi się samo - nie ponawiamy w kółko
-  return res.ok || (res.status >= 400 && res.status < 500 && res.status !== 401)
+  const final = !ok && res.status >= 400 && res.status < 500 && res.status !== 401
+  let reason = 'Nie udało się wysłać pliku.'
+  try {
+    reason = JSON.parse(res.text).error || reason
+  } catch {
+    /* odpowiedź bez opisu błędu */
+  }
+  setUpload(id, final ? { status: 'failed', reason } : null)
+  return ok || final
 }
 
 let flushing = false
@@ -60,9 +101,12 @@ export async function flushUploads() {
   if (flushing || !session()) return
   flushing = true
   try {
+    // pliki czekające w kolejce też mają swój stan, żeby było widać, że jeszcze nie poszły
+    for (const id of pending()) if (!uploads[id]) setUpload(id, { status: 'queued' })
     for (const id of pending()) {
       const done = await upload(id).catch(() => false)
       if (done) setPending(pending().filter((p) => p !== id))
+      if (uploads[id]?.status === 'queued') setUpload(id, null)
     }
   } finally {
     flushing = false
@@ -102,6 +146,7 @@ export async function removeFile(taskId: string, id: string) {
   const task = getState().tasks.find((t) => t.id === taskId)
   if (task) updateTask(taskId, { files: (task.files ?? []).filter((f) => f.id !== id) })
   setPending(pending().filter((p) => p !== id))
+  setUpload(id, null)
   await store('readwrite', (s) => s.delete(id)).catch(() => {})
   if (session()) await api('DELETE', `/files/${id}`).catch(() => {})
 }
@@ -132,3 +177,22 @@ export async function openFile(meta: TaskFile) {
 }
 
 export const fileSize = (bytes: number) => (bytes < 1024 * 1024 ? `${Math.max(1, Math.round(bytes / 1024))} KB` : `${(bytes / 1024 / 1024).toFixed(1).replace('.', ',')} MB`)
+
+/** Rodzaj pliku do ikony: krótka etykieta i kolor. */
+export function fileKind(meta: { name: string; type: string }): { label: string; tone: string } {
+  const ext = (meta.name.match(/\.([a-z0-9]{1,5})$/i)?.[1] ?? '').toLowerCase()
+  const t = meta.type
+  if (ext === 'pdf' || t === 'application/pdf') return { label: 'PDF', tone: 'red' }
+  if (['xls', 'xlsx', 'xlsm', 'csv', 'ods', 'numbers'].includes(ext)) return { label: ext === 'csv' ? 'CSV' : 'XLS', tone: 'green' }
+  if (['doc', 'docx', 'odt', 'rtf', 'pages'].includes(ext)) return { label: 'DOC', tone: 'blue' }
+  if (['ppt', 'pptx', 'odp', 'key'].includes(ext)) return { label: 'PPT', tone: 'orange' }
+  if (['zip', 'rar', '7z', 'gz', 'tar'].includes(ext)) return { label: 'ZIP', tone: 'gray' }
+  if (t.startsWith('image/')) return { label: (ext || 'IMG').toUpperCase().slice(0, 4), tone: 'violet' }
+  if (t.startsWith('video/')) return { label: 'WIDEO', tone: 'violet' }
+  if (t.startsWith('audio/')) return { label: 'AUDIO', tone: 'violet' }
+  if (['txt', 'md'].includes(ext) || t.startsWith('text/')) return { label: 'TXT', tone: 'gray' }
+  return { label: ext ? ext.toUpperCase().slice(0, 4) : 'PLIK', tone: 'gray' }
+}
+
+/** Czy da się pokazać miniaturę (obrazy, które przeglądarka umie wyświetlić). */
+export const hasPreview = (meta: { type: string }) => /^image\/(png|jpe?g|gif|webp|avif|bmp)$/i.test(meta.type)

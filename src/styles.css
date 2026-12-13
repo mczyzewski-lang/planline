@@ -6433,3 +6433,77 @@ html {
     padding-bottom: 24px;
   }
 }
+
+/* pliki: miniatura albo ikona rodzaju, pod nazwą rozmiar lub pasek wysyłania */
+.files li {
+  padding: 6px 0 6px 6px;
+}
+.files-open {
+  gap: 10px;
+}
+.file-thumb {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  object-fit: cover;
+  background: var(--bg);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.files-open .file-icon {
+  display: grid;
+  place-items: center;
+  overflow: visible;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  box-shadow: none;
+  color: #fff;
+  background: #7d829c;
+}
+.files-open .file-icon--red {
+  background: #d8453b;
+}
+.files-open .file-icon--green {
+  background: #1f8f55;
+}
+.files-open .file-icon--blue {
+  background: #2f6fde;
+}
+.files-open .file-icon--orange {
+  background: #dd7a1c;
+}
+.files-open .file-icon--violet {
+  background: var(--accent);
+}
+.files-open .file-text {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+  white-space: normal;
+}
+.files-open .file-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+}
+.files-open .file-bar {
+  display: block;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--line);
+  overflow: hidden;
+}
+.files-open .file-bar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+  transition: width 0.2s linear;
+}
+.files-open small.file-error {
+  color: var(--danger);
+  white-space: normal;
+}
