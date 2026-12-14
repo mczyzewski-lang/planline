@@ -4,7 +4,8 @@ import { ArrowUp, Clock, Mic, Plus, Star } from './icons'
 import { parseInput } from './parse'
 import { notify } from './notify'
 import { useSocial } from './social'
-import { addTask } from './store'
+import { addTask, getState } from './store'
+import { maybeAskIcons } from './taskIcons'
 import { checkVoice, useVoiceEnabled } from './voice'
 import { VoiceSheet } from './VoiceSheet'
 
@@ -84,6 +85,7 @@ export function QuickAdd({ date, variant, placeholder, inputRef }: Props) {
     if (!value.trim()) return
     const added = addTask(`${meta.northStar ? '* ' : ''}${meta.time ? `${meta.time} ` : ''}${meta.duration ? `${meta.duration}m ` : ''}${value}`, date)
     // nowe zadanie może wylądować poza ekranem (zwłaszcza na telefonie) - pokazujemy, gdzie jest
+    if (added) maybeAskIcons(added, getState().settings)
     if (added)
       requestAnimationFrame(() => {
         const el = document.querySelector<HTMLElement>(`[data-task-id="${added.id}"]`)

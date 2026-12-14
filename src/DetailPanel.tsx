@@ -25,9 +25,10 @@ import {
 } from './icons'
 import { addFiles, openFile, removeFile } from './files'
 import { FileRow } from './FileRow'
+import { TASK_ICONS, TaskIcon, matchTaskIcon } from './taskIcons'
 import { RichNotes } from './RichNotes'
 import { SpaceOrigin } from './SocialPanel'
-import { deleteTask, moveTask, REPEATS, updateTask, useStore, type Repeat as RepeatKind, type Task } from './store'
+import { deleteTask, moveTask, REPEATS, updateSettings, updateTask, useStore, type Repeat as RepeatKind, type Task } from './store'
 
 const DURATIONS = [5, 10, 15, 30, 45, 60, 90, 120]
 
@@ -50,6 +51,7 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
   const locked = !!task.gSynced
   // oznaczanie zadań wyzwania ma sens tylko w trakcie udziału i w jego siedmiu dniach
   const patch = (p: Partial<Task>) => updateTask(task.id, p)
+  const autoIcon = matchTaskIcon(task.title)
 
   // Escape zamyka najpierw pytanie o usunięcie, a nie cały panel.
   useEffect(() => {
@@ -214,6 +216,35 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
                       Nie powtarzaj
                     </button>
                   )}
+                  <hr />
+                </>
+              )}
+              {task.kind !== 'meet' && (
+                <>
+                  <span className="menu-label">Ikona</span>
+                  <div className="menu-icons" role="group" aria-label="Ikona zadania">
+                    <button
+                      role="menuitemradio"
+                      aria-checked={!task.icon}
+                      title={autoIcon ? `Automatycznie: ${autoIcon.label}` : 'Automatycznie - dobierana po tytule'}
+                      aria-label="Ikona dobierana automatycznie"
+                      onClick={() => {
+                        patch({ icon: undefined })
+                        // wybór „automatycznie” ma sens tylko przy włączonych ikonach
+                        if (!settings.taskIcons) updateSettings({ taskIcons: true })
+                      }}
+                    >
+                      <b>A</b>
+                    </button>
+                    <button role="menuitemradio" aria-checked={task.icon === 'none'} title="Bez ikony" aria-label="Bez ikony" onClick={() => patch({ icon: 'none' })}>
+                      <Close width={16} height={16} />
+                    </button>
+                    {TASK_ICONS.map((i) => (
+                      <button key={i.id} role="menuitemradio" aria-checked={task.icon === i.id} title={i.label} aria-label={i.label} onClick={() => patch({ icon: i.id })}>
+                        <TaskIcon icon={i} size={18} />
+                      </button>
+                    ))}
+                  </div>
                   <hr />
                 </>
               )}

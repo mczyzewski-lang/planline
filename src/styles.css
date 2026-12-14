@@ -6641,3 +6641,90 @@ html {
 .col-num {
   transform-origin: 50% 60%;
 }
+
+/* ikona zadania: jednokolorowa, w miejscu ikony spotkania */
+.task-icon {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  color: var(--ink);
+  opacity: 0.75;
+}
+.task--done .task-icon {
+  opacity: 0.35;
+}
+/* wybór ikony w menu szczegółów */
+.menu-icons {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 2px;
+  padding: 2px 6px 6px;
+  max-height: 236px;
+  overflow-y: auto;
+}
+.menu .menu-icons button {
+  min-height: 36px;
+  padding: 0;
+  justify-content: center;
+  border-radius: 9px;
+  font-size: 13px;
+}
+.menu .menu-icons button[aria-checked='true'] {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+/* pytanie o ikony: mały dymek nad dolną krawędzią */
+.iconask {
+  position: fixed;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  bottom: calc(96px + env(safe-area-inset-bottom) + var(--kb-inset, 0px));
+  z-index: 60;
+  width: min(380px, calc(100vw - 24px));
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px 12px;
+  padding: 14px;
+  border-radius: 16px;
+  background: var(--bg);
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 16px 44px rgba(20, 21, 58, 0.22);
+  animation: sheet-up 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.iconask-icon {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+}
+.iconask p {
+  margin: 0;
+  display: grid;
+  gap: 2px;
+  color: var(--ink);
+  font-size: 15px;
+}
+.iconask p small {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.35;
+}
+.iconask-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.iconask-actions .btn {
+  min-height: 38px;
+}
+@media (min-width: 960px) {
+  .iconask {
+    bottom: 28px;
+  }
+}

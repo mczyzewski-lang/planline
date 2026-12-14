@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { addDays, dayMonth, dayNum, formatDuration, longDate, today, weekdayShort, type ISODate } from './dates'
 import { toggleDone } from './actions'
 import { flyStar, mountStar } from './star3d'
+import { TaskIcon, taskIconOf } from './taskIcons'
 import { Check, Clock, MeetLogo, Repeat, Rollover, Star, Video } from './icons'
 import { QuickAdd } from './QuickAdd'
 import { holidayOn, isDayOff, moveTasks, nextWorkday, openTasksOn, plannedMinutes, tasksFor, toggleDayOff, useStore, type Task } from './store'
@@ -42,6 +43,7 @@ export function TaskItem({ task, selected, picked, selecting, dragIds, onOpen, o
     .filter(Boolean)
     .join(' ')
   const checklistDone = task.checklist.filter((c) => c.done).length
+  const icon = taskIconOf(task, useStore().settings)
 
   // Telefon: przytrzymanie zaczyna zaznaczanie (odpowiednik Ctrl+klik).
   const press = useRef<{ timer: number; x: number; y: number } | null>(null)
@@ -189,6 +191,11 @@ export function TaskItem({ task, selected, picked, selecting, dragIds, onOpen, o
         {task.rolledFrom && !task.done && (
           <span className="task-rolled" title={`Przeniesione z: ${longDate(task.rolledFrom)}`}>
             <Rollover width={13} height={13} />
+          </span>
+        )}
+        {icon && (
+          <span className="task-icon" title={icon.label}>
+            <TaskIcon icon={icon} />
           </span>
         )}
         {task.kind === 'meet' &&

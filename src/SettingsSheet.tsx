@@ -113,6 +113,13 @@ export function SettingsSheet({ onClose, onSync, syncing, toast }: Props) {
             </span>
             <input type="checkbox" role="switch" className="switch" checked={settings.sounds !== false} onChange={(e) => updateSettings({ sounds: e.target.checked })} />
           </label>
+          <label className="switch-row">
+            <span>
+              <strong>Ikony przy zadaniach</strong>
+              <small>Mała ikona dobierana po tytule, np. siłownia, zakupy, lekarz. Zmienisz ją w szczegółach zadania.</small>
+            </span>
+            <input type="checkbox" role="switch" className="switch" checked={!!settings.taskIcons} onChange={(e) => updateSettings({ taskIcons: e.target.checked })} />
+          </label>
         </section>
 
         <section className="sheet-section">

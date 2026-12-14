@@ -14,6 +14,7 @@ import { formatClock, isRunning, openFocus, quickOn, quickToggle, secondsLeft, s
 import { FocusView } from './FocusView'
 import * as g from './google'
 import { flushUploads } from './files'
+import { IconAsk } from './IconAsk'
 import { slideIn, slideSwap, useSwipe } from './swipe'
 import { restoreOwnedPlans } from './shop/plan'
 import { preloadFx } from './fx'
@@ -490,6 +491,7 @@ export default function App() {
         <SettingsSheet onClose={() => setShowSettings(false)} onSync={sync} syncing={syncing} toast={toast} />
       )}
 
+      <IconAsk />
       {toastState && (
         <div className="toast" role="status">
           <span>{toastState.msg}</span>

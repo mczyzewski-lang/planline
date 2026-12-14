@@ -40,6 +40,8 @@ export interface Task {
   kind: 'task' | 'meet'
   notes: string
   files?: TaskFile[]
+  /** Ikona przy zadaniu: id wybranej, 'none' = bez ikony, brak = dobierana po tytule. */
+  icon?: string
   checklist: ChecklistItem[]
   order: number
   /** Zadanie powtarzane - kolejne wystąpienie powstaje, gdy to zostanie ukończone. */
@@ -90,6 +92,8 @@ export interface Settings {
   skippedLogin: boolean
   /** Dźwięki przy oznaczeniu North Star i ukończeniu zadania (domyślnie włączone). */
   sounds?: boolean
+  /** Ikony dobierane po tytule zadania: brak = jeszcze nie pytaliśmy. */
+  taskIcons?: boolean
   /** Maksymalna liczba zadań North Star w jednym tygodniu. */
   maxNorthStars: number
   /** Cel tygodnia z warsztatu North Star (klucz: poniedziałek tygodnia). */
