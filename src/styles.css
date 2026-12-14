@@ -887,7 +887,8 @@ label.when-block {
   gap: 4px;
   color: var(--text);
 }
-.pill:hover:not(:disabled) {
+/* bez [aria-pressed]: na telefonie „hover” zostaje po dotknięciu i zakrywał ciemne tło zaznaczonej pigułki */
+.pill:hover:not(:disabled):not([aria-pressed='true']) {
   background: var(--surface);
 }
 .pill[aria-pressed='true'] {
