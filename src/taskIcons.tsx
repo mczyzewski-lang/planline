@@ -12,7 +12,7 @@ export interface TaskIconDef {
 
 export const TASK_ICONS: TaskIconDef[] = [
   { id: 'gym', label: 'Siłownia', words: ['gym', 'silownia', 'silowni', 'silownie', 'silka', 'trening*', 'crossfit', 'fitness', 'cwiczen*'], body: '<path d="M6.5 6.500v11M17.5 6.500v11M3.5 9v6M20.5 9v6M6.5 12h11"/>' },
-  { id: 'run', label: 'Bieganie', words: ['bieg*', 'jogging', 'run', 'przebiezka'], body: '<path d="M3 15.500c0-2 .500-4.5 1.5-6.500l3 1.5 2-1.5 3 4 5.5 1.500c1.8.500 3 1.3 3 2.800V18.500H3z"/><path d="M3 15.500h18"/>' },
+  { id: 'run', label: 'Bieganie', words: ['bieg*', 'jogging', 'run', 'przebiezka'], body: '<path d="M3 13.75c0-2 .5-4.5 1.5-6.5l3 1.5 2-1.5 3 4 5.5 1.5c1.8.5 3 1.3 3 2.8v1.2H3z"/><path d="M3 13.75h18"/>' },
   { id: 'bike', label: 'Rower', words: ['rower*', 'bike', 'kolarz*'], body: '<circle cx="6" cy="16" r="3.5"/><circle cx="18" cy="16" r="3.5"/><path d="M6 16l3.5-7h5.500l3 7M9.5 9l3 7 2.5-7M8 9h2.500M14 6.500h2.5"/>' },
   { id: 'swim', label: 'Pływanie', words: ['basen*', 'plywa*', 'swim', 'plywalni*'], body: '<circle cx="16.5" cy="7" r="1.8"/><path d="M6 12.500l4.5-3.5 4 3M3 17c1.5-1.5 3-1.5 4.5 0s3 1.5 4.5 0 3-1.5 4.5 0 3 1.5 4.5 0"/>' },
   { id: 'yoga', label: 'Joga', words: ['joga', 'jogi', 'joge', 'yoga', 'medytac*', 'stretching', 'rozciag*', 'pilates'], body: '<circle cx="12" cy="5" r="2"/><path d="M12 8.500v5M6 11.500l6-1.5 6 1.500M7 19l5-5.5 5 5.500M5 19h14"/>' },
