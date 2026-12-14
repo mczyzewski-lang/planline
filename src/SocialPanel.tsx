@@ -6,6 +6,7 @@ import { addDays, dayMonth, formatDuration, today, weekdayShort, type ISODate } 
 import { GoogleG } from './Login'
 import { HowVideo } from './HowVideo'
 import { ArrowUp, Calendar, Chat, Check, ChevLeft, ChevRight, Clock, Close, Copy, Hash, ListCheck, More, Spaces, Pencil, Play, Plus, Share, Reset, Trash, Users } from './icons'
+import { richText, toggleList, toggleMark } from './chatFormat'
 import { parseInput } from './parse'
 import {
   CHANNEL,
@@ -1018,7 +1019,7 @@ export function TaskComments({ space, task, toast }: { space: Space; task: Space
                   <small>
                     <strong>{who ? first(who.name) : 'Były członek'}</strong> {clock(m.createdAt)}
                   </small>
-                  <p>{body}</p>
+                  <p>{richText(body)}</p>
                 </div>
               </li>
             )
@@ -1190,6 +1191,11 @@ function SpaceTasks({ space, me, run, toast, onOpen }: { space: Space; me: Perso
   const forMe = (t: SpaceTask) => Number(t.status === 'offered' && t.assigneeId === me.id)
   const open = space.tasks.filter((t) => t.status !== 'done').sort((a, b) => forMe(b) - forMe(a))
   const done = space.tasks.filter((t) => t.status === 'done')
+  // zadania, które pojawiły się po otwarciu listy (moje albo czyjeś), dostają krótki błysk
+  const born = useRef<Map<number, number> | null>(null)
+  if (!born.current) born.current = new Map(space.tasks.map((t) => [t.id, 0]))
+  for (const t of space.tasks) if (!born.current.has(t.id)) born.current.set(t.id, Date.now())
+  const isNew = (id: number) => Date.now() - (born.current?.get(id) ?? 0) < 1900
   const add = (e: React.FormEvent) => {
     e.preventDefault()
     const p = parseInput(text)
@@ -1201,7 +1207,7 @@ function SpaceTasks({ space, me, run, toast, onOpen }: { space: Space; me: Perso
     const who = t.assigneeId ? space.members.find((m) => m.id === t.assigneeId) : null
     const own = t.assigneeId === me.id
     return (
-      <li key={t.id} className={`stask stask--${t.status} ${t.status === 'offered' && own ? 'stask--mine' : ''}`}>
+      <li key={t.id} className={`stask stask--${t.status} ${t.status === 'offered' && own ? 'stask--mine' : ''} ${isNew(t.id) ? 'is-new' : ''}`}>
         <span className="stask-box" aria-hidden="true">
           {t.status === 'done' && <Check width={13} height={13} />}
         </span>
@@ -1321,7 +1327,7 @@ function highlight(text: string, mentions: Mention[]) {
 /** Treść wiadomości z podświetlonymi wzmiankami. */
 function Body({ m, space, meId, onOpenTasks }: { m: Message; space: Space; meId: number; onOpenTasks?: (taskId?: number) => void }) {
   const mentions = [...(m.mentions ?? [])].sort((a, b) => b.label.length - a.label.length)
-  if (!mentions.length) return <>{m.body}</>
+  if (!mentions.length) return <>{richText(m.body)}</>
   const out: React.ReactNode[] = []
   let rest = m.body
   let k = 0
@@ -1336,7 +1342,7 @@ function Body({ m, space, meId, onOpenTasks }: { m: Message; space: Space; meId:
       }
     }
     if (!hit) break
-    if (at) out.push(rest.slice(0, at))
+    if (at) out.push(...richText(rest.slice(0, at), `t${k++}-`))
     const task = hit.type === 'task' ? space.tasks.find((t) => t.id === hit!.id) : null
     out.push(
       hit.type === 'user' ? (
@@ -1363,11 +1369,19 @@ function Body({ m, space, meId, onOpenTasks }: { m: Message; space: Space; meId:
     )
     rest = rest.slice(at + hit.label.length + 1)
   }
-  if (rest) out.push(rest)
+  if (rest) out.push(...richText(rest, `t${k++}-`))
   return <>{out}</>
 }
 
 const Badge = ({ n }: { n?: number }) => (n ? <span className="social-badge">{n > 99 ? '99+' : n}</span> : null)
+
+const FORMATS = [
+  { label: 'Pogrubienie', mark: <b>B</b>, wrap: '**' },
+  { label: 'Kursywa', mark: <i>I</i>, wrap: '_' },
+  { label: 'Przekreślenie', mark: <s>S</s>, wrap: '~~' },
+  { label: 'Lista punktowana', mark: '•', list: false },
+  { label: 'Lista numerowana', mark: '1.', list: true },
+] as const
 
 function Thread({ view, me, peer, space, toast, onOpenTasks }: { view: ThreadRef; me: Person; peer: Person | null; space: Space; toast: Props['toast']; onOpenTasks?: (taskId?: number) => void }) {
   const s = useSocial()
@@ -1433,6 +1447,16 @@ function Thread({ view, me, peer, space, toast, onOpenTasks }: { view: ThreadRef
       })
   }
 
+  const format = (f: (typeof FORMATS)[number]) => {
+    const el = input.current
+    if (!el) return
+    const [next, from, to] = 'wrap' in f ? toggleMark(text, el.selectionStart, el.selectionEnd, f.wrap) : toggleList(text, el.selectionStart, el.selectionEnd, f.list)
+    setText(next)
+    requestAnimationFrame(() => {
+      el.focus()
+      el.setSelectionRange(from, to)
+    })
+  }
   const submit = async () => {
     const value = text.trim()
     if (!value) return
@@ -1556,7 +1580,50 @@ function Thread({ view, me, peer, space, toast, onOpenTasks }: { view: ThreadRef
             ))}
           </ul>
         )}
-        <div className="social-composer-row">
+          <div className={`composer-field ${peer ? '' : 'composer-field--first'}`}>
+          <div className="composer-backdrop" ref={backdrop} aria-hidden="true">
+            {highlight(text, proposing ? [] : picked)}
+            {'\n'}
+          </div>
+          <textarea
+            ref={input}
+            rows={2}
+            value={text}
+            onChange={(e) => {
+              const v = proposing ? e.target.value.replace(/\n/g, ' ') : e.target.value
+              setText(v)
+              track(v, e.target.selectionStart ?? v.length)
+            }}
+            onScroll={(e) => backdrop.current && (backdrop.current.scrollTop = e.currentTarget.scrollTop)}
+            onKeyDown={(e) => {
+              if (!options.length) {
+                // Enter wysyła, Shift+Enter robi nową linię
+                if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
+                  e.preventDefault()
+                  submit()
+                }
+                return
+              }
+              if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+                e.preventDefault()
+                setActive((a) => (a + (e.key === 'ArrowDown' ? 1 : options.length - 1)) % options.length)
+              } else if (e.key === 'Enter' || e.key === 'Tab') {
+                e.preventDefault()
+                pick(options[active])
+              } else if (e.key === 'Escape') {
+                e.preventDefault()
+                setQuery(null)
+              }
+            }}
+            onBlur={() => setQuery(null)}
+            placeholder={proposing ? 'np. 13:00 60m Przygotuj ofertę' : 'Wiadomość · @ osoba lub zadanie'}
+            aria-label={proposing ? 'Nazwa proponowanego zadania' : 'Wiadomość'}
+            maxLength={proposing ? 300 : 4000}
+            enterKeyHint="send"
+            autoComplete="off"
+          />
+        </div>
+        <div className="composer-bar">
           {peer && (
             <button
               type="button"
@@ -1569,49 +1636,24 @@ function Thread({ view, me, peer, space, toast, onOpenTasks }: { view: ThreadRef
               {proposing ? <Close /> : <Check />}
             </button>
           )}
-          <div className={`composer-field ${peer ? '' : 'composer-field--first'}`}>
-            <div className="composer-backdrop" ref={backdrop} aria-hidden="true">
-              {highlight(text, proposing ? [] : picked)}
-              {'\n'}
+          {!proposing && (
+            <div className="composer-tools" role="toolbar" aria-label="Formatowanie wiadomości">
+              {FORMATS.map((f) => (
+                <button
+                  key={f.label}
+                  type="button"
+                  title={f.label}
+                  aria-label={f.label}
+                  // zaznaczenie w polu nie może zniknąć po dotknięciu przycisku
+                  onPointerDown={(e) => e.preventDefault()}
+                  onClick={() => format(f)}
+                >
+                  {f.mark}
+                </button>
+              ))}
             </div>
-            <textarea
-              ref={input}
-              rows={2}
-              value={text}
-              onChange={(e) => {
-                const v = proposing ? e.target.value.replace(/\n/g, ' ') : e.target.value
-                setText(v)
-                track(v, e.target.selectionStart ?? v.length)
-              }}
-              onScroll={(e) => backdrop.current && (backdrop.current.scrollTop = e.currentTarget.scrollTop)}
-              onKeyDown={(e) => {
-                if (!options.length) {
-                  // Enter wysyła, Shift+Enter robi nową linię
-                  if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
-                    e.preventDefault()
-                    submit()
-                  }
-                  return
-                }
-                if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-                  e.preventDefault()
-                  setActive((a) => (a + (e.key === 'ArrowDown' ? 1 : options.length - 1)) % options.length)
-                } else if (e.key === 'Enter' || e.key === 'Tab') {
-                  e.preventDefault()
-                  pick(options[active])
-                } else if (e.key === 'Escape') {
-                  e.preventDefault()
-                  setQuery(null)
-                }
-              }}
-              onBlur={() => setQuery(null)}
-              placeholder={proposing ? 'np. 13:00 60m Przygotuj ofertę' : 'Wiadomość · @ osoba lub zadanie'}
-              aria-label={proposing ? 'Nazwa proponowanego zadania' : 'Wiadomość'}
-              maxLength={proposing ? 300 : 4000}
-              enterKeyHint="send"
-              autoComplete="off"
-            />
-          </div>
+          )}
+          <span className="composer-bar-spacer" />
           <button type="submit" className="quickadd-send" disabled={!text.trim()} aria-label={proposing ? 'Wyślij propozycję' : 'Wyślij'}>
             <ArrowUp />
           </button>

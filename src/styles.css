@@ -6830,3 +6830,99 @@ html {
 .menu {
   min-width: 250px;
 }
+
+/* pole wiadomości jak w czatach AI: szklana karta, tekst u góry, pod nim pasek narzędzi i wysyłka */
+.social-composer,
+.social .social-composer {
+  position: relative;
+  z-index: 2;
+  margin-top: -18px;
+  padding: 4px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.72);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5);
+  backdrop-filter: blur(18px) saturate(1.5);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.9),
+    0 0 0 1px var(--line),
+    0 10px 30px rgba(20, 21, 58, 0.12);
+}
+.social-composer:focus-within,
+.social-composer.is-proposing {
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.9),
+    0 0 0 1.5px var(--accent),
+    0 10px 30px rgba(91, 91, 240, 0.16);
+}
+/* wiadomości przewijają się pod szkłem */
+.social-thread {
+  padding-bottom: 30px;
+}
+.social-composer .composer-field textarea,
+.social-composer .composer-backdrop {
+  padding: 10px 14px 4px;
+}
+.social-composer .composer-field textarea,
+.social .social-composer .composer-field textarea {
+  min-height: 40px;
+}
+.composer-bar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0 2px 2px 6px;
+}
+.composer-bar-spacer {
+  flex: 1;
+}
+.composer-tools {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.composer-tools button {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  color: var(--muted);
+  font-size: 15px;
+}
+.composer-tools button:hover {
+  background: rgba(27, 29, 77, 0.07);
+  color: var(--ink);
+}
+.composer-bar .quickadd-send {
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  border-radius: 50%;
+}
+.composer-bar .quickadd-send:disabled {
+  background: rgba(27, 29, 77, 0.08);
+}
+.composer-bar .social-propose-toggle {
+  width: 34px;
+  height: 34px;
+}
+/* nowe zadanie w przestrzeni: ten sam błysk co na liście dnia */
+.stask.is-new {
+  background-image: linear-gradient(
+    105deg,
+    transparent 28%,
+    rgba(91, 91, 240, 0.3) 40%,
+    rgba(127, 214, 242, 0.5) 49%,
+    rgba(255, 255, 255, 0.9) 52%,
+    rgba(255, 210, 63, 0.38) 58%,
+    transparent 72%
+  );
+  background-size: 300% 100%;
+  background-repeat: no-repeat;
+  border-radius: 12px;
+  animation:
+    landed-in 0.4s cubic-bezier(0.3, 1.5, 0.5, 1),
+    landed-shine 0.7s 0.1s cubic-bezier(0.35, 0, 0.25, 1) both,
+    landed 1.8s ease-out;
+}

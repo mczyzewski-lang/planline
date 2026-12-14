@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from 'react'
 import { anonId } from './doers/track'
 import * as g from './google'
+import { plainText } from './chatFormat'
 import { notify } from './notify'
 import { addProposedTask, getState, subscribeStore } from './store'
 import type { ISODate } from './dates'
@@ -323,7 +324,7 @@ function onEvent(ev: { type: string; message?: Message; action?: string; actorId
       const who = person(m.spaceId, m.senderId)?.name.split(' ')[0] ?? 'Ktoś'
       const mentioned = m.mentions?.some((x) => x.type === 'user' && x.id === state.me!.id)
       const where = state.spaces.find((s) => s.id === m.spaceId)?.name
-      const text = m.kind === 'task' ? `proponuje Ci zadanie: ${m.task?.title ?? ''}` : m.body.length > 80 ? `${m.body.slice(0, 80)}…` : m.body
+      const text = m.kind === 'task' ? `proponuje Ci zadanie: ${m.task?.title ?? ''}` : plainText(m.body).length > 80 ? `${plainText(m.body).slice(0, 80)}…` : plainText(m.body)
       notify(mentioned ? `${who} wspomina o Tobie: ${text}` : t.peer === CHANNEL && where ? `${who} w „${where}”: ${text}` : `${who}: ${text}`, () =>
         t.peer === CHANNEL ? openSpace(t.spaceId, 'chat') : openThread(t),
       )
