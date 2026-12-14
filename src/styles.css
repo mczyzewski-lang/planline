@@ -6789,3 +6789,8 @@ html {
       0 100vh 0 0 var(--bg);
   }
 }
+
+.menu .menu-icons button.is-auto {
+  background: var(--accent-soft);
+  color: var(--accent);
+}

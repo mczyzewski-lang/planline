@@ -244,7 +244,13 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
                       <Close width={16} height={16} />
                     </button>
                     {TASK_ICONS.map((i) => (
-                      <button key={i.id} role="menuitemradio" aria-checked={task.icon === i.id} title={i.label} aria-label={i.label} onClick={() => patch({ icon: i.id })}>
+                      <button
+                        key={i.id}
+                        role="menuitemradio"
+                        aria-checked={task.icon === i.id}
+                        // w trybie automatycznym zaznaczamy też ikonę, którą aplikacja właśnie dobrała
+                        className={!task.icon && settings.taskIcons && autoIcon?.id === i.id ? 'is-auto' : undefined}
+                        title={i.label} aria-label={i.label} onClick={() => patch({ icon: i.id })}>
                         <TaskIcon icon={i} size={18} />
                       </button>
                     ))}
