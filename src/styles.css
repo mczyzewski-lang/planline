@@ -6794,3 +6794,39 @@ html {
   background: var(--accent-soft);
   color: var(--accent);
 }
+
+/* menu „Więcej”: krótkie wiersze, opcje rozwijają się dopiero po dotknięciu */
+.menu .menu-row {
+  justify-content: flex-start;
+}
+.menu .menu-row > span {
+  flex: 1;
+}
+.menu .menu-row > small {
+  color: var(--muted);
+  font-size: 13px;
+  white-space: nowrap;
+}
+.menu .menu-row > svg:last-child {
+  color: var(--faint);
+  transition: transform 0.15s;
+}
+.menu .menu-row[aria-expanded='true'] > svg:last-child {
+  transform: rotate(180deg);
+}
+.menu-sub {
+  display: grid;
+  margin: 0 0 4px 12px;
+  padding-left: 8px;
+  border-left: 2px solid var(--line);
+  animation: menu-in 0.14s ease-out;
+}
+.menu .menu-sub button {
+  min-height: 40px;
+}
+.menu-icons {
+  animation: menu-in 0.14s ease-out;
+}
+.menu {
+  min-width: 250px;
+}
