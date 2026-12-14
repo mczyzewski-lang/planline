@@ -44,6 +44,8 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
   const { settings } = useStore()
   const [creating, setCreating] = useState(false)
   const [newItem, setNewItem] = useState('')
+  // świeżo dodane podzadanie dostaje krótkie podświetlenie, jak nowe zadanie na liście
+  const [freshItem, setFreshItem] = useState<string | null>(null)
   const [confirming, setConfirming] = useState(false)
   const [menu, setMenu] = useState(false)
   const menuRef = useRef<HTMLDivElement>(null)
@@ -148,9 +150,11 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
   const addItem = () => {
     const text = newItem.trim()
     if (!text) return
+    const id = `${Date.now()}`
     patch({
-      checklist: [...task.checklist, { id: `${Date.now()}`, text, done: false }],
+      checklist: [...task.checklist, { id, text, done: false }],
     })
+    setFreshItem(id)
     setNewItem('')
   }
 
@@ -502,7 +506,7 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
           <span className="field-label field-label--head">Podzadania</span>
           <ul className="checklist">
             {task.checklist.map((c) => (
-              <li key={c.id} className={c.done ? 'is-done' : ''}>
+              <li key={c.id} className={`${c.done ? 'is-done' : ''} ${c.id === freshItem ? 'is-new' : ''}`} onAnimationEnd={(e) => e.animationName === 'landed' && setFreshItem(null)}>
                 <button
                   className="task-check"
                   role="checkbox"

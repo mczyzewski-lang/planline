@@ -74,7 +74,17 @@ if (vv) {
     root.classList.toggle('kb-open', open)
     // iOS przewija stronę pod klawiaturą i chowa górę panelu rozmów - wracamy na początek.
     // Tylko przy otwartym panelu: na liście zadań przewijanie musi działać, żeby pokazać dodane zadanie.
-    if (open && document.querySelector('.social') && (window.scrollY || document.documentElement.scrollTop)) window.scrollTo(0, 0)
+    if (open && document.querySelector('.social, .panel') && (window.scrollY || document.documentElement.scrollTop)) window.scrollTo(0, 0)
+    // panel zadania: pole, w którym się pisze, ma zostać widoczne nad klawiaturą (notatki pilnują kursora same)
+    const field = document.activeElement
+    const scroller = field instanceof HTMLElement && !field.isContentEditable ? field.closest<HTMLElement>('.panel-body') : null
+    if (open && field && scroller) {
+      const r = field.getBoundingClientRect()
+      const view = scroller.getBoundingClientRect()
+      const limit = Math.min(view.bottom, vv.offsetTop + vv.height) - 20
+      if (r.bottom > limit) scroller.scrollTop += r.bottom - limit
+      else if (r.top < view.top + 8) scroller.scrollTop -= view.top + 8 - r.top
+    }
   }
   vv.addEventListener('resize', fit)
   vv.addEventListener('scroll', fit)
