@@ -3,7 +3,8 @@ import { Avatar } from './Avatar'
 import { builtInClientId, clientId, signIn, signOut } from './auth'
 import * as g from './google'
 import { GoogleG } from './Login'
-import { Close } from './icons'
+import { Star3D } from './Board'
+import { Close, Star } from './icons'
 import { install, useInstall } from './install'
 import { COUNTRIES, type Country } from './holidays'
 import { holidayCountry, updateSettings, useStore } from './store'
@@ -156,7 +157,11 @@ export function SettingsSheet({ onClose, onSync, syncing, toast }: Props) {
 
         <section className="sheet-section">
           <h3>North Star</h3>
-          <div className="switch-row">
+          <div className="switch-row switch-row--star">
+            <span className="task-starmark settings-star">
+              <Star filled width={30} height={30} />
+              <Star3D />
+            </span>
             <span>
               <strong>Limit na tydzień</strong>
               <small>Ile zadań najwyżej może być North Star w jednym tygodniu. Mniej znaczy wyraźniejszy priorytet.</small>

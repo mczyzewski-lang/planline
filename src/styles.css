@@ -6577,3 +6577,20 @@ html {
     box-shadow: 0 0 0 2px var(--accent);
   }
 }
+
+/* ustawienia: gwiazdka 3D przy limicie North Star */
+.switch-row--star {
+  gap: 12px;
+}
+.switch-row--star > span:not(.settings-star) {
+  flex: 1;
+  min-width: 0;
+}
+.settings-star {
+  width: 44px;
+  height: 44px;
+}
+.settings-star .star3d {
+  width: 40px;
+  height: 40px;
+}
