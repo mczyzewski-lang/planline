@@ -594,6 +594,27 @@ export function starLimitReached(date: ISODate | null): boolean {
   return northStarsOfWeek(state.tasks, weekStart(date)).length >= state.settings.maxNorthStars
 }
 
+/**
+ * Oznacza zadania jako kluczowe w tygodniu `week` (upuszczenie na pasek North Star).
+ * Zadanie spoza tego tygodnia albo bez daty trafia na `day`. Zwraca, ile gwiazdek przybyło.
+ */
+export function starInWeek(ids: string[], week: ISODate, day: ISODate): number {
+  let added = 0
+  for (const id of ids) {
+    const task = state.tasks.find((t) => t.id === id)
+    if (!task || task.gSynced) continue
+    const inWeek = !!task.date && weekStart(task.date) === week
+    if (inWeek && task.northStar) continue
+    if (starLimitReached(week)) {
+      notify(limitMessage())
+      break
+    }
+    updateTask(id, inWeek ? { northStar: true } : { date: day, northStar: true })
+    added++
+  }
+  return added
+}
+
 export function toggleNorthStar(id: string): 'on' | 'off' | 'limit' {
   const task = state.tasks.find((t) => t.id === id)
   if (!task) return 'off'

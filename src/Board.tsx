@@ -66,8 +66,41 @@ export function TaskItem({ task, selected, picked, selecting, dragIds, onOpen, o
       data-task-id={task.id}
       draggable={finePointer && !task.gSynced}
       onDragStart={(e) => {
-        e.dataTransfer.setData('text/plain', (picked ? dragIds : [task.id]).join(','))
+        const ids = picked ? dragIds : [task.id]
+        e.dataTransfer.setData('text/plain', ids.join(','))
         e.dataTransfer.effectAllowed = 'move'
+        // pod kursorem leci zaokrąglona karta zadania, a nie surowy wycinek listy
+        const el = e.currentTarget
+        const box = el.getBoundingClientRect()
+        const card = document.createElement('div')
+        card.className = 'drag-card'
+        card.style.width = `${Math.min(box.width, 320)}px`
+        const title = document.createElement('span')
+        title.textContent = task.title
+        card.append(title)
+        if (task.northStar) card.classList.add('drag-card--star')
+        if (ids.length > 1) {
+          const more = document.createElement('b')
+          more.textContent = String(ids.length)
+          card.append(more)
+        }
+        document.body.append(card)
+        e.dataTransfer.setDragImage(card, 24, 24)
+        // przeglądarka robi zdjęcie karty od razu po tym zdarzeniu - potem karta nie jest potrzebna
+        setTimeout(() => card.remove(), 0)
+        const marked = ids.map((id) => document.querySelector(`[data-task-id="${id}"]`)).filter((n): n is Element => !!n)
+        requestAnimationFrame(() => {
+          marked.forEach((n) => n.classList.add('task--dragging'))
+          document.documentElement.classList.add('is-dragging')
+        })
+        el.addEventListener(
+          'dragend',
+          () => {
+            marked.forEach((n) => n.classList.remove('task--dragging'))
+            document.documentElement.classList.remove('is-dragging')
+          },
+          { once: true },
+        )
       }}
       onPointerDown={(e) => {
         if (e.pointerType !== 'touch' || selecting) return

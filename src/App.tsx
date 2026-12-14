@@ -27,6 +27,7 @@ import {
   isDayOff,
   mergeGoogleEvents,
   northStarsOfWeek,
+  starInWeek,
   restoreTask,
   runRollover,
   tasksFor,
@@ -58,6 +59,7 @@ export default function App() {
     return day
   })
   const [week, setWeek] = useState(() => weekStart(firstDay))
+  const [starsOver, setStarsOver] = useState(false)
   const [selected, setSelected] = useState<Selected>(firstDay)
   // zmiana tygodnia: gwiazda przy celu odlatuje i wraca
   const [starFly, setStarFly] = useState(false)
@@ -365,7 +367,27 @@ export default function App() {
           </button>
         </nav>
 
-        <section className="stars" aria-label="North Star tygodnia">
+        <section
+          className={`stars ${starsOver ? 'stars--over' : ''}`}
+          aria-label="North Star tygodnia"
+          // komputer: zadanie przeciągnięte tutaj staje się kluczowym zadaniem tygodnia
+          onDragOver={(e) => {
+            e.preventDefault()
+            e.dataTransfer.dropEffect = 'move'
+            setStarsOver(true)
+          }}
+          onDragLeave={(e) => {
+            if (!e.currentTarget.contains(e.relatedTarget as Node)) setStarsOver(false)
+          }}
+          onDrop={(e) => {
+            e.preventDefault()
+            setStarsOver(false)
+            const ids = e.dataTransfer.getData('text/plain')
+            // zadanie spoza tego tygodnia ląduje na dziś, a w innym tygodniu - na jego pierwszym dniu
+            const day = weekStart(today()) === week ? today() : week
+            if (ids) starInWeek(ids.split(','), week, day)
+          }}
+        >
           <div className="stars-head">
             <Star filled width={16} height={16} />
             <button className="stars-title" onClick={() => setShowStars(true)} title={settings.mainGoal?.text ? `Główny cel: ${settings.mainGoal.text}` : 'Czym jest North Star? Nazwij swój główny cel'}>
@@ -394,7 +416,7 @@ export default function App() {
             {Array.from({ length: Math.max(0, settings.maxNorthStars - stars.length) }, (_, i) => (
               <button key={i} className="stars-slot" onClick={() => setShowWorkshop(true)}>
                 <Plus width={14} height={14} />
-                <span>Kluczowe zadanie tygodnia</span>
+                <span>{starsOver && i === 0 ? 'Upuść, żeby dodać jako kluczowe' : 'Kluczowe zadanie tygodnia'}</span>
               </button>
             ))}
           </div>
