@@ -8,6 +8,8 @@ describe('ikony zadań', () => {
     expect(matchTaskIcon('Zrobić zakupy')?.id).toBe('shop')
     expect(matchTaskIcon('Wizyta u dentysty')?.id).toBe('doctor')
     expect(matchTaskIcon('Zapłacić fakturę')?.id).toBe('pay')
+    expect(matchTaskIcon('Sauna 20:00')?.id).toBe('sauna')
+    expect(matchTaskIcon('Medytacja')?.id).toBe('yoga')
   })
   it('nie łapie przypadkowych słów', () => {
     expect(matchTaskIcon('Domknąć umowę')).toBeNull()
