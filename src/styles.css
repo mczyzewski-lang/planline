@@ -3926,17 +3926,24 @@ span.focus-round--sm {
 .task--landed {
   animation: landed 1.8s ease-out;
 }
+/* podświetlenie trzyma odstęp od linii dnia i sąsiednich zadań - nie dotyka ich krawędzią */
 @keyframes landed {
   0%,
   35% {
     background: var(--accent-soft);
-    box-shadow: 0 0 0 2px var(--accent);
-    border-radius: 10px;
+    outline: 2px solid var(--accent);
+    outline-offset: -5px;
+    border-radius: 12px;
+    border-bottom-color: transparent;
+    clip-path: inset(3px 3px round 10px);
   }
   100% {
     background: transparent;
-    box-shadow: 0 0 0 2px transparent;
-    border-radius: 10px;
+    outline: 2px solid transparent;
+    outline-offset: -5px;
+    border-radius: 12px;
+    border-bottom-color: transparent;
+    clip-path: inset(3px 3px round 10px);
   }
 }
 
@@ -6593,4 +6600,24 @@ html {
 .settings-star .star3d {
   width: 40px;
   height: 40px;
+}
+
+/* zamknięty dzień: kropki i pierścień wokół numeru dnia */
+.dayfx-dot,
+.dayfx-ring {
+  position: fixed;
+  z-index: 200;
+  pointer-events: none;
+  border-radius: 50%;
+}
+.dayfx-dot--bar {
+  border-radius: 3px;
+}
+.dayfx-ring {
+  width: 44px;
+  height: 44px;
+  border: 2px solid #2fb673;
+}
+.col-num {
+  transform-origin: 50% 60%;
 }
