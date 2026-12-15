@@ -7,6 +7,8 @@ describe('ikony zadań', () => {
     expect(matchTaskIcon('Siłownia 18:00')?.id).toBe('gym')
     expect(matchTaskIcon('Zrobić zakupy')?.id).toBe('shop')
     expect(matchTaskIcon('Wizyta u dentysty')?.id).toBe('doctor')
+    expect(matchTaskIcon('Dentysta 16:00')?.id).toBe('tooth')
+    expect(matchTaskIcon('Ortodonta')?.id).toBe('tooth')
     expect(matchTaskIcon('Zapłacić fakturę')?.id).toBe('pay')
     expect(matchTaskIcon('Sauna 20:00')?.id).toBe('sauna')
     expect(matchTaskIcon('Medytacja')?.id).toBe('yoga')
