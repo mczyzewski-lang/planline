@@ -18,10 +18,19 @@ const dayClosed = (date: Task['date']) => {
   return items.length > 3 && items.every((t) => t.done)
 }
 
+/** Kółko odhaczenia „wskakuje” i puszcza zieloną falę - tak samo na liście i w panelu zadania. */
+function popCheck(el: Element | null) {
+  const dot = el?.querySelector('span') ?? null
+  if (!dot?.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  dot.animate([{ transform: 'scale(0.7)' }, { transform: 'scale(1.22)', offset: 0.55 }, { transform: 'scale(1)' }], { duration: 380, easing: 'cubic-bezier(0.2, 0.9, 0.3, 1.2)' })
+  dot.animate([{ boxShadow: '0 0 0 0 rgba(31, 157, 98, 0.45)' }, { boxShadow: '0 0 0 12px rgba(31, 157, 98, 0)' }], { duration: 520, easing: 'ease-out' })
+}
+
 /** Ukończenie zadania; domknięcie North Star świętujemy, komplet gwiazdek tygodnia - podwójnie, a zamknięty dzień - skromnie. */
 export function toggleDone(task: Task, el: Element | null) {
   updateTask(task.id, { done: !task.done })
   if (task.done) return
+  popCheck(el)
   if (task.northStar) {
     const stars = task.date ? northStarsOfWeek(getState().tasks, weekStart(task.date)) : []
     const all = stars.length > 1 && stars.every((t) => t.done)
