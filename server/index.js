@@ -435,10 +435,12 @@ const PUSH_TEXT = {
  * Wysyła powiadomienie na urządzenia osób, które nie mają teraz aplikacji przed oczami.
  * build(tekstyWJęzykuUrządzenia, idOdbiorcy) zwraca { title, body, open, tag }.
  */
+/** Aplikacja jest na wierzchu tylko wtedy, gdy sama to niedawno potwierdziła - uśpiony telefon milknie, choć połączenie jeszcze wisi. */
+const isWatching = (id) => [...(sockets.get(id) ?? [])].some((ws) => ws.readyState === 1 && Date.now() - (ws.seenAt ?? 0) < 45_000)
 async function notifyPush(userIds, build, force = false) {
   const out = { sent: 0, failed: 0 }
   try {
-    const away = [...new Set(userIds.map(Number))].filter((id) => force || ![...(sockets.get(id) ?? [])].some((ws) => ws.readyState === 1 && ws.visible))
+    const away = [...new Set(userIds.map(Number))].filter((id) => force || !isWatching(id))
     if (!away.length) return out
     const subs = await q('select endpoint, user_id, p256dh, auth, lang from push_subs where user_id = any($1)', [away])
     if (!subs.length) return out
@@ -472,8 +474,11 @@ async function remindTick() {
     for (const r of due) {
       if (Date.now() - new Date(r.at).getTime() > 30 * 60_000) continue // serwer stał - spóźnionych nie wysyłamy
       const uid = Number(r.user_id)
-      push([uid], { type: 'remind', taskId: r.task_id, title: r.title, time: r.time, lead: r.lead })
-      notifyPush([uid], (tx) => ({ title: r.title, body: tx.remind(r.lead, r.time), open: { taskId: r.task_id }, tag: `remind-${r.task_id}` }))
+      // przypomnienie idzie jako powiadomienie zawsze, także przy otwartej aplikacji; dymek dostaje tylko ktoś bez włączonych powiadomień
+      notifyPush([uid], (tx) => ({ title: r.title, body: tx.remind(r.lead, r.time), open: { taskId: r.task_id }, tag: `remind-${r.task_id}` }), true).then((out) => {
+        console.log(`przypomnienia: wysłane=${out.sent} nieudane=${out.failed}`)
+        if (!out.sent) push([uid], { type: 'remind', taskId: r.task_id, title: r.title, time: r.time, lead: r.lead })
+      })
     }
   } catch (e) {
     console.error('przypomnienia:', e.message)
@@ -2024,11 +2029,11 @@ server.on('upgrade', async (req, socket, head) => {
       sockets.get(id).add(ws)
       ws.isAlive = true
       // strona mówi, czy jest na wierzchu - tylko wtedy nie dublujemy dymka powiadomieniem push
-      ws.visible = true
+      ws.seenAt = Date.now()
       ws.on('message', (data) => {
         try {
           const msg = JSON.parse(String(data).slice(0, 200))
-          if (msg?.type === 'vis') ws.visible = Boolean(msg.visible)
+          if (msg?.type === 'vis') ws.seenAt = msg.visible ? Date.now() : 0
         } catch {
           /* nieznana ramka */
         }

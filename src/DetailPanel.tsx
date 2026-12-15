@@ -39,6 +39,7 @@ import { deleteTask, moveTask, REPEATS, updateSettings, updateTask, useStore, ty
 const DURATIONS = [5, 10, 15, 30, 45, 60, 90, 120]
 /** Ile minut przed godziną zadania przypomnieć (0 = o czasie). */
 const REMINDERS = [0, 5, 10, 15, 30, 60, 120]
+const remindPassed = (date: string, time: string, lead: number) => new Date(`${date}T${time}:00`).getTime() - lead * 60_000 <= Date.now()
 /** Godzina, o której przyjdzie przypomnienie (HH:MM), także gdy wypada poprzedniego dnia. */
 const remindClock = (time: string, lead: number) => {
   const [h, m] = time.split(':').map(Number)
@@ -460,14 +461,18 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
           </label>
           {task.date && task.time && typeof task.remind === 'number' && (
             <button
-              className="remind-note"
+              className={`remind-note ${remindPassed(task.date, task.time, task.remind) ? 'is-past' : ''}`}
               onClick={() => {
                 setSection('remind')
                 setMenu(true)
               }}
             >
               <Bell width={15} height={15} />
-              {task.remind === 0 ? t('Przypomnienie o czasie') : t('Przypomnienie {d} przed, o {time}', { d: formatDuration(task.remind), time: remindClock(task.time, task.remind) })}
+              {remindPassed(task.date, task.time, task.remind)
+                ? t('Pora przypomnienia ({time}) już minęła', { time: remindClock(task.time, task.remind) })
+                : task.remind === 0
+                  ? t('Przypomnienie o czasie')
+                  : t('Przypomnienie {d} przed, o {time}', { d: formatDuration(task.remind), time: remindClock(task.time, task.remind) })}
             </button>
           )}
           <div className="field field--stack when-block">

@@ -7038,3 +7038,7 @@ html {
   font-size: 13px;
   font-weight: 600;
 }
+.remind-note.is-past {
+  background: var(--surface);
+  color: var(--muted);
+}

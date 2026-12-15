@@ -268,6 +268,8 @@ export async function initSocial() {
     history.replaceState(null, '', location.pathname + (params.size ? `?${params}` : ''))
   }
   document.addEventListener('visibilitychange', reportVisible)
+  // potwierdzamy co chwilę: uśpiony telefon przestaje, więc serwer wie, że trzeba wysłać powiadomienie
+  setInterval(() => document.visibilityState === 'visible' && reportVisible(), 20_000)
   navigator.serviceWorker?.addEventListener('message', (e) => openTarget((e.data as { open?: PushTarget } | null)?.open))
   const pending = sessionStorage.getItem(INVITE)
   if (pending) {

@@ -314,6 +314,7 @@ export default {
   'Wysłano': 'Sent',
   'Przypomnienie': 'Reminder',
   'Przypomnienie o czasie': 'Reminder at start time',
+  'Pora przypomnienia ({time}) już minęła': 'The reminder time ({time}) has already passed',
   'Przypomnienie {d} przed, o {time}': 'Reminder {d} before, at {time}',
   'Ustaw godzinę': 'Set a time',
   'Nie przypominaj': 'No reminder',
