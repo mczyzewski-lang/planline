@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { builtInClientId, clientId, signIn } from './auth'
 import { Logo } from './icons'
-import { inviteTitle, useSocial } from './social'
+import { useSocial } from './social'
+import { InvitePreview } from './InvitePreview'
 import { updateSettings, useStore } from './store'
 import { t } from './i18n'
 
@@ -33,6 +34,29 @@ export function Login() {
     }
   }
 
+  if (invite)
+    return (
+      <main className="login login--invite">
+        <div className="login-card login-card--invite">
+          <span className="invite-brand">
+            <Logo size={28} /> Planline
+          </span>
+          <InvitePreview invite={invite} busy={busy} canLogin={!!clientId()} onLogin={login} />
+          {error && (
+            <p className="note note--warn login-error" role="alert">
+              {error}
+            </p>
+          )}
+          <button className="login-skip" onClick={() => updateSettings({ skippedLogin: true })}>
+            {t('Kontynuuj bez logowania')}
+          </button>
+          <small className="hint login-legal">
+            <a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms of Service</a>
+          </small>
+        </div>
+      </main>
+    )
+
   return (
     <main className="login">
       <div className="login-card">
@@ -44,13 +68,7 @@ export function Login() {
           </span>
         )}
         <h1>Planline</h1>
-        {invite ? (
-          <p className="login-invite">
-            <strong>{inviteTitle(invite)}.</strong> {t('Zaloguj się, żeby dołączyć - weźmiesz zadania do swojego planu jednym kliknięciem, a Twojego planu nikt nie zobaczy.')}
-          </p>
-        ) : (
-          <p className="login-lead">{t('Twój tydzień w jednym miejscu - zadania, North Star i spotkania z Kalendarza Google.')}</p>
-        )}
+        <p className="login-lead">{t('Twój tydzień w jednym miejscu - zadania, North Star i spotkania z Kalendarza Google.')}</p>
 
         {!builtInClientId && (
           <label className="field field--stack login-config">

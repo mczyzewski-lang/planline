@@ -730,13 +730,34 @@ api.get(
   '/invites/:code',
   wrap(async (req, res) => {
     const [s] = await q(
-      `select s.name, u.name as owner,
+      `select s.id, s.name, s.icon, u.name as owner,
          (select count(*)::int from space_tasks t where t.space_id = s.id and t.status = 'open') as tasks
        from spaces s join users u on u.id = s.owner_id where s.invite_code = $1`,
       [req.params.code],
     )
     if (!s) throw fail(404, 'To zaproszenie jest już nieaktualne.')
-    res.json(s)
+    // Podgląd bez logowania: same tytuły i stan zadań. Kto co robi, komentarze i czat zostają dla zalogowanych.
+    const list = await q(
+      `select id, title, time, duration, status from space_tasks where space_id = $1
+       order by (status = 'done'), (status <> 'open'), id limit 40`,
+      [s.id],
+    )
+    const [n] = await q(
+      `select (select count(*)::int from members where space_id = $1) as members,
+              (select count(*)::int from messages where space_id = $1 and kind <> 'join') as messages,
+              (select count(*)::int from space_tasks where space_id = $1) as total`,
+      [s.id],
+    )
+    res.set('Cache-Control', 'no-store').json({
+      name: s.name,
+      icon: s.icon,
+      owner: s.owner,
+      tasks: s.tasks,
+      members: n.members,
+      messages: n.messages,
+      total: n.total,
+      list: list.map((t) => ({ id: Number(t.id), title: t.title, time: t.time, duration: t.duration, state: t.status === 'done' ? 'done' : t.status === 'open' ? 'open' : 'taken' })),
+    })
   }),
 )
 

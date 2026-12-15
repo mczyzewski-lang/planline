@@ -93,11 +93,32 @@ interface SocialState {
   tab: SpaceTab
   view: ThreadRef | null
   /** zaproszenie z linku, które czeka na zalogowanie */
-  invite: { code: string; name?: string; owner?: string; tasks?: number } | null
+  invite: ({ code: string } & Partial<InviteInfo>) | null
 }
 
 const SESSION = 'planline:session'
 const INVITE = 'planline:invite'
+/** Zadanie kliknięte w podglądzie zaproszenia - po zalogowaniu wracamy prosto do niego. */
+const WANTED = 'planline:invite-task'
+export interface InviteTask {
+  id: number
+  title: string
+  time: string | null
+  duration: number | null
+  state: 'open' | 'taken' | 'done'
+}
+export interface InviteInfo {
+  name: string
+  icon: string | null
+  owner: string
+  tasks: number
+  total: number
+  members: number
+  messages: number
+  list: InviteTask[]
+}
+/** Gość chce czegoś, co wymaga konta: zapamiętujemy, od czego zaczął. */
+export const wantInviteTask = (id: number | null) => (id ? sessionStorage.setItem(WANTED, String(id)) : sessionStorage.removeItem(WANTED))
 
 let state: SocialState = { status: 'off', me: null, spaces: [], threads: {}, open: false, tab: 'tasks', view: null, invite: null }
 const listeners = new Set<() => void>()
@@ -275,7 +296,7 @@ export async function initSocial() {
   const pending = sessionStorage.getItem(INVITE)
   if (pending) {
     set({ invite: { code: pending }, open: true })
-    api<{ name: string; owner: string; tasks: number }>('GET', `/invites/${encodeURIComponent(pending)}`)
+    api<InviteInfo>('GET', `/invites/${encodeURIComponent(pending)}`)
       .then((info) => state.invite?.code === pending && set({ invite: { code: pending, ...info } }))
       .catch(() => {})
   }
@@ -300,7 +321,10 @@ async function acceptInvite() {
     const { spaceId } = await api<{ spaceId: number }>('POST', '/spaces/join', { code })
     await refresh()
     set({ invite: null })
-    openThread({ spaceId, peer: CHANNEL })
+    // kto wszedł przez konkretne zadanie, ląduje przy zadaniach; pozostali na czacie
+    if (sessionStorage.getItem(WANTED)) openSpace(spaceId, 'tasks')
+    else openThread({ spaceId, peer: CHANNEL })
+    sessionStorage.removeItem(WANTED)
   } catch (e) {
     set({ invite: null })
     notify((e as Error).message)

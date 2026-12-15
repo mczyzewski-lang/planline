@@ -7,6 +7,7 @@ import { signIn } from './auth'
 import { addDays, dayMonth, formatDuration, today, weekdayShort, type ISODate } from './dates'
 import { GoogleG } from './Login'
 import { HowVideo } from './HowVideo'
+import { InvitePreview } from './InvitePreview'
 import { ArrowUp, Calendar, Chat, Check, ChevLeft, ChevRight, Clock, Close, Copy, Hash, ListCheck, More, Spaces, Pencil, Play, Plus, Share, Reset, Trash, Users } from './icons'
 import { richText, toggleList, toggleMark } from './chatFormat'
 import { parseInput } from './parse'
@@ -20,7 +21,6 @@ import {
   offeredToMe,
   addSpaceTask,
   closeSocial,
-  inviteTitle,
   closeThread,
   createSpace,
   deleteSpace,
@@ -914,22 +914,19 @@ function Gate({ toast }: Props) {
       setBusy(false)
     }
   }
+  if (s.invite && s.status !== 'unavailable')
+    return (
+      <div className="panel-body social-gate social-gate--invite">
+        <InvitePreview invite={s.invite} busy={busy || s.status === 'loading'} onLogin={login} />
+      </div>
+    )
   return (
     <div className="panel-body social-gate">
       <span className="social-gate-icon">
         <Chat width={28} height={28} />
       </span>
-      {s.invite ? (
-        <>
-          <h3>{inviteTitle(s.invite)}</h3>
-          <p>{tr('Zaloguj się, żeby dołączyć: weźmiesz zadania do swojego planu jednym kliknięciem i pogadacie o szczegółach. Twojego planu nikt nie zobaczy.')}</p>
-        </>
-      ) : (
-        <>
-          <h3>{tr('Oddawaj zadania jednym linkiem')}</h3>
-          <p>{tr('Wypisz w przestrzeni zadania do zrobienia i wyślij link. Kto dołączy, bierze zadanie do swojego planu - a Ty widzisz, kto co robi i kiedy skończył. Plan każdego zostaje prywatny.')}</p>
-        </>
-      )}
+      <h3>{tr('Oddawaj zadania jednym linkiem')}</h3>
+      <p>{tr('Wypisz w przestrzeni zadania do zrobienia i wyślij link. Kto dołączy, bierze zadanie do swojego planu - a Ty widzisz, kto co robi i kiedy skończył. Plan każdego zostaje prywatny.')}</p>
       {s.status === 'unavailable' ? (
         <p className="social-gate-warn">{tr('Przestrzenie nie są jeszcze włączone na serwerze (brak połączenia z bazą danych).')}</p>
       ) : s.status === 'loading' || busy ? (
