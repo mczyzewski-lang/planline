@@ -1,4 +1,4 @@
-import { disablePush, enablePush, pushStatus, testPush, type PushStatus } from './push'
+import { digestOn, disablePush, enablePush, pushStatus, setDigest, testPush, type PushStatus } from './push'
 import { socialState, subscribeSocial } from './social'
 import { getLang, locale, setLang, t } from './i18n'
 import { useEffect, useState, useSyncExternalStore } from 'react'
@@ -321,6 +321,7 @@ function PushSection({ toast }: { toast: (msg: string) => void }) {
   const signedIn = useSyncExternalStore(subscribeSocial, () => socialState().me !== null)
   const [status, setStatus] = useState<PushStatus | null>(null)
   const [busy, setBusy] = useState(false)
+  const [digest, setDigestState] = useState(digestOn)
   useEffect(() => {
     pushStatus().then(setStatus, () => setStatus('unsupported'))
   }, [])
@@ -351,6 +352,17 @@ function PushSection({ toast }: { toast: (msg: string) => void }) {
       ) : status === 'on' ? (
         <>
           <p className="sheet-text">{t('Powiadomienia są włączone na tym urządzeniu.')}</p>
+          <label className="check-row">
+            <input
+              type="checkbox"
+              checked={digest}
+              onChange={(e) => {
+                setDigestState(e.target.checked)
+                void setDigest(e.target.checked)
+              }}
+            />
+            <span>{t('Podsumowanie tygodnia (niedziela 18:00) i miesiąca (1. dnia o 9:00)')}</span>
+          </label>
           <div className="btn-row">
             <button
               className="btn"

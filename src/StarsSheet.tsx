@@ -10,6 +10,7 @@ import { addTask, moveTask, setMainGoal, sortTasks, starLimitReached, useStore, 
 interface Props {
   onClose: () => void
   onOpenTask: (id: string) => void
+  onReport: (kind: 'week' | 'month') => void
 }
 
 const fmtBy = (d: ISODate) =>
@@ -180,7 +181,7 @@ const ABOUT = (
 )
 
 /** North Star: główny cel, wyjaśnienie idei i matryca kluczowych zadań, które do niego prowadzą. */
-export function StarsSheet({ onClose, onOpenTask }: Props) {
+export function StarsSheet({ onClose, onOpenTask, onReport }: Props) {
   const { tasks, settings } = useStore()
   const goal = settings.mainGoal?.text ? settings.mainGoal : null
   const [editing, setEditing] = useState(false)
@@ -194,10 +195,17 @@ export function StarsSheet({ onClose, onOpenTask }: Props) {
   }, [onClose])
 
   // matryca: tygodnie (wiersze) × dni (kolumny); od bieżącego tygodnia do ostatniego z gwiazdką lub terminu celu
-  const stars = tasks.filter((t) => t.northStar && t.date && t.date >= thisWeek)
+  // droga do celu zaczyna się od pierwszego tygodnia z kluczowym zadaniem - widać, co już za nami
+  const stars = tasks.filter((t) => t.northStar && t.date)
+  const first = [thisWeek, ...stars.map((t) => weekStart(t.date!))].sort()[0]
+  const past: ISODate[] = []
+  for (let w = first; w < thisWeek && past.length < 104; w = addDays(w, 7)) past.push(w)
+  const [allPast, setAllPast] = useState(false)
+  const shownPast = allPast ? past : past.slice(-3)
   const last = [thisWeek, ...stars.map((t) => weekStart(t.date!)), ...(goal?.by && goal.by >= thisWeek ? [weekStart(goal.by)] : [])].sort().pop()!
   const weeks: ISODate[] = []
   for (let w = thisWeek; weeks.length < 4 || (w <= last && weeks.length < 160); w = addDays(w, 7)) weeks.push(w)
+  const rows = [...shownPast, ...weeks]
   const byDay = new Map<ISODate, Task[]>()
   for (const t of stars) byDay.set(t.date!, [...(byDay.get(t.date!) ?? []), t])
   const [picked, setPicked] = useState<ISODate>(thisWeek)
@@ -282,9 +290,14 @@ export function StarsSheet({ onClose, onOpenTask }: Props) {
                   </span>
                 ))}
               </div>
-              {weeks.map((w) => (
+              {past.length > shownPast.length && (
+                <button className="matrix-more" onClick={() => setAllPast(true)}>
+                  {tr('Pokaż wcześniejsze tygodnie ({n})', { n: past.length - shownPast.length })}
+                </button>
+              )}
+              {rows.map((w) => (
                 <Fragment key={w}>
-                  <button role="row" className={`matrix-row ${w === picked ? 'is-picked' : ''}`} onClick={() => setPicked(w)} aria-pressed={w === picked}>
+                  <button role="row" className={`matrix-row ${w === picked ? 'is-picked' : ''} ${w < thisWeek ? 'is-past' : ''}`} onClick={() => setPicked(w)} aria-pressed={w === picked}>
                     <span className="matrix-week">{w === thisWeek ? tr('Ten tydz.') : dayMonth(w)}</span>
                     {weekDays(w).map((d) => {
                       const list = byDay.get(d) ?? []
@@ -345,13 +358,21 @@ export function StarsSheet({ onClose, onOpenTask }: Props) {
                           ))}
                         </ul>
                       ) : (
-                        <p>{tr('Brak kluczowych zadań w tym tygodniu. Dopisz je poniżej.')}</p>
+                        <p>{w < thisWeek ? tr('W tym tygodniu nie było kluczowych zadań.') : tr('Brak kluczowych zadań w tym tygodniu. Dopisz je poniżej.')}</p>
                       )}
-                      <WeekAdd key={w} week={w} limit={settings.maxNorthStars} />
+                      {w >= thisWeek && <WeekAdd key={w} week={w} limit={settings.maxNorthStars} />}
                     </div>
                   )}
                 </Fragment>
               ))}
+            </div>
+            <div className="btn-row report-entry">
+              <button className="btn btn--ghost" onClick={() => onReport('week')}>
+                {tr('Podsumowanie tygodnia')}
+              </button>
+              <button className="btn btn--ghost" onClick={() => onReport('month')}>
+                {tr('Podsumowanie miesiąca')}
+              </button>
             </div>
             <p className="matrix-legend">
               <Star filled width={12} height={12} /> {tr('do zrobienia')} <Star filled width={12} height={12} className="is-done" /> {tr('zrobione')}

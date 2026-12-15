@@ -68,7 +68,7 @@ self.addEventListener('push', (e) => {
 self.addEventListener('notificationclick', (e) => {
   e.notification.close()
   const open = e.notification.data && e.notification.data.open
-  const target = open && open.taskId ? `/?task=${encodeURIComponent(open.taskId)}` : open && open.spaceId ? `/?open=${open.spaceId}.${open.tab === 'tasks' ? 'tasks' : Number(open.peer) || 0}` : '/'
+  const target = open && open.report ? `/?report=${open.report === 'month' ? 'month' : 'week'}${/^\d{4}-\d{2}-\d{2}$/.test(open.at || '') ? `&at=${open.at}` : ''}` : open && open.taskId ? `/?task=${encodeURIComponent(open.taskId)}` : open && open.spaceId ? `/?open=${open.spaceId}.${open.tab === 'tasks' ? 'tasks' : Number(open.peer) || 0}` : '/'
   e.waitUntil(
     self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((list) => {
       const page = list.find((c) => new URL(c.url).origin === location.origin)

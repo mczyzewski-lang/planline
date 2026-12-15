@@ -155,6 +155,15 @@ create table if not exists push_subs (
   created_at timestamptz not null default now()
 );
 create index if not exists push_subs_user on push_subs (user_id);
+alter table push_subs add column if not exists tz text;
+alter table push_subs add column if not exists digest boolean not null default true;
+create table if not exists digests (
+  user_id bigint not null references users(id) on delete cascade,
+  kind text not null,
+  period text not null,
+  sent_at timestamptz not null default now(),
+  primary key (user_id, kind, period)
+);
 create table if not exists reminders (
   user_id bigint not null references users(id) on delete cascade,
   task_id text not null,
@@ -447,7 +456,7 @@ async function notifyPush(userIds, build, force = false) {
     const keys = await vapidKeys()
     await Promise.all(
       subs.map(async (sub) => {
-        const note = build(PUSH_TEXT[sub.lang] ?? PUSH_TEXT.pl, Number(sub.user_id))
+        const note = build(PUSH_TEXT[sub.lang] ?? PUSH_TEXT.pl, Number(sub.user_id), sub.lang)
         try {
           await webpush.sendNotification({ endpoint: sub.endpoint, keys: { p256dh: sub.p256dh, auth: sub.auth } }, JSON.stringify(note), {
             vapidDetails: { subject: 'mailto:contact@planline.com', publicKey: keys.publicKey, privateKey: keys.privateKey },
@@ -485,6 +494,80 @@ async function remindTick() {
   }
 }
 if (pool) setInterval(remindTick, Number(process.env.REMIND_TICK_MS) || 15_000).unref()
+
+// --- podsumowanie tygodnia (niedziela 18:00) i miesiąca (1. dnia o 9:00), w czasie urządzenia ---
+const validTz = (tz) => {
+  try {
+    return typeof tz === 'string' && tz.length <= 64 && new Intl.DateTimeFormat('en', { timeZone: tz }) ? tz : null
+  } catch {
+    return null
+  }
+}
+const isoAdd = (iso, days) => new Date(Date.parse(`${iso}T12:00:00Z`) + days * 86_400_000).toISOString().slice(0, 10)
+function localNow(tz, at = new Date()) {
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hourCycle: 'h23', weekday: 'short' }).formatToParts(at).map((x) => [x.type, x.value]))
+  return { date: `${p.year}-${p.month}-${p.day}`, hour: Number(p.hour), weekday: p.weekday }
+}
+/** Który okres właśnie się domknął dla tej strefy - albo nic. */
+function digestDue(tz, at = new Date()) {
+  const now = localNow(tz, at)
+  if (now.weekday === 'Sun' && now.hour === 18) return { kind: 'week', period: isoAdd(now.date, -6), from: isoAdd(now.date, -6), to: isoAdd(now.date, 1) }
+  if (now.date.endsWith('-01') && now.hour === 9) {
+    const from = `${isoAdd(now.date, -1).slice(0, 8)}01`
+    return { kind: 'month', period: from.slice(0, 7), from, to: now.date }
+  }
+  return null
+}
+function digestStats(tasks, from, to, prevFrom) {
+  const within = (t, a, b) => typeof t?.date === 'string' && t.date >= a && t.date < b
+  const mine = tasks.filter((t) => within(t, from, to))
+  const stars = mine.filter((t) => t.northStar)
+  return {
+    done: mine.filter((t) => t.done && t.kind !== 'meet').length,
+    before: tasks.filter((t) => within(t, prevFrom, from) && t.done && t.kind !== 'meet').length,
+    starsDone: stars.filter((t) => t.done).length,
+    starsAll: stars.length,
+  }
+}
+const DIGEST_TEXT = {
+  pl: (kind, s) => ({
+    title: kind === 'week' ? 'Jak poszedł Ci tydzień?' : 'Jak poszedł Ci miesiąc?',
+    body: s.done
+      ? `Zrobione zadania: ${s.done}.${s.starsAll ? ` North Star: ${s.starsDone}/${s.starsAll}.` : ''}${s.before && s.done > s.before ? (kind === 'week' ? ' Więcej niż tydzień wcześniej.' : ' Więcej niż miesiąc wcześniej.') : ''} Zobacz podsumowanie.`
+      : kind === 'week'
+        ? 'W tym tygodniu nic nie odhaczono. Zaplanuj kluczowe zadania na kolejny.'
+        : 'W tym miesiącu nic nie odhaczono. Zaplanuj kluczowe zadania na kolejny.',
+  }),
+  en: (kind, s) => ({
+    title: kind === 'week' ? 'How did your week go?' : 'How did your month go?',
+    body: s.done
+      ? `Tasks done: ${s.done}.${s.starsAll ? ` North Star: ${s.starsDone}/${s.starsAll}.` : ''}${s.before && s.done > s.before ? (kind === 'week' ? ' More than the week before.' : ' More than the month before.') : ''} See your summary.`
+      : kind === 'week'
+        ? 'Nothing was checked off this week. Plan your key tasks for the next one.'
+        : 'Nothing was checked off this month. Plan your key tasks for the next one.',
+  }),
+}
+async function digestTick(at = new Date()) {
+  try {
+    const rows = await q('select distinct on (user_id) user_id, tz from push_subs where digest and tz is not null order by user_id, created_at desc')
+    for (const row of rows) {
+      const due = digestDue(row.tz, at)
+      if (!due) continue
+      const fresh = await q('insert into digests (user_id, kind, period) values ($1, $2, $3) on conflict do nothing returning 1', [row.user_id, due.kind, due.period])
+      if (!fresh.length) continue
+      const [plan] = await q('select data from plans where user_id = $1', [row.user_id])
+      const tasks = Array.isArray(plan?.data?.tasks) ? plan.data.tasks : []
+      if (!tasks.length) continue // pusty plan - nie ma o czym pisać
+      const prevFrom = due.kind === 'week' ? isoAdd(due.from, -7) : `${isoAdd(due.from, -1).slice(0, 8)}01`
+      const stats = digestStats(tasks, due.from, due.to, prevFrom)
+      const out = await notifyPush([Number(row.user_id)], (_tx, _uid, lang) => ({ ...(DIGEST_TEXT[lang] ?? DIGEST_TEXT.pl)(due.kind, stats), open: { report: due.kind, at: due.from }, tag: `digest-${due.kind}` }), true)
+      console.log(`podsumowanie ${due.kind}: wysłane=${out.sent} nieudane=${out.failed}`)
+    }
+  } catch (e) {
+    console.error('podsumowanie:', e.message)
+  }
+}
+if (pool) setInterval(digestTick, 5 * 60_000).unref()
 
 const spaceName = async (id) => (await q('select name from spaces where id = $1', [id]))[0]?.name ?? 'Planline'
 
@@ -1916,9 +1999,9 @@ api.post(
     if (!/^https:\/\//.test(endpoint) || endpoint.length > 1000 || !p256dh || !auth || p256dh.length > 200 || auth.length > 100) throw fail(400, 'Nieprawidłowa subskrypcja powiadomień.')
     // jedno urządzenie = jeden adres; po zmianie konta na tym urządzeniu adres przechodzi na nowe konto
     await q(
-      `insert into push_subs (endpoint, user_id, p256dh, auth, lang) values ($1, $2, $3, $4, $5)
-       on conflict (endpoint) do update set user_id = excluded.user_id, p256dh = excluded.p256dh, auth = excluded.auth, lang = excluded.lang`,
-      [endpoint, req.user.id, p256dh, auth, req.body?.lang === 'en' ? 'en' : 'pl'],
+      `insert into push_subs (endpoint, user_id, p256dh, auth, lang, tz, digest) values ($1, $2, $3, $4, $5, $6, $7)
+       on conflict (endpoint) do update set user_id = excluded.user_id, p256dh = excluded.p256dh, auth = excluded.auth, lang = excluded.lang, tz = excluded.tz, digest = excluded.digest`,
+      [endpoint, req.user.id, p256dh, auth, req.body?.lang === 'en' ? 'en' : 'pl', validTz(req.body?.tz), req.body?.digest !== false],
     )
     res.json({ ok: true })
   }),
@@ -1932,6 +2015,8 @@ api.post(
     res.json(await notifyPush([req.user.id], () => ({ title: 'Planline', body: en ? 'Notifications work on this device.' : 'Powiadomienia działają na tym urządzeniu.', tag: 'test' }), true))
   }),
 )
+// tylko do testów lokalnych: uruchamia podsumowania tak, jakby była podana chwila
+if (process.env.DEV_AUTH) api.post('/push/digest-now', requireAuth, wrap(async (req, res) => res.json({ ok: true, ran: await digestTick(new Date(String(req.body?.at))) })))
 api.post(
   '/push/unsubscribe',
   requireAuth,

@@ -139,12 +139,13 @@ function reportVisible() {
   if (socket?.readyState === WebSocket.OPEN) socket.send(JSON.stringify({ type: 'vis', visible: document.visibilityState === 'visible' }))
 }
 
-type PushTarget = { spaceId?: number; peer?: number; tab?: string; taskId?: string }
+type PushTarget = { spaceId?: number; peer?: number; tab?: string; taskId?: string; report?: 'week' | 'month'; at?: string }
 const openPlanTask = (id: string) => window.dispatchEvent(new CustomEvent('planline:open-task', { detail: id }))
 let pendingOpen: PushTarget | null = null
 /** Kliknięte powiadomienie prowadzi do rozmowy albo do zadań przestrzeni. */
 function openTarget(o: PushTarget | null | undefined) {
   if (o?.taskId) return void openPlanTask(o.taskId)
+  if (o?.report) return void window.dispatchEvent(new CustomEvent('planline:open-report', { detail: { kind: o.report, at: o.at } }))
   if (!o?.spaceId) return
   const spaceId = o.spaceId
   if (state.status !== 'ready') return void (pendingOpen = o)

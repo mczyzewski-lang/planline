@@ -4,6 +4,24 @@ import { api } from './social'
 
 export type PushStatus = 'unsupported' | 'install' | 'denied' | 'off' | 'on'
 
+const DIGEST = 'planline:digest'
+/** Czy to urządzenie chce podsumowanie tygodnia i miesiąca (domyślnie tak). */
+export const digestOn = () => {
+  try {
+    return localStorage.getItem(DIGEST) !== '0'
+  } catch {
+    return true
+  }
+}
+export async function setDigest(on: boolean) {
+  try {
+    localStorage.setItem(DIGEST, on ? '1' : '0')
+  } catch {
+    /* tryb prywatny - ustawienie zostaje do zamknięcia karty */
+  }
+  await syncPush()
+}
+
 const supported = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window
 const isIOS = () => /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
 const standalone = () => (navigator as { standalone?: boolean }).standalone === true || window.matchMedia('(display-mode: standalone)').matches
@@ -13,7 +31,7 @@ const current = async () => (await registration())?.pushManager.getSubscription(
 
 const send = (sub: PushSubscription) => {
   const json = sub.toJSON()
-  return api('POST', '/push/subscribe', { endpoint: json.endpoint, keys: json.keys, lang: getLang() })
+  return api('POST', '/push/subscribe', { endpoint: json.endpoint, keys: json.keys, lang: getLang(), tz: Intl.DateTimeFormat().resolvedOptions().timeZone, digest: digestOn() })
 }
 
 export async function pushStatus(): Promise<PushStatus> {

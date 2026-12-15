@@ -10,6 +10,7 @@ import { initSync } from './sync'
 import { closeSocial, initSocial, openSocial, totalUnread, trackProposals, useSocial } from './social'
 import { StarWorkshop } from './StarWorkshop'
 import { StarsSheet } from './StarsSheet'
+import { ReportSheet } from './ReportSheet'
 import { formatClock, isRunning, openFocus, quickOn, quickToggle, secondsLeft, setPeek, useFocus } from './focus'
 import { FocusView } from './FocusView'
 import * as g from './google'
@@ -94,6 +95,22 @@ export default function App() {
   }, [])
   const [showWorkshop, setShowWorkshop] = useState(false)
   const [showStars, setShowStars] = useState(false)
+  // podsumowanie tygodnia albo miesiąca; ?report=week|month przychodzi z powiadomienia
+  const [report, setReport] = useState<{ kind: 'week' | 'month'; at?: string } | null>(() => {
+    const params = new URLSearchParams(location.search)
+    const kind = params.get('report')
+    if (kind !== 'week' && kind !== 'month') return null
+    const at = /^\d{4}-\d{2}-\d{2}$/.test(params.get('at') ?? '') ? params.get('at')! : undefined
+    params.delete('report')
+    params.delete('at')
+    history.replaceState(null, '', location.pathname + (params.size ? `?${params}` : ''))
+    return { kind, at }
+  })
+  useEffect(() => {
+    const open = (e: Event) => setReport((e as CustomEvent<{ kind: 'week' | 'month'; at?: string }>).detail)
+    window.addEventListener('planline:open-report', open)
+    return () => window.removeEventListener('planline:open-report', open)
+  }, [])
   const social = useSocial()
   const unread = totalUnread(social)
   useEffect(() => {
@@ -499,8 +516,13 @@ export default function App() {
         <StarsSheet
           onClose={() => setShowStars(false)}
           onOpenTask={setOpenId}
+          onReport={(kind) => {
+            setShowStars(false)
+            setReport({ kind })
+          }}
         />
       )}
+      {report && <ReportSheet initial={report.kind} at={report.at} onClose={() => setReport(null)} />}
       {showWorkshop && <StarWorkshop week={week} onClose={() => setShowWorkshop(false)} toast={toast} />}
       {showSettings && (
         <SettingsSheet onClose={() => setShowSettings(false)} onSync={sync} syncing={syncing} toast={toast} />
