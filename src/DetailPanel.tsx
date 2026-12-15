@@ -39,6 +39,12 @@ import { deleteTask, moveTask, REPEATS, updateSettings, updateTask, useStore, ty
 const DURATIONS = [5, 10, 15, 30, 45, 60, 90, 120]
 /** Ile minut przed godziną zadania przypomnieć (0 = o czasie). */
 const REMINDERS = [0, 5, 10, 15, 30, 60, 120]
+/** Godzina, o której przyjdzie przypomnienie (HH:MM), także gdy wypada poprzedniego dnia. */
+const remindClock = (time: string, lead: number) => {
+  const [h, m] = time.split(':').map(Number)
+  const at = (((h * 60 + m - lead) % 1440) + 1440) % 1440
+  return `${String(Math.floor(at / 60)).padStart(2, '0')}:${String(at % 60).padStart(2, '0')}`
+}
 
 interface Props {
   task: Task
@@ -452,6 +458,18 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
               />
             </span>
           </label>
+          {task.date && task.time && typeof task.remind === 'number' && (
+            <button
+              className="remind-note"
+              onClick={() => {
+                setSection('remind')
+                setMenu(true)
+              }}
+            >
+              <Bell width={15} height={15} />
+              {task.remind === 0 ? t('Przypomnienie o czasie') : t('Przypomnienie {d} przed, o {time}', { d: formatDuration(task.remind), time: remindClock(task.time, task.remind) })}
+            </button>
+          )}
           <div className="field field--stack when-block">
             <span className="field-label">
               <Timer width={18} height={18} /> {t('Czas trwania')}

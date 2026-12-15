@@ -313,6 +313,8 @@ export default {
   'Nowa osoba': 'New member',
   'Wysłano': 'Sent',
   'Przypomnienie': 'Reminder',
+  'Przypomnienie o czasie': 'Reminder at start time',
+  'Przypomnienie {d} przed, o {time}': 'Reminder {d} before, at {time}',
   'Ustaw godzinę': 'Set a time',
   'Nie przypominaj': 'No reminder',
   'O czasie': 'At start time',

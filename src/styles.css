@@ -832,7 +832,8 @@ textarea::placeholder {
 label.when-block {
   flex-direction: row;
 }
-.when-block + .when-block {
+.when-block + .when-block,
+.remind-note + .when-block {
   border-top: 1px solid var(--line);
 }
 .when .field-label {
@@ -7021,4 +7022,19 @@ html {
   display: block;
   padding: 6px 10px 8px;
   line-height: 1.35;
+}
+
+/* pod godziną: informacja o ustawionym przypomnieniu, kliknięcie otwiera jego ustawienie */
+.remind-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-end;
+  margin: -4px 0 10px auto;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
 }
