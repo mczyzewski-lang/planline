@@ -65,7 +65,41 @@ export function rememberCalendar(people: { email?: string; name?: string }[]) {
   write(all)
 }
 
-export const forgetContacts = () => localStorage.removeItem(KEY)
+export const forgetContacts = () => {
+  localStorage.removeItem(KEY)
+  localStorage.removeItem(GOOGLE)
+}
+
+// --- kontakty Google: tylko po osobnej zgodzie, trzymane w tej przeglądarce ---
+const GOOGLE = 'planline:gcontacts'
+type Known = { email: string; name?: string; picture?: string | null }
+interface GoogleBook {
+  at: number
+  list: Known[]
+}
+const book = (): GoogleBook | null => {
+  try {
+    const v = JSON.parse(localStorage.getItem(GOOGLE) ?? 'null')
+    return v && Array.isArray(v.list) ? v : null
+  } catch {
+    return null
+  }
+}
+/** Czy użytkownik włączył podpowiedzi z kontaktów Google. */
+export const googleContactsOn = () => book() !== null
+/** Lista starsza niż doba prosi o odświeżenie. */
+export const googleContactsStale = () => {
+  const b = book()
+  return !!b && Date.now() - b.at > 86_400_000
+}
+export function setGoogleContacts(list: Known[] | null) {
+  try {
+    if (list) localStorage.setItem(GOOGLE, JSON.stringify({ at: Date.now(), list: list.slice(0, 3000) } satisfies GoogleBook))
+    else localStorage.removeItem(GOOGLE)
+  } catch {
+    /* brak miejsca - zostają podpowiedzi z historii */
+  }
+}
 
 /**
  * Podpowiedzi: przy pustym polu ostatnio zapraszani, potem najczęstsi; przy wpisywaniu pasujący do imienia albo adresu.
@@ -73,7 +107,9 @@ export const forgetContacts = () => localStorage.removeItem(KEY)
  */
 export function suggestGuests(query: string, extra: { email: string; name?: string; picture?: string | null }[], skip: string[] = [], max = 5): Contact[] {
   const all = read()
-  for (const p of extra) {
+  // kontakty Google podpowiadamy dopiero przy wpisywaniu - przy pustym polu liczy się historia
+  const typed = query.trim().length > 0
+  for (const p of [...(typed ? (book()?.list ?? []) : []), ...extra]) {
     if (!p.email) continue
     const key = norm(p.email)
     const c = all[key] ?? { email: key, count: 0, last: 0, cal: 0 }

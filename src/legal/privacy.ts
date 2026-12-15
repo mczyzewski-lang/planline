@@ -53,13 +53,16 @@ You can use Planline without a Google account. If you choose to sign in with Goo
 ### What We Access
 * Your basic Google profile (name, email address, profile picture), to create your Planline account and sign you in.
 * Events in your primary Google Calendar (permission: "View and edit events on all your calendars"). For each event in the week you are viewing we read its title, date, start time and duration, location or room, video meeting link, organizer, and the names or email addresses of attendees.
+* Only if you turn on "Also suggest from Google Contacts": your Google contacts and "Other contacts" (permissions: "See and download your contacts" and "See and download contact info automatically saved in your Other contacts"). We read names, email addresses and, for saved contacts, profile photos. Planline asks for this permission separately, only when you choose that option.
 ### How We Use It
+* Suggesting guests: when you invite a guest to a meeting, Planline suggests people by name, email address and photo. The suggestions come from guests you invited before, attendees and organizers of your calendar events, and, if you turned it on, your Google contacts. Planline never writes to, changes or deletes your contacts.
 * Reading: your calendar events are shown next to your tasks in your weekly plan, so you can plan around your meetings.
 * Creating: when you ask Planline to turn a timed task into a meeting, we create a calendar event with a Google Meet link. If you enter a guest's email address, we add that person as an attendee and Google sends them the invitation.
 * Updating and deleting: when you change the title, date, time or duration of a task that Planline turned into a meeting, or delete it, we update or delete that event in your calendar. Planline does not change or delete events it did not create.
-We do not use Google user data for advertising, we do not sell it, and we do not use it to develop, improve, or train generalized artificial intelligence or machine learning models. No person at Galactic Sp. z o.o. reads your calendar data unless you ask us for support and give us permission, it is necessary for security purposes, or it is required by law.
+We do not use Google user data for advertising, we do not sell it, and we do not use it to develop, improve, or train generalized artificial intelligence or machine learning models. No person at Galactic Sp. z o.o. reads your calendar or contacts data unless you ask us for support and give us permission, it is necessary for security purposes, or it is required by law.
 ### Storage and Sharing
 * Calendar events shown in your plan are saved as part of your plan: in your browser's storage on your device and, when you are signed in, on our servers, so that your plan is the same on all your devices.
+* Google contacts and the list of suggested guests are read by your browser directly from Google and kept only in your browser's storage on your device. They are not sent to or stored on our servers, and they are removed from the browser when you sign out of Planline.
 * To keep your calendar connected between visits, we store a Google refresh token on our servers in encrypted form. Short-lived access tokens are kept only in your browser session.
 * We do not transfer Google user data to third parties, except to service providers that host our application and database on our behalf, or when required by law.
 ### Removing Access and Deleting Data

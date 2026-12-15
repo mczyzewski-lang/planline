@@ -10,6 +10,9 @@ import type { GoogleEvent, Task, User } from './store'
  * w którym dostęp wygasa po godzinie.
  */
 const SCOPE = 'openid email profile https://www.googleapis.com/auth/calendar.events'
+/** Dodatkowa zgoda, o którą prosimy dopiero, gdy użytkownik włączy podpowiedzi z kontaktów. */
+const CONTACTS_SCOPE = 'https://www.googleapis.com/auth/contacts.readonly https://www.googleapis.com/auth/contacts.other.readonly'
+const PEOPLE = 'https://people.googleapis.com/v1'
 const API = 'https://www.googleapis.com/calendar/v3/calendars/primary/events'
 const TOKEN_KEY = 'planline:gtoken'
 /** Serwer ma token odświeżania tego konta - dostęp do kalendarza odnawia się sam. */
@@ -94,7 +97,9 @@ export const accessToken = () => storedToken()
  * Logowanie kontem Google: jedno okno zgody daje profil (imię, e-mail, zdjęcie) i dostęp do kalendarza.
  * Musi być wywołane z kliknięcia użytkownika (popup). `hint` pomija wybór konta przy ponownym logowaniu.
  */
-export async function connect(clientId: string, hint?: string): Promise<{ user: User; session?: string }> {
+export async function connect(clientId: string, hint?: string, contacts = false): Promise<{ user: User; session?: string }> {
+  // wcześniej udzielone zgody zostają (include_granted_scopes), więc kontakty dopisujemy tylko raz
+  const scope = contacts ? `${SCOPE} ${CONTACTS_SCOPE}` : SCOPE
   const [offline] = await Promise.all([offlineAvailable(), loadGis()])
   const onError = (reject: (e: Error) => void) => (e: any) =>
     reject(
@@ -111,7 +116,8 @@ export async function connect(clientId: string, hint?: string): Promise<{ user: 
       google.accounts.oauth2
         .initCodeClient({
           client_id: clientId,
-          scope: SCOPE,
+          scope,
+          include_granted_scopes: true,
           ux_mode: 'popup',
           login_hint: hint,
           callback: (r: any) => (r.error || !r.code ? reject(new Error(r.error_description || r.error || t('Logowanie Google nie powiodło się.'))) : resolve(r.code)),
@@ -134,7 +140,8 @@ export async function connect(clientId: string, hint?: string): Promise<{ user: 
   await new Promise<void>((resolve, reject) => {
     const client = google.accounts.oauth2.initTokenClient({
       client_id: clientId,
-      scope: SCOPE,
+      scope,
+      include_granted_scopes: true,
       callback: (r: any) => {
         if (r.error) return reject(new Error(r.error_description || r.error))
         saveToken(r.access_token, Number(r.expires_in))
@@ -182,7 +189,7 @@ async function call(url: string, init?: RequestInit) {
   }
   if (!res.ok) {
     const body = await res.json().catch(() => null)
-    throw new Error(body?.error?.message ?? t('Google Calendar: błąd {status}', { status: res.status }))
+    throw Object.assign(new Error(body?.error?.message ?? t('Google Calendar: błąd {status}', { status: res.status })), { status: res.status })
   }
   return res.status === 204 ? null : res.json()
 }
@@ -324,3 +331,32 @@ export async function createMeet(task: Task, guests: string[] = []): Promise<Goo
 }
 
 if (typeof window !== 'undefined' && typeof fetch === 'function') void offlineAvailable()
+
+/**
+ * Kontakty Google do podpowiedzi gości: zapisane kontakty (ze zdjęciem) i osoby, z którymi była korespondencja.
+ * Czytane prosto z Google do przeglądarki - nie przechodzą przez serwer Planline.
+ * Rzuca błąd ze statusem 403, gdy zgoda na kontakty nie została udzielona.
+ */
+export async function listContacts(): Promise<{ email: string; name?: string; picture?: string }[]> {
+  const out = new Map<string, { email: string; name?: string; picture?: string }>()
+  const take = (p: any) => {
+    const name: string | undefined = p.names?.[0]?.displayName
+    const picture: string | undefined = p.photos?.find((x: any) => x.url && !x.default)?.url
+    for (const e of p.emailAddresses ?? []) {
+      const email = String(e.value ?? '').trim().toLowerCase()
+      if (EMAIL.test(email) && !out.has(email)) out.set(email, { email, name, picture })
+    }
+  }
+  const pages = async (url: string, key: string) => {
+    let pageToken: string | undefined
+    for (let i = 0; i < 3; i++) {
+      const data = await call(`${url}&pageSize=1000${pageToken ? `&pageToken=${encodeURIComponent(pageToken)}` : ''}`)
+      for (const p of data?.[key] ?? []) take(p)
+      pageToken = data?.nextPageToken
+      if (!pageToken) break
+    }
+  }
+  await pages(`${PEOPLE}/people/me/connections?personFields=names,emailAddresses,photos&sortOrder=LAST_MODIFIED_DESCENDING`, 'connections')
+  await pages(`${PEOPLE}/otherContacts?readMask=names,emailAddresses`, 'otherContacts')
+  return [...out.values()]
+}

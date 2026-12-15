@@ -7794,3 +7794,20 @@ html {
 .guests small {
   color: var(--muted);
 }
+
+.guests-google {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 1px #d0d3e2;
+  font-weight: 600;
+  color: var(--ink);
+  align-self: flex-start;
+}
+.guests-google svg {
+  width: 18px;
+  height: 18px;
+}

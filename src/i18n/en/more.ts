@@ -312,6 +312,8 @@ export default {
   '{who} dołącza do przestrzeni': '{who} joined the space',
   'Nowa osoba': 'New member',
   'Wysłano': 'Sent',
+  'Podpowiadaj też z kontaktów Google': 'Also suggest from Google Contacts',
+  'Google nie udostępniło kontaktów. Zaznacz zgodę na kontakty w oknie Google i spróbuj ponownie.': 'Google did not share your contacts. Tick the contacts permission in the Google window and try again.',
   'Pasujące osoby': 'Matching people',
   'Ostatnio i najczęściej zapraszani': 'Recently and most often invited',
   'Tydzień czeka na pierwszy ruch': 'Your week is waiting for the first move',

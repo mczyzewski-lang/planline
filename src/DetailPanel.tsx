@@ -1,5 +1,8 @@
 import { Avatar } from './Avatar'
-import { rememberGuest, suggestGuests } from './contacts'
+import { googleContactsOn, googleContactsStale, rememberGuest, suggestGuests } from './contacts'
+import { enableGoogleContacts, refreshGoogleContacts } from './auth'
+import { GoogleG } from './Login'
+import { notify } from './notify'
 import { t } from './i18n'
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { pushStatus, type PushStatus } from './push'
@@ -807,9 +810,32 @@ function RemindHint() {
 function GuestSuggestions({ query, skip, onPick }: { query: string; skip: string[]; onPick: (email: string) => void }) {
   const social = useSyncExternalStore(subscribeSocial, socialState)
   const members = social.spaces.flatMap((s) => s.members).filter((m) => m.id !== social.me?.id)
+  const [book, setBook] = useState(googleContactsOn)
+  const [busy, setBusy] = useState(false)
+  // raz na dobę odświeżamy listę po cichu
+  useEffect(() => {
+    if (googleContactsStale()) refreshGoogleContacts().then(() => setBook(googleContactsOn()), () => setBook(googleContactsOn()))
+  }, [])
+  const enable = async () => {
+    setBusy(true)
+    try {
+      await enableGoogleContacts()
+    } catch (e) {
+      notify((e as Error).message)
+    } finally {
+      setBook(googleContactsOn())
+      setBusy(false)
+    }
+  }
   const list = suggestGuests(query, members, skip)
-  if (!list.length) return null
+  const offer = !book && (
+    <button type="button" className="guests-google" onClick={enable} disabled={busy}>
+      <GoogleG /> {busy ? t('Łączę…') : t('Podpowiadaj też z kontaktów Google')}
+    </button>
+  )
+  if (!list.length) return offer || null
   return (
+    <>
     <ul className="guests" aria-label={query.trim() ? t('Pasujące osoby') : t('Ostatnio i najczęściej zapraszani')}>
       {list.map((c) => (
         <li key={c.email}>
@@ -823,5 +849,7 @@ function GuestSuggestions({ query, skip, onPick }: { query: string; skip: string
         </li>
       ))}
     </ul>
+    {offer}
+    </>
   )
 }
