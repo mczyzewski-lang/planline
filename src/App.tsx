@@ -481,7 +481,7 @@ export default function App() {
 
       {focus.active && <FocusView />}
 
-      {social.open && <SocialPanel toast={toast} />}
+      {social.open && <SocialPanel toast={toast} onOpenTask={setOpenId} />}
       {showStars && (
         <StarsSheet
           onClose={() => setShowStars(false)}

@@ -1,3 +1,4 @@
+import { getState } from './store'
 import { useEffect, useRef, useState } from 'react'
 import { locale, t as tr } from './i18n'
 import { createPortal } from 'react-dom'
@@ -51,6 +52,8 @@ import {
 
 interface Props {
   toast: (msg: string) => void
+  /** otwiera zadanie z własnego planu w panelu bocznym */
+  onOpenTask?: (id: string) => void
 }
 
 const first = (name: string) => name.split(' ')[0]
@@ -63,7 +66,7 @@ const dayLabel = (iso: string) => {
 const when = (date: ISODate | null) => (!date ? tr('Później') : date === today() ? tr('Dziś') : date === addDays(today(), 1) ? tr('Jutro') : `${weekdayShort(date)} ${dayMonth(date)}`)
 
 /** Panel przestrzeni: lista przestrzeni, jedna przestrzeń (zadania · czat · ludzie) albo rozmowa 1:1. */
-export function SocialPanel({ toast }: Props) {
+export function SocialPanel({ toast, onOpenTask }: Props) {
   const s = useSocial()
 
   useEffect(() => {
@@ -186,7 +189,7 @@ export function SocialPanel({ toast }: Props) {
             {inDm ? (
               <Thread key={`${s.view!.spaceId}:${s.view!.peer}`} view={s.view!} me={s.me!} peer={peer!} space={space!} toast={toast} />
             ) : (
-              <SpaceView key={space!.id} space={space!} me={s.me!} toast={toast} />
+              <SpaceView key={space!.id} space={space!} me={s.me!} toast={toast} onOpenTask={onOpenTask} />
             )}
           </div>
         </>
@@ -526,9 +529,15 @@ function IconPicker({ space, run, toast }: { space: Space; run: (p: Promise<unkn
 type Tab = 'tasks' | 'chat' | 'people'
 
 /** Jedna przestrzeń: zadania do wzięcia, wspólny czat i ludzie. */
-function SpaceView({ space, me, toast }: { space: Space; me: Person; toast: Props['toast'] }) {
+function SpaceView({ space, me, toast, onOpenTask }: { space: Space; me: Person; toast: Props['toast']; onOpenTask?: Props['onOpenTask'] }) {
   const tab: Tab = useSocial().tab
   const [taskId, setTaskId] = useState<number | null>(null)
+  /** Zadanie, które mam już w swoim planie, otwiera się jak każde moje zadanie; pozostałe w widoku przestrzeni. */
+  const openTask = (id: number) => {
+    const own = getState().tasks.find((t) => t.spaceTaskId === id)
+    if (own && onOpenTask) onOpenTask(own.id)
+    else setTaskId(id)
+  }
   const setTab = (t: Tab) => {
     setTaskId(null)
     setSpaceTab(t)
@@ -550,7 +559,7 @@ function SpaceView({ space, me, toast }: { space: Space; me: Person; toast: Prop
           {detail ? (
             <SpaceTaskDetail key={detail.id} task={detail} space={space} me={me} run={run} toast={toast} onBack={() => setTaskId(null)} />
           ) : (
-            <SpaceTasks space={space} me={me} run={run} toast={toast} onOpen={setTaskId} />
+            <SpaceTasks space={space} me={me} run={run} toast={toast} onOpen={openTask} />
           )}
           {!detail && others.length === 0 && space.inviteCode && (
             <ul className="social-list social-bottom">
@@ -566,6 +575,7 @@ function SpaceView({ space, me, toast }: { space: Space; me: Person; toast: Prop
           space={space}
           toast={toast}
           onOpenTasks={(id) => {
+            if (id && onOpenTask && getState().tasks.some((t) => t.spaceTaskId === id)) return openTask(id)
             setTab('tasks')
             if (id && space.tasks.some((t) => t.id === id)) setTaskId(id)
           }}
