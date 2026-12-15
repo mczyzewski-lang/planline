@@ -62,6 +62,17 @@ const stable = (v: unknown): string =>
           .map((k) => `${JSON.stringify(k)}:${stable((v as Record<string, unknown>)[k])}`)
           .join(',')}}`
       : JSON.stringify(v ?? null)
+/** Przypomnienia na najbliższe tygodnie, przeliczone na czas tego urządzenia - serwer nie zna strefy czasowej. */
+function remindersOf(tasks: Task[]) {
+  const now = Date.now()
+  return tasks
+    .filter((t) => !t.done && t.date && t.time && typeof t.remind === 'number')
+    .map((t) => ({ id: t.id, at: new Date(`${t.date}T${t.time}:00`).getTime() - t.remind! * 60_000, title: t.title, time: t.time!, lead: t.remind! }))
+    .filter((r) => r.at > now && r.at < now + 60 * 86_400_000)
+    .sort((a, b) => a.at - b.at)
+    .slice(0, 300)
+}
+
 export const canon = (p: Plan) =>
   stable([[...p.tasks].sort((a, b) => a.id.localeCompare(b.id)), Object.entries(p.deleted).sort(([a], [b]) => a.localeCompare(b)), p.goal ? [p.goal.text, p.goal.by, p.goal.u] : null, p.doers ?? null])
 
@@ -129,7 +140,7 @@ export async function syncNow() {
       }
       if (key === canon(remote)) return void (ok = true)
       try {
-        await api('PUT', '/plan', { base: remote.version, tasks: merged.tasks, deleted: merged.deleted, goal: merged.goal ?? null, doers: merged.doers ?? null })
+        await api('PUT', '/plan', { base: remote.version, tasks: merged.tasks, deleted: merged.deleted, goal: merged.goal ?? null, doers: merged.doers ?? null, reminders: remindersOf(merged.tasks) })
         return void (ok = true)
       } catch (e) {
         // ktoś zapisał w międzyczasie - pobieramy i scalamy jeszcze raz

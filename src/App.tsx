@@ -18,7 +18,7 @@ import { IconAsk } from './IconAsk'
 import { slideIn, slideSwap, useSwipe } from './swipe'
 import { restoreOwnedPlans } from './shop/plan'
 import { preloadFx } from './fx'
-import { Chat, ChevLeft, ChevRight, Close, Gear, Inbox, Logo, Pause, Play, Plus, Spaces, Star, Timer } from './icons'
+import { Bell, Chat, ChevLeft, ChevRight, Close, Gear, Inbox, Logo, Pause, Play, Plus, Spaces, Star, Timer } from './icons'
 import { Landing } from './landing/Landing'
 import { Login } from './Login'
 import { setNotifier, type ToastMeta } from './notify'
@@ -78,7 +78,20 @@ export default function App() {
     const t = setTimeout(() => setStarFly(false), 950)
     return () => clearTimeout(t)
   }, [week])
-  const [openId, setOpenId] = useState<string | null>(null)
+  // wejście z przypomnienia: ?task=<id> otwiera od razu to zadanie
+  const [openId, setOpenId] = useState<string | null>(() => {
+    const params = new URLSearchParams(location.search)
+    const id = params.get('task')
+    if (!id) return null
+    params.delete('task')
+    history.replaceState(null, '', location.pathname + (params.size ? `?${params}` : ''))
+    return id
+  })
+  useEffect(() => {
+    const open = (e: Event) => setOpenId((e as CustomEvent<string>).detail)
+    window.addEventListener('planline:open-task', open)
+    return () => window.removeEventListener('planline:open-task', open)
+  }, [])
   const [showWorkshop, setShowWorkshop] = useState(false)
   const [showStars, setShowStars] = useState(false)
   const social = useSocial()
@@ -496,7 +509,7 @@ export default function App() {
       <IconAsk />
       {toastState && (
         <div className={`toast ${toastState.meta ? 'toast--rich' : ''}`} role="status">
-          {toastState.meta?.icon && <span className="toast-icon">{toastState.meta.icon === 'spaces' ? <Spaces width={18} height={18} /> : <Chat width={18} height={18} />}</span>}
+          {toastState.meta?.icon && <span className="toast-icon">{toastState.meta.icon === 'spaces' ? <Spaces width={18} height={18} /> : toastState.meta.icon === 'bell' ? <Bell width={18} height={18} /> : <Chat width={18} height={18} />}</span>}
           <span className="toast-text">
             {toastState.meta?.title && <b>{toastState.meta.title}</b>}
             <span>{toastState.msg}</span>

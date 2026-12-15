@@ -155,6 +155,16 @@ create table if not exists push_subs (
   created_at timestamptz not null default now()
 );
 create index if not exists push_subs_user on push_subs (user_id);
+create table if not exists reminders (
+  user_id bigint not null references users(id) on delete cascade,
+  task_id text not null,
+  at timestamptz not null,
+  title text not null,
+  time text not null,
+  lead int not null default 0,
+  primary key (user_id, task_id)
+);
+create index if not exists reminders_at on reminders (at);
 create table if not exists settings (
   key text primary key,
   value jsonb not null
@@ -410,6 +420,7 @@ const PUSH_TEXT = {
     proposes: (title) => `Proponuje Ci zadanie: ${title}`,
     joined: (who) => `${who} dołącza do przestrzeni`,
     assigned: (who) => `${who} przypisuje Ci zadanie`,
+    remind: (lead, time) => (lead ? `Za ${lead >= 60 && lead % 60 === 0 ? `${lead / 60} godz.` : `${lead} min`} · ${time}` : `Teraz · ${time}`),
   },
   en: {
     mention: (who) => `${who} mentioned you`,
@@ -417,6 +428,7 @@ const PUSH_TEXT = {
     proposes: (title) => `Proposes a task for you: ${title}`,
     joined: (who) => `${who} joined the space`,
     assigned: (who) => `${who} assigned you a task`,
+    remind: (lead, time) => (lead ? `In ${lead >= 60 && lead % 60 === 0 ? `${lead / 60} h` : `${lead} min`} · ${time}` : `Now · ${time}`),
   },
 }
 /**
@@ -449,6 +461,22 @@ async function notifyPush(userIds, build) {
     console.error('push:', e.message)
   }
 }
+/** Co pół minuty: przypomnienia, których pora właśnie nadeszła. Otwarta aplikacja dostaje dymek, zamknięta powiadomienie. */
+async function remindTick() {
+  try {
+    const due = await q('delete from reminders where at <= now() returning user_id, task_id, at, title, time, lead')
+    for (const r of due) {
+      if (Date.now() - new Date(r.at).getTime() > 30 * 60_000) continue // serwer stał - spóźnionych nie wysyłamy
+      const uid = Number(r.user_id)
+      push([uid], { type: 'remind', taskId: r.task_id, title: r.title, time: r.time, lead: r.lead })
+      notifyPush([uid], (tx) => ({ title: r.title, body: tx.remind(r.lead, r.time), open: { taskId: r.task_id }, tag: `remind-${r.task_id}` }))
+    }
+  } catch (e) {
+    console.error('przypomnienia:', e.message)
+  }
+}
+if (pool) setInterval(remindTick, Number(process.env.REMIND_TICK_MS) || 30_000).unref()
+
 const spaceName = async (id) => (await q('select name from spaces where id = $1', [id]))[0]?.name ?? 'Planline'
 
 // --- API ---
@@ -1668,6 +1696,24 @@ api.put(
       : await q('insert into plans (user_id, version, data) values ($1, 1, $2) on conflict (user_id) do nothing returning version', [req.user.id, data])
     if (!rows.length) throw fail(409, 'Plan zmienił się na innym urządzeniu.')
     push([req.user.id], { type: 'plan', version: Number(rows[0].version) })
+    // przypomnienia liczy urządzenie (zna strefę czasową); serwer tylko pilnuje godziny
+    if (Array.isArray(req.body?.reminders)) {
+      const now = Date.now()
+      const list = req.body.reminders
+        .filter((r) => r && typeof r.id === 'string' && r.id.length <= 64 && Number.isFinite(r.at) && r.at > now && r.at < now + 61 * 86_400_000 && /^\d{2}:\d{2}$/.test(r.time))
+        .slice(0, 300)
+      await q('delete from reminders where user_id = $1', [req.user.id])
+      for (const r of list) {
+        await q('insert into reminders (user_id, task_id, at, title, time, lead) values ($1, $2, to_timestamp($3 / 1000.0), $4, $5, $6) on conflict do nothing', [
+          req.user.id,
+          r.id,
+          r.at,
+          String(r.title ?? '').slice(0, 300),
+          r.time,
+          Math.max(0, Math.min(10080, Number(r.lead) || 0)),
+        ])
+      }
+    }
     res.json({ version: Number(rows[0].version) })
   }),
 )

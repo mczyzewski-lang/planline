@@ -139,16 +139,19 @@ function reportVisible() {
   if (socket?.readyState === WebSocket.OPEN) socket.send(JSON.stringify({ type: 'vis', visible: document.visibilityState === 'visible' }))
 }
 
-type PushTarget = { spaceId: number; peer?: number; tab?: string }
+type PushTarget = { spaceId?: number; peer?: number; tab?: string; taskId?: string }
+const openPlanTask = (id: string) => window.dispatchEvent(new CustomEvent('planline:open-task', { detail: id }))
 let pendingOpen: PushTarget | null = null
 /** Kliknięte powiadomienie prowadzi do rozmowy albo do zadań przestrzeni. */
 function openTarget(o: PushTarget | null | undefined) {
+  if (o?.taskId) return void openPlanTask(o.taskId)
   if (!o?.spaceId) return
+  const spaceId = o.spaceId
   if (state.status !== 'ready') return void (pendingOpen = o)
-  if (!state.spaces.some((s) => s.id === o.spaceId)) return
-  if (o.tab === 'tasks') openSpace(o.spaceId, 'tasks')
-  else if (o.peer) openThread({ spaceId: o.spaceId, peer: o.peer })
-  else openSpace(o.spaceId, 'chat')
+  if (!state.spaces.some((s) => s.id === spaceId)) return
+  if (o.tab === 'tasks') openSpace(spaceId, 'tasks')
+  else if (o.peer) openThread({ spaceId, peer: o.peer })
+  else openSpace(spaceId, 'chat')
 }
 
 function connectSocket() {
@@ -329,6 +332,11 @@ export const socialState = () => state
 function onEvent(ev: { type: string; message?: Message; action?: string; actorId?: number; task?: SpaceTask; name?: string; spaceId?: number; userId?: number; peer?: number; lastId?: number }) {
   if (ev.type === 'plan') return planHandler?.()
   if (ev.type === 'refresh') return void refresh().catch(() => {})
+  if (ev.type === 'remind') {
+    const r = ev as unknown as { taskId: string; title: string; time: string; lead: number }
+    const when = r.lead ? tr('za {n} min', { n: r.lead }) : tr('teraz')
+    return notify(r.title, () => openPlanTask(r.taskId), { title: tr('Przypomnienie · {time} ({when})', { time: r.time, when }), icon: 'bell' })
+  }
   if (ev.type === 'read') {
     if (!state.me || !ev.spaceId || !ev.userId) return
     // moje drugie urządzenie doczytało rozmowę - tu też znika licznik

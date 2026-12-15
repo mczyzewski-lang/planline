@@ -51,6 +51,8 @@ export interface Task {
   doers?: boolean
   /** Pierwotny dzień zadania, jeśli zostało automatycznie przeniesione. */
   rolledFrom?: ISODate
+  /** Przypomnienie: ile minut przed godziną zadania (0 = o czasie). */
+  remind?: number | null
   meetLink?: string
   room?: string
   organizer?: string

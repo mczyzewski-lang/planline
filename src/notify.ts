@@ -2,7 +2,7 @@
 /** Powiadomienie z rozmowy: tytuł (kto, gdzie) nad treścią i ikona z boku. */
 export interface ToastMeta {
   title?: string
-  icon?: 'chat' | 'spaces'
+  icon?: 'chat' | 'spaces' | 'bell'
 }
 type Handler = (msg: string, undo?: () => void, open?: () => void, meta?: ToastMeta) => void
 let handler: Handler = () => {}

@@ -1,11 +1,14 @@
 import { t } from './i18n'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { pushStatus, type PushStatus } from './push'
+import { socialState, subscribeSocial } from './social'
 import { clearable } from './clearable'
 import { addDays, endTime, formatDuration, longDate, today, weekStart } from './dates'
 import { toggleDone, toggleStar } from './actions'
 import { openFocus } from './focus'
 import * as g from './google'
 import {
+  Bell,
   Calendar,
   Check,
   ChevLeft,
@@ -34,6 +37,8 @@ import { SpaceOrigin } from './SocialPanel'
 import { deleteTask, moveTask, REPEATS, updateSettings, updateTask, useStore, type Repeat as RepeatKind, type Task } from './store'
 
 const DURATIONS = [5, 10, 15, 30, 45, 60, 90, 120]
+/** Ile minut przed godziną zadania przypomnieć (0 = o czasie). */
+const REMINDERS = [0, 5, 10, 15, 30, 60, 120]
 
 interface Props {
   task: Task
@@ -455,6 +460,21 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
               </label>
             </div>
           </div>
+          {task.date && task.time && (
+            <div className="field field--stack when-block">
+              <span className="field-label">
+                <Bell width={18} height={18} /> {t('Przypomnienie')}
+              </span>
+              <div className="pills">
+                {REMINDERS.map((m) => (
+                  <button key={m} className="pill" aria-pressed={task.remind === m} onClick={() => patch({ remind: task.remind === m ? null : m })}>
+                    {m === 0 ? t('O czasie') : t('{d} przed', { d: formatDuration(m) })}
+                  </button>
+                ))}
+              </div>
+              {typeof task.remind === 'number' && <RemindHint />}
+            </div>
+          )}
         </section>
 
         {locked && (
@@ -716,4 +736,16 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
       )}
     </aside>
   )
+}
+
+/** Przypomnienie przychodzi jako powiadomienie - podpowiadamy, czego jeszcze brakuje, żeby dotarło przy zamkniętej aplikacji. */
+function RemindHint() {
+  const signedIn = useSyncExternalStore(subscribeSocial, () => socialState().me !== null)
+  const [status, setStatus] = useState<PushStatus | null>(null)
+  useEffect(() => {
+    pushStatus().then(setStatus, () => setStatus('unsupported'))
+  }, [])
+  if (!signedIn) return <small className="hint">{t('Przypomnienia działają po zalogowaniu.')}</small>
+  if (status === null || status === 'on') return null
+  return <small className="hint">{t('Włącz powiadomienia w Ustawieniach, żeby przypomnienie przyszło także przy zamkniętym Planline. Przy otwartym zobaczysz je na ekranie.')}</small>
 }
