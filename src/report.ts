@@ -21,6 +21,10 @@ export interface Report {
   bestDay: { date: ISODate; done: number } | null
   /** zrobione zadania w kolejnych odcinkach okresu: dni tygodnia albo tygodnie miesiąca */
   bars: { from: ISODate; done: number }[]
+  /** każdy dzień okresu: ile zadań zrobiono i czy wśród nich była gwiazdka */
+  cells: { date: ISODate; done: number; star: boolean }[]
+  /** najlepszy wynik we wcześniejszych okresach tego samego rodzaju (0 = brak historii) */
+  record: number
   /** ile tygodni z rzędu (do tego okresu włącznie) miało zrobioną przynajmniej jedną North Star */
   streak: number
 }
@@ -76,9 +80,19 @@ export function buildReport(tasks: Task[], kind: Period, day: ISODate, now: ISOD
   const end = addDays(to, -1)
   const streak = starStreak(tasks, end < now ? end : now).current
 
-  let days = 0
-  for (let d = from; d < to; d = addDays(d, 1)) days++
-  return { kind, from, to, done: done.length, before, starsDone: stars.filter((t) => t.done).length, starsAll: stars.length, activeDays: perDay.size, days, bestDay, bars, streak }
+  const starDays = new Set(done.filter((t) => t.northStar).map((t) => t.date!))
+  const cells: Report['cells'] = []
+  for (let d = from; d < to; d = addDays(d, 1)) cells.push({ date: d, done: perDay.get(d) ?? 0, star: starDays.has(d) })
+  const days = cells.length
+
+  const earlier = new Map<ISODate, number>()
+  for (const t of tasks) {
+    if (!t.date || t.date >= from || !isDone(t)) continue
+    const p = periodOf(kind, t.date)[0]
+    earlier.set(p, (earlier.get(p) ?? 0) + 1)
+  }
+  const record = Math.max(0, ...earlier.values())
+  return { kind, from, to, done: done.length, before, starsDone: stars.filter((t) => t.done).length, starsAll: stars.length, activeDays: perDay.size, days, bestDay, bars, cells, record, streak }
 }
 
 // --- seria tygodni: wszystkie kluczowe zadania (gwiazdki) tygodnia zrobione ---
