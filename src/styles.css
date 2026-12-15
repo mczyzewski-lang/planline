@@ -6935,3 +6935,7 @@ html {
   margin-right: -4px;
   justify-items: center;
 }
+
+.linkbtn{background:none;border:0;padding:6px 0;margin-top:10px;font:inherit;font-size:14px;font-weight:600;color:var(--accent);cursor:pointer;text-align:left}
+.linkbtn--danger{color:var(--danger)}
+.linkbtn:hover{text-decoration:underline}

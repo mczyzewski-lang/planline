@@ -182,7 +182,7 @@ async function call(url: string, init?: RequestInit) {
     const body = await res.json().catch(() => null)
     throw new Error(body?.error?.message ?? `Google Calendar: błąd ${res.status}`)
   }
-  return res.json()
+  return res.status === 204 ? null : res.json()
 }
 
 function mapEvent(e: any): GoogleEvent | null {
@@ -246,19 +246,65 @@ export async function listEvents(from: ISODate, to: ISODate): Promise<GoogleEven
 }
 
 /** Tworzy w Kalendarzu wydarzenie z linkiem Google Meet na podstawie zadania. */
-export async function createMeet(task: Task): Promise<GoogleEvent> {
-  if (!task.date || !task.time) throw new Error('Ustaw datę i godzinę, aby utworzyć spotkanie.')
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+export const isEmail = (v: string) => EMAIL.test(v.trim())
+
+function eventTimes(task: Task) {
   const duration = task.duration ?? 30
-  const end = endTime(task.time, duration)
-  const endDate = end < task.time ? addDays(task.date, 1) : task.date
+  const end = endTime(task.time!, duration)
+  const endDate = end < task.time! ? addDays(task.date!, 1) : task.date!
   const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone
-  const data = await call(`${API}?conferenceDataVersion=1`, {
+  return { start: { dateTime: toRFC3339(task.date!, task.time!), timeZone }, end: { dateTime: toRFC3339(endDate, end), timeZone } }
+}
+
+/** Przenosi zmianę tytułu albo terminu zadania do wydarzenia, które Planline utworzył w Kalendarzu. */
+export async function updateEvent(id: string, task: Task): Promise<void> {
+  if (!task.date || !task.time) return
+  await call(`${API}/${encodeURIComponent(id)}?sendUpdates=all`, {
+    method: 'PATCH',
+    body: JSON.stringify({ summary: task.title, ...eventTimes(task) }),
+  })
+}
+
+/** Dopisuje gościa do wydarzenia; Google wysyła mu zaproszenie e-mailem. */
+export async function inviteGuest(id: string, email: string): Promise<GoogleEvent> {
+  const url = `${API}/${encodeURIComponent(id)}`
+  const current = await call(url)
+  const attendees: any[] = current.attendees ?? []
+  if (!attendees.some((a) => a.email?.toLowerCase() === email.toLowerCase())) attendees.push({ email })
+  const data = await call(`${url}?sendUpdates=all&conferenceDataVersion=1`, { method: 'PATCH', body: JSON.stringify({ attendees }) })
+  const ev = mapEvent(data)
+  if (!ev) throw new Error('Google nie zwróciło wydarzenia.')
+  return ev
+}
+
+/** Usuwa wydarzenie utworzone przez Planline. Brak wydarzenia (już usunięte w Kalendarzu) nie jest błędem. */
+export async function deleteEvent(id: string): Promise<void> {
+  const token = await freshToken()
+  if (!token) throw new AuthExpired()
+  const res = await fetch(`${API}/${encodeURIComponent(id)}?sendUpdates=all`, { method: 'DELETE', headers: { Authorization: `Bearer ${token}` } })
+  if (!res.ok && res.status !== 404 && res.status !== 410) throw new Error(`Google Calendar: błąd ${res.status}`)
+}
+
+/** Cofa dostęp Planline do konta Google: na serwerze (token odświeżania) i w tej przeglądarce. */
+export async function revokeAccess(): Promise<void> {
+  const session = localStorage.getItem(SESSION_KEY)
+  const t = storedToken()
+  if (session) await fetch('/api/auth/google', { method: 'DELETE', headers: { Authorization: `Bearer ${session}` } }).catch(() => {})
+  if (t) await fetch(`https://oauth2.googleapis.com/revoke?token=${encodeURIComponent(t)}`, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' } }).catch(() => {})
+  sessionStorage.removeItem(TOKEN_KEY)
+  localStorage.removeItem(RENEWABLE_KEY)
+}
+
+export async function createMeet(task: Task, guests: string[] = []): Promise<GoogleEvent> {
+  if (!task.date || !task.time) throw new Error('Ustaw datę i godzinę, aby utworzyć spotkanie.')
+  const data = await call(`${API}?conferenceDataVersion=1&sendUpdates=all`, {
     method: 'POST',
     body: JSON.stringify({
       summary: task.title,
       description: task.notes || undefined, // Kalendarz Google przyjmuje proste formatowanie HTML
-      start: { dateTime: toRFC3339(task.date, task.time), timeZone },
-      end: { dateTime: toRFC3339(endDate, end), timeZone },
+      ...eventTimes(task),
+      attendees: guests.length ? guests.map((email) => ({ email })) : undefined,
       conferenceData: {
         createRequest: { requestId: `planline-${task.id}`, conferenceSolutionKey: { type: 'hangoutsMeet' } },
       },

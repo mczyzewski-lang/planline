@@ -45,6 +45,8 @@ interface Props {
 export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }: Props) {
   const { settings } = useStore()
   const [creating, setCreating] = useState(false)
+  const [guest, setGuest] = useState('')
+  const [inviting, setInviting] = useState(false)
   const [newItem, setNewItem] = useState('')
   // świeżo dodane podzadanie dostaje krótkie podświetlenie, jak nowe zadanie na liście
   const [freshItem, setFreshItem] = useState<string | null>(null)
@@ -120,6 +122,23 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
     ['Później', null],
   ]
 
+  const invite = async () => {
+    const email = guest.trim()
+    if (!g.isEmail(email)) return toast('Wpisz poprawny adres e-mail gościa.')
+    if (!task.gEventId) return createMeet()
+    setInviting(true)
+    try {
+      const ev = await g.inviteGuest(task.gEventId, email)
+      patch({ attendees: ev.attendees })
+      setGuest('')
+      toast(`Zaproszenie wysłane: ${email}`)
+    } catch (e) {
+      toast((e as Error).message)
+    } finally {
+      setInviting(false)
+    }
+  }
+
   const createMeet = async () => {
     if (!settings.googleConnected || !g.hasToken()) {
       toast('Najpierw zaloguj się przez Google.')
@@ -128,15 +147,18 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
     }
     setCreating(true)
     try {
-      const ev = await g.createMeet(task)
+      const guests = g.isEmail(guest) ? [guest.trim()] : []
+      const ev = await g.createMeet(task, guests)
+      if (guests.length) setGuest('')
       patch({
         kind: 'meet',
         duration: task.duration ?? 30,
         meetLink: ev.meetLink,
         gEventId: ev.id,
         gHtmlLink: ev.htmlLink,
+        attendees: ev.attendees,
       })
-      toast('Spotkanie utworzone w Kalendarzu Google.')
+      toast(guests.length ? 'Spotkanie utworzone, zaproszenie wysłane.' : 'Spotkanie utworzone w Kalendarzu Google.')
     } catch (e) {
       toast((e as Error).message)
     } finally {
@@ -498,6 +520,26 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
                 <span className="field-value">{task.organizer}</span>
               </div>
             )}
+            {!locked && (task.gEventId || !task.meetLink) && settings.googleConnected && (
+              <div className="field field--stack">
+                <span className="field-label">Zaproś gościa</span>
+                <div className="meet-row">
+                  <input
+                    type="email"
+                    className="input"
+                    placeholder="e-mail gościa"
+                    value={guest}
+                    onChange={(e) => setGuest(e.target.value)}
+                    onKeyDown={(e) => e.key === 'Enter' && invite()}
+                    aria-label="E-mail gościa"
+                  />
+                  <button className="btn" onClick={invite} disabled={inviting || creating || !guest.trim() || !task.date || !task.time}>
+                    {inviting ? 'Wysyłam…' : 'Zaproś'}
+                  </button>
+                </div>
+                <small className="hint">Google wyśle zaproszenie z linkiem do spotkania.</small>
+              </div>
+            )}
             {!!task.attendees?.length && (
               <div className="field field--stack">
                 <span className="field-label">Uczestnicy ({task.attendees.length})</span>
@@ -646,7 +688,7 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
               {locked
                 ? ' zniknie z Planline na stałe, ale zostanie w Kalendarzu Google.'
                 : task.gEventId
-                  ? ' zostanie usunięte z Planline. Wydarzenie w Kalendarzu Google pozostanie.'
+                  ? ' zostanie usunięte z Planline i z Kalendarza Google.'
                   : ' zostanie usunięte razem z notatkami i podzadaniami.'}
             </p>
             <div className="confirm-actions">
@@ -657,7 +699,12 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
                 className="btn btn--danger"
                 onClick={() => {
                   const removed = deleteTask(task.id)
-                  if (removed) onDeleted(removed)
+                  if (!removed) return
+                  if (removed.gEventId && !removed.gSynced) {
+                    // wydarzenie utworzył Planline, więc znika razem z zadaniem; cofnięcie przywraca samo zadanie
+                    g.deleteEvent(removed.gEventId).catch((e) => toast((e as Error).message))
+                    onDeleted({ ...removed, gEventId: undefined, gHtmlLink: undefined, meetLink: undefined, attendees: undefined })
+                  } else onDeleted(removed)
                 }}
               >
                 Usuń

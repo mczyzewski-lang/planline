@@ -419,6 +419,24 @@ api.post(
   }),
 )
 
+// Odłączenie konta Google: cofamy token odświeżania w Google i zapominamy go.
+api.delete(
+  '/auth/google',
+  requireAuth,
+  wrap(async (req, res) => {
+    const [row] = await q('select google_refresh from users where id = $1', [req.user.id])
+    const refresh = row?.google_refresh ? unseal(row.google_refresh) : null
+    if (refresh) {
+      await fetch(`${process.env.GOOGLE_REVOKE_URL || 'https://oauth2.googleapis.com/revoke'}?token=${encodeURIComponent(refresh)}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      }).catch(() => {})
+    }
+    await q('update users set google_refresh = null where id = $1', [req.user.id])
+    res.json({ ok: true })
+  }),
+)
+
 if (DEV_AUTH) {
   api.post(
     '/auth/dev',

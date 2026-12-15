@@ -21,3 +21,9 @@ export function signOut() {
   g.disconnect()
   setUser(null)
 }
+
+/** Odłącza konto Google: cofa dostęp Planline w Google i wylogowuje. */
+export async function disconnectGoogle() {
+  await g.revokeAccess()
+  signOut()
+}

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Avatar } from './Avatar'
-import { builtInClientId, clientId, signIn, signOut } from './auth'
+import { builtInClientId, clientId, disconnectGoogle, signIn, signOut } from './auth'
 import * as g from './google'
 import { GoogleG } from './Login'
 import { Star3D } from './Board'
@@ -236,6 +236,17 @@ export function SettingsSheet({ onClose, onSync, syncing, toast }: Props) {
                   Wyloguj
                 </button>
               </div>
+              <button
+                className="linkbtn linkbtn--danger"
+                onClick={async () => {
+                  if (!window.confirm('Odłączyć konto Google? Planline straci dostęp do Twojego Kalendarza, a Ty zostaniesz wylogowany.')) return
+                  await disconnectGoogle()
+                  toast('Konto Google odłączone. Planline nie ma już dostępu do Kalendarza.')
+                }}
+              >
+                Odłącz konto Google
+              </button>
+              <small className="hint">Odłączenie cofa dostęp Planline do Kalendarza w Twoim koncie Google.</small>
             </>
           ) : (
             <>
