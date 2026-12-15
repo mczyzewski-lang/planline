@@ -18,10 +18,10 @@ import { IconAsk } from './IconAsk'
 import { slideIn, slideSwap, useSwipe } from './swipe'
 import { restoreOwnedPlans } from './shop/plan'
 import { preloadFx } from './fx'
-import { ChevLeft, ChevRight, Close, Gear, Inbox, Logo, Pause, Play, Plus, Spaces, Star, Timer } from './icons'
+import { Chat, ChevLeft, ChevRight, Close, Gear, Inbox, Logo, Pause, Play, Plus, Spaces, Star, Timer } from './icons'
 import { Landing } from './landing/Landing'
 import { Login } from './Login'
-import { setNotifier } from './notify'
+import { setNotifier, type ToastMeta } from './notify'
 import { QuickAdd } from './QuickAdd'
 import { t } from './i18n'
 import { SettingsSheet } from './SettingsSheet'
@@ -43,6 +43,7 @@ interface ToastState {
   msg: string
   undo?: () => void
   open?: () => void
+  meta?: ToastMeta
 }
 
 const STRIP_DAYS = '.strip-day:not(.strip-later)'
@@ -100,8 +101,8 @@ export default function App() {
   const [toastState, setToastState] = useState<ToastState | null>(null)
   const toastTimer = useRef<number>(undefined)
 
-  const toast = useCallback((msg: string, undo?: () => void, open?: () => void) => {
-    setToastState({ msg, undo, open })
+  const toast = useCallback((msg: string, undo?: () => void, open?: () => void, meta?: ToastMeta) => {
+    setToastState({ msg, undo, open, meta })
     clearTimeout(toastTimer.current)
     toastTimer.current = window.setTimeout(() => setToastState(null), undo || open ? 6000 : 3500)
   }, [])
@@ -494,8 +495,12 @@ export default function App() {
 
       <IconAsk />
       {toastState && (
-        <div className="toast" role="status">
-          <span>{toastState.msg}</span>
+        <div className={`toast ${toastState.meta ? 'toast--rich' : ''}`} role="status">
+          {toastState.meta?.icon && <span className="toast-icon">{toastState.meta.icon === 'spaces' ? <Spaces width={18} height={18} /> : <Chat width={18} height={18} />}</span>}
+          <span className="toast-text">
+            {toastState.meta?.title && <b>{toastState.meta.title}</b>}
+            <span>{toastState.msg}</span>
+          </span>
           {toastState.open && (
             <button
               onClick={() => {

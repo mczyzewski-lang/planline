@@ -333,12 +333,16 @@ async function overview(userId) {
          from messages msg
          left join reads r on r.user_id = $1 and r.space_id = msg.space_id
            and r.peer_id = case when msg.recipient_id is null then 0 else msg.sender_id end
-         where msg.space_id = any($2) and msg.sender_id <> $1
+         where msg.space_id = any($2) and msg.sender_id <> $1 and msg.kind <> 'join'
            and (msg.recipient_id is null or msg.recipient_id = $1)
            and msg.id > coalesce(r.last_id, 0)
          group by 1, 2`,
         [userId, ids],
       )
+    : []
+  // dokąd doczytali inni: kanał (peer 0) i rozmowy prywatne ze mną
+  const seen = ids.length
+    ? await q('select user_id, space_id, peer_id, last_id from reads where space_id = any($2) and user_id <> $1 and (peer_id = 0 or peer_id = $1)', [userId, ids])
     : []
   const tasks = ids.length ? await q('select * from space_tasks where space_id = any($1) order by id', [ids]) : []
   return spaces.map((s) => ({
@@ -351,6 +355,13 @@ async function overview(userId) {
     inviteCode: Number(s.owner_id) === Number(userId) ? s.invite_code : null,
     members: members.filter((m) => m.space_id === s.id).map((m) => ({ id: Number(m.id), name: m.name, email: m.email, picture: m.picture })),
     unread: Object.fromEntries(unread.filter((u) => u.space_id === s.id).map((u) => [Number(u.peer_id), u.n])),
+    seen: seen
+      .filter((r) => r.space_id === s.id)
+      .reduce((acc, r) => {
+        const thread = Number(r.peer_id) === PEER_CHANNEL ? PEER_CHANNEL : Number(r.user_id)
+        ;(acc[thread] ??= {})[Number(r.user_id)] = Number(r.last_id)
+        return acc
+      }, {}),
   }))
 }
 
@@ -484,7 +495,13 @@ api.post(
     const [space] = await q('select id from spaces where invite_code = $1', [String(req.body?.code ?? '')])
     if (!space) throw fail(404, 'To zaproszenie jest już nieaktualne.')
     const added = await q('insert into members (space_id, user_id) values ($1, $2) on conflict do nothing returning 1', [space.id, req.user.id])
-    if (added.length) push(await memberIds(space.id), { type: 'refresh' })
+    if (added.length) {
+      const ids = await memberIds(space.id)
+      push(ids, { type: 'refresh' })
+      // wpis na czacie przestrzeni: wszyscy widzą, kto i kiedy dołączył
+      const [m] = await q(`insert into messages (space_id, sender_id, kind) values ($1, $2, 'join') returning *`, [space.id, req.user.id])
+      push(ids, { type: 'message', message: messageRow(m), name: req.user.name })
+    }
     res.json({ spaceId: Number(space.id) })
   }),
 )
@@ -1749,11 +1766,18 @@ api.post(
   '/read',
   requireAuth,
   wrap(async (req, res) => {
+    const spaceId = Number(req.body?.spaceId)
+    const peer = Number(req.body?.peer) || PEER_CHANNEL
+    const lastId = Number(req.body?.lastId) || 0
+    await requireMember(spaceId, req.user.id)
     await q(
       `insert into reads (user_id, space_id, peer_id, last_id) values ($1, $2, $3, $4)
        on conflict (user_id, space_id, peer_id) do update set last_id = greatest(reads.last_id, excluded.last_id)`,
-      [req.user.id, Number(req.body?.spaceId), Number(req.body?.peer) || PEER_CHANNEL, Number(req.body?.lastId) || 0],
+      [req.user.id, spaceId, peer, lastId],
     )
+    // nadawcy widzą od razu, że wiadomość została przeczytana
+    const to = peer === PEER_CHANNEL ? await memberIds(spaceId) : [peer, Number(req.user.id)]
+    push(to, { type: 'read', spaceId, userId: Number(req.user.id), peer, lastId })
     res.json({ ok: true })
   }),
 )

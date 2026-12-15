@@ -1483,6 +1483,17 @@ function Thread({ view, me, peer, space, toast, onOpenTasks }: { view: ThreadRef
   }
 
   let lastDay = ''
+  // znaczniki przeczytania: pod ostatnią moją wiadomością i pod ostatnią, którą ktoś już widział
+  const seen = space?.seen?.[view.peer] ?? {}
+  const readersOf = (id: number) =>
+    Object.entries(seen)
+      .filter(([uid, last]) => Number(uid) !== me.id && last >= id)
+      .map(([uid]) => person(view.spaceId, Number(uid)))
+      .filter((p) => !!p)
+  const mine = (list ?? []).filter((m) => m.senderId === me.id && m.kind !== 'join')
+  const lastOwnId = mine[mine.length - 1]?.id
+  const lastReadId = [...mine].reverse().find((m) => readersOf(m.id).length)?.id
+  const others = (space?.members.length ?? 1) - 1
   return (
     <>
       <div className="panel-body social-thread">
@@ -1499,6 +1510,16 @@ function Thread({ view, me, peer, space, toast, onOpenTasks }: { view: ThreadRef
             lastDay = day
             const own = m.senderId === me.id
             const sender = person(view.spaceId, m.senderId)
+            if (m.kind === 'join')
+              return (
+                <div key={m.id}>
+                  {showDay && <div className="social-day">{day}</div>}
+                  <div className="msg-status" title={clock(m.createdAt)}>
+                    {tr('{who} dołącza do przestrzeni', { who: sender?.name ?? tr('Nowa osoba') })}
+                  </div>
+                </div>
+              )
+            const readers = own && (m.id === lastOwnId || m.id === lastReadId) ? readersOf(m.id) : null
             const grouped = !showDay && i > 0 && list[i - 1].senderId === m.senderId && list[i - 1].kind === 'text' && m.kind === 'text'
             return (
               <div key={m.id}>
@@ -1511,6 +1532,18 @@ function Thread({ view, me, peer, space, toast, onOpenTasks }: { view: ThreadRef
                     <p className="msg-bubble" title={clock(m.createdAt)}>
                       <Body m={m} space={space} meId={me.id} onOpenTasks={onOpenTasks} />
                     </p>
+                  )}
+                  {readers && (
+                    <small className={`msg-read ${readers.length ? 'is-read' : ''}`}>
+                      <Check width={13} height={13} />
+                      {readers.length === 0
+                        ? tr('Wysłano')
+                        : view.peer !== CHANNEL
+                          ? tr('Przeczytano')
+                          : readers.length >= others
+                            ? tr('Przeczytali wszyscy')
+                            : tr('Przeczytali: {names}', { names: readers.map((p) => first(p.name)).join(', ') })}
+                    </small>
                   )}
                 </div>
               </div>

@@ -43,6 +43,8 @@ export interface Space {
   members: Person[]
   /** nieprzeczytane wg rozmówcy; 0 = wspólny kanał */
   unread: Record<number, number>
+  /** wątek (0 = kanał, inaczej id rozmówcy) -> osoba -> id ostatniej przeczytanej wiadomości */
+  seen?: Record<number, Record<number, number>>
 }
 export interface ProposedTask {
   title: string
@@ -62,7 +64,7 @@ export interface Message {
   spaceId: number
   senderId: number
   recipientId: number | null
-  kind: 'text' | 'task'
+  kind: 'text' | 'task' | 'join'
   body: string
   task: ProposedTask | null
   status: ProposalStatus | null
@@ -288,9 +290,22 @@ export const subscribeSocial = (l: () => void) => {
 }
 export const socialState = () => state
 
-function onEvent(ev: { type: string; message?: Message; action?: string; actorId?: number; task?: SpaceTask }) {
+function onEvent(ev: { type: string; message?: Message; action?: string; actorId?: number; task?: SpaceTask; name?: string; spaceId?: number; userId?: number; peer?: number; lastId?: number }) {
   if (ev.type === 'plan') return planHandler?.()
   if (ev.type === 'refresh') return void refresh().catch(() => {})
+  if (ev.type === 'read') {
+    if (!state.me || !ev.spaceId || !ev.userId) return
+    // moje drugie urządzenie doczytało rozmowę - tu też znika licznik
+    if (ev.userId === state.me.id) return bumpUnread({ spaceId: ev.spaceId, peer: ev.peer ?? CHANNEL }, 0)
+    const thread = ev.peer ? ev.userId : CHANNEL
+    return set({
+      spaces: state.spaces.map((s) => {
+        if (s.id !== ev.spaceId) return s
+        const now = s.seen?.[thread]?.[ev.userId!] ?? 0
+        return { ...s, seen: { ...s.seen, [thread]: { ...s.seen?.[thread], [ev.userId!]: Math.max(now, ev.lastId ?? 0) } } }
+      }),
+    })
+  }
   if (ev.type === 'spacetask') {
     const t = ev.task
     // autor dowiaduje się, kto wziął i kto skończył jego zadanie
@@ -318,17 +333,23 @@ function onEvent(ev: { type: string; message?: Message; action?: string; actorId
   if (ev.type === 'message') {
     if (list && !list.some((x) => x.id === m.id)) set({ threads: { ...state.threads, [k]: [...list, m] } })
     if (m.senderId === state.me.id) return
+    const where = state.spaces.find((s) => s.id === m.spaceId)?.name
+    if (m.kind === 'join') {
+      // lista osób dojdzie osobnym odświeżeniem, więc imię przychodzi razem ze zdarzeniem
+      const who = (ev.name ?? person(m.spaceId, m.senderId)?.name ?? tr('Ktoś')).split(' ')[0]
+      if (watching(t)) markRead(t, m.id)
+      else notify(tr('{who} dołącza do przestrzeni', { who }), () => openSpace(m.spaceId, 'chat'), { title: where, icon: 'spaces' })
+      return
+    }
     if (watching(t)) markRead(t, m.id)
     else {
       bumpUnread(t, 1)
       // nowa wiadomość pokazuje się w głównym widoku, z przejściem do rozmowy
       const who = person(m.spaceId, m.senderId)?.name.split(' ')[0] ?? tr('Ktoś')
       const mentioned = m.mentions?.some((x) => x.type === 'user' && x.id === state.me!.id)
-      const where = state.spaces.find((s) => s.id === m.spaceId)?.name
       const text = m.kind === 'task' ? tr('proponuje Ci zadanie: {title}', { title: m.task?.title ?? '' }) : plainText(m.body).length > 80 ? `${plainText(m.body).slice(0, 80)}…` : plainText(m.body)
-      notify(mentioned ? tr('{who} wspomina o Tobie: {text}', { who, text }) : t.peer === CHANNEL && where ? tr('{who} w „{where}”: {text}', { who, where, text }) : `${who}: ${text}`, () =>
-        t.peer === CHANNEL ? openSpace(t.spaceId, 'chat') : openThread(t),
-      )
+      const title = mentioned ? tr('{who} wspomina o Tobie', { who }) : t.peer === CHANNEL && where ? tr('{who} w „{where}”', { who, where }) : who
+      notify(text, () => (t.peer === CHANNEL ? openSpace(t.spaceId, 'chat') : openThread(t)), { title, icon: 'chat' })
     }
   } else if (ev.type === 'update') {
     if (list) set({ threads: { ...state.threads, [k]: list.map((x) => (x.id === m.id ? m : x)) } })

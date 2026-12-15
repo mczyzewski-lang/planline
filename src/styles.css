@@ -1122,6 +1122,54 @@ label.when-block {
   color: var(--star);
   font-weight: 700;
   min-height: 28px;
+  flex: none;
+  white-space: nowrap;
+}
+/* powiadomienie z rozmowy: ikona, kto i gdzie, pod spodem treść */
+.toast--rich {
+  width: min(420px, calc(100vw - 24px));
+  gap: 12px;
+  padding: 10px 14px 10px 10px;
+  border-radius: 16px;
+}
+.toast-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.14);
+}
+.toast-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  line-height: 1.35;
+}
+.toast-text b {
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.toast--rich .toast-text > span {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  color: rgba(255, 255, 255, 0.82);
+}
+.toast--rich button {
+  padding: 0 12px;
+  min-height: 34px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
 }
 
 /* --- desktop: cały tydzień + panel z prawej --- */
@@ -6943,3 +6991,29 @@ html {
 .task-icon--space { color: var(--accent); }
 
 .voice-live { max-height: 9.5em; overflow-y: auto; margin: 4px 0 12px; padding: 12px 14px; border-radius: 14px; background: var(--accent-soft); color: var(--ink); font-size: 16px; line-height: 1.45; text-align: left; display: flex; flex-direction: column-reverse; }
+
+/* wpis systemowy na czacie (ktoś dołączył) i znacznik przeczytania */
+.msg-status {
+  margin: 12px auto 4px;
+  width: fit-content;
+  max-width: 90%;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+}
+.msg-read {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin: 3px 4px 0;
+  color: var(--faint);
+  font-size: 11px;
+  font-weight: 600;
+}
+.msg-read.is-read {
+  color: var(--accent);
+}
