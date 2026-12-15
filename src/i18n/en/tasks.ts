@@ -1,5 +1,6 @@
 /** Angielskie teksty: plan tygodnia, szczegóły zadania, ustawienia, pliki, Google. */
 export default {
+  'Zadanie z przestrzeni': 'Task from a space',
   // szczegóły zadania
   'Powtarzane: {how}.': 'Repeats: {how}.',
   'Zadanie nie będzie się powtarzać.': 'This task will not repeat.',

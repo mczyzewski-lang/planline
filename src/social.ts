@@ -463,7 +463,13 @@ export async function removeMember(spaceId: number, userId: number) {
   if (state.view?.spaceId === spaceId && (state.view.peer === userId || userId === state.me?.id)) set({ view: null })
   await refresh()
 }
-export const inviteUrl = (code: string) => `${location.origin}${location.pathname}?join=${code}`
+/** Adres w zaproszeniu: własna domena zamiast technicznego adresu hostingu, pod którym działa ta sama aplikacja. */
+const publicOrigin = () => {
+  const set = (import.meta.env.VITE_PUBLIC_URL ?? '').trim().replace(/\/$/, '')
+  if (set) return set
+  return location.hostname.endsWith('.railway.app') ? 'https://planline.com' : location.origin
+}
+export const inviteUrl = (code: string) => `${publicOrigin()}${location.pathname}?join=${code}`
 
 // --- ukończenie przyjętego zadania wraca do proponującego ---
 

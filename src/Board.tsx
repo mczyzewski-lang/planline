@@ -4,7 +4,7 @@ import { addDays, dayMonth, dayNum, formatDuration, longDate, today, weekdayShor
 import { toggleDone } from './actions'
 import { flyStar, mountStar } from './star3d'
 import { TaskIcon, taskIconOf } from './taskIcons'
-import { Check, Clock, MeetLogo, Repeat, Rollover, Star, Video } from './icons'
+import { Check, Clock, MeetLogo, Repeat, Rollover, Star, Video, Spaces } from './icons'
 import { QuickAdd } from './QuickAdd'
 import { holidayOn, isDayOff, moveTasks, nextWorkday, openTasksOn, plannedMinutes, tasksFor, toggleDayOff, useStore, type Task } from './store'
 
@@ -194,10 +194,16 @@ export function TaskItem({ task, selected, picked, selecting, dragIds, onOpen, o
             <Rollover width={13} height={13} />
           </span>
         )}
-        {icon && (
-          <span className="task-icon" title={icon.label}>
-            <TaskIcon icon={icon} />
+        {task.spaceTaskId ? (
+          <span className="task-icon task-icon--space" title={t('Zadanie z przestrzeni')}>
+            <Spaces width={18} height={18} />
           </span>
+        ) : (
+          icon && (
+            <span className="task-icon" title={icon.label}>
+              <TaskIcon icon={icon} />
+            </span>
+          )
         )}
         {task.kind === 'meet' &&
           (task.meetLink ? (
