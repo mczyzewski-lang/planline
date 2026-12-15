@@ -282,13 +282,23 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
               {section === 'remind' && task.date && task.time && (
                 <div className="menu-sub">
                   {REMINDERS.map((m) => (
-                    <button key={m} role="menuitemradio" aria-checked={task.remind === m} onClick={() => patch({ remind: m })}>
+                    <button key={m} role="menuitemradio" aria-checked={task.remind === m} onClick={() => {
+                        patch({ remind: m })
+                        setMenu(false)
+                      }}
+                    >
                       {m === 0 ? t('O czasie') : t('{d} przed', { d: formatDuration(m) })}
                       {task.remind === m && <Check width={16} height={16} />}
                     </button>
                   ))}
                   {typeof task.remind === 'number' && (
-                    <button role="menuitem" onClick={() => patch({ remind: null })}>
+                    <button
+                      role="menuitem"
+                      onClick={() => {
+                        patch({ remind: null })
+                        setMenu(false)
+                      }}
+                    >
                       {t('Nie przypominaj')}
                     </button>
                   )}
