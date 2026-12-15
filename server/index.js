@@ -1,6 +1,6 @@
 // Serwer Planline: podaje zbudowaną aplikację i obsługuje przestrzenie (czat + propozycje zadań).
 // Zadania użytkowników zostają w ich przeglądarkach - serwer zna tylko to, co ktoś komuś zaproponował.
-import { createCipheriv, createDecipheriv, createHash, randomBytes } from 'node:crypto'
+import { createCipheriv, createDecipheriv, createHash, createHmac, randomBytes } from 'node:crypto'
 import { existsSync, readFileSync } from 'node:fs'
 import { createServer } from 'node:http'
 import path from 'node:path'
@@ -143,6 +143,28 @@ create table if not exists voice_uses (
   day date not null,
   count int not null default 0,
   primary key (user_id, day)
+);
+alter table users add column if not exists email_off boolean not null default false;
+create table if not exists settings (
+  key text primary key,
+  value jsonb not null
+);
+create table if not exists email_sequences (
+  stage text primary key,
+  enabled boolean not null default false,
+  enabled_at timestamptz,
+  steps jsonb not null
+);
+create table if not exists email_log (
+  id bigserial primary key,
+  user_id bigint not null references users(id) on delete cascade,
+  stage text not null,
+  step text not null,
+  subject text not null,
+  status text not null default 'sending',
+  error text,
+  at timestamptz not null default now(),
+  unique (user_id, stage, step)
 );
 create table if not exists plans (
   user_id bigint primary key references users(id) on delete cascade,
@@ -796,6 +818,7 @@ function vaultOpen(sealed) {
 const PROVIDERS = {
   elevenlabs: { label: 'ElevenLabs', use: 'Transkrypcja notatek głosowych' },
   anthropic: { label: 'Anthropic (Claude)', use: 'Rozpisanie notatki głosowej na zadania' },
+  resend: { label: 'Resend', use: 'Wysyłka e-maili do użytkowników (sekwencje w zakładce E-maile)' },
   openai: { label: 'OpenAI', use: 'Rozpisanie notatki głosowej na zadania - wystarczy ten klucz albo klucz Anthropic' },
 }
 async function apiKey(name) {
@@ -842,6 +865,23 @@ async function ordersByUser() {
     out.set(uid, [...(out.get(uid) ?? []), view])
   }
   return out
+}
+// Etap klienta: od konta bez płatności do zakupu. Na nim opiera się pipeline w panelu i sekwencje e-maili.
+const STAGES = [
+  { id: 'signup', label: 'Konto bez płatności', hint: 'Założył konto, nie zaczął żadnej płatności.' },
+  { id: 'checkout', label: 'Zaczął płatność', hint: 'Otworzył okno płatności za plan i go nie opłacił.' },
+  { id: 'buyer', label: 'Kupił plan', hint: 'Ma opłacony gotowy plan.' },
+  { id: 'video', label: 'Plan + wideo', hint: 'Dokupił wideo krok po kroku.' },
+]
+function stageOf(user, orders = []) {
+  const paid = orders.filter((o) => o.paid)
+  const video = paid.find((o) => o.upsell)
+  const open = orders.filter((o) => !o.paid)
+  const reached = ['signup', ...(orders.length ? ['checkout'] : []), ...(paid.length ? ['buyer'] : []), ...(video ? ['video'] : [])]
+  if (video) return { stage: 'video', since: video.created_at, reached }
+  if (paid.length) return { stage: 'buyer', since: paid[0].created_at, reached }
+  if (open.length) return { stage: 'checkout', since: open[open.length - 1].created_at, reached }
+  return { stage: 'signup', since: user.created_at, reached }
 }
 const shopSummary = (orders = []) => {
   const real = orders.filter((o) => o.paid && o.mode === 'live')
@@ -894,7 +934,7 @@ api.get(
   requireAdmin,
   wrap(async (_req, res) => {
     const users = await q(`
-      select u.id, u.email, u.name, u.created_at,
+      select u.id, u.email, u.name, u.created_at, u.email_off,
         p.updated_at as plan_at,
         case when jsonb_typeof(p.data->'tasks') = 'array' then jsonb_array_length(p.data->'tasks') else 0 end as tasks,
         coalesce(f.size, 0) as files_size,
@@ -906,7 +946,12 @@ api.get(
       limit 2000`)
     const orders = await ordersByUser()
     res.json({
-      users: users.map((u) => ({ ...u, id: String(u.id), tasks: Number(u.tasks), files_size: Number(u.files_size), admin: isAdmin(u), shop: shopSummary(orders.get(String(u.id))) })),
+      stages: STAGES,
+      users: users.map((u) => {
+        const mine = orders.get(String(u.id))
+        const st = stageOf(u, mine)
+        return { ...u, id: String(u.id), tasks: Number(u.tasks), files_size: Number(u.files_size), admin: isAdmin(u), shop: shopSummary(mine), stage: st.stage, stage_since: st.since, reached: st.reached }
+      }),
     })
   }),
 )
@@ -952,6 +997,251 @@ api.delete(
     res.json({ ok: true })
   }),
 )
+
+// --- e-maile: sekwencje zależne od etapu klienta ---
+// Każda sekwencja jest domyślnie wyłączona. Po włączeniu dostają ją tylko osoby, które weszły na etap później,
+// więc włączenie nie rozsyła niczego wstecz. Wiadomość wychodzi raz na osobę (unikalny wpis w email_log).
+
+const RESEND_URL = (process.env.RESEND_BASE_URL || 'https://api.resend.com').replace(/\/$/, '')
+const PUBLIC_URL = (process.env.PUBLIC_URL || 'https://planline.com').replace(/\/$/, '')
+const MAIL_TICK = Number(process.env.MAIL_TICK_MS) || 10 * 60_000
+const MAIL_PER_TICK = 60
+const sid = () => randomBytes(5).toString('hex')
+
+const DEFAULT_SEQUENCES = {
+  signup: [
+    { delay: 1, subject: 'Twój pierwszy tydzień w Planline', body: 'Cześć {imie},\n\nkonto w Planline jest gotowe. Najprościej zacząć tak:\n\n1. Wpisz trzy rzeczy, które chcesz zrobić w tym tygodniu.\n2. Przypisz je do dni.\n3. Jedną z nich oznacz gwiazdką jako kluczowe zadanie tygodnia.\n\nTo zajmuje kilka minut: {link}\n\nPowodzenia,\nPlanline' },
+    { delay: 48, subject: 'Jedno zadanie, które robi tydzień', body: 'Cześć {imie},\n\nw Planline każdy tydzień ma kluczowe zadanie - to jedno, po którym tydzień uznasz za udany, nawet jeśli reszta się posypie.\n\nWybierz je teraz i zaplanuj na konkretny dzień: {link}\n\nPlanline' },
+    { delay: 120, subject: 'Nie wiesz, od czego zacząć? Są gotowe plany', body: 'Cześć {imie},\n\njeśli masz większy cel, a nie chcesz rozpisywać go od zera, zobacz gotowe plany tydzień po tygodniu. Wgrywasz plan do kalendarza i od razu widzisz, co jest do zrobienia w tym tygodniu.\n\nZobacz plany: {link}/gotowy-plan\n\nPlanline' },
+  ],
+  checkout: [
+    { delay: 3, subject: 'Twój plan czeka', body: 'Cześć {imie},\n\nwidzę, że płatność za gotowy plan nie została dokończona. Jeśli coś poszło nie tak albo masz pytanie przed zakupem, odpisz na tę wiadomość.\n\nDo planu wrócisz tutaj: {link}/gotowy-plan\n\nPlanline' },
+  ],
+  buyer: [
+    { delay: 1, subject: 'Plan kupiony - zacznij od tego tygodnia', body: 'Cześć {imie},\n\ndziękuję za zakup planu. Najważniejsze na start: nie czytaj całości naraz. Otwórz Planline i zajmij się tylko zadaniami z bieżącego tygodnia.\n\n{link}\n\nPlanline' },
+    { delay: 72, subject: 'Jak idzie pierwszy tydzień planu?', body: 'Cześć {imie},\n\nminęło kilka dni od zakupu planu. Jeśli jakieś zadanie nie pasuje do Twojej sytuacji, przesuń je albo zmień - plan ma pracować dla Ciebie.\n\nJeśli coś jest niejasne, odpisz na tę wiadomość.\n\n{link}\n\nPlanline' },
+    { delay: 168, subject: 'Tydzień za Tobą', body: 'Cześć {imie},\n\npierwszy tydzień z planem za Tobą. Zamknij to, co zrobione, przenieś resztę na kolejny tydzień i wybierz jedno kluczowe zadanie.\n\n{link}\n\nPlanline' },
+  ],
+  video: [
+    { delay: 24, subject: 'Jak korzystać z wideo do planu', body: 'Cześć {imie},\n\nmasz już plan i wideo krok po kroku. Oglądaj fragment dotyczący bieżącego tygodnia i od razu rób zadania z kalendarza - tak działa to najlepiej.\n\n{link}\n\nPlanline' },
+  ],
+}
+
+async function mailSettings() {
+  const [row] = await q("select value from settings where key = 'mail'")
+  return { from: '', reply_to: '', ...(row?.value ?? {}) }
+}
+async function sequences() {
+  const rows = await q('select stage, enabled, enabled_at, steps from email_sequences')
+  return STAGES.map((st) => {
+    const row = rows.find((r) => r.stage === st.id)
+    return {
+      stage: st.id,
+      label: st.label,
+      hint: st.hint,
+      enabled: Boolean(row?.enabled),
+      enabled_at: row?.enabled_at ?? null,
+      steps: row ? row.steps : DEFAULT_SEQUENCES[st.id].map((s, i) => ({ id: `d${i + 1}`, ...s })),
+    }
+  })
+}
+
+const unsubToken = (id) => createHmac('sha256', vaultKey).update(`unsub:${id}`).digest('base64url').slice(0, 22)
+const unsubUrl = (id) => `${PUBLIC_URL}/api/unsub?u=${id}&t=${unsubToken(id)}`
+const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
+const fillMail = (text, user) =>
+  String(text)
+    .replaceAll('{imie}', String(user.name || '').trim().split(/\s+/)[0] || 'Cześć')
+    .replaceAll('{link}', PUBLIC_URL)
+const mailHtml = (body, unsub) => {
+  const paras = esc(body)
+    .split(/\n{2,}/)
+    .map((p) => `<p style="margin:0 0 16px">${p.replace(/\n/g, '<br>').replace(/(https?:\/\/[^\s<]+[^\s<.,;:!?)])/g, '<a href="$1" style="color:#5b5bf0">$1</a>')}</p>`)
+    .join('')
+  return `<div style="font:16px/1.55 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#191d45;max-width:560px">${paras}<p style="margin:28px 0 0;padding-top:14px;border-top:1px solid #e6e7f0;font-size:12px;color:#7a7f9a">Dostajesz tę wiadomość, bo masz konto w Planline. <a href="${unsub}" style="color:#7a7f9a">Wypisz się z takich wiadomości</a>.</p></div>`
+}
+
+/** Wysyła jedną wiadomość; zwraca null albo krótki opis błędu (bez treści i bez adresu). */
+async function sendMail(key, settings, user, step, { test = false } = {}) {
+  const unsub = unsubUrl(user.id)
+  const body = fillMail(step.body, user)
+  let res
+  try {
+    res = await fetch(`${RESEND_URL}/emails`, {
+      method: 'POST',
+      headers: { authorization: `Bearer ${key}`, 'content-type': 'application/json' },
+      body: JSON.stringify({
+        from: settings.from,
+        to: [user.email],
+        ...(settings.reply_to ? { reply_to: settings.reply_to } : {}),
+        subject: `${test ? '[TEST] ' : ''}${fillMail(step.subject, user)}`,
+        text: `${body}\n\n--\nWypisz się z takich wiadomości: ${unsub}`,
+        html: mailHtml(body, unsub),
+        headers: { 'List-Unsubscribe': `<${unsub}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' },
+      }),
+      signal: AbortSignal.timeout(20_000),
+    })
+  } catch {
+    return 'Usługa wysyłki nie odpowiada.'
+  }
+  if (res.ok) return null
+  if (res.status === 401) return 'Klucz Resend jest nieprawidłowy.'
+  if (res.status === 403) return 'Resend odrzucił nadawcę - sprawdź, czy domena adresu „Od” jest zweryfikowana.'
+  if (res.status === 429) return 'Limit wysyłki w Resend.'
+  const data = await res.json().catch(() => null)
+  return `Błąd wysyłki ${res.status}${typeof data?.name === 'string' ? ` (${data.name.slice(0, 60)})` : ''}`
+}
+
+let mailBusy = false
+async function mailTick() {
+  if (mailBusy) return
+  mailBusy = true
+  try {
+    const active = (await sequences()).filter((s) => s.enabled && s.enabled_at && s.steps.length)
+    if (!active.length) return
+    const [key, settings] = await Promise.all([apiKey('resend'), mailSettings()])
+    if (!key || !settings.from) return
+    const [users, orders, sent] = await Promise.all([
+      q('select id, email, name, created_at from users where email_off = false'),
+      ordersByUser(),
+      q('select user_id, stage, step from email_log'),
+    ])
+    const done = new Set(sent.map((r) => `${r.user_id}:${r.stage}:${r.step}`))
+    const now = Date.now()
+    let left = MAIL_PER_TICK
+    for (const u of users) {
+      if (left <= 0) break
+      const st = stageOf(u, orders.get(String(u.id)))
+      const seq = active.find((s) => s.stage === st.stage)
+      const since = new Date(st.since).getTime()
+      if (!seq || since < new Date(seq.enabled_at).getTime()) continue
+      // najwyżej jedna wiadomość na osobę w jednym przebiegu: najwcześniejsza zaległa
+      const step = [...seq.steps].sort((a, b) => a.delay - b.delay).find((s) => since + s.delay * 3600_000 <= now && !done.has(`${u.id}:${seq.stage}:${s.id}`))
+      if (!step) continue
+      const [claim] = await q('insert into email_log (user_id, stage, step, subject) values ($1, $2, $3, $4) on conflict do nothing returning id', [u.id, seq.stage, step.id, String(step.subject).slice(0, 200)])
+      if (!claim) continue
+      left--
+      const error = await sendMail(key, settings, u, step)
+      await q('update email_log set status = $2, error = $3 where id = $1', [claim.id, error ? 'failed' : 'sent', error])
+    }
+  } catch (e) {
+    console.error(`mail: przebieg nieudany (${e?.name ?? 'błąd'})`)
+  } finally {
+    mailBusy = false
+  }
+}
+if (pool) setInterval(mailTick, MAIL_TICK).unref()
+
+const cleanSteps = (steps) => {
+  if (!Array.isArray(steps) || steps.length > 12) throw fail(400, 'Sekwencja może mieć najwyżej 12 wiadomości.')
+  const ids = new Set()
+  return steps.map((s) => {
+    const subject = String(s?.subject ?? '').trim().slice(0, 200)
+    const body = String(s?.body ?? '').trim().slice(0, 8000)
+    const delay = Math.round(Number(s?.delay))
+    if (!subject || !body) throw fail(400, 'Każda wiadomość potrzebuje tematu i treści.')
+    if (!Number.isFinite(delay) || delay < 0 || delay > 24 * 365) throw fail(400, 'Opóźnienie musi mieścić się między 0 godzin a rokiem.')
+    let id = typeof s.id === 'string' && /^[a-z0-9]{1,16}$/.test(s.id) && !ids.has(s.id) ? s.id : sid()
+    ids.add(id)
+    return { id, delay, subject, body }
+  })
+}
+
+api.get(
+  '/admin/mail',
+  requireAuth,
+  requireAdmin,
+  wrap(async (_req, res) => {
+    const [seqs, settings, keyRows, counts, log, [off]] = await Promise.all([
+      sequences(),
+      mailSettings(),
+      q("select name from api_keys where name = 'resend'"),
+      q("select stage, step, count(*) filter (where status = 'sent') as sent, count(*) filter (where status = 'failed') as failed from email_log group by stage, step"),
+      q('select l.at, l.stage, l.subject, l.status, l.error, u.email from email_log l join users u on u.id = l.user_id order by l.id desc limit 100'),
+      q('select count(*) as n from users where email_off'),
+    ])
+    res.json({
+      settings,
+      key: keyRows.length > 0,
+      unsubscribed: Number(off.n),
+      sequences: seqs.map((s) => ({
+        ...s,
+        steps: s.steps.map((st) => {
+          const c = counts.find((r) => r.stage === s.stage && r.step === st.id)
+          return { ...st, sent: Number(c?.sent ?? 0), failed: Number(c?.failed ?? 0) }
+        }),
+      })),
+      log,
+    })
+  }),
+)
+
+api.put(
+  '/admin/mail/settings',
+  requireAuth,
+  requireAdmin,
+  wrap(async (req, res) => {
+    const from = String(req.body?.from ?? '').trim().slice(0, 200)
+    const reply_to = String(req.body?.reply_to ?? '').trim().slice(0, 200)
+    const addr = /^[^@\s<>]+@[^@\s<>]+\.[^@\s<>]+$/
+    if (from && !addr.test(from.replace(/^.*<([^>]+)>\s*$/, '$1'))) throw fail(400, 'Nadawca powinien wyglądać tak: Planline <hej@twojadomena.pl>.')
+    if (reply_to && !addr.test(reply_to)) throw fail(400, 'Adres do odpowiedzi nie wygląda na e-mail.')
+    await q("insert into settings (key, value) values ('mail', $1) on conflict (key) do update set value = excluded.value", [JSON.stringify({ from, reply_to })])
+    res.json({ ok: true })
+  }),
+)
+
+api.put(
+  '/admin/mail/sequences/:stage',
+  requireAuth,
+  requireAdmin,
+  wrap(async (req, res) => {
+    if (!STAGES.some((s) => s.id === req.params.stage)) throw fail(404, 'Nie ma takiego etapu.')
+    const steps = cleanSteps(req.body?.steps)
+    const enabled = req.body?.enabled === true
+    if (enabled) {
+      const [key, settings] = await Promise.all([apiKey('resend'), mailSettings()])
+      if (!key || !settings.from) throw fail(409, 'Żeby włączyć sekwencję, dodaj klucz Resend i ustaw nadawcę.')
+      if (!steps.length) throw fail(400, 'Włączona sekwencja potrzebuje przynajmniej jednej wiadomości.')
+    }
+    // moment włączenia wyznacza, kto dostaje sekwencję: tylko osoby, które weszły na etap po nim
+    await q(
+      `insert into email_sequences (stage, enabled, enabled_at, steps) values ($1, $2, case when $2 then now() end, $3)
+       on conflict (stage) do update set steps = excluded.steps, enabled = excluded.enabled,
+         enabled_at = case when excluded.enabled and not email_sequences.enabled then now() when excluded.enabled then email_sequences.enabled_at end`,
+      [req.params.stage, enabled, JSON.stringify(steps)],
+    )
+    res.json({ ok: true })
+  }),
+)
+
+api.post(
+  '/admin/mail/test',
+  requireAuth,
+  requireAdmin,
+  wrap(async (req, res) => {
+    const [step] = cleanSteps([req.body?.step])
+    const [key, settings] = await Promise.all([apiKey('resend'), mailSettings()])
+    if (!key) throw fail(409, 'Najpierw dodaj klucz Resend w Ustawieniach.')
+    if (!settings.from) throw fail(409, 'Najpierw ustaw nadawcę.')
+    const error = await sendMail(key, settings, req.user, step, { test: true })
+    if (error) throw fail(502, error)
+    res.json({ ok: true, to: req.user.email })
+  }),
+)
+
+// Wypisanie: link z każdej wiadomości, działa bez logowania (także jako „one-click” programów pocztowych).
+const unsubscribe = wrap(async (req, res) => {
+  const id = String(req.query.u ?? '')
+  const ok = /^\d+$/.test(id) && String(req.query.t ?? '') === unsubToken(id)
+  if (ok) await q('update users set email_off = true where id = $1', [id])
+  res
+    .status(ok ? 200 : 400)
+    .type('html')
+    .send(`<!doctype html><html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Planline</title><body style="font:17px/1.5 -apple-system,Segoe UI,Roboto,sans-serif;color:#191d45;display:grid;place-items:center;min-height:90vh;margin:0;padding:24px;text-align:center"><div><h1 style="font-size:22px">${ok ? 'Wypisano' : 'Ten link jest nieprawidłowy'}</h1><p>${ok ? 'Nie będziemy już wysyłać Ci takich wiadomości. Konto w Planline działa bez zmian.' : 'Skopiuj cały link z wiadomości i spróbuj ponownie.'}</p><p><a href="${PUBLIC_URL}" style="color:#5b5bf0">Wróć do Planline</a></p></div></body></html>`)
+})
+api.get('/unsub', unsubscribe)
+api.post('/unsub', unsubscribe)
 
 // --- notatka głosowa: nagranie → transkrypcja → lista zadań ---
 // Nagranie i transkrypcja nie są zapisywane ani logowane; do bazy trafia tylko licznik użyć.
