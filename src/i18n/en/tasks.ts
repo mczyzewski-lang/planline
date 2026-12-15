@@ -141,7 +141,7 @@ export default {
   'Konto Google odłączone. Planline nie ma już dostępu do Kalendarza.': 'Google account disconnected. Planline no longer has access to your Calendar.',
   'Odłącz konto Google': 'Disconnect Google account',
   'Odłączenie cofa dostęp Planline do Kalendarza w Twoim koncie Google.': "Disconnecting revokes Planline's access to Calendar in your Google account.",
-  'Zaloguj się, aby widzieć spotkania z linkami Meet i salami oraz tworzyć spotkania z zadań. Dane idą bezpośrednio między tą przeglądarką a Google.': 'Sign in to see meetings with Meet links and rooms, and to create meetings from tasks. Data goes directly between this browser and Google.',
+  'Zaloguj się, aby widzieć spotkania z linkami Meet i salami oraz tworzyć spotkania z zadań. Spotkania z kalendarza zapisują się w Twoim planie.': 'Sign in to see meetings with Meet links and rooms, and to create meetings from tasks. Calendar meetings are saved in your plan.',
   'Logowanie…': 'Signing in…',
   'Zaloguj się przez Google': 'Sign in with Google',
   'Adres tej aplikacji musi być dodany w Google Cloud Console → Klienty → Autoryzowane źródła JavaScript:': "This app's address must be added in Google Cloud Console → Clients → Authorized JavaScript origins:",

@@ -264,7 +264,7 @@ export function SettingsSheet({ onClose, onSync, syncing, toast }: Props) {
           ) : (
             <>
               <p className="sheet-text">
-                {t('Zaloguj się, aby widzieć spotkania z linkami Meet i salami oraz tworzyć spotkania z zadań. Dane idą bezpośrednio między tą przeglądarką a Google.')}
+                {t('Zaloguj się, aby widzieć spotkania z linkami Meet i salami oraz tworzyć spotkania z zadań. Spotkania z kalendarza zapisują się w Twoim planie.')}
               </p>
               {!builtInClientId && (
                 <label className="field field--stack">
