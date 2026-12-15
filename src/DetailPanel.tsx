@@ -1,3 +1,5 @@
+import { Avatar } from './Avatar'
+import { rememberGuest, suggestGuests } from './contacts'
 import { t } from './i18n'
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { pushStatus, type PushStatus } from './push'
@@ -142,6 +144,7 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
     setInviting(true)
     try {
       const ev = await g.inviteGuest(task.gEventId, email)
+      rememberGuest(email)
       patch({ attendees: ev.attendees })
       setGuest('')
       toast(t('Zaproszenie wysłane: {email}', { email }))
@@ -162,7 +165,10 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
     try {
       const guests = g.isEmail(guest) ? [guest.trim()] : []
       const ev = await g.createMeet(task, guests)
-      if (guests.length) setGuest('')
+      if (guests.length) {
+        rememberGuest(guests[0])
+        setGuest('')
+      }
       patch({
         kind: 'meet',
         duration: task.duration ?? 30,
@@ -604,6 +610,7 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
                     {inviting ? t('Wysyłam…') : t('Zaproś')}
                   </button>
                 </div>
+                <GuestSuggestions query={guest} skip={[...(task.attendees ?? []), settings.user?.email ?? '']} onPick={setGuest} />
                 <small className="hint">{t('Google wyśle zaproszenie z linkiem do spotkania.')}</small>
               </div>
             )}
@@ -794,4 +801,27 @@ function RemindHint() {
   if (!signedIn) return <small className="hint">{t('Przypomnienia działają po zalogowaniu.')}</small>
   if (status === null || status === 'on') return null
   return <small className="hint">{t('Włącz powiadomienia w Ustawieniach, żeby przypomnienie przyszło także przy zamkniętym Planline. Przy otwartym zobaczysz je na ekranie.')}</small>
+}
+
+/** Podpowiedzi gości: przy pustym polu ostatnio i najczęściej zapraszani, przy wpisywaniu pasujący. */
+function GuestSuggestions({ query, skip, onPick }: { query: string; skip: string[]; onPick: (email: string) => void }) {
+  const social = useSyncExternalStore(subscribeSocial, socialState)
+  const members = social.spaces.flatMap((s) => s.members).filter((m) => m.id !== social.me?.id)
+  const list = suggestGuests(query, members, skip)
+  if (!list.length) return null
+  return (
+    <ul className="guests" aria-label={query.trim() ? t('Pasujące osoby') : t('Ostatnio i najczęściej zapraszani')}>
+      {list.map((c) => (
+        <li key={c.email}>
+          <button type="button" onClick={() => onPick(c.email)}>
+            <Avatar user={{ name: c.name || c.email, picture: c.picture }} size={32} />
+            <span>
+              <b>{c.name || c.email}</b>
+              {c.name && <small>{c.email}</small>}
+            </span>
+          </button>
+        </li>
+      ))}
+    </ul>
+  )
 }

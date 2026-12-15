@@ -312,6 +312,8 @@ export default {
   '{who} dołącza do przestrzeni': '{who} joined the space',
   'Nowa osoba': 'New member',
   'Wysłano': 'Sent',
+  'Pasujące osoby': 'Matching people',
+  'Ostatnio i najczęściej zapraszani': 'Recently and most often invited',
   'Tydzień czeka na pierwszy ruch': 'Your week is waiting for the first move',
   'Miesiąc czeka na pierwszy ruch': 'Your month is waiting for the first move',
   'Nowy rekord!': 'New record!',

@@ -1,3 +1,4 @@
+import { rememberCalendar } from './contacts'
 import { t } from './i18n'
 import { addDays, toISO, toRFC3339, endTime, type ISODate } from './dates'
 import type { GoogleEvent, Task, User } from './store'
@@ -226,6 +227,7 @@ function mapEvent(e: any): GoogleEvent | null {
 /** Wydarzenia z głównego kalendarza dla zakresu [from, to). */
 export async function listEvents(from: ISODate, to: ISODate): Promise<GoogleEvent[]> {
   const out: GoogleEvent[] = []
+  const people: { email?: string; name?: string }[] = []
   let pageToken: string | undefined
   do {
     const q = new URLSearchParams({
@@ -239,10 +241,15 @@ export async function listEvents(from: ISODate, to: ISODate): Promise<GoogleEven
     const data = await call(`${API}?${q}`)
     for (const item of data.items ?? []) {
       const ev = mapEvent(item)
-      if (ev) out.push(ev)
+      if (!ev) continue
+      out.push(ev)
+      // z kim się spotykasz - podpowiedzi przy zapraszaniu gości (zostają w przeglądarce)
+      for (const a of item.attendees ?? []) if (!a.resource && !a.self) people.push({ email: a.email, name: a.displayName })
+      if (item.organizer && !item.organizer.self) people.push({ email: item.organizer.email, name: item.organizer.displayName })
     }
     pageToken = data.nextPageToken
   } while (pageToken)
+  rememberCalendar(people.filter((p) => !p.email?.endsWith('calendar.google.com')))
   return out
 }
 

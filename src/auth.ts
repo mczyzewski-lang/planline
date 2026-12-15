@@ -1,3 +1,4 @@
+import { forgetContacts } from './contacts'
 import { t } from './i18n'
 import * as g from './google'
 import { adoptSession, connectSocial, disconnectSocial } from './social'
@@ -20,6 +21,7 @@ export async function signIn() {
 export function signOut() {
   disconnectSocial()
   g.disconnect()
+  forgetContacts()
   setUser(null)
 }
 
