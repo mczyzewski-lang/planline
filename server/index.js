@@ -435,12 +435,13 @@ const PUSH_TEXT = {
  * Wysyła powiadomienie na urządzenia osób, które nie mają teraz aplikacji przed oczami.
  * build(tekstyWJęzykuUrządzenia, idOdbiorcy) zwraca { title, body, open, tag }.
  */
-async function notifyPush(userIds, build) {
+async function notifyPush(userIds, build, force = false) {
+  const out = { sent: 0, failed: 0 }
   try {
-    const away = [...new Set(userIds.map(Number))].filter((id) => ![...(sockets.get(id) ?? [])].some((ws) => ws.readyState === 1 && ws.visible))
-    if (!away.length) return
+    const away = [...new Set(userIds.map(Number))].filter((id) => force || ![...(sockets.get(id) ?? [])].some((ws) => ws.readyState === 1 && ws.visible))
+    if (!away.length) return out
     const subs = await q('select endpoint, user_id, p256dh, auth, lang from push_subs where user_id = any($1)', [away])
-    if (!subs.length) return
+    if (!subs.length) return out
     const keys = await vapidKeys()
     await Promise.all(
       subs.map(async (sub) => {
@@ -450,18 +451,21 @@ async function notifyPush(userIds, build) {
             vapidDetails: { subject: 'mailto:contact@planline.com', publicKey: keys.publicKey, privateKey: keys.privateKey },
             TTL: 60 * 60 * 24,
           })
+          out.sent++
         } catch (e) {
           // przeglądarka wycofała zgodę albo odinstalowano aplikację - adres jest już martwy
           if (e.statusCode === 404 || e.statusCode === 410) await q('delete from push_subs where endpoint = $1', [sub.endpoint])
-          else console.error('push: nie udało się wysłać', e.statusCode ?? e.code ?? '')
+          else console.error('push: nie udało się wysłać', e.statusCode ?? e.code ?? '', String(e.body ?? '').slice(0, 200))
+          out.failed++
         }
       }),
     )
   } catch (e) {
     console.error('push:', e.message)
   }
+  return out
 }
-/** Co pół minuty: przypomnienia, których pora właśnie nadeszła. Otwarta aplikacja dostaje dymek, zamknięta powiadomienie. */
+/** Co kilkanaście sekund: przypomnienia, których pora właśnie nadeszła. Otwarta aplikacja dostaje dymek, zamknięta powiadomienie. */
 async function remindTick() {
   try {
     const due = await q('delete from reminders where at <= now() returning user_id, task_id, at, title, time, lead')
@@ -475,7 +479,7 @@ async function remindTick() {
     console.error('przypomnienia:', e.message)
   }
 }
-if (pool) setInterval(remindTick, Number(process.env.REMIND_TICK_MS) || 30_000).unref()
+if (pool) setInterval(remindTick, Number(process.env.REMIND_TICK_MS) || 15_000).unref()
 
 const spaceName = async (id) => (await q('select name from spaces where id = $1', [id]))[0]?.name ?? 'Planline'
 
@@ -1912,6 +1916,15 @@ api.post(
       [endpoint, req.user.id, p256dh, auth, req.body?.lang === 'en' ? 'en' : 'pl'],
     )
     res.json({ ok: true })
+  }),
+)
+// Próbne powiadomienie na urządzenia tego konta - żeby od razu było widać, czy dochodzą.
+api.post(
+  '/push/test',
+  requireAuth,
+  wrap(async (req, res) => {
+    const en = req.body?.lang === 'en'
+    res.json(await notifyPush([req.user.id], () => ({ title: 'Planline', body: en ? 'Notifications work on this device.' : 'Powiadomienia działają na tym urządzeniu.', tag: 'test' }), true))
   }),
 )
 api.post(

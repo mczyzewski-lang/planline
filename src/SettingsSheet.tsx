@@ -1,4 +1,4 @@
-import { disablePush, enablePush, pushStatus, type PushStatus } from './push'
+import { disablePush, enablePush, pushStatus, testPush, type PushStatus } from './push'
 import { socialState, subscribeSocial } from './social'
 import { getLang, locale, setLang, t } from './i18n'
 import { useEffect, useState, useSyncExternalStore } from 'react'
@@ -351,9 +351,28 @@ function PushSection({ toast }: { toast: (msg: string) => void }) {
       ) : status === 'on' ? (
         <>
           <p className="sheet-text">{t('Powiadomienia są włączone na tym urządzeniu.')}</p>
-          <button className="btn btn--ghost" disabled={busy} onClick={() => run(disablePush, () => t('Powiadomienia wyłączone na tym urządzeniu.'))}>
-            {t('Wyłącz powiadomienia')}
-          </button>
+          <div className="btn-row">
+            <button
+              className="btn"
+              disabled={busy}
+              onClick={async () => {
+                setBusy(true)
+                try {
+                  const r = await testPush()
+                  toast(r.sent ? t('Wysłane. Powiadomienie powinno pojawić się za chwilę.') : t('Nie udało się wysłać. Wyłącz i włącz powiadomienia, a potem spróbuj ponownie.'))
+                } catch (e) {
+                  toast(e instanceof Error ? e.message : t('Nie udało się wysłać. Wyłącz i włącz powiadomienia, a potem spróbuj ponownie.'))
+                } finally {
+                  setBusy(false)
+                }
+              }}
+            >
+              {t('Wyślij próbne')}
+            </button>
+            <button className="btn btn--ghost" disabled={busy} onClick={() => run(disablePush, () => t('Powiadomienia wyłączone na tym urządzeniu.'))}>
+              {t('Wyłącz powiadomienia')}
+            </button>
+          </div>
         </>
       ) : status === 'off' ? (
         <>

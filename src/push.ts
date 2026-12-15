@@ -27,9 +27,10 @@ export async function pushStatus(): Promise<PushStatus> {
 const keyBytes = (key: string) => Uint8Array.from(atob(key.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0))
 
 export async function enablePush(): Promise<PushStatus> {
+  // iPhone przyjmuje prośbę o zgodę tylko wprost z kliknięcia - dlatego pytamy, zanim cokolwiek innego poczeka na odpowiedź
+  const asked = supported() ? Notification.requestPermission() : Promise.resolve('denied' as NotificationPermission)
   const reg = await registration()
-  if (!reg) return pushStatus()
-  if ((await Notification.requestPermission()) !== 'granted') return pushStatus()
+  if ((await asked) !== 'granted' || !reg) return pushStatus()
   const { key } = await api<{ key: string }>('GET', '/push/key')
   const sub = (await reg.pushManager.getSubscription()) ?? (await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: keyBytes(key) }))
   await send(sub)
@@ -44,6 +45,9 @@ export async function disablePush(): Promise<PushStatus> {
   }
   return pushStatus()
 }
+
+/** Próbne powiadomienie: ile urządzeń tego konta je dostało. */
+export const testPush = () => api<{ sent: number; failed: number }>('POST', '/push/test', { lang: getLang() })
 
 /** Po zalogowaniu: to urządzenie ma już zgodę, więc przypisujemy je do bieżącego konta i języka. */
 export async function syncPush() {
