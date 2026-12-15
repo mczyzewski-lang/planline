@@ -796,6 +796,7 @@ function vaultOpen(sealed) {
 const PROVIDERS = {
   elevenlabs: { label: 'ElevenLabs', use: 'Transkrypcja notatek głosowych' },
   anthropic: { label: 'Anthropic (Claude)', use: 'Rozpisanie notatki głosowej na zadania' },
+  openai: { label: 'OpenAI', use: 'Rozpisanie notatki głosowej na zadania - wystarczy ten klucz albo klucz Anthropic' },
 }
 async function apiKey(name) {
   const [row] = await q('select sealed from api_keys where name = $1', [name])
@@ -1027,7 +1028,7 @@ async function extractTasks(key, transcript, ctx) {
       messages: [
         {
           role: 'user',
-          content: `Dzisiaj: ${ctx.today} (${ctx.weekday}). Dzień domyślny, gdy autor nie podał terminu: ${ctx.fallback ?? 'brak - użyj null'}.\n\n<transkrypcja>\n${transcript}\n</transkrypcja>`,
+          content: voiceUserMessage(transcript, ctx),
         },
       ],
     })
@@ -1042,6 +1043,66 @@ async function extractTasks(key, transcript, ctx) {
   }
   if (msg.stop_reason === 'refusal' || !msg.parsed_output) return null
   return msg.parsed_output.tasks
+}
+
+const OPENAI_URL = (process.env.OPENAI_BASE_URL || 'https://api.openai.com/v1').replace(/\/$/, '')
+const OPENAI_MODEL = (process.env.OPENAI_MODEL || 'gpt-5-mini').trim()
+const nullable = (type) => ({ type: [type, 'null'] })
+const VOICE_SCHEMA = {
+  type: 'object',
+  additionalProperties: false,
+  required: ['tasks'],
+  properties: {
+    tasks: {
+      type: 'array',
+      items: {
+        type: 'object',
+        additionalProperties: false,
+        required: ['title', 'date', 'time', 'duration', 'notes'],
+        properties: { title: { type: 'string' }, date: nullable('string'), time: nullable('string'), duration: nullable('number'), notes: { type: 'string' } },
+      },
+    },
+  },
+}
+
+const voiceUserMessage = (transcript, ctx) =>
+  `Dzisiaj: ${ctx.today} (${ctx.weekday}). Dzień domyślny, gdy autor nie podał terminu: ${ctx.fallback ?? 'brak - użyj null'}.\n\n<transkrypcja>\n${transcript}\n</transkrypcja>`
+
+async function extractTasksOpenAI(key, transcript, ctx) {
+  let res
+  try {
+    res = await fetch(`${OPENAI_URL}/chat/completions`, {
+      method: 'POST',
+      headers: { authorization: `Bearer ${key}`, 'content-type': 'application/json' },
+      body: JSON.stringify({
+        model: OPENAI_MODEL,
+        ...(/^(gpt-5|o\d)/.test(OPENAI_MODEL) ? { reasoning_effort: 'low' } : {}),
+        response_format: { type: 'json_schema', json_schema: { name: 'voice_tasks', strict: true, schema: VOICE_SCHEMA } },
+        messages: [
+          { role: 'system', content: VOICE_PROMPT },
+          { role: 'user', content: voiceUserMessage(transcript, ctx) },
+        ],
+      }),
+      signal: AbortSignal.timeout(60_000),
+    })
+  } catch {
+    throw fail(502, 'Nie udało się rozpisać notatki na zadania.')
+  }
+  if (res.status === 401 || res.status === 403) throw fail(503, 'Klucz OpenAI jest nieprawidłowy - sprawdź go w panelu administratora.')
+  if (res.status === 429) throw fail(503, 'Za dużo notatek naraz albo skończył się limit konta OpenAI. Spróbuj za chwilę.')
+  if (!res.ok) {
+    console.error(`voice: błąd modelu OpenAI ${res.status}`)
+    throw fail(502, 'Nie udało się rozpisać notatki na zadania.')
+  }
+  const data = await res.json().catch(() => null)
+  const text = data?.choices?.[0]?.message?.content
+  if (typeof text !== 'string') return null
+  try {
+    const parsed = VoiceTasks.safeParse(JSON.parse(text))
+    return parsed.success ? parsed.data.tasks : null
+  } catch {
+    return null
+  }
 }
 
 api.get(
@@ -1075,8 +1136,11 @@ api.post(
     if (!transcript) throw fail(422, 'Nie usłyszałem żadnych słów. Spróbuj nagrać jeszcze raz.')
 
     const weekday = new Intl.DateTimeFormat('pl-PL', { weekday: 'long', timeZone: 'UTC' }).format(new Date(`${today}T12:00:00Z`))
+    // rozpisuje ten model, do którego jest klucz; gdy są oba - Claude
     const claudeKey = await apiKey('anthropic')
-    const found = claudeKey ? await extractTasks(claudeKey, transcript, { today, weekday, fallback }) : null
+    const openaiKey = claudeKey ? null : await apiKey('openai')
+    const ctx = { today, weekday, fallback }
+    const found = claudeKey ? await extractTasks(claudeKey, transcript, ctx) : openaiKey ? await extractTasksOpenAI(openaiKey, transcript, ctx) : null
     // bez klucza do modelu (albo gdy model odmówił) cała notatka staje się jednym zadaniem
     const tasks = found ? found.map(cleanVoiceTask).filter(Boolean).slice(0, 20) : [cleanVoiceTask({ title: transcript.slice(0, 120), date: fallback, notes: transcript.length > 120 ? transcript : '' })]
     res.json({ transcript, tasks, smart: Boolean(found) })
