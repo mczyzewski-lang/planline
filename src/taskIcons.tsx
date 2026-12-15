@@ -66,13 +66,19 @@ for (const icon of TASK_ICONS)
   }
 
 /** Ikona pasująca do tytułu zadania (pierwsze rozpoznane słowo). */
+const GENERIC = new Set(['doctor'])
+
 export function matchTaskIcon(title: string): TaskIconDef | null {
+  let fallback: TaskIconDef | null = null
   for (const word of plain(title).split(/[^a-z0-9]+/)) {
     if (word.length < 3) continue
     const hit = EXACT.get(word) ?? PREFIX.find(([p]) => word.startsWith(p))?.[1]
-    if (hit) return hit
+    if (!hit) continue
+    // "Wizyta u dentysty": ogólne słowo nie zabiera ikony konkretniejszemu, które stoi dalej.
+    if (!GENERIC.has(hit.id)) return hit
+    fallback ??= hit
   }
-  return null
+  return fallback
 }
 
 /**
