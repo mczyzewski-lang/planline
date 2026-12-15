@@ -3,7 +3,7 @@ Your privacy is important to us. It is Galactic Sp. z o.o.'s policy to respect y
 Personal information is any information about you which can be used to identify you. This includes information about you as a person (such as name, address, and date of birth), your devices, payment details, and even information about how you use a website or online service.
 In the event our site contains links to third-party sites and services, please be aware that those sites and services have their own privacy policies. After following a link to any third-party content, you should read their posted privacy policy information about how they collect and use personal information. This Privacy Policy does not apply to any of your activities after you leave our site.
 This policy is effective as of 25 August 2023.
-Last updated: 28 December 2023
+Last updated: 15 December 2026
 ## Information We Collect
 Planline's use and transfer of information received from Google APIs to any other app will adhere to [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy#additional_requirements_for_specific_api_scopes), including the Limited Use requirements.
 Information we collect falls into one of two categories: “voluntarily provided” information and “automatically collected” information.
@@ -48,6 +48,24 @@ We may collect, hold, use, and disclose information for the following purposes, 
 * for security and fraud prevention, and to ensure that our sites and apps are safe, secure, and used in line with our terms of use
 * for technical assessment, including to operate and improve our app, associated applications, and associated social media platforms
 We may combine voluntarily provided and automatically collected personal information with general information or research data we receive from other trusted sources. For example, If you provide us with your location, we may combine this with general information about currency and language to provide you with an enhanced experience of our site and service.
+## Google Account and Google Calendar Data
+You can use Planline without a Google account. If you choose to sign in with Google and connect your calendar, Planline asks for the following access and uses it only as described here.
+### What We Access
+* Your basic Google profile (name, email address, profile picture), to create your Planline account and sign you in.
+* Events in your primary Google Calendar (permission: "View and edit events on all your calendars"). For each event in the week you are viewing we read its title, date, start time and duration, location or room, video meeting link, organizer, and the names or email addresses of attendees.
+### How We Use It
+* Reading: your calendar events are shown next to your tasks in your weekly plan, so you can plan around your meetings.
+* Creating: when you ask Planline to turn a timed task into a meeting, we create a calendar event with a Google Meet link. If you enter a guest's email address, we add that person as an attendee and Google sends them the invitation.
+* Updating and deleting: when you change the title, date, time or duration of a task that Planline turned into a meeting, or delete it, we update or delete that event in your calendar. Planline does not change or delete events it did not create.
+We do not use Google user data for advertising, we do not sell it, and we do not use it to develop, improve, or train generalized artificial intelligence or machine learning models. No person at Galactic Sp. z o.o. reads your calendar data unless you ask us for support and give us permission, it is necessary for security purposes, or it is required by law.
+### Storage and Sharing
+* Calendar events shown in your plan are saved as part of your plan: in your browser's storage on your device and, when you are signed in, on our servers, so that your plan is the same on all your devices.
+* To keep your calendar connected between visits, we store a Google refresh token on our servers in encrypted form. Short-lived access tokens are kept only in your browser session.
+* We do not transfer Google user data to third parties, except to service providers that host our application and database on our behalf, or when required by law.
+### Removing Access and Deleting Data
+* In Planline, open Settings and choose "Disconnect Google account". We revoke Planline's access with Google and delete the stored refresh token.
+* You can also remove Planline's access at any time in your Google Account at https://myaccount.google.com/permissions.
+* To have your Planline account and all data stored with it deleted, including calendar data saved in your plan, contact us using the details in the Contact Us section. We delete it within 30 days.
 ## Security of Your Personal Information
 When we collect and process personal information, and while we retain this information, we will protect it within commercially acceptable means to prevent loss and theft, as well as unauthorized access, disclosure, copying, use, or modification.
 Although we will do our best to protect the personal information you provide to us, we advise that no method of electronic transmission or storage is 100% secure, and no one can guarantee absolute data security.
