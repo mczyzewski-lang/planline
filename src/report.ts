@@ -72,15 +72,72 @@ export function buildReport(tasks: Task[], kind: Period, day: ISODate, now: ISOD
       bars.push({ from: w < from ? from : w, done: n })
     }
 
-  // seria liczy się tygodniami, także w podsumowaniu miesiąca (do ostatniego tygodnia okresu)
-  const starWeeks = new Set(tasks.filter((t) => t.northStar && t.done && t.date).map((t) => weekStart(t.date!)))
-  let streak = 0
-  // trwający okres kończy się na bieżącym tygodniu - przyszłe tygodnie nie przerywają serii
-  const lastWeek = weekStart(addDays(to, -1))
-  const nowWeek = weekStart(now)
-  for (let w = lastWeek < nowWeek ? lastWeek : nowWeek; starWeeks.has(w); w = addDays(w, -7)) streak++
+  // seria: domknięte tygodnie z rzędu, liczona do końca okresu (albo do dziś, gdy okres trwa)
+  const end = addDays(to, -1)
+  const streak = starStreak(tasks, end < now ? end : now).current
 
   let days = 0
   for (let d = from; d < to; d = addDays(d, 1)) days++
   return { kind, from, to, done: done.length, before, starsDone: stars.filter((t) => t.done).length, starsAll: stars.length, activeDays: perDay.size, days, bestDay, bars, streak }
+}
+
+// --- seria tygodni: wszystkie kluczowe zadania (gwiazdki) tygodnia zrobione ---
+
+export type WeekState = 'done' | 'missed' | 'pending' | 'empty'
+export interface Streak {
+  /** ile tygodni z rzędu domknięto; trwający tydzień liczy się dopiero po domknięciu, ale serii nie przerywa */
+  current: number
+  best: number
+  /** czy bieżący tydzień jest już domknięty */
+  thisWeek: WeekState
+  /** gwiazdki bieżącego tygodnia: zrobione i wszystkie */
+  left: number
+  all: number
+  /** ostatnie tygodnie, od najstarszego do bieżącego */
+  weeks: { from: ISODate; state: WeekState }[]
+}
+
+/**
+ * Tydzień jest domknięty, gdy miał przynajmniej jedną gwiazdkę i wszystkie zostały w nim zrobione.
+ * Gwiazdka, która automatycznie przeszła na kolejny tydzień, zostaje policzona jako niezrobiona w tym, w którym była planowana.
+ */
+export function starStreak(tasks: Task[], now: ISODate = toISO(new Date()), show = 8): Streak {
+  const nowWeek = weekStart(now)
+  const total = new Map<ISODate, number>()
+  const done = new Map<ISODate, number>()
+  const bump = (m: Map<ISODate, number>, w: ISODate) => m.set(w, (m.get(w) ?? 0) + 1)
+  for (const t of tasks) {
+    if (!t.northStar || !t.date) continue
+    const actual = weekStart(t.date)
+    const planned = weekStart(t.rolledFrom ?? t.date)
+    bump(total, actual)
+    if (t.done) bump(done, actual)
+    if (planned < actual) bump(total, planned) // nie zdążyła w swoim tygodniu
+  }
+  const stateOf = (w: ISODate): WeekState => {
+    const all = total.get(w) ?? 0
+    if (!all) return 'empty'
+    if ((done.get(w) ?? 0) >= all) return 'done'
+    return w < nowWeek ? 'missed' : 'pending'
+  }
+  const thisWeek = stateOf(nowWeek)
+  let current = thisWeek === 'done' ? 1 : 0
+  for (let w = addDays(nowWeek, -7); stateOf(w) === 'done'; w = addDays(w, -7)) current++
+
+  let best = current
+  const first = [...total.keys()].sort()[0]
+  if (first) {
+    let run = 0
+    for (let w = first; w <= nowWeek; w = addDays(w, 7)) {
+      run = stateOf(w) === 'done' ? run + 1 : 0
+      if (run > best) best = run
+    }
+  }
+  const weeks: Streak['weeks'] = []
+  for (let i = show - 1; i >= 0; i--) {
+    const from = addDays(nowWeek, -7 * i)
+    weeks.push({ from, state: stateOf(from) })
+  }
+  const all = total.get(nowWeek) ?? 0
+  return { current, best, thisWeek, left: all - (done.get(nowWeek) ?? 0), all, weeks }
 }

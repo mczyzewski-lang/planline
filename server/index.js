@@ -512,11 +512,53 @@ function localNow(tz, at = new Date()) {
 function digestDue(tz, at = new Date()) {
   const now = localNow(tz, at)
   if (now.weekday === 'Sun' && now.hour === 18) return { kind: 'week', period: isoAdd(now.date, -6), from: isoAdd(now.date, -6), to: isoAdd(now.date, 1) }
+  // piątek po południu: jeszcze da się domknąć tydzień i utrzymać serię
+  if (now.weekday === 'Fri' && now.hour === 15) return { kind: 'nudge', period: weekOf(now.date), from: weekOf(now.date), to: isoAdd(weekOf(now.date), 7) }
   if (now.date.endsWith('-01') && now.hour === 9) {
     const from = `${isoAdd(now.date, -1).slice(0, 8)}01`
     return { kind: 'month', period: from.slice(0, 7), from, to: now.date }
   }
   return null
+}
+const weekOf = (iso) => isoAdd(iso, -((new Date(`${iso}T12:00:00Z`).getUTCDay() + 6) % 7))
+/**
+ * Seria domkniętych tygodni - te same zasady co w aplikacji (src/report.ts):
+ * tydzień liczy się, gdy miał gwiazdki i wszystkie zostały w nim zrobione.
+ */
+function starStreak(tasks, today) {
+  const nowWeek = weekOf(today)
+  const total = new Map()
+  const done = new Map()
+  const bump = (m, w) => m.set(w, (m.get(w) ?? 0) + 1)
+  const iso = (v) => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v)
+  for (const t of tasks) {
+    if (!t?.northStar || !iso(t.date)) continue
+    const actual = weekOf(t.date)
+    const planned = weekOf(iso(t.rolledFrom) ? t.rolledFrom : t.date)
+    bump(total, actual)
+    if (t.done) bump(done, actual)
+    if (planned < actual) bump(total, planned)
+  }
+  const isDone = (w) => (total.get(w) ?? 0) > 0 && (done.get(w) ?? 0) >= total.get(w)
+  let current = isDone(nowWeek) ? 1 : 0
+  for (let w = isoAdd(nowWeek, -7); isDone(w); w = isoAdd(w, -7)) current++
+  const all = total.get(nowWeek) ?? 0
+  return { current, all, left: all - (done.get(nowWeek) ?? 0) }
+}
+const weeksPl = (n) => (n === 1 ? 'tydzień' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'tygodnie' : 'tygodni')
+const NUDGE_TEXT = {
+  pl: (s) => ({
+    title: s.current ? `Seria ${s.current} tyg. czeka na ten tydzień` : 'Domknij tydzień',
+    body: `${s.left === s.all ? `Kluczowe zadania na ten tydzień: ${s.all}.` : `Zostało ${s.left} z ${s.all} kluczowych zadań.`} ${s.current ? 'Zrób je do niedzieli, żeby utrzymać serię.' : 'Zrób je do niedzieli i zacznij serię.'}`,
+  }),
+  en: (s) => ({
+    title: s.current ? `Your ${s.current}-week streak is waiting` : 'Complete your week',
+    body: `${s.left === s.all ? `Key tasks this week: ${s.all}.` : `${s.left} of ${s.all} key tasks left.`} ${s.current ? 'Finish them by Sunday to keep your streak.' : 'Finish them by Sunday and start a streak.'}`,
+  }),
+}
+const STREAK_TEXT = {
+  pl: (n) => ` Seria: ${n} ${weeksPl(n)} z rzędu.`,
+  en: (n) => ` Streak: ${n} ${n === 1 ? 'week' : 'weeks'} in a row.`,
 }
 function digestStats(tasks, from, to, prevFrom) {
   const within = (t, a, b) => typeof t?.date === 'string' && t.date >= a && t.date < b
@@ -558,9 +600,23 @@ async function digestTick(at = new Date()) {
       const [plan] = await q('select data from plans where user_id = $1', [row.user_id])
       const tasks = Array.isArray(plan?.data?.tasks) ? plan.data.tasks : []
       if (!tasks.length) continue // pusty plan - nie ma o czym pisać
+      if (due.kind === 'nudge') {
+        const s = starStreak(tasks, localNow(row.tz, at).date)
+        if (!s.left) continue // nic nie zostało albo brak gwiazdek - nie ma o co prosić
+        const out = await notifyPush([Number(row.user_id)], (_tx, _uid, lang) => ({ ...(NUDGE_TEXT[lang] ?? NUDGE_TEXT.pl)(s), tag: 'streak-nudge' }), true)
+        console.log(`seria: wysłane=${out.sent} nieudane=${out.failed}`)
+        continue
+      }
+      // serią chwalimy się tylko wtedy, gdy ten tydzień ją przedłużył
+      const run = due.kind === 'week' ? starStreak(tasks, due.from) : null
+      const streak = run && run.all && !run.left ? run.current : 0
       const prevFrom = due.kind === 'week' ? isoAdd(due.from, -7) : `${isoAdd(due.from, -1).slice(0, 8)}01`
       const stats = digestStats(tasks, due.from, due.to, prevFrom)
-      const out = await notifyPush([Number(row.user_id)], (_tx, _uid, lang) => ({ ...(DIGEST_TEXT[lang] ?? DIGEST_TEXT.pl)(due.kind, stats), open: { report: due.kind, at: due.from }, tag: `digest-${due.kind}` }), true)
+      const out = await notifyPush([Number(row.user_id)], (_tx, _uid, lang) => {
+        const text = (DIGEST_TEXT[lang] ?? DIGEST_TEXT.pl)(due.kind, stats)
+        if (streak && stats.done) text.body = text.body.replace(/ (Zobacz podsumowanie|See your summary)\.$/, `${(STREAK_TEXT[lang] ?? STREAK_TEXT.pl)(streak)} $1.`)
+        return { ...text, open: { report: due.kind, at: due.from }, tag: `digest-${due.kind}` }
+      }, true)
       console.log(`podsumowanie ${due.kind}: wysłane=${out.sent} nieudane=${out.failed}`)
     }
   } catch (e) {

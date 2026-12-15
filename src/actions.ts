@@ -1,7 +1,10 @@
 import { dayFx } from './dayfx'
 import { starFx } from './fx'
 import { playSound } from './sound'
-import { weekStart } from './dates'
+import { today, weekStart } from './dates'
+import { t } from './i18n'
+import { notify } from './notify'
+import { starStreak } from './report'
 import { getState, northStarsOfWeek, tasksFor, toggleNorthStar, updateTask, type Task } from './store'
 
 /** Gwiazdka z animacją: nowa North Star leci do paska tygodnia. */
@@ -36,6 +39,12 @@ export function toggleDone(task: Task, el: Element | null) {
     const all = stars.length > 1 && stars.every((t) => t.done)
     playSound(all ? 'weekDone' : 'starDone')
     starFx(all ? 'week' : 'complete', el)
+    // ostatnia gwiazdka bieżącego tygodnia domyka go i przedłuża serię
+    if (stars.every((t) => t.done) && task.date && weekStart(task.date) === weekStart(today())) {
+      const n = starStreak(getState().tasks).current
+      if (n > 0)
+        notify(n === 1 ? t('Wszystkie kluczowe zadania tygodnia zrobione. Seria właśnie się zaczęła.') : t('Wszystkie kluczowe zadania tygodnia zrobione. Seria: {n} tyg. z rzędu.', { n }), undefined, { title: t('Tydzień domknięty!'), icon: 'flame' })
+    }
     return
   }
   if (dayClosed(task.date)) {

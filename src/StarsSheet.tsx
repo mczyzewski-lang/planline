@@ -3,7 +3,8 @@ import { locale, t as tr } from './i18n'
 import { toggleDone } from './actions'
 import { Star3D } from './Board'
 import { addDays, dayMonth, today, weekDays, weekStart, weekdayShort, type ISODate } from './dates'
-import { Check, Close, Star } from './icons'
+import { Check, Close, Flame, Star } from './icons'
+import { starStreak } from './report'
 import { clearable } from './clearable'
 import { addTask, moveTask, setMainGoal, sortTasks, starLimitReached, useStore, type Task } from './store'
 
@@ -201,6 +202,7 @@ export function StarsSheet({ onClose, onOpenTask, onReport }: Props) {
   const past: ISODate[] = []
   for (let w = first; w < thisWeek && past.length < 104; w = addDays(w, 7)) past.push(w)
   const [allPast, setAllPast] = useState(false)
+  const streak = starStreak(tasks, now)
   const shownPast = allPast ? past : past.slice(-3)
   const last = [thisWeek, ...stars.map((t) => weekStart(t.date!)), ...(goal?.by && goal.by >= thisWeek ? [weekStart(goal.by)] : [])].sort().pop()!
   const weeks: ISODate[] = []
@@ -267,6 +269,32 @@ export function StarsSheet({ onClose, onOpenTask, onReport }: Props) {
               {tr('Droga do celu')}
               <small>{stars.length ? tr('{done}/{all} kluczowych zadań zrobione', { done: doneAll, all: stars.length }) : tr('kluczowe zadania tydzień po tygodniu')}</small>
             </h3>
+            <div className={`streak ${streak.current ? 'is-on' : ''}`}>
+              <span className="streak-flame">
+                <Flame width={26} height={26} />
+                <b>{streak.current}</b>
+              </span>
+              <div className="streak-text">
+                <strong>
+                  {streak.current
+                    ? tr('Seria: {n} tyg. z rzędu', { n: streak.current })
+                    : tr('Zacznij serię')}
+                </strong>
+                <small>
+                  {streak.thisWeek === 'done'
+                    ? tr('Ten tydzień jest domknięty. Tak trzymaj.')
+                    : streak.thisWeek === 'pending'
+                      ? tr('Zostało {left} z {all} kluczowych zadań, żeby domknąć ten tydzień.', { left: streak.left, all: streak.all })
+                      : tr('Dodaj kluczowe zadania na ten tydzień i zrób je wszystkie.')}
+                  {streak.best > streak.current && ` ${tr('Rekord: {n} tyg.', { n: streak.best })}`}
+                </small>
+              </div>
+              <div className="streak-weeks" aria-hidden="true">
+                {streak.weeks.map((w) => (
+                  <i key={w.from} className={`is-${w.state}`} title={dayMonth(w.from)} />
+                ))}
+              </div>
+            </div>
             {/* wklęsły cień dla zielonej (zrobionej) gwiazdki */}
             <svg width="0" height="0" aria-hidden="true" style={{ position: 'absolute' }}>
               <filter id="star-inset" x="-20%" y="-20%" width="140%" height="140%">

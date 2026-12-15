@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState, useMemo } from 'react'
 import { DayColumn, Star3D } from './Board'
 import { BulkBar } from './BulkBar'
 import { Avatar } from './Avatar'
@@ -11,6 +11,7 @@ import { closeSocial, initSocial, openSocial, totalUnread, trackProposals, useSo
 import { StarWorkshop } from './StarWorkshop'
 import { StarsSheet } from './StarsSheet'
 import { ReportSheet } from './ReportSheet'
+import { starStreak } from './report'
 import { formatClock, isRunning, openFocus, quickOn, quickToggle, secondsLeft, setPeek, useFocus } from './focus'
 import { FocusView } from './FocusView'
 import * as g from './google'
@@ -19,7 +20,7 @@ import { IconAsk } from './IconAsk'
 import { slideIn, slideSwap, useSwipe } from './swipe'
 import { restoreOwnedPlans } from './shop/plan'
 import { preloadFx } from './fx'
-import { Bell, Chat, ChevLeft, ChevRight, Close, Gear, Inbox, Logo, Pause, Play, Plus, Spaces, Star, Timer } from './icons'
+import { Bell, Chat, Flame, ChevLeft, ChevRight, Close, Gear, Inbox, Logo, Pause, Play, Plus, Spaces, Star, Timer } from './icons'
 import { Landing } from './landing/Landing'
 import { Login } from './Login'
 import { setNotifier, type ToastMeta } from './notify'
@@ -186,6 +187,7 @@ export default function App() {
     return isOff(other) && d !== (side < 0 ? days[0] : days[6])
   }
   const openTask = tasks.find((t) => t.id === openId) ?? null
+  const streak = useMemo(() => starStreak(tasks), [tasks])
   const stars = northStarsOfWeek(tasks, week)
   const starsDone = stars.filter((t) => t.done).length
   const needsReconnect = settings.googleConnected && !g.hasToken()
@@ -429,6 +431,7 @@ export default function App() {
             <span className="stars-count" title={t('Ukończone: {done} z {total} · limit tygodnia: {max}', { done: starsDone, total: stars.length, max: settings.maxNorthStars })}>
               {stars.length}/{settings.maxNorthStars}
             </span>
+            <StreakChip n={streak.current} />
             <button className="stars-plan" onClick={() => setShowWorkshop(true)}>
               {stars.length ? t('Zmień') : t('Ustal')}
             </button>
@@ -466,6 +469,7 @@ export default function App() {
               <Star3D />
             </span>
             <span className="col-goal-text">{goalText || t('Nazwij swój główny cel')}</span>
+            <StreakChip n={streak.current} />
             <ChevRight width={14} height={14} />
           </button>
           {days.slice(0, 5).map(col)}
@@ -531,7 +535,7 @@ export default function App() {
       <IconAsk />
       {toastState && (
         <div className={`toast ${toastState.meta ? 'toast--rich' : ''}`} role="status">
-          {toastState.meta?.icon && <span className="toast-icon">{toastState.meta.icon === 'spaces' ? <Spaces width={18} height={18} /> : toastState.meta.icon === 'bell' ? <Bell width={18} height={18} /> : <Chat width={18} height={18} />}</span>}
+          {toastState.meta?.icon && <span className="toast-icon">{toastState.meta.icon === 'spaces' ? <Spaces width={18} height={18} /> : toastState.meta.icon === 'bell' ? <Bell width={18} height={18} /> : toastState.meta.icon === 'flame' ? <Flame width={18} height={18} /> : <Chat width={18} height={18} />}</span>}
           <span className="toast-text">
             {toastState.meta?.title && <b>{toastState.meta.title}</b>}
             <span>{toastState.msg}</span>
@@ -559,5 +563,16 @@ export default function App() {
         </div>
       )}
     </div>
+  )
+}
+
+/** Seria domkniętych tygodni - widać ją tylko, gdy jest czym się pochwalić. */
+function StreakChip({ n }: { n: number }) {
+  if (n < 1) return null
+  return (
+    <span className="streak-chip" title={t('Seria: tygodnie z rzędu ze zrobionymi wszystkimi kluczowymi zadaniami')}>
+      <Flame width={14} height={14} />
+      {n}
+    </span>
   )
 }

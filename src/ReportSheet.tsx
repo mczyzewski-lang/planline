@@ -98,7 +98,7 @@ export function ReportSheet({ initial, at, onClose }: { initial: Period; at?: st
           </li>
           <li>
             <b>{r.streak}</b>
-            <span>{plural(r.streak, ['tydzień z rzędu z gwiazdką', 'tygodnie z rzędu z gwiazdką', 'tygodni z rzędu z gwiazdką'], ['week in a row with a star', 'weeks in a row with a star'])}</span>
+            <span>{plural(r.streak, ['domknięty tydzień z rzędu', 'domknięte tygodnie z rzędu', 'domkniętych tygodni z rzędu'], ['completed week in a row', 'completed weeks in a row'])}</span>
           </li>
         </ul>
         {r.bestDay && kind === 'week' && (
