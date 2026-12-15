@@ -1,7 +1,8 @@
 import { addDays, type ISODate } from './dates'
+import { t } from './i18n'
 
 /** Kraje, dla których znamy ustawowe dni wolne od pracy. */
-export const COUNTRIES = { PL: 'Polska', DE: 'Niemcy', CZ: 'Czechy' } as const
+export const COUNTRIES = { PL: t('Polska'), DE: t('Niemcy'), CZ: t('Czechy') }
 export type Country = keyof typeof COUNTRIES
 
 /** Niedziela wielkanocna (kalendarz gregoriański). */
@@ -89,7 +90,10 @@ function yearOf(country: Country, year: number) {
 }
 
 /** Nazwa święta ustawowo wolnego od pracy w danym dniu albo null. */
-export const holidayName = (date: ISODate, country: Country | null): string | null => (country ? (yearOf(country, Number(date.slice(0, 4))).get(date) ?? null) : null)
+export const holidayName = (date: ISODate, country: Country | null): string | null => {
+  const name = country ? yearOf(country, Number(date.slice(0, 4))).get(date) : undefined
+  return name ? t(name) : null
+}
 
 /** Kraj zgadywany z ustawień urządzenia: region języka, a w razie braku - strefa czasowa. */
 export function guessCountry(): Country | null {

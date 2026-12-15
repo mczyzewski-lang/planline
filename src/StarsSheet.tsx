@@ -1,4 +1,5 @@
 import { Fragment, useEffect, useRef, useState } from 'react'
+import { locale, t as tr } from './i18n'
 import { toggleDone } from './actions'
 import { Star3D } from './Board'
 import { addDays, dayMonth, today, weekDays, weekStart, weekdayShort, type ISODate } from './dates'
@@ -12,7 +13,7 @@ interface Props {
 }
 
 const fmtBy = (d: ISODate) =>
-  new Intl.DateTimeFormat('pl-PL', {
+  new Intl.DateTimeFormat(locale(), {
     day: 'numeric',
     month: 'long',
     year: 'numeric',
@@ -39,7 +40,7 @@ export function GoalForm({ initial, onDone, onCancel, submitLabel, examples }: {
     >
       {examples && (
         <div className="goalform-examples">
-          <span>Przykłady:</span>
+          <span>{tr('Przykłady:')}</span>
           {examples.map(([r, m]) => (
             <button
               key={r}
@@ -58,19 +59,19 @@ export function GoalForm({ initial, onDone, onCancel, submitLabel, examples }: {
       <div className="goalform-card">
         <label>
           <span>
-            <b>1</b> Co chcesz osiągnąć?
+            <b>1</b> {tr('Co chcesz osiągnąć?')}
           </span>
-          <input value={result} onChange={(e) => setResult(e.target.value)} maxLength={140} placeholder="np. Uruchomić sprzedaż DUO" enterKeyHint="next" />
+          <input value={result} onChange={(e) => setResult(e.target.value)} maxLength={140} placeholder={tr('np. Uruchomić sprzedaż DUO')} enterKeyHint="next" />
         </label>
         <label>
           <span>
-            <b>2</b> Po czym poznasz, że się udało? <i>opcjonalnie</i>
+            <b>2</b> {tr('Po czym poznasz, że się udało?')} <i>{tr('opcjonalnie')}</i>
           </span>
-          <input value={measure} onChange={(e) => setMeasure(e.target.value)} maxLength={90} placeholder="np. 10 płacących klientów" enterKeyHint="done" />
+          <input value={measure} onChange={(e) => setMeasure(e.target.value)} maxLength={90} placeholder={tr('np. 10 płacących klientów')} enterKeyHint="done" />
         </label>
         <label>
           <span>
-            <b>3</b> Do kiedy? <i>opcjonalnie</i>
+            <b>3</b> {tr('Do kiedy?')} <i>{tr('opcjonalnie')}</i>
           </span>
           <input type="date" ref={clearable} className={by ? '' : 'is-empty'} value={by} min={today()} onChange={(e) => setBy(e.target.value)} />
         </label>
@@ -78,17 +79,17 @@ export function GoalForm({ initial, onDone, onCancel, submitLabel, examples }: {
       {text && (
         <p className="goalform-preview">
           <Star filled width={14} height={14} /> {text}
-          {by ? ` · do ${fmtBy(by)}` : ''}
+          {by ? ` · ${tr('do {date}', { date: fmtBy(by) })}` : ''}
         </p>
       )}
       <div className="btn-row">
         {onCancel && (
           <button type="button" className="btn btn--ghost" onClick={onCancel}>
-            Anuluj
+            {tr('Anuluj')}
           </button>
         )}
         <button className="btn" disabled={!text}>
-          {submitLabel ?? (initial?.text ? 'Zapisz cel' : 'Ustaw North Star')}
+          {submitLabel ?? (initial?.text ? tr('Zapisz cel') : tr('Ustaw North Star'))}
         </button>
       </div>
     </form>
@@ -154,13 +155,13 @@ function WeekAdd({ week, limit }: { week: ISODate; limit: number }) {
           el.addEventListener('blur', () => vv?.removeEventListener('resize', show), { once: true })
           setTimeout(show, 350)
         }}
-        placeholder="Dodaj kluczowe zadanie na ten tydzień"
-        aria-label="Nowe kluczowe zadanie"
+        placeholder={tr('Dodaj kluczowe zadanie na ten tydzień')}
+        aria-label={tr('Nowe kluczowe zadanie')}
         enterKeyHint="done"
         maxLength={200}
       />
-      {title.trim() && <button className="starsheet-add-go">Dodaj</button>}
-      {full && <small role="alert">Ten tydzień ma już {limit} kluczowe zadania. Zdejmij gwiazdkę z innego albo zmień limit w Ustawieniach.</small>}
+      {title.trim() && <button className="starsheet-add-go">{tr('Dodaj')}</button>}
+      {full && <small role="alert">{tr('Ten tydzień ma już {limit} kluczowe zadania. Zdejmij gwiazdkę z innego albo zmień limit w Ustawieniach.', { limit })}</small>}
     </form>
   )
 }
@@ -168,10 +169,12 @@ function WeekAdd({ week, limit }: { week: ISODate; limit: number }) {
 const ABOUT = (
   <>
     <p>
-      <strong>North Star to jeden główny cel</strong>, który nadaje kierunek całemu planowi. Lista zadań zawsze będzie dłuższa niż tydzień - North Star mówi, które z nich naprawdę się liczą.
+      <strong>{tr('North Star to jeden główny cel')}</strong>
+      {tr(', który nadaje kierunek całemu planowi. Lista zadań zawsze będzie dłuższa niż tydzień - North Star mówi, które z nich naprawdę się liczą.')}
     </p>
     <p>
-      Co tydzień wybierasz kilka <strong>kluczowych zadań</strong>, które przybliżają Cię do celu, i oznaczasz je gwiazdką. Jeśli zrobisz tylko je, tydzień był dobry. Reszta może poczekać.
+      {tr('Co tydzień wybierasz kilka')} <strong>{tr('kluczowych zadań')}</strong>
+      {tr(', które przybliżają Cię do celu, i oznaczasz je gwiazdką. Jeśli zrobisz tylko je, tydzień był dobry. Reszta może poczekać.')}
     </p>
   </>
 )
@@ -208,7 +211,7 @@ export function StarsSheet({ onClose, onOpenTask }: Props) {
           <h2>
             <Star filled width={20} height={20} /> North Star
           </h2>
-          <button className="iconbtn" onClick={onClose} aria-label="Zamknij">
+          <button className="iconbtn" onClick={onClose} aria-label={tr('Zamknij')}>
             <Close />
           </button>
         </header>
@@ -216,7 +219,7 @@ export function StarsSheet({ onClose, onOpenTask }: Props) {
         {!goal || editing ? (
           <section className="sheet-section">
             {!goal && <div className="starsheet-about">{ABOUT}</div>}
-            <h3>{goal ? 'Zmień główny cel' : 'Nazwij swój główny cel'}</h3>
+            <h3>{goal ? tr('Zmień główny cel') : tr('Nazwij swój główny cel')}</h3>
             <GoalForm initial={goal} onDone={() => setEditing(false)} onCancel={goal ? () => setEditing(false) : undefined} />
             {goal && (
               <button
@@ -226,7 +229,7 @@ export function StarsSheet({ onClose, onOpenTask }: Props) {
                   setEditing(false)
                 }}
               >
-                Usuń cel
+                {tr('Usuń cel')}
               </button>
             )}
           </section>
@@ -234,17 +237,17 @@ export function StarsSheet({ onClose, onOpenTask }: Props) {
           <section className="sheet-section">
             <div className="starsheet-goal">
               <GoalStar />
-              <small>Mój główny cel</small>
+              <small>{tr('Mój główny cel')}</small>
               <strong>{goal.text}</strong>
               <span className="starsheet-goal-by">
-                {goal.by ? `do ${fmtBy(goal.by)}` : 'bez terminu'}
+                {goal.by ? tr('do {date}', { date: fmtBy(goal.by) }) : tr('bez terminu')}
                 <button className="proposal-link" onClick={() => setEditing(true)}>
-                  Zmień
+                  {tr('Zmień')}
                 </button>
               </span>
             </div>
             <details className="starsheet-about">
-              <summary>Czym jest North Star?</summary>
+              <summary>{tr('Czym jest North Star?')}</summary>
               {ABOUT}
             </details>
           </section>
@@ -253,8 +256,8 @@ export function StarsSheet({ onClose, onOpenTask }: Props) {
         {!editing && (
           <section className="sheet-section">
             <h3>
-              Droga do celu
-              <small>{stars.length ? `${doneAll}/${stars.length} kluczowych zadań zrobione` : 'kluczowe zadania tydzień po tygodniu'}</small>
+              {tr('Droga do celu')}
+              <small>{stars.length ? tr('{done}/{all} kluczowych zadań zrobione', { done: doneAll, all: stars.length }) : tr('kluczowe zadania tydzień po tygodniu')}</small>
             </h3>
             {/* wklęsły cień dla zielonej (zrobionej) gwiazdki */}
             <svg width="0" height="0" aria-hidden="true" style={{ position: 'absolute' }}>
@@ -270,7 +273,7 @@ export function StarsSheet({ onClose, onOpenTask }: Props) {
                 </feMerge>
               </filter>
             </svg>
-            <div className="matrix" role="grid" aria-label="Kluczowe zadania w kolejnych tygodniach">
+            <div className="matrix" role="grid" aria-label={tr('Kluczowe zadania w kolejnych tygodniach')}>
               <div className="matrix-row matrix-head" role="row">
                 <span />
                 {weekDays(thisWeek).map((d) => (
@@ -282,7 +285,7 @@ export function StarsSheet({ onClose, onOpenTask }: Props) {
               {weeks.map((w) => (
                 <Fragment key={w}>
                   <button role="row" className={`matrix-row ${w === picked ? 'is-picked' : ''}`} onClick={() => setPicked(w)} aria-pressed={w === picked}>
-                    <span className="matrix-week">{w === thisWeek ? 'Ten tydz.' : dayMonth(w)}</span>
+                    <span className="matrix-week">{w === thisWeek ? tr('Ten tydz.') : dayMonth(w)}</span>
                     {weekDays(w).map((d) => {
                       const list = byDay.get(d) ?? []
                       const done = list.length > 0 && list.every((t) => t.done)
@@ -321,7 +324,7 @@ export function StarsSheet({ onClose, onOpenTask }: Props) {
                         <ul className="starsheet-list">
                           {pickedTasks.map((t) => (
                             <li key={t.id} className={t.done ? 'is-done' : ''}>
-                              <button className="task-check" role="checkbox" aria-checked={t.done} aria-label={`Ukończone: ${t.title}`} onClick={(e) => toggleDone(t, e.currentTarget)}>
+                              <button className="task-check" role="checkbox" aria-checked={t.done} aria-label={tr('Ukończone: {title}', { title: t.title })} onClick={(e) => toggleDone(t, e.currentTarget)}>
                                 <span>{t.done && <Check width={14} height={14} />}</span>
                               </button>
                               <button
@@ -333,16 +336,16 @@ export function StarsSheet({ onClose, onOpenTask }: Props) {
                               >
                                 <span>{t.title}</span>
                               </button>
-                              <label className="starsheet-date" title="Zmień dzień">
+                              <label className="starsheet-date" title={tr('Zmień dzień')}>
                                 {weekdayShort(t.date!)} {dayMonth(t.date!)}
-                                <input type="date" value={t.date!} min={now} onChange={(e) => e.target.value && moveTask(t.id, e.target.value)} aria-label={`Dzień zadania: ${t.title}`} />
+                                <input type="date" value={t.date!} min={now} onChange={(e) => e.target.value && moveTask(t.id, e.target.value)} aria-label={tr('Dzień zadania: {title}', { title: t.title })} />
                               </label>
                               <Star filled width={18} height={18} className="starsheet-star" aria-hidden="true" />
                             </li>
                           ))}
                         </ul>
                       ) : (
-                        <p>Brak kluczowych zadań w tym tygodniu. Dopisz je poniżej.</p>
+                        <p>{tr('Brak kluczowych zadań w tym tygodniu. Dopisz je poniżej.')}</p>
                       )}
                       <WeekAdd key={w} week={w} limit={settings.maxNorthStars} />
                     </div>
@@ -351,14 +354,14 @@ export function StarsSheet({ onClose, onOpenTask }: Props) {
               ))}
             </div>
             <p className="matrix-legend">
-              <Star filled width={12} height={12} /> do zrobienia <Star filled width={12} height={12} className="is-done" /> zrobione
+              <Star filled width={12} height={12} /> {tr('do zrobienia')} <Star filled width={12} height={12} className="is-done" /> {tr('zrobione')}
               {goal?.by && (
                 <>
                   {' '}
                   <i className="matrix-cell is-goal">
                     <Star filled width={10} height={10} />
                   </i>{' '}
-                  termin celu
+                  {tr('termin celu')}
                 </>
               )}
             </p>

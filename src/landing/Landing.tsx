@@ -5,6 +5,7 @@ import { HowVideo } from '../HowVideo'
 import { GoogleG, Login } from '../Login'
 import { OFFERS, PLAN_PRICE, planTaskCount } from '../shop/plan'
 import { updateSettings } from '../store'
+import { locale, t } from '../i18n'
 import './landing.css'
 
 /**
@@ -38,12 +39,12 @@ export function Landing() {
   const Cta = ({ dark }: { dark?: boolean }) => (
     <div className={`lp-cta ${dark ? 'lp-cta--dark' : ''}`}>
       <button className="lp-btn lp-btn--main" onClick={guest}>
-        Zacznij teraz - bez konta <ArrowUp width={18} height={18} className="lp-arrow" />
+        {t('Zacznij teraz - bez konta')} <ArrowUp width={18} height={18} className="lp-arrow" />
       </button>
       <button className="lp-btn lp-btn--google" onClick={login} disabled={busy}>
-        <GoogleG /> {busy ? 'Logowanie…' : 'Zaloguj się przez Google'}
+        <GoogleG /> {busy ? t('Logowanie…') : t('Zaloguj się przez Google')}
       </button>
-      <small>Bez karty. Bez logowania zadania zostają w tej przeglądarce - konto dodaje synchronizację i kalendarz.</small>
+      <small>{t('Bez karty. Bez logowania zadania zostają w tej przeglądarce - konto dodaje synchronizację i kalendarz.')}</small>
       {error && (
         <p className="lp-error" role="alert">
           {error}
@@ -60,7 +61,7 @@ export function Landing() {
         </span>
         <span className="lp-top-right">
           <button className="lp-login" onClick={login} disabled={busy}>
-            Zaloguj się
+            {t('Zaloguj się')}
           </button>
           <Menu />
         </span>
@@ -68,12 +69,12 @@ export function Landing() {
 
       <section className="lp-hero">
         <div className="lp-hero-text">
-          <p className="lp-eyebrow">Planer tygodnia dla ludzi, którzy mają za dużo na głowie</p>
+          <p className="lp-eyebrow">{t('Planer tygodnia dla ludzi, którzy mają za dużo na głowie')}</p>
           <h1>
-            Nie masz problemu z czasem. Masz problem z tym, że <mark>wszystko jest „ważne”</mark>.
+            {t('Nie masz problemu z czasem. Masz problem z tym, że')} <mark>{t('wszystko jest „ważne”')}</mark>.
           </h1>
           <p className="lp-sub">
-            Planline każe Ci wybrać najwyżej 3 zadania, które naprawdę ruszają tydzień - i układa wokół nich całą resztę. Otwierasz, wpisujesz, robisz.
+            {t('Planline każe Ci wybrać najwyżej 3 zadania, które naprawdę ruszają tydzień - i układa wokół nich całą resztę. Otwierasz, wpisujesz, robisz.')}
           </p>
           <Cta />
         </div>
@@ -82,73 +83,73 @@ export function Landing() {
             src="/landing-media/vsl.mp4"
             poster="/landing-media/vsl.jpg"
             autoPlay={false}
-            label="Odtwórz film: jak działa Planline"
+            label={t('Odtwórz film: jak działa Planline')}
             after={(replay) => (
               <>
                 <button className="lp-btn lp-btn--yellow" onClick={guest}>
-                  Zacznij teraz - bez konta <ArrowUp width={18} height={18} className="lp-arrow" />
+                  {t('Zacznij teraz - bez konta')} <ArrowUp width={18} height={18} className="lp-arrow" />
                 </button>
                 <button className="lp-replay" onClick={replay}>
-                  Obejrzyj jeszcze raz
+                  {t('Obejrzyj jeszcze raz')}
                 </button>
               </>
             )}
           />
-          <small>Film · 1 min · z dźwiękiem</small>
+          <small>{t('Film · 1 min · z dźwiękiem')}</small>
         </div>
       </section>
 
       <section className="lp-band lp-problem">
-        <h2>Lista na 47 pozycji to nie plan. To lista wyrzutów sumienia.</h2>
+        <h2>{t('Lista na 47 pozycji to nie plan. To lista wyrzutów sumienia.')}</h2>
         <ul className="lp-pains">
-          <li>Dopisujesz zadania szybciej, niż je odhaczasz.</li>
-          <li>Najważniejsza rzecz tygodnia przegrywa z mailem „na już”.</li>
-          <li>W piątek jesteś zmęczony, a nie umiesz powiedzieć, co właściwie zostało zrobione.</li>
+          <li>{t('Dopisujesz zadania szybciej, niż je odhaczasz.')}</li>
+          <li>{t('Najważniejsza rzecz tygodnia przegrywa z mailem „na już”.')}</li>
+          <li>{t('W piątek jesteś zmęczony, a nie umiesz powiedzieć, co właściwie zostało zrobione.')}</li>
         </ul>
         <p className="lp-punch">
-          To nie lenistwo. To brak filtra. <strong>Planline jest tym filtrem.</strong>
+          {t('To nie lenistwo. To brak filtra.')} <strong>{t('Planline jest tym filtrem.')}</strong>
         </p>
       </section>
 
       <section className="lp-sec" id="jak-to-dziala">
-        <p className="lp-eyebrow">Jak to działa</p>
-        <h2>Trzy kroki. Żadnego „systemu” do nauczenia.</h2>
+        <p className="lp-eyebrow">{t('Jak to działa')}</p>
+        <h2>{t('Trzy kroki. Żadnego „systemu” do nauczenia.')}</h2>
         <ol className="lp-steps">
-          <Step n={1} title="Wybierz North Star tygodnia">
-            Najwyżej 3 kluczowe zadania. Limit jest celowy: jeśli wszystko jest priorytetem, nic nim nie jest. Czwarta gwiazdka? Najpierw zdejmij którąś z poprzednich.
+          <Step n={1} title={t('Wybierz North Star tygodnia')}>
+            {t('Najwyżej 3 kluczowe zadania. Limit jest celowy: jeśli wszystko jest priorytetem, nic nim nie jest. Czwarta gwiazdka? Najpierw zdejmij którąś z poprzednich.')}
           </Step>
-          <Step n={2} title="Wrzuć resztę jednym zdaniem">
-            Piszesz <code>13:00 60m Call z klientem</code> - godzina i czas trwania ustawiają się same. Bez formularzy, bez klikania po polach.
+          <Step n={2} title={t('Wrzuć resztę jednym zdaniem')}>
+            {t('Piszesz')} <code>{t('13:00 60m Call z klientem')}</code> {t('- godzina i czas trwania ustawiają się same. Bez formularzy, bez klikania po polach.')}
           </Step>
-          <Step n={3} title="Rób jedną rzecz naraz">
-            Tryb skupienia z minutnikiem pokazuje tylko to, nad czym teraz siedzisz. Czego nie skończysz, przechodzi na następny dzień - nic nie ginie.
+          <Step n={3} title={t('Rób jedną rzecz naraz')}>
+            {t('Tryb skupienia z minutnikiem pokazuje tylko to, nad czym teraz siedzisz. Czego nie skończysz, przechodzi na następny dzień - nic nie ginie.')}
           </Step>
         </ol>
         <Phone />
       </section>
 
       <section className="lp-sec lp-why">
-        <p className="lp-eyebrow">Dlaczego warto</p>
-        <h2>Duży wynik. Mały wysiłek. Bez czekania.</h2>
+        <p className="lp-eyebrow">{t('Dlaczego warto')}</p>
+        <h2>{t('Duży wynik. Mały wysiłek. Bez czekania.')}</h2>
         <div className="lp-grid4">
-          <Tile k="Wynik" v="Tydzień, w którym wiesz, co musi być zrobione - i widzisz, czy to robisz." />
-          <Tile k="Dlaczego to działa" v="Limit gwiazdek wymusza wybór. Nie da się go „obejść dobrymi chęciami”." />
-          <Tile k="Ile to trwa" v="Start to jedno kliknięcie. Pierwsze zadanie dodajesz od razu, bez rejestracji." />
-          <Tile k="Ile to kosztuje wysiłku" v="Jedno pole do pisania. Resztę - daty, godziny, przenoszenie - robi aplikacja." />
+          <Tile k={t('Wynik')} v={t('Tydzień, w którym wiesz, co musi być zrobione - i widzisz, czy to robisz.')} />
+          <Tile k={t('Dlaczego to działa')} v={t('Limit gwiazdek wymusza wybór. Nie da się go „obejść dobrymi chęciami”.')} />
+          <Tile k={t('Ile to trwa')} v={t('Start to jedno kliknięcie. Pierwsze zadanie dodajesz od razu, bez rejestracji.')} />
+          <Tile k={t('Ile to kosztuje wysiłku')} v={t('Jedno pole do pisania. Resztę - daty, godziny, przenoszenie - robi aplikacja.')} />
         </div>
       </section>
 
       <section className="lp-sec">
-        <p className="lp-eyebrow">Co dostajesz</p>
-        <h2>Wszystko, czego trzeba, żeby tydzień się domknął</h2>
+        <p className="lp-eyebrow">{t('Co dostajesz')}</p>
+        <h2>{t('Wszystko, czego trzeba, żeby tydzień się domknął')}</h2>
         <ul className="lp-stack">
-          <Item title="Cały tydzień na jednym ekranie">Od poniedziałku do niedzieli plus półka „później” na rzeczy bez terminu.</Item>
-          <Item title="North Star i główny cel">Do 3 kluczowych zadań tygodnia i jeden cel, który widzisz nad każdym dniem.</Item>
-          <Item title="Dodawanie jednym zdaniem">Godzina i czas trwania prosto z tego, co wpisujesz.</Item>
-          <Item title="Tryb skupienia">Minutnik, jedno zadanie i muzyka do koncentracji.</Item>
-          <Item title="Kalendarz Google i Meet">Po zalogowaniu spotkania pojawiają się w planie obok zadań.</Item>
-          <Item title="Synchronizacja i telefon">Zalogowany masz ten sam plan na każdym urządzeniu. Na telefonie instalujesz Planline jak aplikację.</Item>
-          <Item title="Dni wolne i święta">Zaznaczasz wolne - zadania możesz jednym ruchem przenieść na najbliższy dzień pracy.</Item>
+          <Item title={t('Cały tydzień na jednym ekranie')}>{t('Od poniedziałku do niedzieli plus półka „później” na rzeczy bez terminu.')}</Item>
+          <Item title={t('North Star i główny cel')}>{t('Do 3 kluczowych zadań tygodnia i jeden cel, który widzisz nad każdym dniem.')}</Item>
+          <Item title={t('Dodawanie jednym zdaniem')}>{t('Godzina i czas trwania prosto z tego, co wpisujesz.')}</Item>
+          <Item title={t('Tryb skupienia')}>{t('Minutnik, jedno zadanie i muzyka do koncentracji.')}</Item>
+          <Item title={t('Kalendarz Google i Meet')}>{t('Po zalogowaniu spotkania pojawiają się w planie obok zadań.')}</Item>
+          <Item title={t('Synchronizacja i telefon')}>{t('Zalogowany masz ten sam plan na każdym urządzeniu. Na telefonie instalujesz Planline jak aplikację.')}</Item>
+          <Item title={t('Dni wolne i święta')}>{t('Zaznaczasz wolne - zadania możesz jednym ruchem przenieść na najbliższy dzień pracy.')}</Item>
         </ul>
       </section>
 
@@ -156,40 +157,40 @@ export function Landing() {
         <span className="lp-spaces-mark">
           <Spaces />
         </span>
-        <h2>Robisz coś z ludźmi? Są przestrzenie.</h2>
+        <h2>{t('Robisz coś z ludźmi? Są przestrzenie.')}</h2>
         <p>
-          Wrzucasz zadania do wspólnej przestrzeni, wysyłasz link. Każdy bierze zadanie jednym kliknięciem albo dostaje je od Ciebie - i wszyscy widzą, kto co robi. Obok jest czat. Twój własny plan zostaje
-          prywatny.
+          {t('Wrzucasz zadania do wspólnej przestrzeni, wysyłasz link. Każdy bierze zadanie jednym kliknięciem albo dostaje je od Ciebie - i wszyscy widzą, kto co robi. Obok jest czat. Twój własny plan zostaje prywatny.')}
         </p>
-        <p className="lp-free">Dla zaproszonych osób przestrzenie są i zawsze będą bezpłatne.</p>
+        <p className="lp-free">{t('Dla zaproszonych osób przestrzenie są i zawsze będą bezpłatne.')}</p>
         {film ? (
           <HowVideo className="lp-video" />
         ) : (
           <button className="lp-btn lp-btn--ghost" onClick={() => setFilm(true)}>
-            <Play width={16} height={16} /> Zobacz, jak to działa (46 s)
+            <Play width={16} height={16} /> {t('Zobacz, jak to działa (46 s)')}
           </button>
         )}
       </section>
 
       <section className="lp-sec lp-plans" id="gotowe-plany">
-        <p className="lp-eyebrow">Gotowe plany</p>
-        <h2>Nie wiesz, od czego zacząć? Weź gotowy plan.</h2>
+        <p className="lp-eyebrow">{t('Gotowe plany')}</p>
+        <h2>{t('Nie wiesz, od czego zacząć? Weź gotowy plan.')}</h2>
         <p className="lp-plans-lead">
-          Tydzień po tygodniu, z zadaniem priorytetowym na każdy tydzień. Po zakupie plan od razu ląduje w Twoim Planline - odhaczasz i idziesz dalej. Każdy plan kosztuje{' '}
-          {(PLAN_PRICE / 100).toLocaleString('pl-PL')} zł, jednorazowo.
+          {t('Tydzień po tygodniu, z zadaniem priorytetowym na każdy tydzień. Po zakupie plan od razu ląduje w Twoim Planline - odhaczasz i idziesz dalej. Każdy plan kosztuje {price} zł, jednorazowo.', {
+            price: (PLAN_PRICE / 100).toLocaleString(locale()),
+          })}
         </p>
         <div className="lp-plan-grid">
           {OFFERS.map(({ plan, path, head, em }) => (
             <a key={plan.id} className="lp-plan" href={path}>
-              <small>{plan.weeks.length} tyg. · {planTaskCount(plan)} zadań</small>
+              <small>{t('{w} tyg. · {n} zadań', { w: plan.weeks.length, n: planTaskCount(plan) })}</small>
               <h3>
-                {head} <em>{em}</em>
+                {t(head)} <em>{t(em)}</em>
               </h3>
               <p>
-                Od „{plan.start.toLowerCase()}” do celu: {plan.goal.toLowerCase()}.
+                {t('Od „{start}” do celu: {goal}.', { start: t(plan.start).toLowerCase(), goal: t(plan.goal).toLowerCase() })}
               </p>
               <span className="lp-plan-go">
-                <b>{(PLAN_PRICE / 100).toLocaleString('pl-PL')} zł</b> Zobacz plan <ArrowUp width={16} height={16} className="lp-arrow" />
+                <b>{(PLAN_PRICE / 100).toLocaleString(locale())} zł</b> {t('Zobacz plan')} <ArrowUp width={16} height={16} className="lp-arrow" />
               </span>
             </a>
           ))}
@@ -197,23 +198,23 @@ export function Landing() {
       </section>
 
       <section className="lp-sec">
-        <p className="lp-eyebrow">Zanim powiesz „nie”</p>
-        <h2>Najczęstsze wymówki - i uczciwe odpowiedzi</h2>
+        <p className="lp-eyebrow">{t('Zanim powiesz „nie”')}</p>
+        <h2>{t('Najczęstsze wymówki - i uczciwe odpowiedzi')}</h2>
         <div className="lp-faq">
-          <Faq q="„Mam już aplikację do zadań.”">
-            Dobrze. Ona przechowuje zadania. Planline każe wybrać, które z nich mają znaczenie w tym tygodniu. To inna robota.
+          <Faq q={t('„Mam już aplikację do zadań.”')}>
+            {t('Dobrze. Ona przechowuje zadania. Planline każe wybrać, które z nich mają znaczenie w tym tygodniu. To inna robota.')}
           </Faq>
-          <Faq q="„Nie mam czasu na wdrażanie nowego narzędzia.”">Nie ma czego wdrażać. Jedno pole, jeden tydzień, trzy gwiazdki. Jeśli umiesz napisać SMS-a, umiesz używać Planline.</Faq>
-          <Faq q="„Muszę zakładać konto?”">Nie. Klikasz „Zacznij teraz” i planujesz. Konto Google przydaje się dopiero, gdy chcesz mieć plan na kilku urządzeniach albo spotkania z kalendarza.</Faq>
-          <Faq q="„Co z moimi danymi?”">
-            Bez logowania zadania nie opuszczają Twojej przeglądarki. Szczegóły są w <a href="/privacy">polityce prywatności</a>.
+          <Faq q={t('„Nie mam czasu na wdrażanie nowego narzędzia.”')}>{t('Nie ma czego wdrażać. Jedno pole, jeden tydzień, trzy gwiazdki. Jeśli umiesz napisać SMS-a, umiesz używać Planline.')}</Faq>
+          <Faq q={t('„Muszę zakładać konto?”')}>{t('Nie. Klikasz „Zacznij teraz” i planujesz. Konto Google przydaje się dopiero, gdy chcesz mieć plan na kilku urządzeniach albo spotkania z kalendarza.')}</Faq>
+          <Faq q={t('„Co z moimi danymi?”')}>
+            {t('Bez logowania zadania nie opuszczają Twojej przeglądarki. Szczegóły są w')} <a href="/privacy">{t('polityce prywatności')}</a>.
           </Faq>
         </div>
       </section>
 
       <section className="lp-final">
-        <h2>Najgorszy scenariusz: tracisz dwie minuty.</h2>
-        <p>Najlepszy: w poniedziałek rano wiesz, co ma być zrobione do piątku - i w piątek to jest zrobione.</p>
+        <h2>{t('Najgorszy scenariusz: tracisz dwie minuty.')}</h2>
+        <p>{t('Najlepszy: w poniedziałek rano wiesz, co ma być zrobione do piątku - i w piątek to jest zrobione.')}</p>
         <Cta dark />
       </section>
 
@@ -255,13 +256,13 @@ function Menu() {
       {open && (
         <div className="lp-menu-list" role="menu">
           <button role="menuitem" onClick={() => go('gotowe-plany')}>
-            Gotowe plany
+            {t('Gotowe plany')}
           </button>
           <button role="menuitem" onClick={() => go('jak-to-dziala')}>
-            Jak to działa
+            {t('Jak to działa')}
           </button>
           <button role="menuitem" onClick={() => go('przestrzenie')}>
-            Przestrzenie
+            {t('Przestrzenie')}
           </button>
         </div>
       )}
@@ -327,19 +328,19 @@ function Phone() {
       <div className="lp-phone-days">
         {days.map(([d, n]) => (
           <span key={d} className={d === 'wt' ? 'is-on' : ''}>
-            <small>{d}</small>
+            <small>{t(d)}</small>
             {n}
           </span>
         ))}
       </div>
       <div className="lp-phone-goal">
-        <Star filled width={14} height={14} /> Podpisać 2 nowych klientów
+        <Star filled width={14} height={14} /> {t('Podpisać 2 nowych klientów')}
       </div>
-      <div className="lp-phone-h">Wtorek</div>
-      <Row star title="Wysłać ofertę do Budaro" meta="9:00 · 60 min" />
+      <div className="lp-phone-h">{t('Wtorek')}</div>
+      <Row star title={t('Wysłać ofertę do Budaro')} meta="9:00 · 60 min" />
       <Row done title="Stand-up" meta="10:15 · 15 min" />
-      <Row title="Call z księgową" meta="13:00 · 30 min" />
-      <Row title="Odpisać na maile" meta="45 min" />
+      <Row title={t('Call z księgową')} meta="13:00 · 30 min" />
+      <Row title={t('Odpisać na maile')} meta="45 min" />
       <div className="lp-phone-add">
         13:00 60m Call<i />
       </div>

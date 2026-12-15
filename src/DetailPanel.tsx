@@ -1,3 +1,4 @@
+import { t } from './i18n'
 import { useEffect, useRef, useState } from 'react'
 import { clearable } from './clearable'
 import { addDays, endTime, formatDuration, longDate, today, weekStart } from './dates'
@@ -101,8 +102,8 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
     setMenu(false)
     toast(
       repeat
-        ? `Powtarzane: ${REPEATS.find(([k]) => k === repeat)![1].toLowerCase()}.`
-        : 'Zadanie nie będzie się powtarzać.',
+        ? t('Powtarzane: {how}.', { how: REPEATS.find(([k]) => k === repeat)![1].toLowerCase() })
+        : t('Zadanie nie będzie się powtarzać.'),
     )
   }
 
@@ -116,22 +117,22 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
 
   const now = today()
   const moves: [string, string | null][] = [
-    ['Dziś', now],
-    ['Jutro', addDays(now, 1)],
-    ['Za tydzień', addDays(weekStart(now), 7)],
-    ['Później', null],
+    [t('Dziś'), now],
+    [t('Jutro'), addDays(now, 1)],
+    [t('Za tydzień'), addDays(weekStart(now), 7)],
+    [t('Później'), null],
   ]
 
   const invite = async () => {
     const email = guest.trim()
-    if (!g.isEmail(email)) return toast('Wpisz poprawny adres e-mail gościa.')
+    if (!g.isEmail(email)) return toast(t('Wpisz poprawny adres e-mail gościa.'))
     if (!task.gEventId) return createMeet()
     setInviting(true)
     try {
       const ev = await g.inviteGuest(task.gEventId, email)
       patch({ attendees: ev.attendees })
       setGuest('')
-      toast(`Zaproszenie wysłane: ${email}`)
+      toast(t('Zaproszenie wysłane: {email}', { email }))
     } catch (e) {
       toast((e as Error).message)
     } finally {
@@ -141,7 +142,7 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
 
   const createMeet = async () => {
     if (!settings.googleConnected || !g.hasToken()) {
-      toast('Najpierw zaloguj się przez Google.')
+      toast(t('Najpierw zaloguj się przez Google.'))
       onOpenSettings()
       return
     }
@@ -158,7 +159,7 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
         gHtmlLink: ev.htmlLink,
         attendees: ev.attendees,
       })
-      toast(guests.length ? 'Spotkanie utworzone, zaproszenie wysłane.' : 'Spotkanie utworzone w Kalendarzu Google.')
+      toast(guests.length ? t('Spotkanie utworzone, zaproszenie wysłane.') : t('Spotkanie utworzone w Kalendarzu Google.'))
     } catch (e) {
       toast((e as Error).message)
     } finally {
@@ -169,9 +170,9 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
   const copyLink = async () => {
     try {
       await navigator.clipboard.writeText(task.meetLink!)
-      toast('Link skopiowany.')
+      toast(t('Link skopiowany.'))
     } catch {
-      toast('Nie udało się skopiować linku.')
+      toast(t('Nie udało się skopiować linku.'))
     }
   }
 
@@ -191,18 +192,18 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
   return (
     <aside
       className={`panel ${leaving ? 'panel--leaving' : ''}`}
-      aria-label="Szczegóły zadania"
+      aria-label={t('Szczegóły zadania')}
       onAnimationEnd={(e) => leaving && e.target === e.currentTarget && onClose()}
     >
       <header className="panel-bar">
         <button
           className="iconbtn panel-back"
           onClick={() => (matchMedia('(prefers-reduced-motion: reduce)').matches ? onClose() : setLeaving(true))}
-          aria-label="Wróć"
+          aria-label={t('Wróć')}
         >
           <ChevLeft />
         </button>
-        <div className="segmented" role="radiogroup" aria-label="Rodzaj">
+        <div className="segmented" role="radiogroup" aria-label={t('Rodzaj')}>
           {(['task', 'meet'] as const).map((k) => (
             <button
               key={k}
@@ -211,7 +212,7 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
               disabled={locked}
               onClick={() => patch({ kind: k })}
             >
-              {k === 'task' ? 'Zadanie' : 'Spotkanie'}
+              {k === 'task' ? t('Zadanie') : t('Spotkanie')}
             </button>
           ))}
         </div>
@@ -220,8 +221,8 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
           <button
             className="iconbtn"
             onClick={() => setMenu((m) => !m)}
-            aria-label="Więcej"
-            title="Więcej"
+            aria-label={t('Więcej')}
+            title={t('Więcej')}
             aria-haspopup="menu"
             aria-expanded={menu}
           >
@@ -233,8 +234,8 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
                 <>
                   <button role="menuitem" className="menu-row" aria-expanded={section === 'repeat'} onClick={() => setSection(section === 'repeat' ? null : 'repeat')}>
                     <Repeat width={17} height={17} />
-                    <span>Powtarzaj</span>
-                    <small>{task.repeat ? REPEATS.find(([k]) => k === task.repeat)![1] : 'Nie'}</small>
+                    <span>{t('Powtarzaj')}</span>
+                    <small>{task.repeat ? REPEATS.find(([k]) => k === task.repeat)![1] : t('Nie')}</small>
                     <ChevDown width={16} height={16} />
                   </button>
                   {section === 'repeat' && (
@@ -247,7 +248,7 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
                       ))}
                       {task.repeat && (
                         <button role="menuitem" onClick={() => setRepeat(undefined)}>
-                          Nie powtarzaj
+                          {t('Nie powtarzaj')}
                         </button>
                       )}
                     </div>
@@ -258,17 +259,17 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
                 <>
                   <button role="menuitem" className="menu-row" aria-expanded={section === 'icon'} onClick={() => setSection(section === 'icon' ? null : 'icon')}>
                     {shownIcon ? <TaskIcon icon={shownIcon} size={17} /> : <Smile width={17} height={17} />}
-                    <span>Ikona</span>
-                    <small>{task.icon === 'none' ? 'Brak' : task.icon ? shownIcon?.label : shownIcon ? `Auto: ${shownIcon.label}` : 'Auto'}</small>
+                    <span>{t('Ikona')}</span>
+                    <small>{task.icon === 'none' ? t('Brak') : task.icon ? shownIcon?.label : shownIcon ? `Auto: ${shownIcon.label}` : 'Auto'}</small>
                     <ChevDown width={16} height={16} />
                   </button>
                   {section === 'icon' && (
-                    <div className="menu-icons" role="group" aria-label="Ikona zadania">
+                    <div className="menu-icons" role="group" aria-label={t('Ikona zadania')}>
                       <button
                         role="menuitemradio"
                         aria-checked={!task.icon}
-                        title={autoIcon ? `Automatycznie: ${autoIcon.label}` : 'Automatycznie - dobierana po tytule'}
-                        aria-label="Ikona dobierana automatycznie"
+                        title={autoIcon ? t('Automatycznie: {label}', { label: autoIcon.label }) : t('Automatycznie - dobierana po tytule')}
+                        aria-label={t('Ikona dobierana automatycznie')}
                         onClick={() => {
                           patch({ icon: undefined })
                           // wybór „automatycznie” ma sens tylko przy włączonych ikonach
@@ -277,7 +278,7 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
                       >
                         <b>A</b>
                       </button>
-                      <button role="menuitemradio" aria-checked={task.icon === 'none'} title="Bez ikony" aria-label="Bez ikony" onClick={() => patch({ icon: 'none' })}>
+                      <button role="menuitemradio" aria-checked={task.icon === 'none'} title={t('Bez ikony')} aria-label={t('Bez ikony')} onClick={() => patch({ icon: 'none' })}>
                         <Close width={16} height={16} />
                       </button>
                       {TASK_ICONS.map((i) => (
@@ -307,12 +308,12 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
                   setConfirming(true)
                 }}
               >
-                <Trash width={17} height={17} /> Usuń
+                <Trash width={17} height={17} /> {t('Usuń')}
               </button>
             </div>
           )}
         </div>
-        <button className="iconbtn panel-close" onClick={onClose} aria-label="Zamknij">
+        <button className="iconbtn panel-close" onClick={onClose} aria-label={t('Zamknij')}>
           <Close />
         </button>
       </header>
@@ -323,7 +324,7 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
             className={`task-check task-check--lg ${task.done ? 'is-done' : ''}`}
             role="checkbox"
             aria-checked={task.done}
-            aria-label="Ukończone"
+            aria-label={t('Ukończone')}
             onClick={(e) => toggleDone(task, e.currentTarget)}
           >
             <span>{task.done && <Check width={18} height={18} />}</span>
@@ -333,7 +334,7 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
             rows={1}
             value={task.title}
             readOnly={locked}
-            aria-label="Nazwa"
+            aria-label={t('Nazwa')}
             onChange={(e) => patch({ title: e.target.value.replace(/\n/g, ' ') })}
           />
         </div>
@@ -350,27 +351,27 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
           <Star filled={task.northStar} width={18} height={18} />
           <span>
             <strong>North Star</strong>
-            <small>{task.northStar ? 'Kluczowe zadanie tego tygodnia' : 'Oznacz jako kluczowe w tym tygodniu'}</small>
+            <small>{task.northStar ? t('Kluczowe zadanie tego tygodnia') : t('Oznacz jako kluczowe w tym tygodniu')}</small>
           </span>
         </button>
 
         {!task.done && (
           <button className="btn btn--ghost btn--block" onClick={() => openFocus(task.id)}>
-            <Timer width={18} height={18} /> Skup się na tym
+            <Timer width={18} height={18} /> {t('Skup się na tym')}
             {task.duration ? ` · ${formatDuration(task.duration)}` : ''}
           </button>
         )}
 
         {task.repeat && (
           <p className="note">
-            <Repeat width={16} height={16} /> Powtarza się: {REPEATS.find(([k]) => k === task.repeat)![1].toLowerCase()}
-            . Kolejne pojawi się po odhaczeniu tego.
+            <Repeat width={16} height={16} />{' '}
+            {t('Powtarza się: {how}. Kolejne pojawi się po odhaczeniu tego.', { how: REPEATS.find(([k]) => k === task.repeat)![1].toLowerCase() })}
           </p>
         )}
 
         {task.rolledFrom && !task.done && (
           <p className="note note--warn">
-            <Rollover width={16} height={16} /> Przeniesione automatycznie z: {longDate(task.rolledFrom)}
+            <Rollover width={16} height={16} /> {t('Przeniesione automatycznie z: {date}', { date: longDate(task.rolledFrom) })}
           </p>
         )}
 
@@ -378,7 +379,7 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
           <div className="when-block">
             <label className="field">
               <span className="field-label">
-                <Calendar width={18} height={18} /> Dzień
+                <Calendar width={18} height={18} /> {t('Dzień')}
               </span>
               <input
                 type="date"
@@ -389,7 +390,7 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
               />
             </label>
             {!locked && (
-              <div className="pills" role="group" aria-label="Szybka zmiana dnia">
+              <div className="pills" role="group" aria-label={t('Szybka zmiana dnia')}>
                 {moves.map(([label, d]) => (
                   <button
                     key={label}
@@ -405,10 +406,10 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
           </div>
           <label className="field when-block">
             <span className="field-label">
-              <Clock width={18} height={18} /> Godzina
+              <Clock width={18} height={18} /> {t('Godzina')}
             </span>
             <span className="field-value">
-              {task.time && task.duration && <small>do {endTime(task.time, task.duration)}</small>}
+              {task.time && task.duration && <small>{t('do {time}', { time: endTime(task.time, task.duration) })}</small>}
               <input
                 type="time"
                 ref={clearable}
@@ -420,7 +421,7 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
           </label>
           <div className="field field--stack when-block">
             <span className="field-label">
-              <Timer width={18} height={18} /> Czas trwania
+              <Timer width={18} height={18} /> {t('Czas trwania')}
             </span>
             <div className="pills">
               {DURATIONS.map((d) => (
@@ -440,7 +441,7 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
                   inputMode="numeric"
                   min={1}
                   max={1440}
-                  placeholder="inne"
+                  placeholder={t('inne')}
                   disabled={locked}
                   value={task.duration && !DURATIONS.includes(task.duration) ? task.duration : ''}
                   onChange={(e) =>
@@ -448,7 +449,7 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
                       duration: Number(e.target.value) > 0 ? Math.min(1440, Number(e.target.value)) : null,
                     })
                   }
-                  aria-label="Inny czas trwania w minutach"
+                  aria-label={t('Inny czas trwania w minutach')}
                 />
                 min
               </label>
@@ -458,10 +459,10 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
 
         {locked && (
           <p className="note">
-            Wydarzenie z Kalendarza Google - nazwę i termin zmienisz w Kalendarzu.{' '}
+            {t('Wydarzenie z Kalendarza Google - nazwę i termin zmienisz w Kalendarzu.')}{' '}
             {task.gHtmlLink && (
               <a href={task.gHtmlLink} target="_blank" rel="noreferrer">
-                Otwórz <External width={13} height={13} />
+                {t('Otwórz')} <External width={13} height={13} />
               </a>
             )}
           </p>
@@ -472,43 +473,43 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
           <section className="field-group">
             <div className="field field--stack">
               <span className="field-label">
-                <Video width={18} height={18} /> Link do spotkania
+                <Video width={18} height={18} /> {t('Link do spotkania')}
               </span>
               {task.meetLink ? (
                 <div className="meet-row">
                   <a className="btn btn--meet" href={task.meetLink} target="_blank" rel="noreferrer">
-                    <Video width={18} height={18} /> Dołącz do spotkania
+                    <Video width={18} height={18} /> {t('Dołącz do spotkania')}
                   </a>
-                  <button className="iconbtn" onClick={copyLink} aria-label="Kopiuj link">
+                  <button className="iconbtn" onClick={copyLink} aria-label={t('Kopiuj link')}>
                     <Copy />
                   </button>
                 </div>
               ) : (
                 <button className="btn btn--meet" onClick={createMeet} disabled={creating || !task.date || !task.time}>
-                  <Video width={18} height={18} /> {creating ? 'Tworzę…' : 'Utwórz Google Meet'}
+                  <Video width={18} height={18} /> {creating ? t('Tworzę…') : t('Utwórz Google Meet')}
                 </button>
               )}
               {!task.meetLink && (!task.date || !task.time) && (
-                <small className="hint">Ustaw dzień i godzinę, aby utworzyć spotkanie w Kalendarzu.</small>
+                <small className="hint">{t('Ustaw dzień i godzinę, aby utworzyć spotkanie w Kalendarzu.')}</small>
               )}
               {!locked && (
                 <input
                   type="url"
                   className="input"
-                  placeholder="lub wklej link (Meet, Zoom, Teams…)"
+                  placeholder={t('lub wklej link (Meet, Zoom, Teams…)')}
                   value={task.meetLink ?? ''}
                   onChange={(e) => patch({ meetLink: e.target.value.trim() || undefined })}
-                  aria-label="Link do spotkania"
+                  aria-label={t('Link do spotkania')}
                 />
               )}
             </div>
             <label className="field field--stack">
               <span className="field-label">
-                <Pin width={18} height={18} /> Sala / miejsce
+                <Pin width={18} height={18} /> {t('Sala / miejsce')}
               </span>
               <input
                 className="input"
-                placeholder="np. Sala Kopernik"
+                placeholder={t('np. Sala Kopernik')}
                 value={task.room ?? ''}
                 readOnly={locked}
                 onChange={(e) => patch({ room: e.target.value || undefined })}
@@ -516,33 +517,33 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
             </label>
             {task.organizer && (
               <div className="field">
-                <span className="field-label">Organizator</span>
+                <span className="field-label">{t('Organizator')}</span>
                 <span className="field-value">{task.organizer}</span>
               </div>
             )}
             {!locked && (task.gEventId || !task.meetLink) && settings.googleConnected && (
               <div className="field field--stack">
-                <span className="field-label">Zaproś gościa</span>
+                <span className="field-label">{t('Zaproś gościa')}</span>
                 <div className="meet-row">
                   <input
                     type="email"
                     className="input"
-                    placeholder="e-mail gościa"
+                    placeholder={t('e-mail gościa')}
                     value={guest}
                     onChange={(e) => setGuest(e.target.value)}
                     onKeyDown={(e) => e.key === 'Enter' && invite()}
-                    aria-label="E-mail gościa"
+                    aria-label={t('E-mail gościa')}
                   />
                   <button className="btn" onClick={invite} disabled={inviting || creating || !guest.trim() || !task.date || !task.time}>
-                    {inviting ? 'Wysyłam…' : 'Zaproś'}
+                    {inviting ? t('Wysyłam…') : t('Zaproś')}
                   </button>
                 </div>
-                <small className="hint">Google wyśle zaproszenie z linkiem do spotkania.</small>
+                <small className="hint">{t('Google wyśle zaproszenie z linkiem do spotkania.')}</small>
               </div>
             )}
             {!!task.attendees?.length && (
               <div className="field field--stack">
-                <span className="field-label">Uczestnicy ({task.attendees.length})</span>
+                <span className="field-label">{t('Uczestnicy ({n})', { n: task.attendees.length })}</span>
                 <div className="people">
                   {task.attendees.map((a) => (
                     <span key={a} className="chip">
@@ -561,16 +562,16 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
           >
             <Video width={18} height={18} />
             {creating
-              ? 'Tworzę spotkanie…'
+              ? t('Tworzę spotkanie…')
               : task.date && task.time
-                ? 'Utwórz z tego Google Meet'
-                : 'Zamień w spotkanie'}
+                ? t('Utwórz z tego Google Meet')
+                : t('Zamień w spotkanie')}
           </button>
         )}
 
         {/* --- Podzadania --- */}
         <section className="field-group">
-          <span className="field-label field-label--head">Podzadania</span>
+          <span className="field-label field-label--head">{t('Podzadania')}</span>
           <ul className="checklist">
             {task.checklist.map((c) => (
               <li key={c.id} className={`${c.done ? 'is-done' : ''} ${c.id === freshItem ? 'is-new' : ''}`} onAnimationEnd={(e) => e.animationName === 'landed' && setFreshItem(null)}>
@@ -589,7 +590,7 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
                 </button>
                 <input
                   value={c.text}
-                  aria-label="Podzadanie"
+                  aria-label={t('Podzadanie')}
                   onChange={(e) =>
                     patch({
                       checklist: task.checklist.map((x) => (x.id === c.id ? { ...x, text: e.target.value } : x)),
@@ -598,7 +599,7 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
                 />
                 <button
                   className="iconbtn iconbtn--sm"
-                  aria-label={`Usuń podzadanie: ${c.text}`}
+                  aria-label={t('Usuń podzadanie: {text}', { text: c.text })}
                   onClick={() =>
                     patch({
                       checklist: task.checklist.filter((x) => x.id !== c.id),
@@ -621,8 +622,8 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
             <input
               value={newItem}
               onChange={(e) => setNewItem(e.target.value)}
-              placeholder="Dodaj podzadanie"
-              aria-label="Nowe podzadanie"
+              placeholder={t('Dodaj podzadanie')}
+              aria-label={t('Nowe podzadanie')}
               enterKeyHint="done"
             />
           </form>
@@ -630,16 +631,16 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
 
         <section className="field-group">
           <div className="field field--stack">
-            <span className="field-label field-label--head">Notatki</span>
-            <RichNotes id={task.id} value={task.notes} onChange={(notes) => patch({ notes })} placeholder="Kontekst, linki, ustalenia…" />
+            <span className="field-label field-label--head">{t('Notatki')}</span>
+            <RichNotes id={task.id} value={task.notes} onChange={(notes) => patch({ notes })} placeholder={t('Kontekst, linki, ustalenia…')} />
           </div>
         </section>
 
         <section className="field-group">
           <div className="files-head">
-            <span className="field-label field-label--head">Pliki</span>
+            <span className="field-label field-label--head">{t('Pliki')}</span>
             <label className="files-add">
-              <Clip width={16} height={16} /> Dodaj plik
+              <Clip width={16} height={16} /> {t('Dodaj plik')}
               <input
                 type="file"
                 multiple
@@ -658,13 +659,13 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
                 <FileRow
                   key={f.id}
                   file={f}
-                  onOpen={() => openFile(f).catch((err) => toast(err instanceof Error ? err.message : 'Nie udało się otworzyć pliku.'))}
+                  onOpen={() => openFile(f).catch((err) => toast(err instanceof Error ? err.message : t('Nie udało się otworzyć pliku.')))}
                   onRemove={() => removeFile(task.id, f.id)}
                 />
               ))}
             </ul>
           )}
-          {!settings.user && !!task.files?.length && <p className="files-note">Bez logowania pliki są tylko w tej przeglądarce.</p>}
+          {!settings.user && !!task.files?.length && <p className="files-note">{t('Bez logowania pliki są tylko w tej przeglądarce.')}</p>}
         </section>
         {task.spaceTaskId && (
           <section className="field-group">
@@ -682,18 +683,18 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
             aria-describedby="confirm-text"
             onClick={(e) => e.stopPropagation()}
           >
-            <h2 id="confirm-title">Usunąć {task.kind === 'meet' ? 'spotkanie' : 'zadanie'}?</h2>
+            <h2 id="confirm-title">{task.kind === 'meet' ? t('Usunąć spotkanie?') : t('Usunąć zadanie?')}</h2>
             <p id="confirm-text">
               <strong>{task.title}</strong>
               {locked
-                ? ' zniknie z Planline na stałe, ale zostanie w Kalendarzu Google.'
+                ? ' ' + t('zniknie z Planline na stałe, ale zostanie w Kalendarzu Google.')
                 : task.gEventId
-                  ? ' zostanie usunięte z Planline i z Kalendarza Google.'
-                  : ' zostanie usunięte razem z notatkami i podzadaniami.'}
+                  ? ' ' + t('zostanie usunięte z Planline i z Kalendarza Google.')
+                  : ' ' + t('zostanie usunięte razem z notatkami i podzadaniami.')}
             </p>
             <div className="confirm-actions">
               <button className="btn btn--ghost" autoFocus onClick={() => setConfirming(false)}>
-                Anuluj
+                {t('Anuluj')}
               </button>
               <button
                 className="btn btn--danger"
@@ -707,7 +708,7 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
                   } else onDeleted(removed)
                 }}
               >
-                Usuń
+                {t('Usuń')}
               </button>
             </div>
           </div>

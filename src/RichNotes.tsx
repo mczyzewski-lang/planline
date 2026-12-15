@@ -1,12 +1,13 @@
+import { t } from './i18n'
 import { useEffect, useRef, useState } from 'react'
 import { cleanHtml, isRich, notesToHtml } from './rich'
 
 const TOOLS = [
-  { cmd: 'bold', label: 'Pogrubienie', mark: <b>B</b> },
-  { cmd: 'italic', label: 'Kursywa', mark: <i>I</i> },
-  { cmd: 'strikeThrough', label: 'Przekreślenie', mark: <s>S</s> },
-  { cmd: 'insertUnorderedList', label: 'Lista punktowana', mark: '•' },
-  { cmd: 'insertOrderedList', label: 'Lista numerowana', mark: '1.' },
+  { cmd: 'bold', label: t('Pogrubienie'), mark: <b>B</b> },
+  { cmd: 'italic', label: t('Kursywa'), mark: <i>I</i> },
+  { cmd: 'strikeThrough', label: t('Przekreślenie'), mark: <s>S</s> },
+  { cmd: 'insertUnorderedList', label: t('Lista punktowana'), mark: '•' },
+  { cmd: 'insertOrderedList', label: t('Lista numerowana'), mark: '1.' },
 ] as const
 
 /** Co zapisać: bez formatowania zwykły tekst (jak dotąd), z formatowaniem - oczyszczony HTML. */
@@ -86,7 +87,7 @@ export function RichNotes({ id, value, onChange, placeholder }: { id: string; va
 
   return (
     <div className="rich">
-      <div className="rich-tools" role="toolbar" aria-label="Formatowanie notatki">
+      <div className="rich-tools" role="toolbar" aria-label={t('Formatowanie notatki')}>
         {TOOLS.map((t) => (
           <button
             key={t.cmd}
@@ -113,7 +114,7 @@ export function RichNotes({ id, value, onChange, placeholder }: { id: string; va
         contentEditable
         role="textbox"
         aria-multiline="true"
-        aria-label="Notatki"
+        aria-label={t('Notatki')}
         data-placeholder={placeholder}
         data-noswipe
         onInput={() => {

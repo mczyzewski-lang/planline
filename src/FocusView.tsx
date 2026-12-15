@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { t as tr } from './i18n'
 import { toggleDone } from './actions'
 import { formatDuration, today } from './dates'
 import {
@@ -148,7 +149,7 @@ export function FocusView() {
     <div
       className={`focus ${f.open ? '' : 'focus--hidden'} ${shown && !closing ? 'focus--in' : ''} focus--${f.mode}`}
       role="dialog"
-      aria-label="Tryb skupienia"
+      aria-label={tr('Tryb skupienia')}
       aria-hidden={!f.open}
       onTransitionEnd={(e) => {
         if (!closing || e.target !== e.currentTarget || e.propertyName !== 'clip-path') return
@@ -158,8 +159,8 @@ export function FocusView() {
     >
       <canvas ref={sky} className="focus-sky" aria-hidden="true" />
       <header className="focus-bar">
-        <span className="focus-today">Dziś w skupieniu: {formatDuration(focusedToday(f))}</span>
-        <div className="focus-scenes" role="radiogroup" aria-label="Tło">
+        <span className="focus-today">{tr('Dziś w skupieniu:')} {formatDuration(focusedToday(f))}</span>
+        <div className="focus-scenes" role="radiogroup" aria-label={tr('Tło')}>
           {THEMES.map((t) => (
             <button
               key={t.key}
@@ -172,8 +173,8 @@ export function FocusView() {
             />
           ))}
         </div>
-        <button className="focus-chip" onClick={fold} title="Zwiń - minutnik i muzyka działają dalej">
-          <ChevDown width={18} height={18} /> Zwiń
+        <button className="focus-chip" onClick={fold} title={tr('Zwiń - minutnik i muzyka działają dalej')}>
+          <ChevDown width={18} height={18} /> {tr('Zwiń')}
         </button>
       </header>
 
@@ -182,7 +183,7 @@ export function FocusView() {
           <div className="focus-tabs" role="tablist">
             {(['focus', 'break'] as const).map((m) => (
               <button key={m} role="tab" aria-selected={f.mode === m} onClick={() => setMode(m)}>
-                {m === 'focus' ? 'Skupienie' : 'Przerwa'}
+                {m === 'focus' ? tr('Skupienie') : tr('Przerwa')}
               </button>
             ))}
           </div>
@@ -206,29 +207,29 @@ export function FocusView() {
                 r="6"
               />
             </svg>
-            <div className="focus-clock" role="timer" aria-label={`Pozostało ${formatClock(left)}`}>
+            <div className="focus-clock" role="timer" aria-label={tr('Pozostało {time}', { time: formatClock(left) })}>
               <span>{formatClock(left)}</span>
-              <small>{task ? task.title : f.mode === 'focus' ? 'Skupienie' : 'Przerwa'}</small>
+              <small>{task ? task.title : f.mode === 'focus' ? tr('Skupienie') : tr('Przerwa')}</small>
             </div>
           </div>
 
           <div className="focus-controls">
-            <button className="focus-round focus-round--sm" onClick={resetTimer} aria-label="Zacznij od nowa">
+            <button className="focus-round focus-round--sm" onClick={resetTimer} aria-label={tr('Zacznij od nowa')}>
               <Reset />
             </button>
             <button
               className="focus-round"
               onClick={running ? pauseTimer : startTimer}
-              aria-label={running ? 'Wstrzymaj' : 'Start'}
+              aria-label={running ? tr('Wstrzymaj') : tr('Start')}
             >
               {running ? <Pause width={30} height={30} /> : <Play width={30} height={30} />}
             </button>
-            <button className="focus-round focus-round--sm" onClick={stopFocus} aria-label="Zakończ sesję" title="Zakończ sesję - zatrzymuje minutnik i wyłącza muzykę">
+            <button className="focus-round focus-round--sm" onClick={stopFocus} aria-label={tr('Zakończ sesję')} title={tr('Zakończ sesję - zatrzymuje minutnik i wyłącza muzykę')}>
               <Stop />
             </button>
           </div>
 
-          <div className="focus-pills" role="group" aria-label="Długość">
+          <div className="focus-pills" role="group" aria-label={tr('Długość')}>
             {presets.map((m) => (
               <button key={m} aria-pressed={minutes === m} onClick={() => setMinutes(m)}>
                 {m} min
@@ -240,10 +241,10 @@ export function FocusView() {
                 inputMode="numeric"
                 min={1}
                 max={180}
-                placeholder="inne"
+                placeholder={tr('inne')}
                 value={presets.includes(minutes) ? '' : minutes}
                 onChange={(e) => Number(e.target.value) > 0 && setMinutes(Number(e.target.value))}
-                aria-label="Inna długość w minutach"
+                aria-label={tr('Inna długość w minutach')}
               />
               min
             </label>
@@ -251,7 +252,7 @@ export function FocusView() {
 
           <label className="focus-link">
             <input type="checkbox" checked={f.playStartsTimer} onChange={(e) => setPlayStartsTimer(e.target.checked)} />
-            Przycisk ▶ na górnym pasku włącza muzykę razem z minutnikiem
+            {tr('Przycisk ▶ na górnym pasku włącza muzykę razem z minutnikiem')}
           </label>
 
           <div className="focus-task">
@@ -260,15 +261,15 @@ export function FocusView() {
                 className="task-check"
                 role="checkbox"
                 aria-checked={task.done}
-                aria-label="Oznacz zadanie jako ukończone"
+                aria-label={tr('Oznacz zadanie jako ukończone')}
                 onClick={(e) => toggleDone(task, e.currentTarget)}
               >
                 <span>{task.done && <Check width={14} height={14} />}</span>
               </button>
             )}
             {task?.northStar && <Star filled width={16} height={16} className="focus-task-star" />}
-            <select value={f.taskId ?? ''} onChange={(e) => setFocusTask(e.target.value || null)} aria-label="Zadanie, na którym się skupiasz">
-              <option value="">Na czym się skupiasz?</option>
+            <select value={f.taskId ?? ''} onChange={(e) => setFocusTask(e.target.value || null)} aria-label={tr('Zadanie, na którym się skupiasz')}>
+              <option value="">{tr('Na czym się skupiasz?')}</option>
               {task && !options.includes(task) && <option value={task.id}>{task.title}</option>}
               {options.map((t) => (
                 <option key={t.id} value={t.id}>
@@ -281,21 +282,21 @@ export function FocusView() {
 
         </section>
 
-        <section className={`focus-music ${musicOpen ? 'focus-music--open' : ''}`} aria-label="Muzyka do koncentracji">
+        <section className={`focus-music ${musicOpen ? 'focus-music--open' : ''}`} aria-label={tr('Muzyka do koncentracji')}>
           <header>
             <button
               className="focus-music-toggle"
               onClick={() => setMusicOpen(!musicOpen)}
               aria-expanded={musicOpen}
-              aria-label={musicOpen ? 'Zwiń muzykę' : 'Rozwiń muzykę'}
+              aria-label={musicOpen ? tr('Zwiń muzykę') : tr('Rozwiń muzykę')}
             >
               <span className="focus-thumb focus-mini-thumb">
                 <Music width={18} height={18} />
                 {miniThumb && <img key={miniThumb} src={miniThumb} alt="" onError={(e) => (e.currentTarget.hidden = true)} />}
               </span>
               <span className="focus-music-title">
-                <strong>{current ? current.label : 'Muzyka'}</strong>
-                <small>{current ? 'Muzyka do skupienia' : 'Wybierz, co ma grać w tle'}</small>
+                <strong>{current ? current.label : tr('Muzyka')}</strong>
+                <small>{current ? tr('Muzyka do skupienia') : tr('Wybierz, co ma grać w tle')}</small>
               </span>
             </button>
             {current && (
@@ -306,11 +307,11 @@ export function FocusView() {
                   max={100}
                   value={f.volume}
                   onChange={(e) => setVolume(Number(e.target.value))}
-                  aria-label="Głośność"
+                  aria-label={tr('Głośność')}
                 />
-                <button className="focus-chip focus-music-play" onClick={() => setPlaying(!f.playing)} aria-label={f.playing ? 'Pauza' : 'Graj'}>
+                <button className="focus-chip focus-music-play" onClick={() => setPlaying(!f.playing)} aria-label={f.playing ? tr('Pauza') : tr('Graj')}>
                   {f.playing ? <Pause width={18} height={18} /> : <Play width={18} height={18} />}
-                  <span>{f.playing ? 'Pauza' : 'Graj'}</span>
+                  <span>{f.playing ? tr('Pauza') : tr('Graj')}</span>
                 </button>
               </>
             )}
@@ -334,7 +335,7 @@ export function FocusView() {
                     <span className="focus-station-label">{s.label}</span>
                   </button>
                   {custom && (
-                    <button className="focus-station-remove" onClick={() => removeCustomStation(s.key)} aria-label={`Usuń: ${s.label}`}>
+                    <button className="focus-station-remove" onClick={() => removeCustomStation(s.key)} aria-label={tr('Usuń: {name}', { name: s.label })}>
                       <Close width={14} height={14} />
                     </button>
                   )}
@@ -342,11 +343,11 @@ export function FocusView() {
               )
             })}
             <li>
-              <button onClick={() => setAdding(true)} aria-label="Dodaj własną muzykę z YouTube">
+              <button onClick={() => setAdding(true)} aria-label={tr('Dodaj własną muzykę z YouTube')}>
                 <span className="focus-thumb focus-thumb--add">
                   <Plus />
                 </span>
-                <span className="focus-station-label">Własny link</span>
+                <span className="focus-station-label">{tr('Własny link')}</span>
               </button>
             </li>
           </ul>
@@ -366,14 +367,14 @@ export function FocusView() {
                   setLink(e.target.value)
                   setLinkError(false)
                 }}
-                placeholder="Wklej link do filmu lub playlisty YouTube"
-                aria-label="Link YouTube"
+                placeholder={tr('Wklej link do filmu lub playlisty YouTube')}
+                aria-label={tr('Link YouTube')}
                 aria-invalid={linkError}
               />
               <button type="submit" className="focus-chip">
-                Dodaj
+                {tr('Dodaj')}
               </button>
-              {linkError && <small role="alert">To nie wygląda na link YouTube.</small>}
+              {linkError && <small role="alert">{tr('To nie wygląda na link YouTube.')}</small>}
             </form>
           )}
 
@@ -388,7 +389,7 @@ export function FocusView() {
                 ref={frame}
                 key={f.station}
                 src={src}
-                title="Odtwarzacz YouTube"
+                title={tr('Odtwarzacz YouTube')}
                 allow="autoplay; encrypted-media"
                 onLoad={() => {
                   command('setVolume', [f.volume])
@@ -396,7 +397,7 @@ export function FocusView() {
                 }}
               />
               <div className="focus-player-cap">
-                <Music width={14} height={14} /> {current?.label ?? 'Muzyka'}
+                <Music width={14} height={14} /> {current?.label ?? tr('Muzyka')}
               </div>
             </div>
           )}

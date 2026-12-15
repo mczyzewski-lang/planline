@@ -1,3 +1,4 @@
+import { getLang, t } from './i18n'
 import { api, session } from './social'
 import { getState, updateTask, type TaskFile } from './store'
 
@@ -85,7 +86,7 @@ async function upload(id: string): Promise<boolean> {
   const ok = res.status >= 200 && res.status < 300
   // 4xx (np. brak miejsca) nie naprawi się samo - nie ponawiamy w kółko
   const final = !ok && res.status >= 400 && res.status < 500 && res.status !== 401
-  let reason = 'Nie udało się wysłać pliku.'
+  let reason = t('Nie udało się wysłać pliku.')
   try {
     reason = JSON.parse(res.text).error || reason
   } catch {
@@ -121,18 +122,18 @@ export async function addFiles(taskId: string, list: File[]): Promise<string | n
     if (!task) break
     const files = task.files ?? []
     if (files.length >= MAX_FILES) {
-      problem = `Do zadania można dodać najwyżej ${MAX_FILES} plików.`
+      problem = t('Do zadania można dodać najwyżej {n} plików.', { n: MAX_FILES })
       break
     }
     if (file.size > MAX_FILE) {
-      problem = `„${file.name}” ma ponad 10 MB - tak dużego pliku nie da się dodać.`
+      problem = t('„{name}” ma ponad 10 MB - tak dużego pliku nie da się dodać.', { name: file.name })
       continue
     }
     const meta: TaskFile = { id: crypto.randomUUID(), name: file.name.slice(0, 200), size: file.size, type: file.type || 'application/octet-stream' }
     try {
       await store('readwrite', (s) => s.put(file, meta.id))
     } catch {
-      problem = 'Przeglądarka nie pozwoliła zapisać pliku (brak miejsca albo tryb prywatny).'
+      problem = t('Przeglądarka nie pozwoliła zapisać pliku (brak miejsca albo tryb prywatny).')
       continue
     }
     updateTask(taskId, { files: [...files, meta] })
@@ -156,9 +157,9 @@ export async function fileBlob(meta: TaskFile): Promise<Blob> {
   const local = await store<Blob | undefined>('readonly', (s) => s.get(meta.id)).catch(() => undefined)
   if (local) return local
   const token = session()
-  if (!token) throw new Error('Tego pliku nie ma na tym urządzeniu. Zaloguj się, żeby go pobrać.')
+  if (!token) throw new Error(t('Tego pliku nie ma na tym urządzeniu. Zaloguj się, żeby go pobrać.'))
   const res = await fetch(`/api/files/${meta.id}`, { headers: { Authorization: `Bearer ${token}` } })
-  if (!res.ok) throw new Error(res.status === 404 ? 'Plik nie został jeszcze wysłany z urządzenia, na którym go dodano.' : 'Nie udało się pobrać pliku.')
+  if (!res.ok) throw new Error(res.status === 404 ? t('Plik nie został jeszcze wysłany z urządzenia, na którym go dodano.') : t('Nie udało się pobrać pliku.'))
   const blob = new Blob([await res.arrayBuffer()], { type: meta.type })
   await store('readwrite', (s) => s.put(blob, meta.id)).catch(() => {})
   return blob
@@ -176,22 +177,22 @@ export async function openFile(meta: TaskFile) {
   setTimeout(() => URL.revokeObjectURL(url), 60_000)
 }
 
-export const fileSize = (bytes: number) => (bytes < 1024 * 1024 ? `${Math.max(1, Math.round(bytes / 1024))} KB` : `${(bytes / 1024 / 1024).toFixed(1).replace('.', ',')} MB`)
+export const fileSize = (bytes: number) => (bytes < 1024 * 1024 ? `${Math.max(1, Math.round(bytes / 1024))} KB` : `${(bytes / 1024 / 1024).toFixed(1).replace('.', getLang() === 'en' ? '.' : ',')} MB`)
 
 /** Rodzaj pliku do ikony: krótka etykieta i kolor. */
 export function fileKind(meta: { name: string; type: string }): { label: string; tone: string } {
   const ext = (meta.name.match(/\.([a-z0-9]{1,5})$/i)?.[1] ?? '').toLowerCase()
-  const t = meta.type
-  if (ext === 'pdf' || t === 'application/pdf') return { label: 'PDF', tone: 'red' }
+  const mime = meta.type
+  if (ext === 'pdf' || mime === 'application/pdf') return { label: 'PDF', tone: 'red' }
   if (['xls', 'xlsx', 'xlsm', 'csv', 'ods', 'numbers'].includes(ext)) return { label: ext === 'csv' ? 'CSV' : 'XLS', tone: 'green' }
   if (['doc', 'docx', 'odt', 'rtf', 'pages'].includes(ext)) return { label: 'DOC', tone: 'blue' }
   if (['ppt', 'pptx', 'odp', 'key'].includes(ext)) return { label: 'PPT', tone: 'orange' }
   if (['zip', 'rar', '7z', 'gz', 'tar'].includes(ext)) return { label: 'ZIP', tone: 'gray' }
-  if (t.startsWith('image/')) return { label: (ext || 'IMG').toUpperCase().slice(0, 4), tone: 'violet' }
-  if (t.startsWith('video/')) return { label: 'WIDEO', tone: 'violet' }
-  if (t.startsWith('audio/')) return { label: 'AUDIO', tone: 'violet' }
-  if (['txt', 'md'].includes(ext) || t.startsWith('text/')) return { label: 'TXT', tone: 'gray' }
-  return { label: ext ? ext.toUpperCase().slice(0, 4) : 'PLIK', tone: 'gray' }
+  if (mime.startsWith('image/')) return { label: (ext || 'IMG').toUpperCase().slice(0, 4), tone: 'violet' }
+  if (mime.startsWith('video/')) return { label: t('WIDEO'), tone: 'violet' }
+  if (mime.startsWith('audio/')) return { label: 'AUDIO', tone: 'violet' }
+  if (['txt', 'md'].includes(ext) || mime.startsWith('text/')) return { label: 'TXT', tone: 'gray' }
+  return { label: ext ? ext.toUpperCase().slice(0, 4) : t('PLIK'), tone: 'gray' }
 }
 
 /** Czy da się pokazać miniaturę (obrazy, które przeglądarka umie wyświetlić). */

@@ -3,6 +3,7 @@ import { builtInClientId, clientId, signIn } from './auth'
 import { Logo } from './icons'
 import { inviteTitle, useSocial } from './social'
 import { updateSettings, useStore } from './store'
+import { t } from './i18n'
 
 export const GoogleG = () => (
   <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true">
@@ -36,7 +37,7 @@ export function Login() {
     <main className="login">
       <div className="login-card">
         {busy ? (
-          <img className="login-loader" src="./logo-loader.gif" alt="Logowanie…" width={96} height={96} />
+          <img className="login-loader" src="./logo-loader.gif" alt={t('Logowanie…')} width={96} height={96} />
         ) : (
           <span className="login-mark">
             <Logo size={84} />
@@ -45,10 +46,10 @@ export function Login() {
         <h1>Planline</h1>
         {invite ? (
           <p className="login-invite">
-            <strong>{inviteTitle(invite)}.</strong> Zaloguj się, żeby dołączyć - weźmiesz zadania do swojego planu jednym kliknięciem, a Twojego planu nikt nie zobaczy.
+            <strong>{inviteTitle(invite)}.</strong> {t('Zaloguj się, żeby dołączyć - weźmiesz zadania do swojego planu jednym kliknięciem, a Twojego planu nikt nie zobaczy.')}
           </p>
         ) : (
-          <p className="login-lead">Twój tydzień w jednym miejscu - zadania, North Star i spotkania z Kalendarza Google.</p>
+          <p className="login-lead">{t('Twój tydzień w jednym miejscu - zadania, North Star i spotkania z Kalendarza Google.')}</p>
         )}
 
         {!builtInClientId && (
@@ -66,20 +67,20 @@ export function Login() {
         )}
 
         <button className="btn btn--google" onClick={login} disabled={busy || !clientId()}>
-          <GoogleG /> {busy ? 'Logowanie…' : 'Zaloguj się przez Google'}
+          <GoogleG /> {busy ? t('Logowanie…') : t('Zaloguj się przez Google')}
         </button>
 
         {error && (
           <p className="note note--warn login-error" role="alert">
-            {error} Jeśli Google pokazało błąd <code>origin_mismatch</code>, dodaj adres <code>{location.origin}</code> w
-            Google Cloud Console → Klienty → Autoryzowane źródła JavaScript.
+            {error} {t('Jeśli Google pokazało błąd')} <code>origin_mismatch</code>
+            {t(', dodaj adres')} <code>{location.origin}</code> {t('w Google Cloud Console → Klienty → Autoryzowane źródła JavaScript.')}
           </p>
         )}
 
         <button className="login-skip" onClick={() => updateSettings({ skippedLogin: true })}>
-          Kontynuuj bez logowania
+          {t('Kontynuuj bez logowania')}
         </button>
-        <small className="hint">Bez logowania zadania zostają w tej przeglądarce. Logowanie synchronizuje je między urządzeniami i dodaje spotkania z kalendarza oraz Google Meet.</small>
+        <small className="hint">{t('Bez logowania zadania zostają w tej przeglądarce. Logowanie synchronizuje je między urządzeniami i dodaje spotkania z kalendarza oraz Google Meet.')}</small>
         <small className="hint login-legal">
           <a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms of Service</a>
         </small>

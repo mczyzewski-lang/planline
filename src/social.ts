@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react'
+import { t as tr } from './i18n'
 import { anonId } from './doers/track'
 import * as g from './google'
 import { plainText } from './chatFormat'
@@ -120,7 +121,7 @@ export async function api<T>(method: string, url: string, body?: unknown): Promi
     body: body === undefined ? undefined : JSON.stringify(body),
   })
   const data = await res.json().catch(() => null)
-  if (!res.ok) throw Object.assign(new Error(data?.error ?? 'Nie udało się połączyć z serwerem.'), { status: res.status })
+  if (!res.ok) throw Object.assign(new Error(data?.error ?? tr('Nie udało się połączyć z serwerem.')), { status: res.status })
   return data as T
 }
 
@@ -189,7 +190,7 @@ async function start() {
 /** Wymienia logowanie Google na sesję Planline. Wymaga ważnego tokenu Google (zaraz po zalogowaniu). */
 export async function connectSocial() {
   const accessToken = g.accessToken()
-  if (!accessToken) throw new Error('Zaloguj się przez Google, aby korzystać z przestrzeni.')
+  if (!accessToken) throw new Error(tr('Zaloguj się przez Google, aby korzystać z przestrzeni.'))
   set({ status: 'loading' })
   try {
     const { token } = await api<{ token: string }>('POST', '/auth/google', { accessToken })
@@ -294,18 +295,18 @@ function onEvent(ev: { type: string; message?: Message; action?: string; actorId
     const t = ev.task
     // autor dowiaduje się, kto wziął i kto skończył jego zadanie
     if (t && state.me && ev.actorId !== state.me.id && t.authorId === state.me.id) {
-      const who = person(t.spaceId, ev.actorId ?? null)?.name.split(' ')[0] ?? 'Ktoś'
-      const what = { take: 'bierze', release: 'oddaje', accept: 'przyjmuje', decline: 'nie bierze' }[ev.action as string]
+      const who = person(t.spaceId, ev.actorId ?? null)?.name.split(' ')[0] ?? tr('Ktoś')
+      const what = { take: tr('bierze'), release: tr('oddaje'), accept: tr('przyjmuje'), decline: tr('nie bierze') }[ev.action as string]
       if (what) notify(`${who} ${what}: ${t.title}`, () => openSpace(t.spaceId, 'tasks'))
     }
     if (t && state.me && ev.actorId !== state.me.id && ev.action === 'assign' && t.assigneeId === state.me.id) {
-      const who = person(t.spaceId, ev.actorId ?? null)?.name.split(' ')[0] ?? 'Ktoś'
-      notify(`${who} przypisuje Ci zadanie: ${t.title}`, () => openSpace(t.spaceId, 'tasks'))
+      const who = person(t.spaceId, ev.actorId ?? null)?.name.split(' ')[0] ?? tr('Ktoś')
+      notify(tr('{who} przypisuje Ci zadanie: {title}', { who, title: t.title }), () => openSpace(t.spaceId, 'tasks'))
     }
     // ukończone zadanie widzą wszyscy w przestrzeni
     if (t && state.me && ev.actorId !== state.me.id && ev.action === 'done') {
-      const who = person(t.spaceId, ev.actorId ?? null)?.name.split(' ')[0] ?? 'Ktoś'
-      notify(`✓ ${who} ma zrobione: ${t.title}`, () => openSpace(t.spaceId, 'tasks'))
+      const who = person(t.spaceId, ev.actorId ?? null)?.name.split(' ')[0] ?? tr('Ktoś')
+      notify(tr('✓ {who} ma zrobione: {title}', { who, title: t.title }), () => openSpace(t.spaceId, 'tasks'))
     }
     return void refresh().catch(() => {})
   }
@@ -321,11 +322,11 @@ function onEvent(ev: { type: string; message?: Message; action?: string; actorId
     else {
       bumpUnread(t, 1)
       // nowa wiadomość pokazuje się w głównym widoku, z przejściem do rozmowy
-      const who = person(m.spaceId, m.senderId)?.name.split(' ')[0] ?? 'Ktoś'
+      const who = person(m.spaceId, m.senderId)?.name.split(' ')[0] ?? tr('Ktoś')
       const mentioned = m.mentions?.some((x) => x.type === 'user' && x.id === state.me!.id)
       const where = state.spaces.find((s) => s.id === m.spaceId)?.name
-      const text = m.kind === 'task' ? `proponuje Ci zadanie: ${m.task?.title ?? ''}` : plainText(m.body).length > 80 ? `${plainText(m.body).slice(0, 80)}…` : plainText(m.body)
-      notify(mentioned ? `${who} wspomina o Tobie: ${text}` : t.peer === CHANNEL && where ? `${who} w „${where}”: ${text}` : `${who}: ${text}`, () =>
+      const text = m.kind === 'task' ? tr('proponuje Ci zadanie: {title}', { title: m.task?.title ?? '' }) : plainText(m.body).length > 80 ? `${plainText(m.body).slice(0, 80)}…` : plainText(m.body)
+      notify(mentioned ? tr('{who} wspomina o Tobie: {text}', { who, text }) : t.peer === CHANNEL && where ? tr('{who} w „{where}”: {text}', { who, where, text }) : `${who}: ${text}`, () =>
         t.peer === CHANNEL ? openSpace(t.spaceId, 'chat') : openThread(t),
       )
     }
@@ -333,8 +334,8 @@ function onEvent(ev: { type: string; message?: Message; action?: string; actorId
     if (list) set({ threads: { ...state.threads, [k]: list.map((x) => (x.id === m.id ? m : x)) } })
     // nadawca dowiaduje się, co stało się z jego propozycją
     if (m.senderId === state.me.id && m.task && !watching(t)) {
-      const who = person(m.spaceId, m.recipientId)?.name.split(' ')[0] ?? 'Ktoś'
-      const what = { accepted: 'przyjął(-ęła)', declined: 'odrzucił(a)', done: 'ukończył(a)' }[m.status as string]
+      const who = person(m.spaceId, m.recipientId)?.name.split(' ')[0] ?? tr('Ktoś')
+      const what = { accepted: tr('przyjął(-ęła)'), declined: tr('odrzucił(a)'), done: tr('ukończył(a)') }[m.status as string]
       if (what) notify(`${who} ${what}: ${m.task.title}`)
     }
   }
@@ -528,9 +529,9 @@ if (typeof document !== 'undefined') {
   })
 }
 
-const plTasks = (n: number) => (n === 1 ? '1 zadania' : `${n} zadań`)
 /** Nagłówek zaproszenia - z liczbą zadań, które czekają na chętnych. */
 export const inviteTitle = (i: { owner?: string; tasks?: number }) => {
-  const who = i.owner ? i.owner.split(' ')[0] : 'Ktoś'
-  return i.tasks ? `${who} zaprasza Cię do realizacji ${plTasks(i.tasks)}` : `${who} zaprasza Cię do swojej przestrzeni`
+  const who = i.owner ? i.owner.split(' ')[0] : tr('Ktoś')
+  if (!i.tasks) return tr('{who} zaprasza Cię do swojej przestrzeni', { who })
+  return i.tasks === 1 ? tr('{who} zaprasza Cię do realizacji 1 zadania', { who }) : tr('{who} zaprasza Cię do realizacji {n} zadań', { who, n: i.tasks })
 }

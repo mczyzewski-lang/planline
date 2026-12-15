@@ -1,11 +1,12 @@
+import { t } from './i18n'
 /** Tła trybu skupienia (three.js, ładowane leniwie): niebo z Gwiazdą Polarną, zorza, fale i miękkie światła. */
 
 export type SkyTheme = 'sky' | 'aurora' | 'waves' | 'orbs'
 export const THEMES: { key: SkyTheme; label: string }[] = [
-  { key: 'sky', label: 'Nocne niebo' },
-  { key: 'aurora', label: 'Zorza' },
-  { key: 'waves', label: 'Fale o zmierzchu' },
-  { key: 'orbs', label: 'Miękkie światła' },
+  { key: 'sky', label: t('Nocne niebo') },
+  { key: 'aurora', label: t('Zorza') },
+  { key: 'waves', label: t('Fale o zmierzchu') },
+  { key: 'orbs', label: t('Miękkie światła') },
 ]
 
 export interface SkyState {

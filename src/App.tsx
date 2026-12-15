@@ -23,6 +23,7 @@ import { Landing } from './landing/Landing'
 import { Login } from './Login'
 import { setNotifier } from './notify'
 import { QuickAdd } from './QuickAdd'
+import { t } from './i18n'
 import { SettingsSheet } from './SettingsSheet'
 import {
   isDayOff,
@@ -277,34 +278,34 @@ export default function App() {
               <Logo size={32} />
             </span>
           </a>
-          <nav className="weeknav" aria-label="Nawigacja po tygodniach">
-            <button className="iconbtn" onClick={() => slideWeek(-1)} aria-label="Poprzedni tydzień">
+          <nav className="weeknav" aria-label={t('Nawigacja po tygodniach')}>
+            <button className="iconbtn" onClick={() => slideWeek(-1)} aria-label={t('Poprzedni tydzień')}>
               <ChevLeft />
             </button>
             <button className="btn btn--ghost weeknav-today" onClick={slideToday}>
-              Dziś
+              {t('Dziś')}
             </button>
-            <button className="iconbtn" onClick={() => slideWeek(1)} aria-label="Następny tydzień">
+            <button className="iconbtn" onClick={() => slideWeek(1)} aria-label={t('Następny tydzień')}>
               <ChevRight />
             </button>
             <span className="weeknav-label">{monthLabel(days[3])}</span>
           </nav>
           <div className="topbar-right">
             {needsReconnect && (
-              <button className="chip chip--warn" onClick={relogin} title="Dostęp do Kalendarza Google wygasł - odnów go, żeby pobrać nowe spotkania">
-                Odnów kalendarz
+              <button className="chip chip--warn" onClick={relogin} title={t('Dostęp do Kalendarza Google wygasł - odnów go, żeby pobrać nowe spotkania')}>
+                {t('Odnów kalendarz')}
               </button>
             )}
-            {syncing && <img className="syncgif" src="./logo-loader.gif" alt="Synchronizuję" width={28} height={28} />}
+            {syncing && <img className="syncgif" src="./logo-loader.gif" alt={t('Synchronizuję')} width={28} height={28} />}
             {focus.active ? (
               <div className={`focuspill ${isRunning(focus) ? 'is-running' : ''}`}>
-                <button className="focuspill-time" onClick={() => openFocus()} aria-label={`Tryb skupienia, pozostało ${formatClock(secondsLeft(focus))}`} title="Tryb skupienia">
+                <button className="focuspill-time" onClick={() => openFocus()} aria-label={t('Tryb skupienia, pozostało {time}', { time: formatClock(secondsLeft(focus)) })} title={t('Tryb skupienia')}>
                   {formatClock(secondsLeft(focus))}
                 </button>
                 <button
                   className={`focuspill-play ${quickOn(focus) ? 'is-on' : ''}`}
                   onClick={quickToggle}
-                  aria-label={quickOn(focus) ? 'Wstrzymaj' : focus.playStartsTimer ? 'Włącz muzykę i minutnik' : 'Włącz muzykę'}
+                  aria-label={quickOn(focus) ? t('Wstrzymaj') : focus.playStartsTimer ? t('Włącz muzykę i minutnik') : t('Włącz muzykę')}
                   onMouseEnter={(e) => focus.station && setPeek(e.currentTarget)}
                   onMouseLeave={() => setPeek(null)}
                   onFocus={(e) => focus.station && setPeek(e.currentTarget)}
@@ -314,22 +315,22 @@ export default function App() {
                 </button>
               </div>
             ) : (
-              <button className="focusbtn" onClick={() => openFocus()} aria-label="Tryb skupienia" title="Tryb skupienia">
+              <button className="focusbtn" onClick={() => openFocus()} aria-label={t('Tryb skupienia')} title={t('Tryb skupienia')}>
                 <Timer width={18} height={18} />
-                <span>Fokus</span>
+                <span>{t('Fokus')}</span>
               </button>
             )}
-            <button className="iconbtn social-btn" onClick={() => (social.open ? window.dispatchEvent(new Event('planline:social-leave')) : openSocial())} aria-label={unread ? `Przestrzenie, nieprzeczytane: ${unread}` : 'Przestrzenie'} title="Przestrzenie - rozmowy i propozycje zadań">
+            <button className="iconbtn social-btn" onClick={() => (social.open ? window.dispatchEvent(new Event('planline:social-leave')) : openSocial())} aria-label={unread ? t('Przestrzenie, nieprzeczytane: {n}', { n: unread }) : t('Przestrzenie')} title={t('Przestrzenie - rozmowy i propozycje zadań')}>
               <Spaces />
               {unread > 0 && <span className="social-badge">{unread > 99 ? '99+' : unread}</span>}
             </button>
-            <button className="iconbtn" onClick={() => setShowSettings(true)} aria-label="Ustawienia i konto">
+            <button className="iconbtn" onClick={() => setShowSettings(true)} aria-label={t('Ustawienia i konto')}>
               {settings.user ? <Avatar user={settings.user} /> : <Gear />}
             </button>
           </div>
         </header>
 
-        <nav className="strip" aria-label="Dni tygodnia" ref={stripRef}>
+        <nav className="strip" aria-label={t('Dni tygodnia')} ref={stripRef}>
           {days.map((d) => {
             const dayTasks = tasksFor(tasks, d)
             const left = dayTasks.filter((t) => !t.done).length
@@ -358,9 +359,9 @@ export default function App() {
           <button
             className={`strip-day strip-later ${selected === 'later' ? 'is-active' : ''}`}
             onClick={() => setSelected('later')}
-            aria-label="Później"
+            aria-label={t('Później')}
           >
-            <small>później</small>
+            <small>{t('później')}</small>
             <strong>
               <Inbox width={20} height={20} />
             </strong>
@@ -370,7 +371,7 @@ export default function App() {
 
         <section
           className={`stars ${starsOver ? 'stars--over' : ''}`}
-          aria-label="North Star tygodnia"
+          aria-label={t('North Star tygodnia')}
           // komputer: zadanie przeciągnięte tutaj staje się kluczowym zadaniem tygodnia
           onDragOver={(e) => {
             e.preventDefault()
@@ -391,19 +392,19 @@ export default function App() {
         >
           <div className="stars-head">
             <Star filled width={16} height={16} />
-            <button className="stars-title" onClick={() => setShowStars(true)} title={settings.mainGoal?.text ? `Główny cel: ${settings.mainGoal.text}` : 'Czym jest North Star? Nazwij swój główny cel'}>
+            <button className="stars-title" onClick={() => setShowStars(true)} title={settings.mainGoal?.text ? t('Główny cel: {goal}', { goal: settings.mainGoal.text }) : t('Czym jest North Star? Nazwij swój główny cel')}>
               North Star
             </button>
-            <span className="stars-count" title={`Ukończone: ${starsDone} z ${stars.length} · limit tygodnia: ${settings.maxNorthStars}`}>
+            <span className="stars-count" title={t('Ukończone: {done} z {total} · limit tygodnia: {max}', { done: starsDone, total: stars.length, max: settings.maxNorthStars })}>
               {stars.length}/{settings.maxNorthStars}
             </span>
             <button className="stars-plan" onClick={() => setShowWorkshop(true)}>
-              {stars.length ? 'Zmień' : 'Ustal'}
+              {stars.length ? t('Zmień') : t('Ustal')}
             </button>
           </div>
           {settings.weekGoals[week] && (
             <p className="stars-goal" title={settings.weekGoals[week]}>
-              Cel: {settings.weekGoals[week]}
+              {t('Cel:')} {settings.weekGoals[week]}
             </p>
           )}
           <div className="stars-slots">
@@ -417,7 +418,7 @@ export default function App() {
             {Array.from({ length: Math.max(0, settings.maxNorthStars - stars.length) }, (_, i) => (
               <button key={i} className="stars-slot" onClick={() => setShowWorkshop(true)}>
                 <Plus width={14} height={14} />
-                <span>{starsOver && i === 0 ? 'Upuść, żeby dodać jako kluczowe' : 'Kluczowe zadanie tygodnia'}</span>
+                <span>{starsOver && i === 0 ? t('Upuść, żeby dodać jako kluczowe') : t('Kluczowe zadanie tygodnia')}</span>
               </button>
             ))}
           </div>
@@ -428,12 +429,12 @@ export default function App() {
           ref={boardRef}
         >
           {/* główny cel jest jeden dla wszystkich dni - stoi nad dniem i nie zmienia się przy przesuwaniu */}
-          <button className="col-goal" onClick={() => setShowStars(true)} aria-label={goalText ? `North Star: ${goalText}` : 'North Star: nazwij swój główny cel'}>
+          <button className="col-goal" onClick={() => setShowStars(true)} aria-label={goalText ? `North Star: ${goalText}` : t('North Star: nazwij swój główny cel')}>
             <span className={`task-starmark ${starFly ? 'is-flying' : ''}`}>
               <Star filled width={15} height={15} />
               <Star3D />
             </span>
-            <span className="col-goal-text">{goalText || 'Nazwij swój główny cel'}</span>
+            <span className="col-goal-text">{goalText || t('Nazwij swój główny cel')}</span>
             <ChevRight width={14} height={14} />
           </button>
           {days.slice(0, 5).map(col)}
@@ -450,10 +451,10 @@ export default function App() {
               key={selected}
               date={selected === 'later' ? null : selected}
               variant="bar"
-              placeholder="Dodaj zadanie · np. 13:00 60m Call"
+              placeholder={t('Dodaj zadanie · np. 13:00 60m Call')}
             />
             {/* telefon: przestrzenie jako przycisk obok pola; chowa się, gdy piszesz zadanie */}
-            <button className="composer-chat" onClick={() => (social.open ? window.dispatchEvent(new Event('planline:social-leave')) : openSocial())} aria-label={unread ? `Przestrzenie, nieprzeczytane: ${unread}` : 'Przestrzenie - rozmowy i wspólne zadania'}>
+            <button className="composer-chat" onClick={() => (social.open ? window.dispatchEvent(new Event('planline:social-leave')) : openSocial())} aria-label={unread ? t('Przestrzenie, nieprzeczytane: {n}', { n: unread }) : t('Przestrzenie - rozmowy i wspólne zadania')}>
               {social.open ? <Close width={24} height={24} /> : <Spaces width={24} height={24} />}
               {unread > 0 && !social.open && <span className="social-badge">{unread > 99 ? '99+' : unread}</span>}
             </button>
@@ -468,9 +469,9 @@ export default function App() {
           onClose={() => setOpenId(null)}
           onOpenSettings={() => setShowSettings(true)}
           toast={toast}
-          onDeleted={(t: Task) => {
+          onDeleted={(task: Task) => {
             setOpenId(null)
-            toast('Usunięto zadanie.', () => restoreTask(t))
+            toast(t('Usunięto zadanie.'), () => restoreTask(task))
           }}
         />
       )}
@@ -502,7 +503,7 @@ export default function App() {
                 setToastState(null)
               }}
             >
-              Otwórz
+              {t('Otwórz')}
             </button>
           )}
           {toastState.undo && (
@@ -512,7 +513,7 @@ export default function App() {
                 setToastState(null)
               }}
             >
-              Cofnij
+              {t('Cofnij')}
             </button>
           )}
         </div>

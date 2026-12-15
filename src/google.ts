@@ -1,3 +1,4 @@
+import { t } from './i18n'
 import { addDays, toISO, toRFC3339, endTime, type ISODate } from './dates'
 import type { GoogleEvent, Task, User } from './store'
 
@@ -31,7 +32,7 @@ function loadGis(): Promise<void> {
     s.onload = () => resolve()
     s.onerror = () => {
       gisLoading = null
-      reject(new Error('Nie udało się wczytać logowania Google. Sprawdź połączenie.'))
+      reject(new Error(t('Nie udało się wczytać logowania Google. Sprawdź połączenie.')))
     }
     document.head.appendChild(s)
   })
@@ -98,10 +99,10 @@ export async function connect(clientId: string, hint?: string): Promise<{ user: 
     reject(
       new Error(
         e?.type === 'popup_closed'
-          ? 'Okno logowania zostało zamknięte.'
+          ? t('Okno logowania zostało zamknięte.')
           : e?.type === 'popup_failed_to_open'
-            ? 'Przeglądarka zablokowała okno logowania - zezwól na wyskakujące okna.'
-            : 'Logowanie Google nie powiodło się.',
+            ? t('Przeglądarka zablokowała okno logowania - zezwól na wyskakujące okna.')
+            : t('Logowanie Google nie powiodło się.'),
       ),
     )
   if (offline) {
@@ -112,7 +113,7 @@ export async function connect(clientId: string, hint?: string): Promise<{ user: 
           scope: SCOPE,
           ux_mode: 'popup',
           login_hint: hint,
-          callback: (r: any) => (r.error || !r.code ? reject(new Error(r.error_description || r.error || 'Logowanie Google nie powiodło się.')) : resolve(r.code)),
+          callback: (r: any) => (r.error || !r.code ? reject(new Error(r.error_description || r.error || t('Logowanie Google nie powiodło się.'))) : resolve(r.code)),
           error_callback: onError(reject),
         })
         .requestCode()
@@ -123,7 +124,7 @@ export async function connect(clientId: string, hint?: string): Promise<{ user: 
       body: JSON.stringify({ code }),
     })
     const data = await res.json().catch(() => null)
-    if (!res.ok) throw new Error(data?.error ?? 'Nie udało się połączyć z serwerem.')
+    if (!res.ok) throw new Error(data?.error ?? t('Nie udało się połączyć z serwerem.'))
     saveToken(data.google.accessToken, data.google.expiresIn)
     if (data.renewable) localStorage.setItem(RENEWABLE_KEY, '1')
     else localStorage.removeItem(RENEWABLE_KEY)
@@ -158,7 +159,7 @@ export function disconnect() {
 
 export class AuthExpired extends Error {
   constructor() {
-    super('Dostęp do Kalendarza Google wygasł - odnów go w ustawieniach.')
+    super(t('Dostęp do Kalendarza Google wygasł - odnów go w ustawieniach.'))
   }
 }
 
@@ -180,7 +181,7 @@ async function call(url: string, init?: RequestInit) {
   }
   if (!res.ok) {
     const body = await res.json().catch(() => null)
-    throw new Error(body?.error?.message ?? `Google Calendar: błąd ${res.status}`)
+    throw new Error(body?.error?.message ?? t('Google Calendar: błąd {status}', { status: res.status }))
   }
   return res.status === 204 ? null : res.json()
 }
@@ -210,7 +211,7 @@ function mapEvent(e: any): GoogleEvent | null {
   const rooms = people.filter((a) => a.resource).map((a) => a.displayName || a.email)
   return {
     id: e.id,
-    title: e.summary || '(bez tytułu)',
+    title: e.summary || t('(bez tytułu)'),
     date,
     time,
     duration,
@@ -274,7 +275,7 @@ export async function inviteGuest(id: string, email: string): Promise<GoogleEven
   if (!attendees.some((a) => a.email?.toLowerCase() === email.toLowerCase())) attendees.push({ email })
   const data = await call(`${url}?sendUpdates=all&conferenceDataVersion=1`, { method: 'PATCH', body: JSON.stringify({ attendees }) })
   const ev = mapEvent(data)
-  if (!ev) throw new Error('Google nie zwróciło wydarzenia.')
+  if (!ev) throw new Error(t('Google nie zwróciło wydarzenia.'))
   return ev
 }
 
@@ -283,7 +284,7 @@ export async function deleteEvent(id: string): Promise<void> {
   const token = await freshToken()
   if (!token) throw new AuthExpired()
   const res = await fetch(`${API}/${encodeURIComponent(id)}?sendUpdates=all`, { method: 'DELETE', headers: { Authorization: `Bearer ${token}` } })
-  if (!res.ok && res.status !== 404 && res.status !== 410) throw new Error(`Google Calendar: błąd ${res.status}`)
+  if (!res.ok && res.status !== 404 && res.status !== 410) throw new Error(t('Google Calendar: błąd {status}', { status: res.status }))
 }
 
 /** Cofa dostęp Planline do konta Google: na serwerze (token odświeżania) i w tej przeglądarce. */
@@ -297,7 +298,7 @@ export async function revokeAccess(): Promise<void> {
 }
 
 export async function createMeet(task: Task, guests: string[] = []): Promise<GoogleEvent> {
-  if (!task.date || !task.time) throw new Error('Ustaw datę i godzinę, aby utworzyć spotkanie.')
+  if (!task.date || !task.time) throw new Error(t('Ustaw datę i godzinę, aby utworzyć spotkanie.'))
   const data = await call(`${API}?conferenceDataVersion=1&sendUpdates=all`, {
     method: 'POST',
     body: JSON.stringify({
@@ -311,7 +312,7 @@ export async function createMeet(task: Task, guests: string[] = []): Promise<Goo
     }),
   })
   const ev = mapEvent(data)
-  if (!ev) throw new Error('Google nie zwróciło utworzonego wydarzenia.')
+  if (!ev) throw new Error(t('Google nie zwróciło utworzonego wydarzenia.'))
   return ev
 }
 

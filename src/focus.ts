@@ -1,4 +1,5 @@
 import type { SkyTheme } from './focusSky'
+import { t } from './i18n'
 import { useSyncExternalStore } from 'react'
 import { today, type ISODate } from './dates'
 import { notify } from './notify'
@@ -44,11 +45,11 @@ export interface FocusState {
 }
 
 export const STATIONS: Station[] = [
-  { key: 'v:RG2IK8oRZNA', label: 'Muzyka do pracy 1' },
-  { key: 'v:LKrsUP3-nBo', label: 'Muzyka do pracy 2' },
-  { key: 'v:UDTmUzu05BE', label: 'Muzyka do pracy 3' },
-  { key: 'v:_4kHxtiuML0', label: 'Muzyka do pracy 4' },
-  { key: 'v:F5lPywAN5cw', label: 'Muzyka do pracy 5' },
+  { key: 'v:RG2IK8oRZNA', label: t('Muzyka do pracy {n}', { n: 1 }) },
+  { key: 'v:LKrsUP3-nBo', label: t('Muzyka do pracy {n}', { n: 2 }) },
+  { key: 'v:UDTmUzu05BE', label: t('Muzyka do pracy {n}', { n: 3 }) },
+  { key: 'v:_4kHxtiuML0', label: t('Muzyka do pracy {n}', { n: 4 }) },
+  { key: 'v:F5lPywAN5cw', label: t('Muzyka do pracy {n}', { n: 5 }) },
 ]
 
 const KEY = 'planline:focus'
@@ -229,7 +230,7 @@ export function addCustomStation(url: string, label: string): string | null {
   if (!key) return null
   const known = [...STATIONS, ...state.custom].some((s) => s.key === key)
   set({
-    custom: known ? state.custom : [...state.custom, { key, label: label.trim() || `Moja muzyka ${state.custom.length + 1}` }],
+    custom: known ? state.custom : [...state.custom, { key, label: label.trim() || t('Moja muzyka {n}', { n: state.custom.length + 1 }) }],
     station: key,
     playing: true,
   })
@@ -286,7 +287,7 @@ setInterval(() => {
   if (Date.now() < state.endsAt) {
     set({})
     titled = true
-    document.title = `${formatClock(secondsLeft(state))} · ${state.mode === 'focus' ? 'Skupienie' : 'Przerwa'}`
+    document.title = `${formatClock(secondsLeft(state))} · ${state.mode === 'focus' ? t('Skupienie') : t('Przerwa')}`
     return
   }
   chime()
@@ -298,9 +299,9 @@ setInterval(() => {
       endsAt: null,
       remaining: state.breakMin * 60,
     })
-    notify('Sesja skupienia zakończona - czas na przerwę.')
+    notify(t('Sesja skupienia zakończona - czas na przerwę.'))
   } else {
     set({ mode: 'focus', endsAt: null, remaining: state.focusMin * 60 })
-    notify('Koniec przerwy - wracamy do pracy.')
+    notify(t('Koniec przerwy - wracamy do pracy.'))
   }
 }, 500)

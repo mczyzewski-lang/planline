@@ -8,6 +8,7 @@ import { addTask, getState } from './store'
 import { maybeAskIcons } from './taskIcons'
 import { checkVoice, useVoiceEnabled } from './voice'
 import { VoiceSheet } from './VoiceSheet'
+import { t } from './i18n'
 
 interface Props {
   date: ISODate | null
@@ -38,10 +39,10 @@ function absorb(text: string, meta: Meta, withTime: boolean): [string, Meta] {
       rest = rest.slice(1).trimStart()
       continue
     }
-    const t = withTime && !m.time && !m.duration ? TIME.exec(rest) : null
-    if (t && Number(t[1]) <= 23 && Number(t[2]) <= 59) {
-      m = { ...m, time: `${t[1].padStart(2, '0')}:${t[2]}` }
-      rest = rest.slice(t[0].length)
+    const tm = withTime && !m.time && !m.duration ? TIME.exec(rest) : null
+    if (tm && Number(tm[1]) <= 23 && Number(tm[2]) <= 59) {
+      m = { ...m, time: `${tm[1].padStart(2, '0')}:${tm[2]}` }
+      rest = rest.slice(tm[0].length)
       continue
     }
     const d = !m.duration ? DUR.exec(rest) : null
@@ -116,17 +117,17 @@ export function QuickAdd({ date, variant, placeholder, inputRef }: Props) {
       <div className="quickadd-row">
         {variant === 'inline' && <Plus className="quickadd-plus" width={16} height={16} />}
         {meta.northStar && (
-          <button type="button" className="chip chip--star" onClick={() => setMeta({ ...meta, northStar: false })} title="Usuń North Star">
+          <button type="button" className="chip chip--star" onClick={() => setMeta({ ...meta, northStar: false })} title={t('Usuń North Star')}>
             <Star filled width={12} height={12} />
           </button>
         )}
         {meta.time && (
-          <button type="button" className="chip chip--accent" onClick={() => setMeta({ ...meta, time: null })} title="Usuń godzinę">
+          <button type="button" className="chip chip--accent" onClick={() => setMeta({ ...meta, time: null })} title={t('Usuń godzinę')}>
             <Clock width={12} height={12} /> {meta.time}
           </button>
         )}
         {meta.duration && (
-          <button type="button" className="chip chip--accent" onClick={() => setMeta({ ...meta, duration: null })} title="Usuń czas trwania">
+          <button type="button" className="chip chip--accent" onClick={() => setMeta({ ...meta, duration: null })} title={t('Usuń czas trwania')}>
             {formatDuration(meta.duration)}
           </button>
         )}
@@ -140,24 +141,24 @@ export function QuickAdd({ date, variant, placeholder, inputRef }: Props) {
               popMeta()
             }
           }}
-          placeholder={hasMeta ? 'Nazwa zadania' : (placeholder ?? 'Dodaj zadanie')}
-          aria-label="Nowe zadanie"
+          placeholder={hasMeta ? t('Nazwa zadania') : (placeholder ?? t('Dodaj zadanie'))}
+          aria-label={t('Nowe zadanie')}
           enterKeyHint="done"
           autoComplete="off"
         />
         {voice && !value.trim() && !hasMeta && (
-          <button type="button" className="quickadd-send quickadd-mic" onClick={() => setRecording(true)} aria-label="Dodaj zadania notatką głosową">
+          <button type="button" className="quickadd-send quickadd-mic" onClick={() => setRecording(true)} aria-label={t('Dodaj zadania notatką głosową')}>
             <Mic />
           </button>
         )}
         {variant === 'bar' && !(voice && !value.trim() && !hasMeta) && (
-          <button type="submit" className="quickadd-send" disabled={!value.trim()} aria-label="Dodaj zadanie">
+          <button type="submit" className="quickadd-send" disabled={!value.trim()} aria-label={t('Dodaj zadanie')}>
             <ArrowUp />
           </button>
         )}
       </div>
       {recording && (
-        <VoiceSheet day={date} onClose={() => setRecording(false)} onAdded={(n) => notify(n === 1 ? 'Dodano zadanie z notatki głosowej.' : `Dodano zadania z notatki głosowej: ${n}.`)} />
+        <VoiceSheet day={date} onClose={() => setRecording(false)} onAdded={(n) => notify(n === 1 ? t('Dodano zadanie z notatki głosowej.') : t('Dodano zadania z notatki głosowej: {n}.', { n }))} />
       )}
     </form>
   )

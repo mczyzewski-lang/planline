@@ -1,3 +1,4 @@
+import { t } from './i18n'
 import { useEffect, useRef, useState } from 'react'
 import { addDays, dayMonth, dayNum, formatDuration, longDate, today, weekdayShort, type ISODate } from './dates'
 import { toggleDone } from './actions'
@@ -137,7 +138,7 @@ export function TaskItem({ task, selected, picked, selecting, dragIds, onOpen, o
           className="task-check task-check--pick"
           role="checkbox"
           aria-checked={picked}
-          aria-label={`Zaznacz: ${task.title}`}
+          aria-label={t('Zaznacz: {title}', { title: task.title })}
           onClick={() => onPick(task.id)}
         >
           <span>{picked && <Check width={14} height={14} />}</span>
@@ -147,7 +148,7 @@ export function TaskItem({ task, selected, picked, selecting, dragIds, onOpen, o
           className="task-check"
           role="checkbox"
           aria-checked={task.done}
-          aria-label={task.done ? 'Oznacz jako nieukończone' : 'Oznacz jako ukończone'}
+          aria-label={task.done ? t('Oznacz jako nieukończone') : t('Oznacz jako ukończone')}
           onClick={(e) => (e.ctrlKey || e.metaKey ? onPick(task.id) : toggleDone(task, e.currentTarget))}
         >
           <span>{task.done && <Check width={14} height={14} />}</span>
@@ -158,7 +159,7 @@ export function TaskItem({ task, selected, picked, selecting, dragIds, onOpen, o
         className="task-main"
         role="button"
         tabIndex={0}
-        aria-label={`Otwórz: ${task.title}`}
+        aria-label={t('Otwórz: {title}', { title: task.title })}
         onClick={activate}
         onKeyDown={(e) => {
           if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) {
@@ -184,12 +185,12 @@ export function TaskItem({ task, selected, picked, selecting, dragIds, onOpen, o
           </span>
         )}
         {task.repeat && (
-          <span className="task-repeat" title="Zadanie powtarzane">
+          <span className="task-repeat" title={t('Zadanie powtarzane')}>
             <Repeat width={13} height={13} />
           </span>
         )}
         {task.rolledFrom && !task.done && (
-          <span className="task-rolled" title={`Przeniesione z: ${longDate(task.rolledFrom)}`}>
+          <span className="task-rolled" title={t('Przeniesione z: {date}', { date: longDate(task.rolledFrom) })}>
             <Rollover width={13} height={13} />
           </span>
         )}
@@ -205,20 +206,20 @@ export function TaskItem({ task, selected, picked, selecting, dragIds, onOpen, o
               href={task.meetLink}
               target="_blank"
               rel="noreferrer"
-              aria-label="Dołącz do spotkania"
-              title="Dołącz do spotkania"
+              aria-label={t('Dołącz do spotkania')}
+              title={t('Dołącz do spotkania')}
               onClick={(e) => (selecting || e.ctrlKey || e.metaKey ? e.preventDefault() : e.stopPropagation())}
             >
               {/meet\.google\.com/.test(task.meetLink) ? <MeetLogo size={13} /> : <Video width={18} height={18} />}
             </a>
           ) : (
-            <span className="meetlink meetlink--off" title="Spotkanie bez linku">
+            <span className="meetlink meetlink--off" title={t('Spotkanie bez linku')}>
               <Video width={18} height={18} />
             </span>
           ))}
       </div>
       {task.northStar && (
-        <span className="task-starmark" title="North Star tygodnia">
+        <span className="task-starmark" title={t('North Star tygodnia')}>
           <Star filled width={15} height={15} />
           <Star3D />
         </span>
@@ -280,7 +281,7 @@ export function DayColumn({ date, tasks, selectedId, picked, picking, active, on
     <section
       ref={root}
       className={`col ${active ? 'col--active' : ''} ${isToday ? 'col--today' : ''} ${over ? 'col--over' : ''} ${off ? 'col--off' : ''} ${offPrev ? 'col--off-prev' : ''} ${offNext ? 'col--off-next' : ''}`}
-      aria-label={date ? longDate(date) : 'Później'}
+      aria-label={date ? longDate(date) : t('Później')}
       onDragOver={(e) => {
         e.preventDefault()
         e.dataTransfer.dropEffect = 'move'
@@ -302,36 +303,36 @@ export function DayColumn({ date, tasks, selectedId, picked, picking, active, on
             className="col-day"
             onClick={() => setAsk(toggleDayOff(date) && open.length > 0)}
             aria-pressed={off}
-            title={off ? 'Dzień wolny - kliknij, żeby przywrócić' : 'Kliknij, żeby oznaczyć dzień jako wolny'}
+            title={off ? t('Dzień wolny - kliknij, żeby przywrócić') : t('Kliknij, żeby oznaczyć dzień jako wolny')}
           >
             <span className="col-num">{dayNum(date)}</span>
             <span className="col-long">{longDate(date)}</span>
-            <span className="col-wd">{isToday ? 'dziś' : weekdayShort(date)}</span>
-            {off && <span className="chip chip--off">{holiday ? `wolne · ${holiday}` : 'wolne'}</span>}
+            <span className="col-wd">{isToday ? t('dziś') : weekdayShort(date)}</span>
+            {off && <span className="chip chip--off">{holiday ? `${t('wolne')} · ${holiday}` : t('wolne')}</span>}
           </button>
         ) : (
-          <span className="col-long col-later">Później</span>
+          <span className="col-long col-later">{t('Później')}</span>
         )}
         <span className="col-stats">
-          {left > 0 && <span className="col-left">{left} do zrobienia</span>}
+          {left > 0 && <span className="col-left">{t('{n} do zrobienia', { n: left })}</span>}
           {minutes > 0 && <span className="chip chip--total">{formatDuration(minutes)}</span>}
         </span>
       </header>
       {off && ask && open.length > 0 && moveTo && (
-        <div className="col-ask" role="group" aria-label="Zadania w wolnym dniu">
+        <div className="col-ask" role="group" aria-label={t('Zadania w wolnym dniu')}>
           <p>
-            {open.length === 1 ? 'W tym dniu jest 1 zadanie.' : `W tym dniu są zadania: ${open.length}.`} Przenieść na najbliższy dzień roboczy?
+            {open.length === 1 ? t('W tym dniu jest 1 zadanie.') : t('W tym dniu są zadania: {n}.', { n: open.length })} {t('Przenieść na najbliższy dzień roboczy?')}
           </p>
           <div className="col-ask-row">
             <button className="btn" onClick={() => moveOpen(moveTo)}>
-              Przenieś na {weekdayShort(moveTo)} {dayMonth(moveTo)}
+              {t('Przenieś na {day}', { day: `${weekdayShort(moveTo)} ${dayMonth(moveTo)}` })}
             </button>
             <label className="btn btn--ghost col-ask-date">
-              Inny dzień
-              <input type="date" min={today()} onChange={(e) => e.target.value && moveOpen(e.target.value)} aria-label="Wybierz dzień dla zadań" />
+              {t('Inny dzień')}
+              <input type="date" min={today()} onChange={(e) => e.target.value && moveOpen(e.target.value)} aria-label={t('Wybierz dzień dla zadań')} />
             </label>
             <button className="btn btn--ghost" onClick={() => setAsk(false)}>
-              Zostaw
+              {t('Zostaw')}
             </button>
           </div>
         </div>
@@ -353,10 +354,10 @@ export function DayColumn({ date, tasks, selectedId, picked, picking, active, on
       {items.length === 0 && (
         <p className="col-empty">
           {off
-            ? 'Dzień wolny. Zaległe zadania omijają go i przechodzą na następny dzień roboczy. Stuknij datę, żeby go przywrócić.'
+            ? t('Dzień wolny. Zaległe zadania omijają go i przechodzą na następny dzień roboczy. Stuknij datę, żeby go przywrócić.')
             : date
-            ? 'Nic nie zaplanowano. Dodaj zadanie poniżej, np. „13:00 60m Call”.'
-            : 'Tu trafiają zadania bez daty - pomysły i rzeczy „kiedyś”.'}
+            ? t('Nic nie zaplanowano. Dodaj zadanie poniżej, np. „13:00 60m Call”.')
+            : t('Tu trafiają zadania bez daty - pomysły i rzeczy „kiedyś”.')}
         </p>
       )}
       <QuickAdd date={date} variant="inline" />

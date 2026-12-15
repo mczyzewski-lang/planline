@@ -1,3 +1,4 @@
+import { t } from './i18n'
 import { useEffect, useState, useSyncExternalStore } from 'react'
 import { fileBlob, fileKind, fileSize, getUploads, hasPreview, subscribeUploads } from './files'
 import { Close } from './icons'
@@ -37,19 +38,19 @@ export function FileRow({ file, onOpen, onRemove }: { file: TaskFile; onOpen: ()
   const percent = state?.status === 'sending' ? Math.round(state.progress * 100) : null
   return (
     <li className={state?.status === 'failed' ? 'is-failed' : undefined}>
-      <button className="files-open" onClick={onOpen} title="Otwórz plik">
+      <button className="files-open" onClick={onOpen} title={t('Otwórz plik')}>
         <FileThumb file={file} />
         <span className="file-text">
           <span className="file-name">{file.name}</span>
           {percent !== null ? (
             <>
-              <span className="file-bar" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent} aria-label={`Wysyłanie pliku ${file.name}`}>
+              <span className="file-bar" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent} aria-label={t('Wysyłanie pliku {name}', { name: file.name })}>
                 <i style={{ width: `${percent}%` }} />
               </span>
-              <small>Wysyłanie {percent}%</small>
+              <small>{t('Wysyłanie {percent}%', { percent })}</small>
             </>
           ) : state?.status === 'queued' ? (
-            <small>Czeka na wysłanie</small>
+            <small>{t('Czeka na wysłanie')}</small>
           ) : state?.status === 'failed' ? (
             <small className="file-error">{state.reason}</small>
           ) : (
@@ -57,7 +58,7 @@ export function FileRow({ file, onOpen, onRemove }: { file: TaskFile; onOpen: ()
           )}
         </span>
       </button>
-      <button className="iconbtn" onClick={onRemove} aria-label={`Usuń plik ${file.name}`}>
+      <button className="iconbtn" onClick={onRemove} aria-label={t('Usuń plik {name}', { name: file.name })}>
         <Close width={16} height={16} />
       </button>
     </li>

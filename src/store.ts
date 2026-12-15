@@ -1,3 +1,4 @@
+import { t } from './i18n'
 import { useSyncExternalStore } from 'react'
 import { guessCountry, holidayName, type Country } from './holidays'
 import type { Enrollment } from './doers/core'
@@ -14,10 +15,10 @@ export interface ChecklistItem {
 /** Jak często zadanie wraca: po odhaczeniu pojawia się jego kolejne wystąpienie. */
 export type Repeat = 'daily' | 'weekdays' | 'weekly' | 'monthly'
 export const REPEATS: [Repeat, string][] = [
-  ['daily', 'Codziennie'],
-  ['weekdays', 'W dni robocze'],
-  ['weekly', 'Co tydzień'],
-  ['monthly', 'Co miesiąc'],
+  ['daily', t('Codziennie')],
+  ['weekdays', t('W dni robocze')],
+  ['weekly', t('Co tydzień')],
+  ['monthly', t('Co miesiąc')],
 ]
 
 /** Opis pliku dodanego do zadania - sama treść leży w pamięci przeglądarki i (po zalogowaniu) na serwerze. */
@@ -360,8 +361,8 @@ function patchTasks(ids: Set<string>, patch: Partial<Task>): Task[] {
     // rytm przechodzi na nowe zadanie - ponowne odhaczenie tego samego niczego nie dubluje
     return { ...t, ...patch, repeat: undefined }
   })
-  if (spawned.length === 1) notify(`Powtarzane zadanie wróci ${dayMonth(spawned[0].date!)}.`)
-  else if (spawned.length) notify(`Powtarzane zadania wrócą w kolejnych terminach (${spawned.length}).`)
+  if (spawned.length === 1) notify(t('Powtarzane zadanie wróci {date}.', { date: dayMonth(spawned[0].date!) }))
+  else if (spawned.length) notify(t('Powtarzane zadania wrócą w kolejnych terminach ({n}).', { n: spawned.length }))
   return [...tasks, ...spawned]
 }
 
@@ -590,7 +591,7 @@ export function setUser(user: User | null) {
 // --- North Star ---
 
 const limitMessage = () =>
-  `Limit North Star na ten tydzień: ${state.settings.maxNorthStars}. Zdejmij gwiazdkę z innego zadania albo zmień limit w Ustawieniach.`
+  t('Limit North Star na ten tydzień: {n}. Zdejmij gwiazdkę z innego zadania albo zmień limit w Ustawieniach.', { n: state.settings.maxNorthStars })
 
 /** Czy tydzień, w którym leży `date`, ma już komplet North Star. Zadania bez daty nie wliczają się. */
 export function starLimitReached(date: ISODate | null): boolean {

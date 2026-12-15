@@ -1,5 +1,6 @@
 import { useRef, useState, type ReactNode } from 'react'
 import { Play } from './icons'
+import { t } from './i18n'
 
 /**
  * Film „Jak to działa” z własnym, lekkim sterowaniem. Systemowe przyciski iOS
@@ -11,7 +12,7 @@ export function HowVideo({
   src = '/spaces-media/jak-to-dziala.mp4',
   poster = '/spaces-media/jak-to-dziala.jpg',
   autoPlay = true,
-  label = 'Odtwórz',
+  label = t('Odtwórz'),
   after,
 }: {
   className?: string
@@ -62,7 +63,7 @@ export function HowVideo({
       <div
         className="howvideo-bar"
         role="slider"
-        aria-label="Postęp filmu"
+        aria-label={t('Postęp filmu')}
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={Math.round(part * 100)}

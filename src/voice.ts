@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react'
+import { t } from './i18n'
 import { today, type ISODate } from './dates'
 import { api, session } from './social'
 
@@ -99,6 +100,6 @@ export async function sendVoice(audio: Blob, day: ISODate | null): Promise<Voice
     body: audio,
   })
   const data = await res.json().catch(() => null)
-  if (!res.ok) throw new Error(data?.error ?? 'Nie udało się wysłać nagrania.')
+  if (!res.ok) throw new Error(data?.error ?? t('Nie udało się wysłać nagrania.'))
   return data as VoiceResult
 }

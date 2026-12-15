@@ -1,3 +1,5 @@
+import { locale } from './i18n'
+
 /** Daty trzymamy jako lokalne stringi YYYY-MM-DD - bez stref czasowych, łatwe do porównań. */
 export type ISODate = string
 
@@ -28,7 +30,7 @@ export const weekStart = (s: ISODate): ISODate => {
 export const weekDays = (start: ISODate): ISODate[] =>
   Array.from({ length: 7 }, (_, i) => addDays(start, i))
 
-const fmt = (opts: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat('pl-PL', opts)
+const fmt = (opts: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(locale(), opts)
 const fShort = fmt({ weekday: 'short' })
 const fLong = fmt({ weekday: 'long', day: 'numeric', month: 'long' })
 const fMonth = fmt({ month: 'long', year: 'numeric' })
