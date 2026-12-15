@@ -1,5 +1,7 @@
+import { disablePush, enablePush, pushStatus, type PushStatus } from './push'
+import { socialState, subscribeSocial } from './social'
 import { getLang, locale, setLang, t } from './i18n'
-import { useState } from 'react'
+import { useEffect, useState, useSyncExternalStore } from 'react'
 import { Avatar } from './Avatar'
 import { builtInClientId, clientId, disconnectGoogle, signIn, signOut } from './auth'
 import * as g from './google'
@@ -135,6 +137,8 @@ export function SettingsSheet({ onClose, onSync, syncing, toast }: Props) {
             </button>
           </div>
         </section>
+
+        <PushSection toast={toast} />
 
         <section className="sheet-section">
           <h3>{t('Urządzenia')}</h3>
@@ -309,5 +313,56 @@ export function SettingsSheet({ onClose, onSync, syncing, toast }: Props) {
         </section>
       </div>
     </div>
+  )
+}
+
+/** Powiadomienia z przestrzeni na tym urządzeniu: wiadomości, wzmianki, przypisane zadania. */
+function PushSection({ toast }: { toast: (msg: string) => void }) {
+  const signedIn = useSyncExternalStore(subscribeSocial, () => socialState().me !== null)
+  const [status, setStatus] = useState<PushStatus | null>(null)
+  const [busy, setBusy] = useState(false)
+  useEffect(() => {
+    pushStatus().then(setStatus, () => setStatus('unsupported'))
+  }, [])
+  const run = async (fn: () => Promise<PushStatus>, done: (s: PushStatus) => string | null) => {
+    setBusy(true)
+    try {
+      const next = await fn()
+      setStatus(next)
+      const msg = done(next)
+      if (msg) toast(msg)
+    } catch (e) {
+      toast(e instanceof Error ? e.message : t('Nie udało się włączyć powiadomień.'))
+    } finally {
+      setBusy(false)
+    }
+  }
+  return (
+    <section className="sheet-section">
+      <h3>{t('Powiadomienia')}</h3>
+      {!signedIn ? (
+        <p className="sheet-text">{t('Zaloguj się, żeby dostawać powiadomienia z przestrzeni.')}</p>
+      ) : status === 'install' ? (
+        <p className="sheet-text">{t('Na iPhonie powiadomienia działają po dodaniu Planline do ekranu głównego. W Safari stuknij Udostępnij, potem „Do ekranu początkowego”, i otwórz Planline z nowej ikony.')}</p>
+      ) : status === 'unsupported' ? (
+        <p className="sheet-text">{t('Ta przeglądarka nie obsługuje powiadomień.')}</p>
+      ) : status === 'denied' ? (
+        <p className="sheet-text">{t('Powiadomienia są zablokowane dla tej strony. Odblokuj je w ustawieniach przeglądarki i wróć tutaj.')}</p>
+      ) : status === 'on' ? (
+        <>
+          <p className="sheet-text">{t('Powiadomienia są włączone na tym urządzeniu.')}</p>
+          <button className="btn btn--ghost" disabled={busy} onClick={() => run(disablePush, () => t('Powiadomienia wyłączone na tym urządzeniu.'))}>
+            {t('Wyłącz powiadomienia')}
+          </button>
+        </>
+      ) : status === 'off' ? (
+        <>
+          <button className="btn" disabled={busy} onClick={() => run(enablePush, (s) => (s === 'on' ? t('Powiadomienia włączone.') : s === 'denied' ? t('Powiadomienia są zablokowane dla tej strony. Odblokuj je w ustawieniach przeglądarki i wróć tutaj.') : null))}>
+            {t('Włącz powiadomienia')}
+          </button>
+          <small className="hint">{t('Dostaniesz powiadomienie o wiadomości, wzmiance i przypisanym zadaniu, gdy Planline jest zamknięty.')}</small>
+        </>
+      ) : null}
+    </section>
   )
 }

@@ -1,5 +1,6 @@
 // Serwer Planline: podaje zbudowaną aplikację i obsługuje przestrzenie (czat + propozycje zadań).
 // Zadania użytkowników zostają w ich przeglądarkach - serwer zna tylko to, co ktoś komuś zaproponował.
+import * as webpush from 'web-push'
 import { createCipheriv, createDecipheriv, createHash, createHmac, randomBytes } from 'node:crypto'
 import { existsSync, readFileSync } from 'node:fs'
 import { createServer } from 'node:http'
@@ -145,6 +146,15 @@ create table if not exists voice_uses (
   primary key (user_id, day)
 );
 alter table users add column if not exists email_off boolean not null default false;
+create table if not exists push_subs (
+  endpoint text primary key,
+  user_id bigint not null references users(id) on delete cascade,
+  p256dh text not null,
+  auth text not null,
+  lang text not null default 'pl',
+  created_at timestamptz not null default now()
+);
+create index if not exists push_subs_user on push_subs (user_id);
 create table if not exists settings (
   key text primary key,
   value jsonb not null
@@ -375,6 +385,72 @@ function push(userIds, payload) {
 const memberIds = async (spaceId) => (await q('select user_id from members where space_id = $1', [spaceId])).map((r) => Number(r.user_id))
 const audience = async (m) => (m.recipientId === null ? memberIds(m.spaceId) : [m.senderId, m.recipientId])
 
+// --- powiadomienia push (gdy aplikacja jest zamknięta albo w tle) ---
+// Klucze VAPID powstają raz i leżą w bazie; prywatny jest zaszyfrowany jak pozostałe sekrety.
+let vapid = null
+async function vapidKeys() {
+  if (vapid) return vapid
+  const [row] = await q("select value from settings where key = 'vapid'")
+  let keys = row?.value?.publicKey && unseal(row.value.sealed) ? { publicKey: row.value.publicKey, privateKey: unseal(row.value.sealed) } : null
+  if (!keys) {
+    keys = webpush.generateVAPIDKeys()
+    await q("insert into settings (key, value) values ('vapid', $1) on conflict (key) do update set value = excluded.value", [JSON.stringify({ publicKey: keys.publicKey, sealed: seal(keys.privateKey) })])
+  }
+  return (vapid = keys)
+}
+const firstName = (name) => String(name ?? '').split(' ')[0] || 'Planline'
+const clip = (text, n = 140) => {
+  const flat = String(text ?? '').replace(/\*\*|~~/g, '').replace(/\s+/g, ' ').trim()
+  return flat.length > n ? `${flat.slice(0, n)}…` : flat
+}
+const PUSH_TEXT = {
+  pl: {
+    mention: (who) => `${who} wspomina o Tobie`,
+    inSpace: (who, where) => `${who} w „${where}”`,
+    proposes: (title) => `Proponuje Ci zadanie: ${title}`,
+    joined: (who) => `${who} dołącza do przestrzeni`,
+    assigned: (who) => `${who} przypisuje Ci zadanie`,
+  },
+  en: {
+    mention: (who) => `${who} mentioned you`,
+    inSpace: (who, where) => `${who} in "${where}"`,
+    proposes: (title) => `Proposes a task for you: ${title}`,
+    joined: (who) => `${who} joined the space`,
+    assigned: (who) => `${who} assigned you a task`,
+  },
+}
+/**
+ * Wysyła powiadomienie na urządzenia osób, które nie mają teraz aplikacji przed oczami.
+ * build(tekstyWJęzykuUrządzenia, idOdbiorcy) zwraca { title, body, open, tag }.
+ */
+async function notifyPush(userIds, build) {
+  try {
+    const away = [...new Set(userIds.map(Number))].filter((id) => ![...(sockets.get(id) ?? [])].some((ws) => ws.readyState === 1 && ws.visible))
+    if (!away.length) return
+    const subs = await q('select endpoint, user_id, p256dh, auth, lang from push_subs where user_id = any($1)', [away])
+    if (!subs.length) return
+    const keys = await vapidKeys()
+    await Promise.all(
+      subs.map(async (sub) => {
+        const note = build(PUSH_TEXT[sub.lang] ?? PUSH_TEXT.pl, Number(sub.user_id))
+        try {
+          await webpush.sendNotification({ endpoint: sub.endpoint, keys: { p256dh: sub.p256dh, auth: sub.auth } }, JSON.stringify(note), {
+            vapidDetails: { subject: 'mailto:contact@planline.com', publicKey: keys.publicKey, privateKey: keys.privateKey },
+            TTL: 60 * 60 * 24,
+          })
+        } catch (e) {
+          // przeglądarka wycofała zgodę albo odinstalowano aplikację - adres jest już martwy
+          if (e.statusCode === 404 || e.statusCode === 410) await q('delete from push_subs where endpoint = $1', [sub.endpoint])
+          else console.error('push: nie udało się wysłać', e.statusCode ?? e.code ?? '')
+        }
+      }),
+    )
+  } catch (e) {
+    console.error('push:', e.message)
+  }
+}
+const spaceName = async (id) => (await q('select name from spaces where id = $1', [id]))[0]?.name ?? 'Planline'
+
 // --- API ---
 
 const app = express()
@@ -501,6 +577,8 @@ api.post(
       // wpis na czacie przestrzeni: wszyscy widzą, kto i kiedy dołączył
       const [m] = await q(`insert into messages (space_id, sender_id, kind) values ($1, $2, 'join') returning *`, [space.id, req.user.id])
       push(ids, { type: 'message', message: messageRow(m), name: req.user.name })
+      const where = await spaceName(space.id)
+      notifyPush(ids.filter((id) => id !== Number(req.user.id)), (tx) => ({ title: where, body: tx.joined(firstName(req.user.name)), open: { spaceId: Number(space.id), peer: 0 }, tag: `space-${space.id}` }))
     }
     res.json({ spaceId: Number(space.id) })
   }),
@@ -668,6 +746,7 @@ api.post(
       if (!row) throw fail(409, action === 'take' ? 'Ktoś już wziął to zadanie.' : 'To zadanie ma już inny status.')
     }
     push(await memberIds(task.space_id), { type: 'spacetask', action, actorId: me, task: taskRow(row) })
+    if (action === 'assign') notifyPush([Number(row.assignee_id)], (tx) => ({ title: tx.assigned(firstName(req.user.name)), body: clip(row.title), open: { spaceId: Number(task.space_id), tab: 'tasks' }, tag: `stask-${task.id}` }))
     res.json(taskRow(row))
   }),
 )
@@ -734,7 +813,16 @@ api.post(
       [req.params.id, req.user.id, peer === PEER_CHANNEL ? null : peer, kind, body, task, kind === 'task' ? 'pending' : null, mentions.length ? JSON.stringify(mentions) : null],
     )
     const message = messageRow(row)
-    push(await audience(message), { type: 'message', message })
+    const to = await audience(message)
+    push(to, { type: 'message', message })
+    const who = firstName(req.user.name)
+    const where = peer === PEER_CHANNEL ? await spaceName(message.spaceId) : null
+    notifyPush(to.filter((id) => id !== Number(req.user.id)), (tx, uid) => ({
+      title: mentions.some((x) => x.type === 'user' && x.id === uid) ? tx.mention(who) : where ? tx.inSpace(who, where) : who,
+      body: kind === 'task' ? tx.proposes(task?.title ?? '') : clip(body),
+      open: { spaceId: message.spaceId, peer: peer === PEER_CHANNEL ? 0 : Number(req.user.id) },
+      tag: `chat-${message.spaceId}-${peer === PEER_CHANNEL ? 0 : req.user.id}`,
+    }))
     res.json(message)
   }),
 )
@@ -1762,6 +1850,33 @@ api.post(
   }),
 )
 
+api.get('/push/key', requireAuth, wrap(async (_req, res) => res.json({ key: (await vapidKeys()).publicKey })))
+api.post(
+  '/push/subscribe',
+  requireAuth,
+  wrap(async (req, res) => {
+    const endpoint = String(req.body?.endpoint ?? '')
+    const p256dh = String(req.body?.keys?.p256dh ?? '')
+    const auth = String(req.body?.keys?.auth ?? '')
+    if (!/^https:\/\//.test(endpoint) || endpoint.length > 1000 || !p256dh || !auth || p256dh.length > 200 || auth.length > 100) throw fail(400, 'Nieprawidłowa subskrypcja powiadomień.')
+    // jedno urządzenie = jeden adres; po zmianie konta na tym urządzeniu adres przechodzi na nowe konto
+    await q(
+      `insert into push_subs (endpoint, user_id, p256dh, auth, lang) values ($1, $2, $3, $4, $5)
+       on conflict (endpoint) do update set user_id = excluded.user_id, p256dh = excluded.p256dh, auth = excluded.auth, lang = excluded.lang`,
+      [endpoint, req.user.id, p256dh, auth, req.body?.lang === 'en' ? 'en' : 'pl'],
+    )
+    res.json({ ok: true })
+  }),
+)
+api.post(
+  '/push/unsubscribe',
+  requireAuth,
+  wrap(async (req, res) => {
+    await q('delete from push_subs where endpoint = $1 and user_id = $2', [String(req.body?.endpoint ?? ''), req.user.id])
+    res.json({ ok: true })
+  }),
+)
+
 api.post(
   '/read',
   requireAuth,
@@ -1849,6 +1964,16 @@ server.on('upgrade', async (req, socket, head) => {
       if (!sockets.has(id)) sockets.set(id, new Set())
       sockets.get(id).add(ws)
       ws.isAlive = true
+      // strona mówi, czy jest na wierzchu - tylko wtedy nie dublujemy dymka powiadomieniem push
+      ws.visible = true
+      ws.on('message', (data) => {
+        try {
+          const msg = JSON.parse(String(data).slice(0, 200))
+          if (msg?.type === 'vis') ws.visible = Boolean(msg.visible)
+        } catch {
+          /* nieznana ramka */
+        }
+      })
       ws.on('pong', () => (ws.isAlive = true))
       ws.on('close', () => sockets.get(id)?.delete(ws))
     })

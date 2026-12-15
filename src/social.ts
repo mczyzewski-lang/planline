@@ -4,6 +4,7 @@ import { anonId } from './doers/track'
 import * as g from './google'
 import { plainText } from './chatFormat'
 import { notify } from './notify'
+import { forgetPush, syncPush } from './push'
 import { addProposedTask, getState, subscribeStore } from './store'
 import type { ISODate } from './dates'
 
@@ -133,12 +134,30 @@ let socket: WebSocket | null = null
 let retry = 0
 let retryTimer: ReturnType<typeof setTimeout> | undefined
 
+/** Serwer wie, czy aplikacja jest na wierzchu - wtedy wystarcza dymek, bez powiadomienia push. */
+function reportVisible() {
+  if (socket?.readyState === WebSocket.OPEN) socket.send(JSON.stringify({ type: 'vis', visible: document.visibilityState === 'visible' }))
+}
+
+type PushTarget = { spaceId: number; peer?: number; tab?: string }
+let pendingOpen: PushTarget | null = null
+/** Kliknięte powiadomienie prowadzi do rozmowy albo do zadań przestrzeni. */
+function openTarget(o: PushTarget | null | undefined) {
+  if (!o?.spaceId) return
+  if (state.status !== 'ready') return void (pendingOpen = o)
+  if (!state.spaces.some((s) => s.id === o.spaceId)) return
+  if (o.tab === 'tasks') openSpace(o.spaceId, 'tasks')
+  else if (o.peer) openThread({ spaceId: o.spaceId, peer: o.peer })
+  else openSpace(o.spaceId, 'chat')
+}
+
 function connectSocket() {
   const token = session()
   if (!token || socket) return
   const ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/ws?token=${encodeURIComponent(token)}`)
   socket = ws
   ws.onopen = () => {
+    reportVisible()
     // po przerwie w połączeniu mogły przyjść wiadomości - odświeżamy stan
     if (retry) refresh().then(() => state.view && loadThread(state.view))
     // plan też mógł się zmienić na innym urządzeniu, gdy nie było połączenia
@@ -184,6 +203,12 @@ async function start() {
   set({ status: 'loading' })
   await refresh()
   connectSocket()
+  void syncPush()
+  if (pendingOpen) {
+    const o = pendingOpen
+    pendingOpen = null
+    openTarget(o)
+  }
   // łączy konto z losowym identyfikatorem tej przeglądarki (historia zakupów w panelu administratora)
   void api('POST', '/me/aid', { aid: anonId() }).catch(() => {})
   await acceptInvite()
@@ -217,7 +242,9 @@ export async function adoptSession(token: string) {
 }
 
 export function disconnectSocial() {
-  if (session()) api('POST', '/auth/logout').catch(() => {})
+  // najpierw odpinamy powiadomienia tego urządzenia - po wylogowaniu serwer już by tego nie przyjął
+  const token = session()
+  if (token) void forgetPush(token)
   dropSession()
 }
 
@@ -230,6 +257,15 @@ export async function initSocial() {
     params.delete('join')
     history.replaceState(null, '', location.pathname + (params.size ? `?${params}` : ''))
   }
+  // wejście z powiadomienia: ?open=<przestrzeń>.<rozmówca albo tasks>
+  const [sid, rest] = (params.get('open') ?? '').split('.')
+  if (Number(sid)) {
+    pendingOpen = rest === 'tasks' ? { spaceId: Number(sid), tab: 'tasks' } : { spaceId: Number(sid), peer: Number(rest) || 0 }
+    params.delete('open')
+    history.replaceState(null, '', location.pathname + (params.size ? `?${params}` : ''))
+  }
+  document.addEventListener('visibilitychange', reportVisible)
+  navigator.serviceWorker?.addEventListener('message', (e) => openTarget((e.data as { open?: PushTarget } | null)?.open))
   const pending = sessionStorage.getItem(INVITE)
   if (pending) {
     set({ invite: { code: pending }, open: true })
