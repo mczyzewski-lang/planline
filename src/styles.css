@@ -6263,7 +6263,7 @@ button.matrix-row.is-picked:hover,
   padding: 0 14px;
   min-height: 52px;
   border-radius: 16px;
-  border: 1.5px dashed color-mix(in srgb, var(--accent) 35%, var(--line));
+  border: 1px dashed var(--line);
   color: var(--accent);
 }
 .stasks-add:focus-within {
