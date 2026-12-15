@@ -7017,3 +7017,8 @@ html {
 .msg-read.is-read {
   color: var(--accent);
 }
+.menu-sub .hint {
+  display: block;
+  padding: 6px 10px 8px;
+  line-height: 1.35;
+}

@@ -66,7 +66,7 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
   const autoIcon = matchTaskIcon(task.title)
   const shownIcon = taskIconOf(task, settings)
   // menu „Więcej”: rozwinięta jest najwyżej jedna sekcja naraz
-  const [section, setSection] = useState<'repeat' | 'icon' | null>(null)
+  const [section, setSection] = useState<'repeat' | 'remind' | 'icon' | null>(null)
   useEffect(() => {
     if (!menu) setSection(null)
   }, [menu])
@@ -259,6 +259,34 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
                     </div>
                   )}
                 </>
+              )}
+              <button
+                role="menuitem"
+                className="menu-row"
+                disabled={!task.date || !task.time}
+                aria-expanded={section === 'remind'}
+                onClick={() => setSection(section === 'remind' ? null : 'remind')}
+              >
+                <Bell width={17} height={17} />
+                <span>{t('Przypomnienie')}</span>
+                <small>{!task.date || !task.time ? t('Ustaw godzinę') : typeof task.remind === 'number' ? (task.remind === 0 ? t('O czasie') : t('{d} przed', { d: formatDuration(task.remind!) })) : t('Nie')}</small>
+                <ChevDown width={16} height={16} />
+              </button>
+              {section === 'remind' && task.date && task.time && (
+                <div className="menu-sub">
+                  {REMINDERS.map((m) => (
+                    <button key={m} role="menuitemradio" aria-checked={task.remind === m} onClick={() => patch({ remind: m })}>
+                      {m === 0 ? t('O czasie') : t('{d} przed', { d: formatDuration(m) })}
+                      {task.remind === m && <Check width={16} height={16} />}
+                    </button>
+                  ))}
+                  {typeof task.remind === 'number' && (
+                    <button role="menuitem" onClick={() => patch({ remind: null })}>
+                      {t('Nie przypominaj')}
+                    </button>
+                  )}
+                  {typeof task.remind === 'number' && <RemindHint />}
+                </div>
               )}
               {task.kind !== 'meet' && (
                 <>
@@ -460,21 +488,6 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
               </label>
             </div>
           </div>
-          {task.date && task.time && (
-            <div className="field field--stack when-block">
-              <span className="field-label">
-                <Bell width={18} height={18} /> {t('Przypomnienie')}
-              </span>
-              <div className="pills">
-                {REMINDERS.map((m) => (
-                  <button key={m} className="pill" aria-pressed={task.remind === m} onClick={() => patch({ remind: task.remind === m ? null : m })}>
-                    {m === 0 ? t('O czasie') : t('{d} przed', { d: formatDuration(m) })}
-                  </button>
-                ))}
-              </div>
-              {typeof task.remind === 'number' && <RemindHint />}
-            </div>
-          )}
         </section>
 
         {locked && (
