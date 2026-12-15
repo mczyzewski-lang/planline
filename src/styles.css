@@ -6941,3 +6941,5 @@ html {
 .linkbtn:hover{text-decoration:underline}
 
 .task-icon--space { color: var(--accent); }
+
+.voice-live { max-height: 9.5em; overflow-y: auto; margin: 4px 0 12px; padding: 12px 14px; border-radius: 14px; background: var(--accent-soft); color: var(--ink); font-size: 16px; line-height: 1.45; text-align: left; display: flex; flex-direction: column-reverse; }

@@ -1,5 +1,6 @@
 /** Przestrzenie, tryb skupienia, North Star i notatki głosowe. */
 export default {
+  'Układam zadania…': 'Sorting out your tasks…',
   ', które przybliżają Cię do celu, i oznaczasz je gwiazdką. Jeśli zrobisz tylko je, tydzień był dobry. Reszta może poczekać.': ' that bring you closer to your goal and mark them with a star. If you do only those, it was a good week. The rest can wait.',
   ', które są do zrobienia.': ' that need doing.',
   ', który nadaje kierunek całemu planowi. Lista zadań zawsze będzie dłuższa niż tydzień - North Star mówi, które z nich naprawdę się liczą.': ' that gives your whole plan a direction. The task list will always be longer than the week - North Star tells you which tasks really matter.',

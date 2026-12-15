@@ -4,7 +4,7 @@ import { createPortal } from 'react-dom'
 import { longDate, type ISODate } from './dates'
 import { Close, Mic, Trash } from './icons'
 import { addVoiceTasks } from './store'
-import { sendVoice, startRecording, VOICE_MAX_SECONDS, type Recording, type VoiceResult, type VoiceTask } from './voice'
+import { startCapture, VOICE_MAX_SECONDS, type Capture, type VoiceResult, type VoiceTask } from './voice'
 
 type Phase = 'starting' | 'recording' | 'working' | 'review' | 'error'
 
@@ -17,16 +17,20 @@ export function VoiceSheet({ day, onClose, onAdded }: { day: ISODate | null; onC
   const [error, setError] = useState('')
   const [result, setResult] = useState<VoiceResult | null>(null)
   const [tasks, setTasks] = useState<VoiceTask[]>([])
-  const rec = useRef<Recording | null>(null)
+  const rec = useRef<Capture | null>(null)
+  const [heard, setHeard] = useState('')
+  const [live, setLive] = useState(false)
   const alive = useRef(true)
 
   const begin = () => {
     setPhase('starting')
     setSeconds(0)
-    startRecording()
+    setHeard('')
+    startCapture((text) => alive.current && setHeard(text))
       .then((r) => {
         if (!alive.current) return r.cancel()
         rec.current = r
+        setLive(r.live)
         setPhase('recording')
       })
       .catch(() => {
@@ -54,7 +58,7 @@ export function VoiceSheet({ day, onClose, onAdded }: { day: ISODate | null; onC
     rec.current = null
     setPhase('working')
     try {
-      const out = await sendVoice(await r.stop(), day)
+      const out = await r.finish(day)
       if (!alive.current) return
       setResult(out)
       setTasks(out.tasks)
@@ -103,7 +107,12 @@ export function VoiceSheet({ day, onClose, onAdded }: { day: ISODate | null; onC
             <p className="voice-time" aria-live="off">
               {clock(seconds)} <span>/ {clock(VOICE_MAX_SECONDS)}</span>
             </p>
-            <p className="sheet-text voice-hint">
+            {heard && (
+              <p className="voice-live" aria-live="polite">
+                {heard}
+              </p>
+            )}
+            <p className="sheet-text voice-hint" hidden={!!heard}>
               {tr('Powiedz, co masz do zrobienia - możesz podać kilka zadań naraz, z dniem, godziną i czasem trwania. Np. „Jutro o dziesiątej godzinny call z Anią o ofercie, a w piątek wysłać fakturę”.')}
             </p>
             <button className="btn voice-stop" onClick={() => void finish()} disabled={phase !== 'recording' || seconds < 1}>
@@ -118,7 +127,7 @@ export function VoiceSheet({ day, onClose, onAdded }: { day: ISODate | null; onC
               <Mic width={34} height={34} />
             </div>
             <p className="sheet-text voice-hint" role="status">
-              {tr('Przepisuję nagranie i układam zadania…')}
+              {live ? tr('Układam zadania…') : tr('Przepisuję nagranie i układam zadania…')}
             </p>
           </div>
         )}
@@ -141,6 +150,7 @@ export function VoiceSheet({ day, onClose, onAdded }: { day: ISODate | null; onC
               <p>{result.transcript}</p>
             </details>
             {!result.smart && <p className="sheet-text voice-note">{tr('Notatka trafiła do jednego zadania - podziel ją lub popraw przed dodaniem.')}</p>}
+            {result.problem && <p className="sheet-text voice-note">{result.problem}</p>}
             {tasks.length === 0 && <p className="sheet-text voice-note">{tr('W nagraniu nie znalazłem żadnego zadania.')}</p>}
             <ul className="voice-list">
               {tasks.map((t, i) => (

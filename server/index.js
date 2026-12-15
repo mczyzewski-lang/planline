@@ -1377,14 +1377,13 @@ const voiceUserMessage = (transcript, ctx) =>
   `Dzisiaj: ${ctx.today} (${ctx.weekday}). Dzień domyślny, gdy autor nie podał terminu: ${ctx.fallback ?? 'brak - użyj null'}.\n\n<transkrypcja>\n${transcript}\n</transkrypcja>`
 
 async function extractTasksOpenAI(key, transcript, ctx) {
-  let res
-  try {
-    res = await fetch(`${OPENAI_URL}/chat/completions`, {
+  const ask = (effort) =>
+    fetch(`${OPENAI_URL}/chat/completions`, {
       method: 'POST',
       headers: { authorization: `Bearer ${key}`, 'content-type': 'application/json' },
       body: JSON.stringify({
         model: OPENAI_MODEL,
-        ...(/^(gpt-5|o\d)/.test(OPENAI_MODEL) ? { reasoning_effort: 'low' } : {}),
+        ...(effort ? { reasoning_effort: 'low' } : {}),
         response_format: { type: 'json_schema', json_schema: { name: 'voice_tasks', strict: true, schema: VOICE_SCHEMA } },
         messages: [
           { role: 'system', content: VOICE_PROMPT },
@@ -1393,13 +1392,22 @@ async function extractTasksOpenAI(key, transcript, ctx) {
       }),
       signal: AbortSignal.timeout(60_000),
     })
-  } catch {
+  let res
+  try {
+    const effort = /^(gpt-5|o\d)/.test(OPENAI_MODEL)
+    res = await ask(effort)
+    // model, który nie zna tego parametru, odrzuca całe żądanie - druga próba bez niego
+    if (res.status === 400 && effort) res = await ask(false)
+  } catch (e) {
+    console.error(`voice: brak odpowiedzi OpenAI (${e?.name ?? 'błąd'})`)
     throw fail(502, 'Nie udało się rozpisać notatki na zadania.')
   }
   if (res.status === 401 || res.status === 403) throw fail(503, 'Klucz OpenAI jest nieprawidłowy - sprawdź go w panelu administratora.')
   if (res.status === 429) throw fail(503, 'Za dużo notatek naraz albo skończył się limit konta OpenAI. Spróbuj za chwilę.')
   if (!res.ok) {
-    console.error(`voice: błąd modelu OpenAI ${res.status}`)
+    // kod i typ błędu od dostawcy, bez treści żądania
+    const err = (await res.json().catch(() => null))?.error
+    console.error(`voice: błąd modelu OpenAI ${res.status} model=${OPENAI_MODEL} type=${err?.type ?? '-'} code=${err?.code ?? '-'} param=${err?.param ?? '-'}`)
     throw fail(502, 'Nie udało się rozpisać notatki na zadania.')
   }
   const data = await res.json().catch(() => null)
@@ -1422,6 +1430,42 @@ api.get(
   }),
 )
 
+const ELEVEN_RT_MODEL = (process.env.ELEVENLABS_RT_MODEL || 'scribe_v2_realtime').trim()
+
+const voiceDay = (req) => ({
+  today: ISO_DAY.test(req.get('x-today') ?? '') ? req.get('x-today') : new Date().toISOString().slice(0, 10),
+  fallback: ISO_DAY.test(req.get('x-day') ?? '') ? req.get('x-day') : null,
+})
+
+async function countVoiceUse(userId) {
+  const [use] = await q(
+    'insert into voice_uses (user_id, day, count) values ($1, current_date, 1) on conflict (user_id, day) do update set count = voice_uses.count + 1 returning count',
+    [userId],
+  )
+  if (use.count > VOICE_DAILY) throw fail(429, `Dzienny limit notatek głosowych (${VOICE_DAILY}) wykorzystany. Wróci jutro.`)
+}
+
+/** Transkrypcja -> zadania. Gdy model zawiedzie, notatka nie przepada: trafia w całości do jednego zadania. */
+async function tasksFromTranscript(transcript, { today, fallback }) {
+  const weekday = new Intl.DateTimeFormat('pl-PL', { weekday: 'long', timeZone: 'UTC' }).format(new Date(`${today}T12:00:00Z`))
+  // rozpisuje ten model, do którego jest klucz; gdy są oba - Claude
+  const claudeKey = await apiKey('anthropic')
+  const openaiKey = claudeKey ? null : await apiKey('openai')
+  const ctx = { today, weekday, fallback }
+  let found = null
+  let problem = null
+  try {
+    found = claudeKey ? await extractTasks(claudeKey, transcript, ctx) : openaiKey ? await extractTasksOpenAI(openaiKey, transcript, ctx) : null
+  } catch (e) {
+    if (!e?.status) throw e
+    problem = e.message
+  }
+  const tasks = found
+    ? found.map(cleanVoiceTask).filter(Boolean).slice(0, 20)
+    : [cleanVoiceTask({ title: transcript.slice(0, 120), date: fallback, notes: transcript.length > 120 ? transcript : '' })].filter(Boolean)
+  return { transcript, tasks, smart: Boolean(found), ...(problem ? { problem } : {}) }
+}
+
 api.post(
   '/voice',
   requireAuth,
@@ -1429,29 +1473,48 @@ api.post(
   wrap(async (req, res) => {
     if (!Buffer.isBuffer(req.body) || req.body.length < 1000) throw fail(400, 'Nagranie jest puste albo za krótkie.')
     const type = /^(audio|video)\/[\w.+-]+/.exec(req.get('content-type') ?? '')?.[0] ?? 'audio/webm'
-    const today = ISO_DAY.test(req.get('x-today') ?? '') ? req.get('x-today') : new Date().toISOString().slice(0, 10)
-    const fallback = ISO_DAY.test(req.get('x-day') ?? '') ? req.get('x-day') : null
     const elevenKey = await apiKey('elevenlabs')
     if (!elevenKey) throw fail(503, 'Notatki głosowe nie są jeszcze włączone.')
-
-    const [use] = await q(
-      'insert into voice_uses (user_id, day, count) values ($1, current_date, 1) on conflict (user_id, day) do update set count = voice_uses.count + 1 returning count',
-      [req.user.id],
-    )
-    if (use.count > VOICE_DAILY) throw fail(429, `Dzienny limit notatek głosowych (${VOICE_DAILY}) wykorzystany. Wróci jutro.`)
-
+    await countVoiceUse(req.user.id)
     const transcript = (await transcribe(elevenKey, req.body, type)).slice(0, 8000)
     if (!transcript) throw fail(422, 'Nie usłyszałem żadnych słów. Spróbuj nagrać jeszcze raz.')
+    res.json(await tasksFromTranscript(transcript, voiceDay(req)))
+  }),
+)
 
-    const weekday = new Intl.DateTimeFormat('pl-PL', { weekday: 'long', timeZone: 'UTC' }).format(new Date(`${today}T12:00:00Z`))
-    // rozpisuje ten model, do którego jest klucz; gdy są oba - Claude
-    const claudeKey = await apiKey('anthropic')
-    const openaiKey = claudeKey ? null : await apiKey('openai')
-    const ctx = { today, weekday, fallback }
-    const found = claudeKey ? await extractTasks(claudeKey, transcript, ctx) : openaiKey ? await extractTasksOpenAI(openaiKey, transcript, ctx) : null
-    // bez klucza do modelu (albo gdy model odmówił) cała notatka staje się jednym zadaniem
-    const tasks = found ? found.map(cleanVoiceTask).filter(Boolean).slice(0, 20) : [cleanVoiceTask({ title: transcript.slice(0, 120), date: fallback, notes: transcript.length > 120 ? transcript : '' })]
-    res.json({ transcript, tasks, smart: Boolean(found) })
+// Transkrypcja na żywo: przeglądarka łączy się z ElevenLabs jednorazowym tokenem, klucz zostaje na serwerze.
+api.post(
+  '/voice/token',
+  requireAuth,
+  wrap(async (req, res) => {
+    const elevenKey = await apiKey('elevenlabs')
+    if (!elevenKey) throw fail(503, 'Notatki głosowe nie są jeszcze włączone.')
+    const [use] = await q('select count from voice_uses where user_id = $1 and day = current_date', [req.user.id])
+    if ((use?.count ?? 0) >= VOICE_DAILY) throw fail(429, `Dzienny limit notatek głosowych (${VOICE_DAILY}) wykorzystany. Wróci jutro.`)
+    let r
+    try {
+      r = await fetch(`${ELEVEN_URL}/v1/single-use-token/realtime_scribe`, { method: 'POST', headers: { 'xi-api-key': elevenKey }, signal: AbortSignal.timeout(15_000) })
+    } catch {
+      throw fail(502, 'ElevenLabs chwilowo nie odpowiada.')
+    }
+    const data = await r.json().catch(() => null)
+    if (!r.ok || typeof data?.token !== 'string') {
+      console.error(`voice: token transkrypcji na żywo ${r.status}`)
+      throw fail(502, 'Nie udało się uruchomić transkrypcji na żywo.')
+    }
+    res.json({ token: data.token, model: ELEVEN_RT_MODEL })
+  }),
+)
+
+// Gotowa transkrypcja (z trybu na żywo) -> zadania.
+api.post(
+  '/voice/tasks',
+  requireAuth,
+  wrap(async (req, res) => {
+    const transcript = String(req.body?.transcript ?? '').replace(/\s+/g, ' ').trim().slice(0, 8000)
+    if (!transcript) throw fail(422, 'Nie usłyszałem żadnych słów. Spróbuj nagrać jeszcze raz.')
+    await countVoiceUse(req.user.id)
+    res.json(await tasksFromTranscript(transcript, voiceDay(req)))
   }),
 )
 
