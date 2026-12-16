@@ -1,4 +1,4 @@
-import { dayFx } from './dayfx'
+import { checkFx, dayFx } from './dayfx'
 import { starFx } from './fx'
 import { playSound } from './sound'
 import { today, weekStart } from './dates'
@@ -34,6 +34,7 @@ export function toggleDone(task: Task, el: Element | null) {
   updateTask(task.id, { done: !task.done })
   if (task.done) return
   popCheck(el)
+  checkFx(el)
   if (task.northStar) {
     const stars = task.date ? northStarsOfWeek(getState().tasks, weekStart(task.date)) : []
     const all = stars.length > 1 && stars.every((t) => t.done)

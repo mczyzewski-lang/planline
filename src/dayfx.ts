@@ -51,3 +51,35 @@ export function dayFx(origin: Element | null) {
     ).onfinish = () => dot.remove()
   }
 }
+
+/** Lekkie confetti wokół kółka odhaczenia - przy każdym ukończonym zadaniu, na liście i w panelu. */
+export function checkFx(origin: Element | null) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  const dot = (origin?.querySelector('span') ?? origin) as HTMLElement | null
+  if (!dot?.isConnected) return
+  const r = dot.getBoundingClientRect()
+  if (!r.width) return
+  const cx = r.left + r.width / 2
+  const cy = r.top + r.height / 2
+  const N = 10
+  for (let i = 0; i < N; i++) {
+    const p = document.createElement('i')
+    p.className = `dayfx-dot ${i % 3 === 0 ? 'dayfx-dot--bar' : ''}`
+    const size = 4 + Math.random() * 3
+    p.style.cssText = `left:${cx}px;top:${cy}px;width:${size}px;height:${i % 3 === 0 ? size * 2 : size}px;background:${COLORS[i % COLORS.length]}`
+    document.body.append(p)
+    const a = (i / N) * Math.PI * 2 + Math.random() * 0.5
+    const d = 22 + Math.random() * 20
+    const x = Math.cos(a) * d
+    const y = Math.sin(a) * d - 6
+    const spin = (Math.random() - 0.5) * 480
+    p.animate(
+      [
+        { transform: 'translate(-50%, -50%) scale(0.3)', opacity: 1 },
+        { transform: `translate(calc(-50% + ${x}px), calc(-50% + ${y}px)) rotate(${spin * 0.6}deg) scale(1)`, opacity: 1, offset: 0.6, easing: 'ease-in' },
+        { transform: `translate(calc(-50% + ${x * 1.1}px), calc(-50% + ${y + 16}px)) rotate(${spin}deg) scale(0.5)`, opacity: 0 },
+      ],
+      { duration: 620 + Math.random() * 180, easing: 'cubic-bezier(0.15, 0.8, 0.3, 1)' },
+    ).onfinish = () => p.remove()
+  }
+}
