@@ -360,3 +360,28 @@ export async function listContacts(): Promise<{ email: string; name?: string; pi
   await pages(`${PEOPLE}/otherContacts?readMask=names,emailAddresses`, 'otherContacts')
   return [...out.values()]
 }
+
+/**
+ * Szuka w kalendarzu własnych spotkań o danym tytule, dniu tygodnia (1 = poniedziałek) i godzinie.
+ * Tylko te, które użytkownik sam zorganizował - cudzych spotkań nie proponujemy do usunięcia.
+ */
+export async function findOwnEvents(title: string, time: string, weekday: number, from: ISODate, to: ISODate): Promise<{ id: string; date: ISODate; guests: number }[]> {
+  const want = title.trim().toLowerCase()
+  const out: { id: string; date: ISODate; guests: number }[] = []
+  let pageToken: string | undefined
+  do {
+    const q = new URLSearchParams({ q: title, timeMin: toRFC3339(from, '00:00'), timeMax: toRFC3339(to, '00:00'), singleEvents: 'true', orderBy: 'startTime', maxResults: '250' })
+    if (pageToken) q.set('pageToken', pageToken)
+    const data = await call(`${API}?${q}`)
+    for (const e of data.items ?? []) {
+      if (e.status === 'cancelled' || !e.start?.dateTime || !(e.organizer?.self || e.creator?.self)) continue
+      if (String(e.summary ?? '').trim().toLowerCase() !== want) continue
+      const s = new Date(e.start.dateTime)
+      const hhmm = `${String(s.getHours()).padStart(2, '0')}:${String(s.getMinutes()).padStart(2, '0')}`
+      if (hhmm !== time || ((s.getDay() + 6) % 7) + 1 !== weekday) continue
+      out.push({ id: e.id, date: toISO(s), guests: (e.attendees ?? []).filter((a: any) => !a.self && !a.resource).length })
+    }
+    pageToken = data.nextPageToken
+  } while (pageToken)
+  return out
+}

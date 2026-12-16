@@ -7898,3 +7898,21 @@ html {
   color: var(--muted);
   line-height: 1.4;
 }
+
+.cleanup {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.cleanup h2 {
+  margin: 0;
+  font-size: 20px;
+}
+.cleanup p {
+  margin: 0;
+  line-height: 1.45;
+}
+.cleanup-dates {
+  color: var(--muted);
+  font-size: 14px;
+}

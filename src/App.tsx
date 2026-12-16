@@ -11,6 +11,7 @@ import { closeSocial, initSocial, openSocial, totalUnread, trackProposals, useSo
 import { StarWorkshop } from './StarWorkshop'
 import { StarsSheet } from './StarsSheet'
 import { ReportSheet } from './ReportSheet'
+import { CleanupDialog, cleanupFromUrl } from './CleanupDialog'
 import { starStreak } from './report'
 import { formatClock, isRunning, openFocus, quickOn, quickToggle, secondsLeft, setPeek, useFocus } from './focus'
 import { FocusView } from './FocusView'
@@ -97,6 +98,7 @@ export default function App() {
   const [showWorkshop, setShowWorkshop] = useState(false)
   const [showStars, setShowStars] = useState(false)
   // podsumowanie tygodnia albo miesiąca; ?report=week|month przychodzi z powiadomienia
+  const [cleanup, setCleanup] = useState(cleanupFromUrl)
   const [report, setReport] = useState<{ kind: 'week' | 'month'; at?: string } | null>(() => {
     const params = new URLSearchParams(location.search)
     const kind = params.get('report')
@@ -526,6 +528,7 @@ export default function App() {
           }}
         />
       )}
+      {cleanup && settings.user && <CleanupDialog ask={cleanup} onClose={() => setCleanup(null)} toast={toast} />}
       {report && <ReportSheet initial={report.kind} at={report.at} onClose={() => setReport(null)} />}
       {showWorkshop && <StarWorkshop week={week} onClose={() => setShowWorkshop(false)} toast={toast} />}
       {showSettings && (
