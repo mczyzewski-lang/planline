@@ -5292,7 +5292,7 @@ button.matrix-row.is-picked:hover {
   font-size: 13px;
 }
 
-/* sąsiednie wolne dni: jeden szary blok */
+/* sąsiednie wolne dni: jeden szary blok na pasku dni w telefonie; na komputerze każdy dzień zostaje osobną kartą */
 .strip-day.is-off.is-off-prev:not(.is-active) {
   border-top-left-radius: 0;
   border-bottom-left-radius: 0;
@@ -5305,20 +5305,6 @@ button.matrix-row.is-picked:hover {
   /* cień tylko od góry, żeby na styku dni nie było widać krawędzi */
   .strip-day.is-off:not(.is-active) {
     box-shadow: inset 0 3px 5px -2px rgba(25, 29, 69, 0.18);
-  }
-}
-@media (min-width: 960px) {
-  .board > .col.col--off.col--off-next {
-    margin-right: -22px;
-    padding-right: 22px;
-    border-top-right-radius: 0;
-    border-bottom-right-radius: 0;
-    box-shadow: inset 0 2px 6px -1px rgba(25, 29, 69, 0.1);
-  }
-  .board > .col.col--off.col--off-prev {
-    border-top-left-radius: 0;
-    border-bottom-left-radius: 0;
-    box-shadow: inset 0 2px 6px -1px rgba(25, 29, 69, 0.1);
   }
 }
 /* pytanie o zadania w dniu oznaczonym jako wolny */
@@ -7810,4 +7796,105 @@ html {
 .guests-google svg {
   width: 18px;
   height: 18px;
+}
+
+/* --- podgląd załącznika --- */
+.preview {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  background: rgba(13, 14, 43, 0.92);
+  animation: fade 0.18s;
+}
+.preview-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: calc(10px + env(safe-area-inset-top)) 12px 10px 16px;
+  color: #fff;
+}
+.preview-bar .iconbtn {
+  color: #fff;
+}
+.preview-name {
+  flex: 1;
+  min-width: 0;
+}
+.preview-name b,
+.preview-name small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.preview-name small {
+  opacity: 0.7;
+}
+.preview-download {
+  min-height: 40px;
+  padding: 0 16px;
+}
+.preview-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  padding: 8px 12px calc(16px + env(safe-area-inset-bottom));
+  overflow: auto;
+}
+.preview-img {
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 10px;
+  object-fit: contain;
+}
+.preview-frame {
+  width: min(100%, 1000px);
+  height: 100%;
+  border: 0;
+  border-radius: 10px;
+  background: #fff;
+}
+.preview-text {
+  align-self: start;
+  width: min(100%, 860px);
+  margin: 0;
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.preview-note {
+  color: #fff;
+  text-align: center;
+}
+.preview-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  max-width: 360px;
+  padding: 28px 24px;
+  border-radius: 20px;
+  background: var(--bg);
+  text-align: center;
+}
+.preview-card .file-thumb {
+  width: 64px;
+  height: 64px;
+  font-size: 15px;
+}
+.preview-card b {
+  overflow-wrap: anywhere;
+}
+.preview-card p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.4;
 }

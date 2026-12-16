@@ -34,12 +34,13 @@ import {
   ChevDown,
   Smile,
 } from './icons'
-import { addFiles, openFile, removeFile } from './files'
+import { addFiles, removeFile } from './files'
+import { FilePreview } from './FilePreview'
 import { FileRow } from './FileRow'
 import { TASK_ICONS, TaskIcon, matchTaskIcon, taskIconOf } from './taskIcons'
 import { RichNotes } from './RichNotes'
 import { SpaceOrigin } from './SocialPanel'
-import { deleteTask, moveTask, REPEATS, updateSettings, updateTask, useStore, type Repeat as RepeatKind, type Task } from './store'
+import { deleteTask, moveTask, REPEATS, updateSettings, updateTask, useStore, type Repeat as RepeatKind, type Task, type TaskFile } from './store'
 
 const DURATIONS = [5, 10, 15, 30, 45, 60, 90, 120]
 /** Ile minut przed godziną zadania przypomnieć (0 = o czasie). */
@@ -64,6 +65,7 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
   const { settings } = useStore()
   const [creating, setCreating] = useState(false)
   const [guest, setGuest] = useState('')
+  const [preview, setPreview] = useState<TaskFile | null>(null)
   const [inviting, setInviting] = useState(false)
   const [newItem, setNewItem] = useState('')
   // świeżo dodane podzadanie dostaje krótkie podświetlenie, jak nowe zadanie na liście
@@ -735,12 +737,13 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
                 <FileRow
                   key={f.id}
                   file={f}
-                  onOpen={() => openFile(f).catch((err) => toast(err instanceof Error ? err.message : t('Nie udało się otworzyć pliku.')))}
+                  onOpen={() => setPreview(f)}
                   onRemove={() => removeFile(task.id, f.id)}
                 />
               ))}
             </ul>
           )}
+          {preview && <FilePreview file={preview} onClose={() => setPreview(null)} onError={toast} />}
           {!settings.user && !!task.files?.length && <p className="files-note">{t('Bez logowania pliki są tylko w tej przeglądarce.')}</p>}
         </section>
         {task.spaceTaskId && (
