@@ -215,7 +215,10 @@ export default function App() {
   }
   const stepDay = (delta: number) => {
     if (selected === 'later') return false
-    const next = addDays(selected, delta)
+    // dni wolne przeskakujemy, chyba że coś w nich zaplanowano; dotknięciem na pasku dni nadal da się w nie wejść
+    const step = delta > 0 ? 1 : -1
+    let next = addDays(selected, step)
+    for (let i = 0; i < 14 && isOff(next) && !tasks.some((t) => t.date === next); i++) next = addDays(next, step)
     setSelected(next)
     setWeek(weekStart(next))
     // przejście przez granicę tygodnia (np. z niedzieli na poniedziałek): dni na pasku też wjeżdżają z boku
