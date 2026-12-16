@@ -25,14 +25,14 @@ describe('podsumowanie', () => {
       task({ date: '2026-11-25', done: true }),
     ]
     const r = buildReport(tasks, 'week', '2026-12-16', '2026-12-16')
-    expect([r.done, r.before, r.starsDone, r.starsAll, r.activeDays]).toEqual([3, 1, 2, 3, 2])
-    expect(r.bestDay).toEqual({ date: '2026-12-15', done: 2 })
-    expect(r.bars.map((b) => b.done)).toEqual([1, 2, 0, 0, 0, 0, 0])
+    expect([r.done, r.before, r.starsDone, r.starsAll, r.activeDays]).toEqual([4, 1, 2, 3, 2])
+    expect(r.bestDay).toEqual({ date: '2026-12-15', done: 3 })
+    expect(r.bars.map((b) => b.done)).toEqual([1, 3, 0, 0, 0, 0, 0])
     expect(r.streak).toBe(1)
     const m = buildReport(tasks, 'month', '2026-12-16', '2026-12-16')
-    expect([m.done, m.before, m.days]).toEqual([4, 1, 31])
+    expect([m.done, m.before, m.days]).toEqual([5, 1, 31])
     expect(m.streak).toBe(1)
-    expect(m.bars.reduce((s, b) => s + b.done, 0)).toBe(4)
+    expect(m.bars.reduce((s, b) => s + b.done, 0)).toBe(5)
   })
 
   it('liczy serię domkniętych tygodni', () => {

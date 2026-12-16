@@ -565,8 +565,8 @@ function digestStats(tasks, from, to, prevFrom) {
   const mine = tasks.filter((t) => within(t, from, to))
   const stars = mine.filter((t) => t.northStar)
   return {
-    done: mine.filter((t) => t.done && t.kind !== 'meet').length,
-    before: tasks.filter((t) => within(t, prevFrom, from) && t.done && t.kind !== 'meet').length,
+    done: mine.filter((t) => t.done).length,
+    before: tasks.filter((t) => within(t, prevFrom, from) && t.done).length,
     starsDone: stars.filter((t) => t.done).length,
     starsAll: stars.length,
   }

@@ -9,7 +9,7 @@ export interface Report {
   /** pierwszy dzień okresu i pierwszy dzień po nim */
   from: ISODate
   to: ISODate
-  /** zrobione zadania (bez spotkań) */
+  /** zrobione zadania i odhaczone spotkania */
   done: number
   /** to samo w poprzednim okresie */
   before: number
@@ -52,7 +52,8 @@ export const shiftPeriod = (kind: Period, from: ISODate, n: number): ISODate => 
 }
 
 const inRange = (t: Task, from: ISODate, to: ISODate) => !!t.date && t.date >= from && t.date < to
-const isDone = (t: Task) => t.done && t.kind !== 'meet'
+// odhaczone spotkanie liczy się tak samo jak zadanie
+const isDone = (t: Task) => t.done
 
 export function buildReport(tasks: Task[], kind: Period, day: ISODate, now: ISODate = toISO(new Date())): Report {
   const [from, to] = periodOf(kind, day)
