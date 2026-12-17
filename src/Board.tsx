@@ -314,7 +314,7 @@ export function DayColumn({ date, tasks, selectedId, picked, picking, active, on
             <span className="col-num">{dayNum(date)}</span>
             <span className="col-long">{longDate(date)}</span>
             <span className="col-wd">{isToday ? t('dziś') : weekdayShort(date)}</span>
-            {off && <span className="chip chip--off">{holiday ? `${t('wolne')} · ${holiday}` : t('wolne')}</span>}
+            {off && <span className="chip chip--off" title={holiday ?? undefined}>{holiday ? `${t('wolne')} · ${holiday}` : t('wolne')}</span>}
           </button>
         ) : (
           <span className="col-long col-later">{t('Później')}</span>
