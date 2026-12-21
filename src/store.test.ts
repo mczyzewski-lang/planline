@@ -105,3 +105,21 @@ test('soboty i niedziele wolne z ustawień, osobno, z możliwością przywrócen
   expect(toggleDayOff('2030-06-01')).toBe(true)
   updateSettings({ satOff: false, sunOff: false, daysOn: [] })
 })
+
+test('automatyczne przeniesienie nie nadpisuje nowszej zmiany z innego urządzenia', async () => {
+  const { addTask, getState, getDeleted, runRollover } = await import('./store')
+  const { mergePlans } = await import('./sync')
+  const { addDays, today } = await import('./dates')
+  // stara kopia na tym urządzeniu: dwa nieodhaczone zadania sprzed kilku dni
+  const a = addTask('Zrobione na telefonie', addDays(today(), -3))!
+  const b = addTask('Usunięte na telefonie', addDays(today(), -3))!
+  const find = (id: string) => getState().tasks.find((t) => t.id === id)!
+  const later = (find(a.id).u ?? 0) + 1000
+  runRollover()
+  expect(find(a.id).u).toBe(later - 1000)
+  expect(find(a.id).rolledFrom).toBe(addDays(today(), -3))
+  const remote = { tasks: [{ ...a, u: later, done: true }], deleted: { [b.id]: later } }
+  const merged = mergePlans({ tasks: getState().tasks, deleted: getDeleted() }, remote)
+  expect(merged.tasks.find((t) => t.id === a.id)!.done).toBe(true)
+  expect(merged.tasks.some((t) => t.id === b.id)).toBe(false)
+})

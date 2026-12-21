@@ -448,7 +448,9 @@ export function runRollover() {
     changed = true
     return { ...t, date: target, time: null, rolledFrom: t.rolledFrom ?? t.date }
   })
-  if (changed) set({ ...state, tasks })
+  // bez nowego znacznika zmiany: przeniesienie starej kopii z dawno nieotwieranego urządzenia
+  // nie może wygrać z odhaczeniem albo usunięciem zadania zrobionym później na innym urządzeniu
+  if (changed) set({ ...state, tasks }, true)
 }
 
 let guessed: Country | null | undefined
