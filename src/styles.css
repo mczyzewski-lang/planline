@@ -7966,3 +7966,17 @@ html {
   color: var(--muted);
   font-size: 13px;
 }
+
+/* telefon: przełącznik tygodni na środku paska; gdy po prawej robi się ciasno, ustępuje miejsca */
+@media (max-width: 959px) {
+  .topbar > .brand,
+  .topbar > .topbar-right {
+    flex: 1 1 0;
+  }
+  .topbar > .topbar-right {
+    justify-content: flex-end;
+  }
+  .topbar > .weeknav {
+    margin-left: 0;
+  }
+}
