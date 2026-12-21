@@ -201,6 +201,13 @@ create table if not exists plans (
   data jsonb not null,
   updated_at timestamptz not null default now()
 );
+create table if not exists plan_backups (
+  user_id bigint not null references users(id) on delete cascade,
+  day date not null,
+  data jsonb not null,
+  at timestamptz not null default now(),
+  primary key (user_id, day)
+);
 `
 
 // produkty sklepu: ceny w groszach, brutto
@@ -1823,6 +1830,60 @@ api.post(
 // --- plan: zadania użytkownika synchronizowane między jego urządzeniami ---
 // Serwer trzyma jeden dokument na konto; scalaniem zajmuje się klient, a wersja chroni przed nadpisaniem cudzej zmiany.
 
+// Kopia planu: stan sprzed pierwszej zmiany danego dnia, trzymany 14 dni.
+const BACKUP_DAYS = 14
+async function backupPlan(userId) {
+  const made = await q('insert into plan_backups (user_id, day, data) select user_id, current_date, data from plans where user_id = $1 on conflict do nothing returning day', [userId])
+  if (made.length) await q(`delete from plan_backups where user_id = $1 and day < current_date - ${BACKUP_DAYS}`, [userId])
+}
+
+api.get(
+  '/plan/backups',
+  requireAuth,
+  wrap(async (req, res) => {
+    const rows = await q(
+      `select to_char(day, 'YYYY-MM-DD') as day, at, jsonb_array_length(data->'tasks') as tasks,
+              (select count(*) from jsonb_array_elements(data->'tasks') t where coalesce((t->>'done')::boolean, false) = false) as open
+         from plan_backups where user_id = $1 order by day desc`,
+      [req.user.id],
+    )
+    res.set('Cache-Control', 'no-store').json(rows.map((r) => ({ day: r.day, at: new Date(r.at).getTime(), tasks: Number(r.tasks), open: Number(r.open) })))
+  }),
+)
+
+// Przywrócenie kopii: zadania wracają do stanu z kopii i wygrywają z każdym urządzeniem.
+api.post(
+  '/plan/restore',
+  requireAuth,
+  wrap(async (req, res) => {
+    const day = String(req.body?.day ?? '')
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) throw fail(400, 'Nieprawidłowy dzień kopii.')
+    const [backup] = await q('select data from plan_backups where user_id = $1 and day = $2', [req.user.id, day])
+    const [plan] = await q('select version, data from plans where user_id = $1', [req.user.id])
+    if (!backup || !plan) throw fail(404, 'Nie ma kopii z tego dnia.')
+    const current = plan.data?.tasks ?? []
+    const old = backup.data?.tasks ?? []
+    // znacznik nowszy niż wszystko, co mają urządzenia (ich zegary mogą się spieszyć)
+    const now = Math.max(Date.now(), ...current.map((t) => Number(t.u) || 0), ...Object.values(plan.data?.deleted ?? {}).map((v) => Number(v) || 0)) + 1
+    const kept = new Set(old.map((t) => t.id))
+    const deleted = { ...(backup.data?.deleted ?? {}) }
+    const tasks = old.map((t) => ({ ...t, u: now }))
+    for (const t of current) {
+      if (kept.has(t.id)) continue
+      // wydarzenia z Kalendarza Google zostają: usunięcie ukryłoby je na stałe
+      if (t.gEventId) tasks.push(t)
+      else deleted[t.id] = now
+    }
+    for (const id of kept) delete deleted[id]
+    const data = JSON.stringify({ tasks, deleted, goal: plan.data?.goal ?? null, doers: plan.data?.doers ?? null })
+    const rows = await q('update plans set data = $2, version = version + 1, updated_at = now() where user_id = $1 and version = $3 returning version', [req.user.id, data, plan.version])
+    if (!rows.length) throw fail(409, 'Plan właśnie się zmienił. Spróbuj jeszcze raz.')
+    push([req.user.id], { type: 'plan', version: Number(rows[0].version) })
+    console.log(`plan: przywrócono kopię z ${day}, zadań ${tasks.length}`)
+    res.json({ ok: true, tasks: tasks.length })
+  }),
+)
+
 api.get(
   '/plan',
   requireAuth,
@@ -1860,6 +1921,7 @@ api.put(
           }
         : null
     const data = JSON.stringify({ tasks, deleted, goal, doers })
+    await backupPlan(req.user.id)
     const rows = base
       ? await q('update plans set data = $2, version = version + 1, updated_at = now() where user_id = $1 and version = $3 returning version', [req.user.id, data, base])
       : await q('insert into plans (user_id, version, data) values ($1, 1, $2) on conflict (user_id) do nothing returning version', [req.user.id, data])

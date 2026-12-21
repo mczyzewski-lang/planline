@@ -1,5 +1,6 @@
 import { digestOn, disablePush, enablePush, pushStatus, setDigest, testPush, type PushStatus } from './push'
-import { socialState, subscribeSocial } from './social'
+import { api, socialState, subscribeSocial } from './social'
+import { longDate } from './dates'
 import { getLang, locale, setLang, t } from './i18n'
 import { useEffect, useState, useSyncExternalStore } from 'react'
 import { Avatar } from './Avatar'
@@ -159,6 +160,7 @@ export function SettingsSheet({ onClose, onSync, syncing, toast }: Props) {
               </button>
             ) : null}
           </div>
+          {sync.state !== 'off' && <Backups toast={toast} />}
           <div className="switch-row">
             <span>
               <strong>{t('Aplikacja na ekranie')}</strong>
@@ -395,5 +397,74 @@ function PushSection({ toast }: { toast: (msg: string) => void }) {
         </>
       ) : null}
     </section>
+  )
+}
+
+interface Backup {
+  day: string
+  at: number
+  tasks: number
+  open: number
+}
+
+/** Kopie planu z ostatnich dni: stan sprzed pierwszej zmiany każdego dnia. */
+function Backups({ toast }: { toast: (msg: string) => void }) {
+  const [list, setList] = useState<Backup[] | null>(null)
+  const [open, setOpen] = useState(false)
+  const [busy, setBusy] = useState(false)
+  const show = async () => {
+    setOpen(true)
+    try {
+      setList(await api<Backup[]>('GET', '/plan/backups'))
+    } catch {
+      setOpen(false)
+      toast(t('Nie udało się wczytać kopii planu.'))
+    }
+  }
+  const restore = async (b: Backup) => {
+    if (!confirm(t('Przywrócić plan z początku dnia {date}? Zadania dodane i zmienione później znikną na wszystkich urządzeniach. Wydarzenia z Kalendarza Google zostaną.', { date: longDate(b.day) }))) return
+    setBusy(true)
+    try {
+      await api('POST', '/plan/restore', { day: b.day })
+      await syncNow()
+      toast(t('Plan przywrócony z kopii.'))
+      setOpen(false)
+    } catch (e) {
+      toast((e as Error).message || t('Nie udało się przywrócić kopii.'))
+    } finally {
+      setBusy(false)
+    }
+  }
+  return (
+    <>
+      <div className="switch-row">
+        <span>
+          <strong>{t('Kopie planu')}</strong>
+          <small>{t('Codziennie zapisuję stan zadań sprzed pierwszej zmiany. Kopie trzymam 14 dni.')}</small>
+        </span>
+        {!open && (
+          <button className="btn btn--ghost" onClick={show}>
+            {t('Pokaż')}
+          </button>
+        )}
+      </div>
+      {open && (
+        <ul className="backups">
+          {!list && <li className="backups-empty">{t('Wczytuję…')}</li>}
+          {list?.length === 0 && <li className="backups-empty">{t('Nie ma jeszcze żadnej kopii. Pierwsza powstanie przy najbliższej zmianie w planie.')}</li>}
+          {list?.map((b) => (
+            <li key={b.day}>
+              <span>
+                <strong>{longDate(b.day)}</strong>
+                <small>{t('{n} do zrobienia, {all} razem', { n: b.open, all: b.tasks })}</small>
+              </span>
+              <button className="btn btn--ghost" onClick={() => restore(b)} disabled={busy}>
+                {t('Przywróć')}
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </>
   )
 }

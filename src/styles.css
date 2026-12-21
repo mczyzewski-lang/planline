@@ -7934,3 +7934,35 @@ html {
   color: var(--muted);
   font-size: 14px;
 }
+
+/* kopie planu w ustawieniach */
+.backups {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.backups li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+}
+.backups li + li {
+  border-top: 1px solid var(--line);
+}
+.backups li > span {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.backups small,
+.backups-empty {
+  color: var(--muted);
+  font-size: 13px;
+}
