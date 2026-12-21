@@ -274,6 +274,8 @@ export function DayColumn({ date, tasks, selectedId, picked, picking, active, on
     if (!active || !matchMedia('(max-width: 959px)').matches) return
     let stop: (() => void)[] = []
     const frame = requestAnimationFrame(() => {
+      // otwarte zadanie, rozmowy albo okno zasłaniają dzień: gwiazdy nie latają po wierzchu
+      if (document.querySelector('.panel, .social, .sheet-backdrop, .shop-backdrop, .composer-backdrop, [role="dialog"]')) return
       const marks = root.current?.querySelectorAll<HTMLElement>('.task--star:not(.task--done) .task-starmark') ?? []
       stop = [...marks].map((el, n) => flyStar(el, 120 + n * 180))
     })
