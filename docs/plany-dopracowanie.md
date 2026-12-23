@@ -22,3 +22,12 @@ Stałe zasady:
 
 ## Dziennik
 
+### 2026-12-23 - dzień 1 (ukończony)
+- Logika tygodni we wszystkich 30 planach: gwiazdka wykonalna w poniedziałek, przygotowanie przeniesione tydzień wcześniej. W trzech sprzedawanych planach zmienione tylko opisy.
+- Oferta i CRO we wszystkich 30: nagłówki nazywają policzalny wynik, `outcomes` zgodne z zadaniami, FAQ na obiekcje, 9-10 hooków. Instrukcja: `docs/plany-przeglad-oferta-cro.md`.
+- Nowy przekaz o AI na stronach, w reklamach, w filmie powitalnym i w briefie.
+- Kod: plan startuje zawsze od poniedziałku (kupiony we wtorek-niedzielę zaczyna się w następny).
+- Film reklamowy „North Star”: `reels/north-star/`.
+- Zostało / do sprawdzenia w kolejnych dniach: długie nagłówki po zmianach (np. plan-b2b, plan-abonament, plan-konsultacje) obejrzeć na telefonie; adresy `/plan-strona-ktora-sprzedaje`, `/plan-klienci-z-zagranicy`, `/plan-podwyzka-cen` nie pasują już dosłownie do tytułów (decyzja właściciela, czy zmieniać adresy); etap „Wystąpienia gościnne” w plan-marka-osobista; tygodnie z 6 zadaniami; kilka gwiazdek związanych z umówionym terminem (webinar, rozmowy) aplikacja i tak stawia w poniedziałek.
+- Do decyzji właściciela: ujęcie z mężczyzną na ławce do filmu odrzucił filtr dostawcy; zastąpione zbliżeniem bohaterki.
+
