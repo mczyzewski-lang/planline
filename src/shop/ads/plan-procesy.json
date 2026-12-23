@@ -1,0 +1,86 @@
+{
+  "audience": "Właściciele małych firm usługowych i freelancerzy z kilkuletnim stażem, pracujący sami lub z jednym pomocnikiem. Zainteresowania: organizacja pracy, automatyzacja w małej firmie, procedury, praca zdalna.",
+  "hooks": [
+    {
+      "angle": "Problem",
+      "text": "Kiedy urlop oznacza laptop na plaży, bo nikt inny nie wie, jak wystawić fakturę."
+    },
+    {
+      "angle": "Pytanie",
+      "text": "Co stałoby się z twoją firmą, gdybyś jutro zniknął na tydzień?"
+    },
+    {
+      "angle": "Liczba",
+      "text": "Pięć spisanych procesów wystarczy, żeby firma przetrwała tydzień bez właściciela."
+    },
+    {
+      "angle": "Kontrariański",
+      "text": "Procedury nie są dla korporacji. Najbardziej potrzebuje ich firma jednoosobowa."
+    },
+    {
+      "angle": "AI nie zrobi tego za ciebie",
+      "text": "AI uporządkuje twoje notatki. Nie sprawdzi, czy ktoś inny poradzi sobie z instrukcją."
+    },
+    {
+      "angle": "North Star",
+      "text": "W tym tygodniu jedno zadanie z gwiazdką: spisz proces od zapytania do oferty. Reszta może poczekać."
+    },
+    {
+      "angle": "Historia",
+      "text": "Trzy dni z gorączką i trzy dni ciszy w skrzynce klientów. Potem spisała wszystko."
+    },
+    {
+      "angle": "Prosto z mostu",
+      "text": "12 tygodni: spisujesz procesy, a w jedenastym tygodniu firma pracuje pięć dni bez ciebie."
+    }
+  ],
+  "ads": [
+    {
+      "angle": "Pytanie",
+      "primary": "Co stałoby się z twoją firmą, gdybyś jutro zniknął na tydzień?\n\nJeśli odpowiedź brzmi „wszystko stanie”, to znaczy, że cała wiedza o firmie siedzi w jednej głowie. Jak odpowiadać na zapytania, gdzie są pliki klienta, kiedy wysłać fakturę.\n\nGotowy plan „Firma, która działa także bez ciebie” prowadzi przez 12 tygodni. Spisujesz pięć najważniejszych procesów, robisz szablony i checklisty, porządkujesz dostępy. W tygodniu 11 robisz test: pięć dni roboczych bez twojego udziału.\n\nPlan trafia do kalendarza Planline jako zadania tydzień po tygodniu. 19 zł, jednorazowo.",
+      "headline": "Firma, która działa także bez ciebie",
+      "description": "Plan na 12 tygodni z tygodniem testowym",
+      "cta": "Zobacz plan"
+    },
+    {
+      "angle": "North Star",
+      "primary": "„Spiszę procedury, jak będzie spokojniej”. Spokojniej nie będzie.\n\nDlatego ten plan nie każe ci spisać wszystkiego naraz. W każdym tygodniu jest jedno zadanie North Star, oznaczone gwiazdką. W tygodniu 3: spisz proces od zapytania do oferty. W tygodniu 6: daj instrukcję komuś do wykonania i nie podpowiadaj.\n\nPozostałe zadania tygodnia są krótkie i pomagają temu jednemu. Razem 2-5 godzin, obok normalnej pracy.\n\nPo 12 tygodniach masz spisane procesy, szablony i jeden tydzień przepracowany przez firmę bez ciebie.\n\nPlan od razu ląduje w kalendarzu Planline. Cena: 19 zł, jednorazowo.",
+      "headline": "Jeden proces na tydzień",
+      "description": "Gotowy plan w kalendarzu, 12 tygodni",
+      "cta": "Dowiedz się więcej"
+    },
+    {
+      "angle": "AI nie zrobi tego za ciebie",
+      "primary": "AI zamieni nagranie twojego ekranu w listę kroków. Poprawi szablon wiadomości. Ułoży checklistę.\n\nNie zrobi dwóch rzeczy. Nie usiądzie obok człowieka, który pierwszy raz próbuje wykonać twoją instrukcję. I nie wyloguje cię z poczty na pięć dni, żeby sprawdzić, czy firma daje sobie radę.\n\nTe dwie rzeczy są sercem planu „Firma, która działa także bez ciebie”. 12 tygodni zadań: od listy powtarzalnych spraw do tygodnia testowego i poprawek po nim.\n\nKupujesz raz za 19 zł. Zadania pojawiają się w kalendarzu Planline i startują w najbliższy poniedziałek.",
+      "headline": "Pięć dni bez ciebie. Na próbę.",
+      "description": "12 tygodni zadań w Planline",
+      "cta": "Zobacz plan"
+    }
+  ],
+  "video": [
+    {
+      "shot": "Plaża o świcie. Mężczyzna na leżaku z otwartym laptopem na kolanach, obok nietknięta kawa.",
+      "line": "Urlop, na którym dalej prowadzisz firmę."
+    },
+    {
+      "shot": "Cięcie: biurko w pracowni. Dłonie piszą na klawiaturze, na ekranie lista kroków z odhaczonymi punktami.",
+      "line": "Spisz to, co dziś jest tylko w twojej głowie."
+    },
+    {
+      "shot": "Telefon z Planline. Tydzień 6, zadanie z gwiazdką na górze listy.",
+      "line": "Jedno zadanie North Star na tydzień."
+    },
+    {
+      "shot": "Dwie osoby przy jednym ekranie. Jedna klika, druga siedzi z założonymi rękami i tylko patrzy.",
+      "line": "AI spisze kroki. Sprawdzić je musi człowiek."
+    },
+    {
+      "shot": "Ten sam mężczyzna zamyka laptopa, chowa go do szafki i wychodzi z plecakiem. Drzwi pracowni zostają otwarte, ktoś w środku pracuje.",
+      "line": "Tydzień 11: pięć dni bez ciebie."
+    },
+    {
+      "shot": "Ekran telefonu z planem w kalendarzu Planline i logo.",
+      "line": "Gotowy plan na 12 tygodni. 19 zł, jednorazowo."
+    }
+  ]
+}

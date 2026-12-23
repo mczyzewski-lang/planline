@@ -1,0 +1,44 @@
+{
+  "audience": "Osoby prowadzące jednoosobową firmę usługową, freelancerzy i eksperci zainteresowani sztuczną inteligencją w pracy, narzędziami AI i organizacją małej firmy. Sytuacja: znają AI, ale używają go okazjonalnie.",
+  "hooks": [
+    { "angle": "Problem", "text": "Pytasz AI o coś raz na kilka dni, dostajesz ogólniki i wracasz do pisania wszystkiego ręcznie." },
+    { "angle": "Pytanie", "text": "Wolno ci wkleić maila od klienta do AI? Jeśli nie masz pewności, zacznij od drugiego tygodnia tego planu." },
+    { "angle": "AI nie zrobi tego za ciebie", "text": "AI napisze szkic oferty w dwie minuty. Zadzwonić po trzech dniach i zapytać o decyzję musisz sam." },
+    { "angle": "North Star", "text": "Co tydzień jedno zadanie z gwiazdką. Zawsze takie, którego AI za ciebie nie wykona." },
+    { "angle": "Kontrariański", "text": "Lista 100 promptów niczego nie zmieni. Osiem własnych, sprawdzonych na twojej pracy, zmienia tydzień." },
+    { "angle": "Lista", "text": "Do oddania: szkice maili, notatki, research, pierwsza wersja oferty. Zostaje: cena, rozmowa, decyzja." },
+    { "angle": "Koszt zwłoki", "text": "Każda oferta pisana od zera przez dwie godziny to dwie godziny, których nie spędzasz na rozmowie z klientem." },
+    { "angle": "Prosto z mostu", "text": "12 tygodni. AI przejmuje przygotowanie, a ty odzyskujesz czas na klientów. Bez programowania." }
+  ],
+  "ads": [
+    {
+      "angle": "AI nie zrobi tego za ciebie",
+      "primary": "AI przygotuje szkic maila, streści notatki i ułoży ofertę na jedną stronę. To godziny pisania mniej w tygodniu.\n\nAle nie ustali za ciebie ceny. Nie usłyszy, czego klient się obawia. Nie zadzwoni trzy dni po wysłaniu oferty.\n\nPlan „AI w jednoosobowej firmie” jest zbudowany wokół tej granicy. Przez 12 tygodni oddajesz AI przygotowanie, a w każdym tygodniu masz jedno zadanie North Star, które wykonujesz osobiście: rozmowę, wysyłkę, decyzję.\n\n60 zadań z opisami, od razu w kalendarzu Planline. 19 zł, jednorazowo.",
+      "headline": "AI przygotuje. Ty decydujesz.",
+      "description": "Gotowy plan na 12 tygodni w Planline",
+      "cta": "Zobacz plan"
+    },
+    {
+      "angle": "Poufność",
+      "primary": "Kiedy pracujesz dla klientów, pytanie o AI zaczyna się od danych. Co wolno wkleić, a czego nie. Co mówi umowa. Co narzędzie robi z twoimi rozmowami.\n\nWiele osób nie zna odpowiedzi, więc albo nie używa AI do niczego ważnego, albo wkleja wszystko i liczy, że będzie dobrze.\n\nW tym planie cały drugi tydzień jest o poufności: sprawdzasz zapisy w umowach, ustawienia narzędzia i uczysz się usuwać dane z tekstu przed wklejeniem. Plan mówi, co sprawdzić. Nie zastępuje porady prawnika.\n\nPotem maile, notatki, oferty i research. 12 tygodni zadań w kalendarzu Planline za 19 zł, jednorazowo.",
+      "headline": "Najpierw zasady, potem prompty",
+      "description": "AI w firmie bez ryzyka dla danych klientów",
+      "cta": "Dowiedz się więcej"
+    },
+    {
+      "angle": "Problem",
+      "primary": "Konto w narzędziu AI założone. Kilka prób za tobą. Teksty wyszły ogólne, poprawianie trwało dłużej niż pisanie, więc wszystko wróciło do starego trybu.\n\nZwykle brakuje dwóch rzeczy: opisu własnej firmy i stylu, który AI dostaje na start, oraz stałych zastosowań zamiast pytań od przypadku do przypadku.\n\n„AI w jednoosobowej firmie” to gotowy plan na 12 tygodni. Budujesz własne prompty na prawdziwych mailach i ofertach, mierzysz czas i zostawiasz tylko to, co naprawdę go oszczędza.\n\nPłacisz raz, 19 zł. Plan trafia do kalendarza Planline i zaczyna się w najbliższy poniedziałek.",
+      "headline": "Własne prompty zamiast cudzych",
+      "description": "12 tygodni, 60 zadań, jednorazowo 19 zł",
+      "cta": "Zobacz plan"
+    }
+  ],
+  "video": [
+    { "shot": "Późny wieczór, biurko, światło ekranu. Kobieta pisze ofertę, kasuje akapit, zaczyna od nowa. Obok zimna herbata.", "line": "Druga godzina nad jedną ofertą." },
+    { "shot": "Dzień. Ta sama osoba wkleja notatki do okna rozmowy z AI, na ekranie w kilka sekund pojawia się układ oferty.", "line": "Szkic może przygotować AI." },
+    { "shot": "Zbliżenie na dłoń z długopisem: skreśla jedno zdanie na wydruku i dopisuje cenę własnym pismem.", "line": "Cenę i zakres ustalasz ty." },
+    { "shot": "Telefon z Planline na biurku: widok tygodnia, zadanie z gwiazdką na górze listy.", "line": "Jedno zadanie North Star w tygodniu." },
+    { "shot": "Kawiarnia, okno, ruch na ulicy. Kobieta rozmawia przez telefon, słucha, kiwa głową, notuje jedno zdanie na kartce.", "line": "Tej rozmowy AI za ciebie nie odbędzie." },
+    { "shot": "Zamknięty laptop, kubek, popołudniowe światło. Ekran końcowy z logo Planline.", "line": "AI w jednoosobowej firmie. Gotowy plan na 12 tygodni, 19 zł." }
+  ]
+}

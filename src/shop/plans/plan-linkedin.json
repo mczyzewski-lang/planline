@@ -1,0 +1,183 @@
+{
+  "id": "plan-linkedin",
+  "path": "/plan-linkedin",
+  "order": 20,
+  "category": "Klienci",
+  "title": "Klienci z LinkedIn",
+  "productName": "Gotowy plan: klienci z LinkedIn (12 tygodni)",
+  "head": "Rozmowy z klientami",
+  "em": "prosto z LinkedIn",
+  "start": "Masz profil na LinkedIn, ale nikt się nie odzywa",
+  "goal": "Co tydzień rozmowy z właściwymi osobami z LinkedIn",
+  "lead": "Plan dla freelancerów i ekspertów, którzy sprzedają usługi firmom. Przez 12 tygodni ustawiasz profil, publikujesz, komentujesz i piszesz do właściwych osób. Kończysz ze stałym tygodniowym rytmem i odbytymi rozmowami.",
+  "pains": [
+    "Wrzucam post raz na miesiąc, zbieram trzy polubienia od znajomych i na tym się kończy.",
+    "Nie wiem, co napisać w wiadomości, żeby nie wyjść na natręta, więc nie piszę nic.",
+    "Mój profil wygląda jak CV, a ja nie szukam etatu, tylko klientów."
+  ],
+  "outcomes": [
+    "Profil, z którego w 5 sekund wiadomo, komu pomagasz i jak się z tobą umówić.",
+    "Lista 100 osób, które mogą u ciebie kupić, i znajomość z większością z nich.",
+    "Ponad 15 opublikowanych postów i bank tematów na kolejny kwartał.",
+    "Wysłane wiadomości, odbyte rozmowy i spisany rozkład tygodnia, który mieści się w 3 godzinach."
+  ],
+  "forWho": [
+    "Sprzedajesz usługi firmom: doradztwo, marketing, IT, szkolenia, finanse, projektowanie.",
+    "Masz konto na LinkedIn i znasz swoją pracę, ale klienci przychodzą głównie z przypadku.",
+    "Możesz dać na to 20-30 minut dziennie przez 12 tygodni."
+  ],
+  "notFor": [
+    "Twoi klienci to osoby prywatne, których na LinkedIn po prostu nie ma.",
+    "Szukasz automatu do masowych zaproszeń. Tu każdą wiadomość piszesz sam, do konkretnej osoby."
+  ],
+  "faq": [
+    {
+      "q": "Ile czasu to zajmuje w tygodniu?",
+      "a": "Od 2 do 4 godzin. Większość zadań to jedno posiedzenie na 20-40 minut. Komentarze i wiadomości rozkładasz na krótkie codzienne sesje, które plan od razu wpisuje ci w kalendarz."
+    },
+    {
+      "q": "Nie umiem pisać postów. Czy to ma sens?",
+      "a": "Tak. Plan nie wymaga talentu pisarskiego. Zaczynasz od pytań, które klienci już ci zadają, i odpowiadasz na nie tak, jak mówisz na spotkaniu. Pierwszy post publikujesz dopiero w czwartym tygodniu, kiedy profil i lista osób są gotowe."
+    },
+    {
+      "q": "Czym to się różni od darmowej checklisty albo rozmowy z ChatGPT?",
+      "a": "Checklista mówi, co zrobić. Plan mówi, co zrobić w tym tygodniu, i wstawia to do twojego kalendarza w Planline. Każdy tydzień ma jedno zadanie North Star, zwykle takie, którego AI za ciebie nie wykona: wysłać, opublikować, porozmawiać."
+    },
+    {
+      "q": "Co, jeśli wypadnę z rytmu na tydzień?",
+      "a": "Przesuwasz zadania w kalendarzu i idziesz dalej. Plan startuje w najbliższy poniedziałek, ale terminy nie są sztywne. Jeśli brakuje czasu, zrób tylko zadanie z gwiazdką. Ono trzyma kierunek."
+    },
+    {
+      "q": "Co dokładnie dostaję za 19 zł?",
+      "a": "Plan na 12 tygodni: ponad 50 zadań z opisami, rozłożonych tydzień po tygodniu w kalendarzu Planline. Płacisz raz, 19 zł. Jeśli nie masz jeszcze konta, Planline ma 14 dni okresu próbnego bez podawania karty."
+    }
+  ],
+  "note": "Plan to lista kroków, a nie gwarancja wyniku. Liczba rozmów i zleceń zależy od twojej oferty, branży i regularności. LinkedIn zmienia swoje zasady i limity, więc sprawdzaj je na bieżąco w serwisie.",
+  "phases": [
+    { "name": "Profil i lista osób", "weeks": 3 },
+    { "name": "Posty i komentarze", "weeks": 3 },
+    { "name": "Wiadomości i rozmowy", "weeks": 4 },
+    { "name": "Stały rytm", "weeks": 2 }
+  ],
+  "weeks": [
+    {
+      "name": "Jeden klient, jeden problem",
+      "tasks": [
+        { "t": "Zadzwoń do 2 klientów i zapytaj, w czym im pomogłeś", "star": true, "d": "Poproś, żeby opisali własnymi słowami, z czym do ciebie przyszli i co się zmieniło. Zapisz ich zdania dosłownie. To surowiec na nagłówek profilu i pierwsze posty." },
+        { "t": "Wybierz jedną grupę klientów, do której piszesz", "d": "Zapisz stanowisko, branżę i wielkość firmy, na przykład: właściciel biura rachunkowego do 10 osób. Jedna grupa na całe 12 tygodni. Do pozostałych wrócisz później." },
+        { "t": "Napisz jedno zdanie: komu pomagasz i w czym", "d": "Wzór: pomagam (komu) w (czym), żeby (jaki efekt). Bez nazw stanowisk i bez żargonu. Gotowe, gdy osoba spoza branży rozumie je po jednym przeczytaniu." },
+        { "t": "Przejrzyj 5 profili osób, które sprzedają podobne usługi", "d": "Zanotuj, co u nich od razu widać, a czego trzeba szukać. Wypisz 3 rzeczy, które chcesz mieć u siebie, i jedną, której na pewno nie chcesz." },
+        { "t": "Zarezerwuj w kalendarzu 20 minut dziennie na LinkedIn", "d": "Wybierz stałą porę od poniedziałku do piątku, najlepiej przed otwarciem poczty. Ten blok przyda się w każdym kolejnym tygodniu planu." }
+      ]
+    },
+    {
+      "name": "Profil pod klienta",
+      "tasks": [
+        { "t": "Przepisz nagłówek profilu na zdanie o kliencie", "star": true, "d": "Wstaw zdanie z poprzedniego tygodnia zamiast nazwy stanowiska. Sprawdź na telefonie, czy najważniejsze słowa widać bez rozwijania. Opublikuj od razu, nie czekaj na wersję idealną." },
+        { "t": "Zrób nowe zdjęcie profilowe i tło", "d": "Zdjęcie przy oknie, twarz na większości kadru, jednolite tło. W grafice w tle wpisz to samo zdanie co w nagłówku. Wystarczy telefon i darmowy edytor grafiki." },
+        { "t": "Napisz sekcję „O mnie” w 4 akapitach", "d": "Kolejno: problem klienta, jak pracujesz, jeden przykład efektu, jak się z tobą umówić. Pisz w pierwszej osobie, zdaniami klientów z rozmów. Całość do 1500 znaków." },
+        { "t": "Dodaj do sekcji wyróżnionych jedną rzecz dla klienta", "d": "Opis usługi, przykład realizacji albo krótki poradnik. Jedna pozycja z jasnym tytułem jest lepsza niż pięć przypadkowych linków." },
+        { "t": "Poproś jedną osobę z grupy docelowej o ocenę profilu", "d": "Wyślij link i zapytaj: czym się zajmuję i co byś zrobił, gdybyś chciał ze mną pracować. Jeśli odpowiedź nie zgadza się z twoim zdaniem, popraw nagłówek." }
+      ]
+    },
+    {
+      "name": "Lista właściwych osób",
+      "tasks": [
+        { "t": "Wyślij 20 zaproszeń do osób z twojej grupy klientów", "star": true, "d": "Po 4-5 dziennie, bez sprzedaży w treści. Krótka notka, skąd znasz tę osobę albo co was łączy, zwiększa szansę na przyjęcie. Zapisuj, kto przyjął." },
+        { "t": "Zbuduj listę 50 osób, które mogą u ciebie kupić", "d": "Użyj wyszukiwarki LinkedIn: stanowisko, branża, lokalizacja. Wpisz do arkusza imię, firmę i link do profilu. Zacznij od osób aktywnych w ostatnim miesiącu." },
+        { "t": "Znajdź 10 osób, które twoi klienci już czytają", "d": "Autorzy z branży, redakcje, organizatorzy wydarzeń. Włącz powiadomienia o ich nowych wpisach. Pod nimi będziesz komentować, bo tam są twoi klienci." },
+        { "t": "Odezwij się do 5 dawnych znajomych z pracy", "d": "Napisz zwyczajnie, co teraz robisz i komu pomagasz. Bez prośby o zlecenie. Ludzie, którzy cię znają, najszybciej reagują potem na twoje posty." },
+        { "t": "Uporządkuj arkusz kontaktów", "d": "Kolumny: osoba, firma, link, data zaproszenia, status, ostatni kontakt, notatka. Jeden arkusz na cały plan. Ma się dać uzupełnić w minutę po każdej sesji." }
+      ]
+    },
+    {
+      "name": "Pierwszy post",
+      "tasks": [
+        { "t": "Opublikuj pierwszy post o problemie klienta", "star": true, "d": "Weź jedno pytanie, które klienci zadają najczęściej, i odpowiedz na nie w 8-12 krótkich linijkach. Opublikuj we wtorek albo w środę rano. Liczy się publikacja, nie zasięg." },
+        { "t": "Spisz 15 pytań, które słyszysz od klientów", "d": "Przejrzyj maile, notatki z rozmów i wyceny. Zapisuj pytania dosłownie, z błędami i skrótami. Każde z nich to gotowy temat na post." },
+        { "t": "Napisz 3 wersje pierwszych dwóch linijek posta", "d": "Na telefonie widać tylko początek, reszta chowa się pod „zobacz więcej”. Wybierz wersję, która nazywa sytuację klienta, a nie ciebie." },
+        { "t": "Zostaw 10 komentarzy pod wpisami osób z listy", "d": "Po 2 dziennie. Dodaj przykład, liczbę albo pytanie, minimum dwa zdania. Samo „zgadzam się” nic nie daje ani autorowi, ani tobie." },
+        { "t": "Odpowiedz na każdy komentarz pod swoim postem", "d": "W ciągu kilku godzin od publikacji, pełnym zdaniem i najlepiej z pytaniem. Osoby, które skomentowały, dopisz do arkusza kontaktów." }
+      ]
+    },
+    {
+      "name": "Komentarze, które widać",
+      "tasks": [
+        { "t": "Napisz 15 rzeczowych komentarzy u osób, które czytają klienci", "star": true, "d": "Po 3 dziennie, w ciągu pierwszej godziny od publikacji wpisu. Każdy komentarz ma dać coś czytelnikowi: przykład z praktyki, doprecyzowanie, kontrę z uzasadnieniem." },
+        { "t": "Opublikuj post z historią jednego zlecenia", "d": "Układ: sytuacja wyjściowa, co zrobiłeś, co się zmieniło. Bez nazwy klienta, jeśli nie masz zgody. Zakończ pytaniem, na które łatwo odpowiedzieć." },
+        { "t": "Zaproś osoby, które zareagowały na twoje komentarze", "d": "Jeśli ktoś z grupy docelowej polubił komentarz albo odpisał, wyślij zaproszenie tego samego dnia z jednym zdaniem nawiązania do tamtej rozmowy." },
+        { "t": "Zapisz, które komentarze dostały odpowiedź", "d": "Po tygodniu przejrzyj powiadomienia. Zanotuj 3 komentarze z największym odzewem i co je łączy. Ten sam typ wypowiedzi sprawdzi się też w postach." }
+      ]
+    },
+    {
+      "name": "Stały rytm publikacji",
+      "tasks": [
+        { "t": "Opublikuj 2 posty w stałe dni tygodnia", "star": true, "d": "Wybierz dwa dni, na przykład wtorek i czwartek, i trzymaj się ich do końca planu. Oba posty napisz w jednym posiedzeniu, żeby drugi nie zależał od nastroju." },
+        { "t": "Przygotuj bank 12 tematów na kolejne tygodnie", "d": "Podziel pytania klientów na 4 typy: błąd, przykład, instrukcja, opinia. Po 3 tematy na typ. Gdy siadasz do pisania, wybierasz z listy zamiast wymyślać." },
+        { "t": "Zrób własny szkielet posta", "d": "Weź swój najlepszy dotychczasowy wpis i rozpisz jego budowę: początek, rozwinięcie, przykład, zakończenie. Zapisz jako szablon w notatkach. Skraca pisanie do 20 minut." },
+        { "t": "Sprawdź, kto oglądał twój profil i posty", "d": "Zajrzyj w statystyki profilu i w listę reakcji. Osoby z grupy docelowej wpisz do arkusza z dopiskiem „reagował”. Za tydzień do nich napiszesz." },
+        { "t": "Wyślij kolejne 20 zaproszeń z listy", "d": "Po 4-5 dziennie, w tym samym bloku co komentarze. Po tym tygodniu powinieneś znać się na LinkedIn z kilkudziesięcioma osobami z grupy docelowej." }
+      ]
+    },
+    {
+      "name": "Pierwsze wiadomości",
+      "tasks": [
+        { "t": "Wyślij 10 wiadomości do osób, które reagowały", "star": true, "d": "Po 2 dziennie, każdą piszesz osobno. Nawiąż do ich komentarza albo wpisu i zadaj jedno pytanie o ich sytuację. Żadnej oferty w pierwszej wiadomości." },
+        { "t": "Napisz 3 wzory pierwszej wiadomości", "d": "Dla osoby, która komentowała, dla tej, która oglądała profil, i dla nowego kontaktu. Każdy do 4 zdań, czytany na głos brzmi jak ty. Wzór zawsze dopasowujesz do osoby." },
+        { "t": "Wybierz z arkusza 20 osób do kontaktu", "d": "Kolejność: najpierw ci, którzy komentowali, potem reagujący, na końcu osoby, które tylko przyjęły zaproszenie. Zaznacz ich w arkuszu i wpisz powód kontaktu." },
+        { "t": "Odpowiedz na każdą odpowiedź tego samego dnia", "d": "Dopytaj o konkret, zanim cokolwiek zaproponujesz. Jeśli rozmowa schodzi na problem, którym się zajmujesz, zapisz to w arkuszu. Te osoby zaprosisz za tydzień." },
+        { "t": "Opublikuj 2 posty z banku tematów", "d": "Rytm z poprzedniego tygodnia zostaje. Jeden z postów oprzyj na pytaniu, które padło w wiadomościach, oczywiście bez podawania, kto pytał." }
+      ]
+    },
+    {
+      "name": "Zaproszenie do rozmowy",
+      "tasks": [
+        { "t": "Zaproponuj 20 minut rozmowy 5 osobom", "star": true, "d": "Wybierz tych, z którymi wymieniłeś już kilka wiadomości o ich problemie. Napisz wprost, po co ta rozmowa i co z niej wyniosą. Podaj dwa terminy do wyboru." },
+        { "t": "Ustaw prosty sposób umawiania terminów", "d": "Link do kalendarza albo dwa stałe okna w tygodniu, które podajesz w wiadomości. Sprawdź na telefonie, czy umówienie się zajmuje mniej niż minutę." },
+        { "t": "Przygotuj 6 pytań na pierwszą rozmowę", "d": "O sytuację, o to, co już próbowali, ile ich to kosztuje, co chcieliby zmienić, kto decyduje, kiedy. Twoja oferta pojawia się dopiero na końcu, jeśli pasuje." },
+        { "t": "Wyślij przypomnienie osobom, które nie odpisały", "d": "Jedna krótka wiadomość po 4-5 dniach, z nową informacją albo linkiem do twojego posta na ich temat. Jeśli znów cisza, odpuść na kilka tygodni." },
+        { "t": "Napisz kolejnych 10 pierwszych wiadomości", "d": "Do następnych osób z listy 20. Używaj wzoru, który w zeszłym tygodniu dostał najwięcej odpowiedzi, i zapisz w arkuszu datę wysyłki." }
+      ]
+    },
+    {
+      "name": "Rozmowy z klientami",
+      "tasks": [
+        { "t": "Odbądź 3 rozmowy z osobami poznanymi na LinkedIn", "star": true, "d": "Słuchaj więcej, niż mówisz. Na koniec zaproponuj jeden konkretny kolejny krok: wycenę, drugie spotkanie albo materiał. Jeśli umówionych jest mniej, zaproś kolejne osoby." },
+        { "t": "Zrób notatkę w 10 minut po każdej rozmowie", "d": "Trzy rzeczy: problem słowami rozmówcy, co go powstrzymuje, ustalony kolejny krok z datą. Wpisz do arkusza od razu, bo po godzinie połowa szczegółów znika." },
+        { "t": "Wyślij podsumowanie rozmowy w ciągu 24 godzin", "d": "Pięć zdań: co usłyszałeś, co proponujesz, co i kiedy się wydarzy. Rozmówca ma je móc przesłać dalej wspólnikowi bez dopisywania czegokolwiek." },
+        { "t": "Opublikuj post na temat, który wrócił w rozmowach", "d": "Jeśli dwie osoby zapytały o to samo, to temat dla całej grupy. Napisz, jak do tego podchodzisz. Rozmówcy zobaczą, że słuchałeś." },
+        { "t": "Utrzymaj 3 komentarze dziennie pod wpisami z listy", "d": "W tygodniu rozmów najłatwiej odpuścić komentarze. Nie odpuszczaj, bo z nich biorą się kolejne osoby do rozmowy za miesiąc." }
+      ]
+    },
+    {
+      "name": "Dowody, że to działa",
+      "tasks": [
+        { "t": "Poproś 3 klientów o rekomendację na profilu", "star": true, "d": "Napisz do osób, które były zadowolone ze współpracy. Ułatw im to: podpowiedz dwa pytania, na które mogą odpowiedzieć. Rekomendacja na profilu działa mocniej niż twój własny opis." },
+        { "t": "Opisz jedno zlecenie jako studium przypadku", "d": "Pół strony: punkt wyjścia, co zrobiłeś, efekt w liczbach albo w słowach klienta. Poproś klienta o zgodę na publikację i nazwę firmy." },
+        { "t": "Zaktualizuj sekcję wyróżnionych o nowy dowód", "d": "Dodaj studium przypadku i swój najlepszy post. Usuń pozycje, w które nikt nie klika. Odwiedzający profil ma w minutę zobaczyć przykład twojej pracy." },
+        { "t": "Zaproś do rozmowy 5 kolejnych osób z arkusza", "d": "Tym razem możesz dołączyć link do studium przypadku. Podaj dwa terminy i jedno zdanie o tym, co rozmówca dostanie z rozmowy." },
+        { "t": "Wróć do rozmówców z otwartym kolejnym krokiem", "d": "Sprawdź w arkuszu, komu obiecałeś wycenę albo materiał i kto miał się odezwać. Napisz dziś do każdego z jedną konkretną propozycją terminu." }
+      ]
+    },
+    {
+      "name": "Co zostaje, co wycinasz",
+      "tasks": [
+        { "t": "Zdecyduj, które 2 działania zostają, a z czego rezygnujesz", "star": true, "d": "Na podstawie liczb, nie wrażenia. Jeśli rozmowy biorą się z komentarzy, a nie z postów, przesuń tam czas. Zapisz decyzję jednym zdaniem i trzymaj się jej przez kwartał." },
+        { "t": "Policz drogę od zaproszenia do rozmowy", "d": "Z arkusza: ile zaproszeń, ile przyjętych, ile wiadomości, ile odpowiedzi, ile rozmów. Pięć liczb w jednym wierszu pokaże, gdzie tracisz najwięcej osób." },
+        { "t": "Wybierz 3 najlepsze posty i znajdź, co je łączy", "d": "Patrz na komentarze od osób z grupy docelowej, nie na łączny zasięg. Zapisz wspólny temat i formę. Następne posty pisz w tym kierunku." },
+        { "t": "Przerób najlepszy post na nową wersję", "d": "Ten sam temat, inny początek albo inny przykład. Większość twoich kontaktów nie widziała pierwszej wersji, a ty nie musisz wymyślać tematu od zera." },
+        { "t": "Popraw nagłówek profilu słowami z rozmów", "d": "Po kilku rozmowach wiesz, jak klienci nazywają swój problem. Jeśli mówią inaczej niż ty w nagłówku, zmień nagłówek na ich słowa." }
+      ]
+    },
+    {
+      "name": "Tydzień wzorcowy",
+      "tasks": [
+        { "t": "Napisz do 5 osób, z którymi rozmowa ucichła", "star": true, "d": "Bez wyrzutów i bez „przypominam się”. Podaj nową informację, przykład albo pytanie o to, co się u nich zmieniło. Część rozmów wraca właśnie po takim drugim podejściu." },
+        { "t": "Spisz swój tygodniowy rozkład pracy z LinkedIn", "d": "Jedna strona: w które dni posty, kiedy komentarze, kiedy wiadomości, kiedy przegląd arkusza. Razem do 3 godzin. Wpisz go do kalendarza jako powtarzające się bloki." },
+        { "t": "Uzupełnij bank tematów na następne 12 tygodni", "d": "24 tematy, po 2 na tydzień. Źródła: pytania z rozmów, obiekcje, nowe zlecenia. Lista ma być gotowa, zanim skończy się ten plan." },
+        { "t": "Dodaj 50 nowych osób do listy", "d": "Tym samym sposobem co w trzecim tygodniu, ale już z poprawionym opisem grupy. Łącznie masz 100 osób i zapas zaproszeń na kolejne dwa miesiące." },
+        { "t": "Ustal jeden cel na kolejny kwartał", "d": "Liczba rozmów w miesiącu, którą jesteś w stanie obsłużyć obok bieżących zleceń. Wpisz ją jako główny cel w Planline i zaplanuj pierwszy tydzień." }
+      ]
+    }
+  ]
+}

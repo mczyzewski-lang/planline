@@ -1,0 +1,44 @@
+{
+  "audience": "Eksperci, konsultanci, specjaliści i właściciele jednoosobowych firm usługowych, którzy interesują się YouTube, tworzeniem wideo i marketingiem treści, a nie prowadzą jeszcze regularnego kanału.",
+  "hooks": [
+    { "angle": "Problem", "text": "Kanał założony dawno temu. Filmów: zero. Powód: jeszcze nie ten sprzęt, jeszcze nie ten moment." },
+    { "angle": "Pytanie", "text": "Ile razy w tym miesiącu padło to samo pytanie od klienta?" },
+    { "angle": "Kontrariański", "text": "Na pierwszy film na YouTube wystarczy telefon, okno i jedno pytanie klienta." },
+    { "angle": "AI nie zrobi tego za ciebie", "text": "AI napisze konspekt i tytuł. Przed telefonem musisz stanąć ty, bo klient wybiera człowieka, którego widział." },
+    { "angle": "North Star", "text": "W każdym tygodniu jedno zadanie z gwiazdką. Najczęściej brzmi: opublikuj film." },
+    { "angle": "Liczba", "text": "8 filmów w 12 tygodni. Nagranych telefonem, po 2-3 godziny pracy na film." },
+    { "angle": "Obawa", "text": "Głos na nagraniu brzmi obco prawie każdemu. Dlatego pierwszy film w tym planie nagrywasz tylko dla siebie." },
+    { "angle": "Prosto z mostu", "text": "Plan kanału YouTube dla eksperta: 12 tygodni, 60 zadań, 19 zł. Od razu w kalendarzu." }
+  ],
+  "ads": [
+    {
+      "angle": "Problem",
+      "primary": "Kanał eksperta najczęściej kończy się na etapie „muszę kupić lepszą kamerę”.\n\nTen plan zaczyna od drugiej strony. W tygodniu 1 nagrywasz telefonem trzy minuty tylko dla siebie. W tygodniu 2 pokazujesz nagranie trzem osobom. W tygodniu 3 publikujesz pierwszy film.\n\nPotem kolejne siedem: tytuły, miniatury, stały dzień publikacji i jasne zaproszenie do kontaktu w każdym filmie.\n\n12 tygodni, 60 zadań z opisami. 19 zł jednorazowo. Plan od razu trafia do kalendarza Planline.",
+      "headline": "8 filmów nagranych telefonem",
+      "description": "Gotowy plan na 12 tygodni w kalendarzu",
+      "cta": "Zobacz plan"
+    },
+    {
+      "angle": "AI nie zrobi tego za ciebie",
+      "primary": "Konspekt, tytuł, napisy: w tym AI pomoże w kilka minut.\n\nW jednym nie pomoże. Klient chce zobaczyć i usłyszeć osobę, której ma zaufać. Twojej twarzy, głosu i przykładów z pracy nie da się wygenerować.\n\nGotowy plan „Kanał YouTube eksperta” prowadzi od próbnego nagrania do ośmiu opublikowanych filmów. W każdym tygodniu jedno zadanie North Star, reszta to przygotowanie.\n\nKosztuje 19 zł, płatne jednorazowo. Zadania na 12 tygodni pojawiają się w kalendarzu Planline ze startem w najbliższy poniedziałek.",
+      "headline": "AI napisze konspekt. Nagrasz ty",
+      "description": "12 tygodni, 8 filmów, 19 zł jednorazowo",
+      "cta": "Dowiedz się więcej"
+    },
+    {
+      "angle": "Te same pytania",
+      "primary": "Klienci pytają cię w kółko o to samo. Każda taka odpowiedź mogłaby być filmem, który pracuje, kiedy ty zajmujesz się zleceniami.\n\nPlan na 12 tygodni: wybierasz 8 pytań, nagrywasz 8 odpowiedzi telefonem i publikujesz je w stałym dniu. Uczysz się tytułów i miniatur na własnych danych. Na koniec wysyłasz filmy osobom, którym mogą pomóc.\n\n60 zadań, każde z opisem, jak je wykonać. Zadania można przesuwać, gdy tydzień się posypie.\n\nJednorazowo 19 zł. Plan ląduje w kalendarzu Planline od razu po zakupie.",
+      "headline": "Zamień pytania klientów w filmy",
+      "description": "Kanał YouTube eksperta: gotowy plan",
+      "cta": "Kup teraz"
+    }
+  ],
+  "video": [
+    { "shot": "Gabinet o poranku. Mężczyzna ustawia telefon na stosie książek naprzeciw okna, poprawia kadr.", "line": "Telefon. Okno. Jedno pytanie klienta." },
+    { "shot": "Zbliżenie na twarz: głęboki wdech, spojrzenie w obiektyw, na ekranie telefonu zapala się czerwona kropka nagrywania.", "line": "Najtrudniejsze są pierwsze trzy minuty." },
+    { "shot": "Wieczór na kanapie. Mężczyzna przycina nagranie kciukiem w telefonie, obok kubek herbaty.", "line": "Bez studia. Bez ekipy." },
+    { "shot": "Telefon z kalendarzem Planline. Zadanie z gwiazdką: „Opublikuj film nr 1”. Palec je odhacza.", "line": "W każdym tygodniu jedno zadanie, które liczy się najbardziej." },
+    { "shot": "Kawiarnia. Inna osoba ogląda jego film w telefonie ze słuchawkami w uszach i kiwa głową.", "line": "Tego nagrania nikt nie zrobi za ciebie." },
+    { "shot": "Ciemne tło, logo Planline i nazwa planu.", "line": "Kanał YouTube eksperta. 12 tygodni, 19 zł." }
+  ]
+}

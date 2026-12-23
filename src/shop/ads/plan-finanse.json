@@ -1,0 +1,86 @@
+{
+  "audience": "Osoby prowadzące jednoosobową działalność gospodarczą w usługach: freelancerzy, specjaliści na B2B, konsultanci. Zainteresowania: fakturowanie, księgowość online, budżet, prowadzenie własnej firmy.",
+  "hooks": [
+    {
+      "angle": "Problem",
+      "text": "Kiedy na koncie jest dużo, ale nie wiadomo, ile z tego pójdzie na podatki i ZUS."
+    },
+    {
+      "angle": "Pytanie",
+      "text": "Ile dokładnie zostało ci z firmy w zeszłym miesiącu? Bez zaglądania do banku."
+    },
+    {
+      "angle": "Liczba",
+      "text": "Pięć liczb raz w miesiącu. Tyle wystarczy, żeby wiedzieć, co się dzieje w finansach małej firmy."
+    },
+    {
+      "angle": "Kontrariański",
+      "text": "Do porządku w finansach firmy nie potrzebujesz rozbudowanego arkusza. Potrzebujesz stałego dnia na faktury."
+    },
+    {
+      "angle": "AI nie zrobi tego za ciebie",
+      "text": "AI napisze przypomnienie o płatności. Do klienta z fakturą miesiąc po terminie dzwonisz ty."
+    },
+    {
+      "angle": "North Star",
+      "text": "Jedno zadanie w tym tygodniu: wystaw wszystkie zaległe faktury. Reszta finansów może poczekać do piątku."
+    },
+    {
+      "angle": "Historia",
+      "text": "Robota oddana w marcu, faktura wystawiona w maju, przelew w lipcu. Tak znika płynność."
+    },
+    {
+      "angle": "Koszt zwłoki",
+      "text": "Każda niewystawiona faktura to nieoprocentowana pożyczka, której udzielasz klientowi."
+    }
+  ],
+  "ads": [
+    {
+      "angle": "Problem",
+      "primary": "Prowadzisz jednoosobową firmę. Księgowa pilnuje deklaracji, a ty pilnujesz klientów.\n\nA kto pilnuje pieniędzy? Firmowe i prywatne są na jednym koncie. Faktury wychodzą, kiedy sobie przypomnisz. Przelew na podatki co miesiąc zaskakuje.\n\nGotowy plan „Porządek w finansach jednoosobowej firmy” rozkłada to na 12 tygodni. Rozdzielasz konta, ustawiasz sobie stałą wypłatę, wprowadzasz dzień fakturowania i przypomnienia, zaczynasz poduszkę, układasz budżet na trzy miesiące.\n\nPlan trafia do kalendarza Planline jako zadania tydzień po tygodniu. 19 zł, jednorazowo.\n\nTo nie jest doradztwo podatkowe ani inwestycyjne. To porządek.",
+      "headline": "Porządek w finansach firmy",
+      "description": "Gotowy plan na 12 tygodni w kalendarzu",
+      "cta": "Zobacz plan"
+    },
+    {
+      "angle": "North Star",
+      "primary": "Porządkowanie finansów firmy zwykle przegrywa z pilniejszymi sprawami. Jest tego za dużo naraz.\n\nW tym planie każdy tydzień ma jedno zadanie North Star, oznaczone gwiazdką.\n\nTydzień 3: ustal stałą miesięczną wypłatę dla siebie.\nTydzień 4: wystaw wszystkie zaległe faktury.\nTydzień 5: odezwij się do każdego klienta z fakturą po terminie.\n\nKilka krótkich zadań obok pomaga to zrobić. Razem 2-5 godzin w tygodniu.\n\nPo 12 tygodniach masz osobne konto, rytm faktur, pierwsze wpłaty na poduszkę i comiesięczny przegląd pięciu liczb.\n\nPlan ląduje w kalendarzu Planline od razu po zakupie. 19 zł, jednorazowo.",
+      "headline": "Jedna decyzja o pieniądzach na tydzień",
+      "description": "12 tygodni zadań w Planline",
+      "cta": "Dowiedz się więcej"
+    },
+    {
+      "angle": "AI nie zrobi tego za ciebie",
+      "primary": "AI ułoży ci tabelę budżetu i napisze uprzejme przypomnienie o płatności.\n\nNie zadzwoni do klienta, który zalega od miesiąca. Nie powie nowemu klientowi o zaliczce. Nie zdecyduje, ile wypłacasz sobie co miesiąc.\n\nWłaśnie te kroki porządkują finanse małej firmy. W planie „Porządek w finansach jednoosobowej firmy” są rozpisane po jednym na tydzień, razem z przygotowaniem do każdego.\n\n12 tygodni. Zadania w kalendarzu Planline, start w najbliższy poniedziałek.\n\nCena: 19 zł, jednorazowo. Bez porad podatkowych i inwestycyjnych.",
+      "headline": "Tego telefonu AI nie wykona",
+      "description": "Plan porządkujący finanse firmy",
+      "cta": "Zobacz plan"
+    }
+  ],
+  "video": [
+    {
+      "shot": "Kuchenny stół wieczorem. Mężczyzna przewija w telefonie historię konta, obok stos paragonów i otwarty laptop.",
+      "line": "Dużo wpływa. Ile z tego jest twoje?"
+    },
+    {
+      "shot": "Zbliżenie na kartkę: cztery liczby zapisane długopisem, jedna podkreślona.",
+      "line": "Zacznij od jednej strony."
+    },
+    {
+      "shot": "Poranek, biurko. Kliknięcie przycisku wystawienia faktury, kubek kawy w kadrze.",
+      "line": "Stały dzień na faktury."
+    },
+    {
+      "shot": "Telefon z Planline. Zadanie z gwiazdką na górze tygodnia: odezwij się do klientów z fakturą po terminie.",
+      "line": "Jedno zadanie North Star w tygodniu."
+    },
+    {
+      "shot": "Mężczyzna stoi przy oknie z telefonem przy uchu, bierze oddech i zaczyna mówić.",
+      "line": "AI napisze przypomnienie. Dzwonisz ty."
+    },
+    {
+      "shot": "Ten sam stół, czysty blat, zamknięty laptop. Na ekranie telefonu plan w kalendarzu Planline i logo.",
+      "line": "Gotowy plan na 12 tygodni. 19 zł, jednorazowo."
+    }
+  ]
+}

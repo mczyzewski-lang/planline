@@ -1,0 +1,184 @@
+{
+  "id": "plan-ai-w-firmie",
+  "path": "/plan-ai-w-firmie",
+  "order": 62,
+  "category": "Skupienie",
+  "title": "AI w jednoosobowej firmie",
+  "productName": "Gotowy plan: AI w jednoosobowej firmie (12 tygodni)",
+  "head": "AI przygotuje.",
+  "em": "Ty decydujesz.",
+  "start": "Używasz AI od czasu do czasu i nie widzisz, żeby coś dawało",
+  "goal": "AI na stałe w przygotowaniu pracy, a twój czas w rozmowach z klientami",
+  "lead": "Dla osób, które prowadzą firmę w pojedynkę. Przez 12 tygodni oddajesz AI maile, notatki, szkice ofert i research, a zasady poufności ustalasz na początku. Kończysz z własnymi promptami i jasną granicą: decyzje, rozmowy i sprzedaż robisz sam.",
+  "pains": [
+    "Pytam AI o coś raz na parę dni, dostaję ogólniki i wracam do pisania wszystkiego ręcznie.",
+    "Nie wiem, czy wolno mi wklejać tam dane klientów, więc na wszelki wypadek nie używam do niczego ważnego.",
+    "Wszyscy mówią, że AI oszczędza godziny. U mnie zjada je na poprawianie tego, co napisało."
+  ],
+  "outcomes": [
+    "Lista zadań oddanych AI i lista tych, które zostają przy tobie, na jednej stronie.",
+    "Spisane zasady poufności: czego nie wklejasz, jak usuwasz dane klientów, co sprawdziłeś w umowach.",
+    "Opis twojej firmy i stylu oraz 8 sprawdzonych promptów do maili, notatek, ofert i researchu.",
+    "Policzony odzyskany czas i stały blok w kalendarzu na rozmowy z klientami."
+  ],
+  "forWho": [
+    "Prowadzisz jednoosobową firmę usługową i sam piszesz maile, oferty i podsumowania rozmów.",
+    "Znasz już któreś narzędzie AI z okna rozmowy, ale używasz go bez stałego sposobu.",
+    "Chcesz odzyskać kilka godzin tygodniowo na klientów, a nie wymienić siebie na automat."
+  ],
+  "notFor": [
+    "Nie dla ciebie, jeśli szukasz kursu programowania, automatyzacji i łączenia systemów. Tu pracujesz w zwykłym oknie rozmowy z AI.",
+    "Nie dla ciebie, jeśli liczysz, że AI będzie sprzedawać i rozmawiać z klientami zamiast ciebie. Plan zakłada coś odwrotnego."
+  ],
+  "faq": [
+    {
+      "q": "Którego narzędzia AI potrzebuję i czy muszę za nie płacić?",
+      "a": "Wystarczy jedno popularne narzędzie z oknem rozmowy, to, które już znasz. Plan nie jest przypisany do żadnej marki. Większość zadań zrobisz w wersji bezpłatnej. W drugim tygodniu sprawdzasz ustawienia prywatności swojego narzędzia i wtedy sam ocenisz, czy wersja płatna jest ci potrzebna."
+    },
+    {
+      "q": "Co z danymi moich klientów i RODO?",
+      "a": "Temu poświęcony jest cały drugi tydzień, zanim cokolwiek wkleisz. Sprawdzasz zapisy o poufności w swoich umowach, ustawienia narzędzia i uczysz się usuwać dane osobowe z tekstu. Plan pokazuje, o co zapytać i co sprawdzić. Nie jest poradą prawną, więc przy wątpliwościach pytasz prawnika albo inspektora ochrony danych."
+    },
+    {
+      "q": "Czym to się różni od darmowej listy promptów?",
+      "a": "Lista promptów jest pisana dla wszystkich, więc daje teksty jak dla wszystkich. Tutaj budujesz własne: z opisem twojej firmy, twoim stylem i przykładami twoich maili. Do tego 60 zadań leży w kalendarzu tydzień po tygodniu i każde kończy się czymś użytym w prawdziwej pracy, a nie w ćwiczeniu."
+    },
+    {
+      "q": "Nie mam czasu. Ile to zajmuje?",
+      "a": "Od 2 do 4 godzin tygodniowo, a większość zadań robisz na bieżącej pracy: na mailach, które i tak musisz wysłać, i ofertach, które i tak piszesz. W tygodniu, w którym brakuje czasu, robisz samo zadanie z gwiazdką. Zadania w Planline możesz przesuwać."
+    },
+    {
+      "q": "Co dokładnie dostaję za 19 zł?",
+      "a": "Plan na 12 tygodni: 60 zadań z opisami, w tym 12 zadań North Star, które wykonujesz osobiście. Płacisz jednorazowo 19 zł, plan od razu trafia do Planline jako zadania w kalendarzu i startuje w najbliższy poniedziałek. Planline ma okres próbny 14 dni bez karty."
+    }
+  ],
+  "note": "Plan to lista kroków, a nie porada prawna ani gwarancja wyniku. Zanim użyjesz AI na danych klientów, sprawdź swoje umowy, zasady RODO i warunki narzędzia, a w razie wątpliwości zapytaj prawnika. Teksty i fakty od AI zawsze sprawdzasz sam i ty za nie odpowiadasz.",
+  "phases": [
+    { "name": "Zasady", "weeks": 2 },
+    { "name": "Codzienna praca", "weeks": 3 },
+    { "name": "Klienci i oferty", "weeks": 4 },
+    { "name": "Stały system", "weeks": 3 }
+  ],
+  "weeks": [
+    {
+      "name": "Co oddać, a co zostaje",
+      "tasks": [
+        { "t": "Zdecyduj, które 5 zadań oddajesz AI, a których nigdy", "star": true, "d": "Z listy czynności wybierz pięć do oddania: zwykle szkice maili, notatki, streszczenia, pierwsze wersje ofert, zbieranie informacji. Obok zapisz, co zostaje przy tobie: decyzje, rozmowy, sprzedaż, odpowiedzialność za wynik. Jedna strona." },
+        { "t": "Wypisz wszystko, co robisz w firmie w ciągu tygodnia", "d": "Przez 20 minut pisz czynności, nie projekty: odpisuję na zapytania, piszę oferty, robię notatki po rozmowach, szukam informacji o klientach. Zwykle wychodzi od 20 do 30 pozycji." },
+        { "t": "Oszacuj czas każdej czynności z listy", "d": "Dopisz przy każdej, ile godzin tygodniowo zajmuje. Z grubsza, bez stopera. Zaznacz te, które polegają głównie na pisaniu, streszczaniu albo szukaniu. To pierwsi kandydaci do oddania." },
+        { "t": "Wybierz jedno narzędzie AI na cały plan", "d": "Weź to, które już znasz albo które ma wersję po polsku i aplikację na telefon. Jedno narzędzie przez 12 tygodni. Przeskakiwanie między trzema zabiera więcej czasu, niż daje różnica między nimi." },
+        { "t": "Zapisz, ile godzin tygodniowo chcesz odzyskać", "d": "Jedna liczba, realna: 3 albo 4 godziny, nie 20. Dopisz, na co je przeznaczysz, na przykład na dwie rozmowy z klientami więcej. Wrócisz do tej liczby w tygodniu 11." }
+      ]
+    },
+    {
+      "name": "Poufność danych klientów",
+      "tasks": [
+        { "t": "Spisz zasady poufności i zacznij ich przestrzegać", "star": true, "d": "Pół strony: czego nigdy nie wklejasz, co wklejasz po usunięciu danych, co bez ograniczeń. To twoja decyzja i twoja odpowiedzialność wobec klientów, nie ustawienie w programie. Powieś kartkę przy biurku." },
+        { "t": "Sprawdź zapisy o poufności w umowach z klientami", "d": "Otwórz trzy ostatnie umowy i znajdź zapisy o poufności oraz powierzeniu danych osobowych. Zanotuj, co ograniczają. Jeśli nie masz pewności, jak je czytać, zapytaj prawnika. Plan nie zastąpi tej porady." },
+        { "t": "Sprawdź ustawienia prywatności swojego narzędzia AI", "d": "Znajdź w ustawieniach, czy twoje rozmowy są używane do uczenia modelu, i sprawdź, czy da się to wyłączyć. Przeczytaj, jak długo rozmowy są przechowywane. Zapisz, co ustawiłeś i kiedy." },
+        { "t": "Zrób listę danych, których nie wklejasz nigdy", "d": "Na pewno: PESEL, numery dokumentów i kont, dane o zdrowiu, hasła, treść umów objętych poufnością, dane finansowe klienta. Dopisz to, co wynika z twojej branży i z umów, które sprawdziłeś." },
+        { "t": "Przećwicz usuwanie danych z tekstu na jednym mailu", "d": "Weź prawdziwy mail od klienta i zamień imię, nazwisko, firmę, kwoty i adresy na oznaczenia typu „Klient A”, „kwota X”. Zajmuje to 2 minuty i od teraz robisz tak przed każdym wklejeniem." }
+      ]
+    },
+    {
+      "name": "Maile ze szkicu",
+      "tasks": [
+        { "t": "Odpowiedz na 5 maili klientów, zaczynając od szkicu AI", "star": true, "d": "Na prawdziwej poczcie z tego tygodnia. AI pisze pierwszą wersję, ty poprawiasz ton, sprawdzasz fakty i terminy, a potem wysyłasz ze swojej skrzynki. Zanotuj, ile minut zajął każdy mail w porównaniu z pisaniem od zera." },
+        { "t": "Napisz stały opis swojej firmy dla AI", "d": "Od 10 do 15 zdań: czym się zajmujesz, dla kogo, jak wygląda współpraca, czego nie robisz. Zapisz w notatce i wklejaj na początku rozmowy. Bez tego dostajesz odpowiedzi dla nikogo." },
+        { "t": "Opisz swój styl pisania na trzech przykładach", "d": "Wklej trzy własne maile po usunięciu danych i poproś AI o opis stylu: długość zdań, zwroty, sposób kończenia. Popraw opis i dołącz go do opisu firmy. Szkice zaczną brzmieć jak ty." },
+        { "t": "Zbuduj prompt do odpowiedzi na zapytanie o współpracę", "d": "Prompt to polecenie dla AI. Podaj w nim cel maila, co klient ma zrobić po przeczytaniu, długość i ton. Przetestuj na dwóch dawnych zapytaniach i poprawiaj, aż szkic wymaga tylko drobnych zmian." },
+        { "t": "Ustal, których maili nie oddajesz AI", "d": "Trudne rozmowy o pieniądzach, reklamacje, odmowy, wiadomości do kogoś, kto jest zdenerwowany. Te piszesz sam od pierwszego słowa. Dopisz tę listę do strony z pierwszego tygodnia." }
+      ]
+    },
+    {
+      "name": "Notatki z rozmów",
+      "tasks": [
+        { "t": "Wyślij klientowi podsumowanie w godzinę po rozmowie", "star": true, "d": "Rozmowę prowadzisz sam i sam słuchasz. Zaraz po niej dyktujesz albo wklejasz surowe notatki bez danych osobowych, AI układa je w ustalenia i kroki, ty sprawdzasz i wysyłasz. Zrób to po jednej prawdziwej rozmowie." },
+        { "t": "Ustal swój wzór podsumowania rozmowy", "d": "Trzy części: co ustaliliśmy, kto co robi i do kiedy, co pozostaje otwarte. Zapisz jako prompt z prośbą o najwyżej 10 linijek. Klient czyta krótkie podsumowanie, a długiego nie otwiera." },
+        { "t": "Zapytaj klienta o zgodę, zanim cokolwiek nagrasz", "d": "Jeśli chcesz nagrywać albo włączać automatyczny zapis rozmowy, powiedz o tym na początku i zapytaj wprost. Gdy klient odmawia, robisz notatki ręcznie. Sprawdź też, czy twoje umowy na to pozwalają." },
+        { "t": "Przerób stare notatki z trzech rozmów na listy zadań", "d": "Weź notatki, które leżą nieuporządkowane, usuń dane i poproś AI o listę ustaleń i kroków. Porównaj z tym, co pamiętasz. Zobaczysz, co AI pomija albo dopowiada od siebie." },
+        { "t": "Przenieś kroki z podsumowania do Planline", "d": "Każde „kto, co, do kiedy” po twojej stronie staje się zadaniem z datą w kalendarzu. Podsumowanie, z którego nic nie wynika w twoim tygodniu, jest tylko ładnym mailem." }
+      ]
+    },
+    {
+      "name": "Własne prompty",
+      "tasks": [
+        { "t": "Przetestuj 5 promptów na prawdziwej pracy i zostaw najlepsze", "star": true, "d": "Każdy prompt sprawdź na zadaniu z tego tygodnia, nie na przykładzie z głowy. Oceń, czy wynik nadaje się do użycia po 5 minutach poprawek. Jeśli nie, przepisz prompt albo go wyrzuć. To ty decydujesz, co jest wystarczająco dobre." },
+        { "t": "Załóż jeden dokument na swoje prompty", "d": "Zwykła notatka z nagłówkami: maile, notatki, oferty, research, treści. Na górze opis firmy i stylu. Każdy prompt ma tytuł i datę ostatniej poprawki. Ma się otwierać w dwa kliknięcia." },
+        { "t": "Przepisz prompty według stałego układu", "d": "Cztery elementy: kim jest odbiorca, co ma powstać, jakie masz ograniczenia (długość, ton, czego unikać), przykład dobrego wyniku. Prompt z przykładem daje zwykle wyraźnie lepszy szkic." },
+        { "t": "Dodaj do promptów prośbę o pytania", "d": "Dopisz na końcu: „Zanim zaczniesz, zadaj mi pytania, jeśli czegoś brakuje”. AI przestaje zgadywać i dopytuje o to, co pominąłeś. Sprawdź na jednym zadaniu, czy pytania są sensowne." },
+        { "t": "Spisz trzy błędy AI, które złapałeś do tej pory", "d": "Zmyślony fakt, zły termin, zbyt pewny ton, obietnica, której nie składałeś. Przy każdym zapisz, jak go zauważyłeś. Ta lista to twoja kontrola przed wysyłką przez kolejne tygodnie." }
+      ]
+    },
+    {
+      "name": "Przygotowanie do rozmowy",
+      "tasks": [
+        { "t": "Zadzwoń do potencjalnego klienta po przygotowaniu z AI", "star": true, "d": "Wybierz jedną firmę albo osobę, z którą chcesz pracować. Przygotowanie zrób z AI w 20 minut, a potem zadzwoń albo napisz z prośbą o rozmowę. Sam kontakt jest twój: twoim głosem, pod twoim nazwiskiem." },
+        { "t": "Zbierz informacje o firmie klienta z jawnych źródeł", "d": "Poproś AI o streszczenie strony firmy, oferty i ostatnich aktualności, wklejając ich treść albo adresy. Korzystaj tylko z informacji publicznych. Wynik ma się zmieścić na pół strony." },
+        { "t": "Sprawdź trzy fakty z researchu u źródła", "d": "AI potrafi podać nieistniejącą nagrodę, złą datę albo pomylić firmy o podobnej nazwie. Wybierz trzy informacje, na które chcesz się powołać, i potwierdź każdą na stronie firmy albo w rejestrze." },
+        { "t": "Przygotuj z AI pięć pytań na rozmowę", "d": "Poproś o pytania, które pokażą potrzeby klienta, a nie twoją ofertę. Wybierz pięć, przepisz swoimi słowami i ułóż od najłatwiejszego. Pytania czytane z ekranu brzmią sztucznie, więc miej je na kartce." },
+        { "t": "Zapisz prompt do researchu w swoim dokumencie", "d": "Po rozmowie popraw prompt o to, czego ci zabrakło: branża, wielkość firmy, kto podejmuje decyzję. Przy następnym kliencie przygotowanie zajmie kwadrans." }
+      ]
+    },
+    {
+      "name": "Oferta ze szkicu",
+      "tasks": [
+        { "t": "Wyślij ofertę i zadzwoń po trzech dniach z pytaniem", "star": true, "d": "Szkic oferty może przygotować AI. Cenę, zakres i termin ustalasz ty, bo ty je potem dowozisz. Po wysłaniu wpisz w kalendarz telefon za trzy dni. Na rozmowie pytasz, co jest niejasne, i słuchasz odpowiedzi." },
+        { "t": "Zrób z AI szkielet oferty na jedną stronę", "d": "Wklej notatki z rozmowy bez danych osobowych i poproś o układ: problem klienta, co zrobisz, co dostanie, termin, cena, następny krok. Zostaw puste miejsca na liczby. Wypełniasz je sam." },
+        { "t": "Przepisz wstęp oferty słowami klienta", "d": "Otwórz notatki z rozmowy i wstaw do pierwszego akapitu dwa zdania, które klient powiedział o swoim problemie. Tego AI nie wie, bo nie było go na rozmowie. Po tym fragmencie klient poznaje, że go słuchałeś." },
+        { "t": "Sprawdź każdą liczbę i obietnicę w ofercie", "d": "Przeczytaj ofertę na głos i zatrzymaj się przy każdej kwocie, terminie i zobowiązaniu. AI lubi dopisać „gwarantujemy” albo zaokrąglić termin. Pod ofertą podpisujesz się ty." },
+        { "t": "Zapisz ofertę jako szablon z promptem", "d": "Usuń dane klienta, zostaw układ i dopisz prompt, którym powstał szkic. Kolejną ofertę przygotujesz w 30 minut zamiast w dwie godziny i będziesz mógł ją wysłać tego samego dnia." }
+      ]
+    },
+    {
+      "name": "Treści własnym głosem",
+      "tasks": [
+        { "t": "Opublikuj jeden tekst oparty na własnym doświadczeniu", "star": true, "d": "Post, artykuł albo wiadomość do listy kontaktów. Temat i przykład pochodzą z twojej pracy z ostatniego miesiąca. AI może pomóc ułożyć kolejność i skrócić. Przed publikacją przeczytaj na głos i usuń zdania, których byś nie powiedział." },
+        { "t": "Nagraj głosówkę z historią z pracy z klientem", "d": "Opowiedz przez trzy minuty do telefonu, co się wydarzyło i czego cię to nauczyło, bez nazwisk i nazw firm. Zamień nagranie na tekst. To surowiec, którego AI samo nie wymyśli." },
+        { "t": "Poproś AI o trzy wersje układu, nie o gotowy tekst", "d": "Wklej zapis głosówki i poproś o trzy sposoby ułożenia: od problemu, od wyniku, od błędu. Wybierz jeden i przepisz własnymi zdaniami. Układ od AI, słowa twoje." },
+        { "t": "Zrób listę zwrotów, których AI ma unikać", "d": "Wypisz słowa, które zdradzają tekst z automatu i których sam nie używasz: puste przymiotniki, wielkie obietnice, sztuczne zachwyty. Dodaj tę listę do opisu swojego stylu z trzeciego tygodnia." },
+        { "t": "Zbierz 10 tematów z pytań klientów", "d": "Przejrzyj maile i notatki z rozmów z ostatnich trzech miesięcy. Każde pytanie, które padło więcej niż raz, to temat. Poproś AI o pogrupowanie i zapisz listę na kolejne tygodnie." }
+      ]
+    },
+    {
+      "name": "Sprzedaż zostaje przy tobie",
+      "tasks": [
+        { "t": "Przeprowadź trzy rozmowy sprzedażowe bez ekranu", "star": true, "d": "Trzy rozmowy z osobami, które mogą u ciebie kupić: nowe zapytania albo dawni klienci. Bez czytania z notatek i bez podpowiedzi na ekranie. Przygotowanie robisz wcześniej, na rozmowie tylko słuchasz i pytasz." },
+        { "t": "Przećwicz z AI odpowiedzi na trzy zastrzeżenia", "d": "Poproś AI, żeby zagrało klienta, który mówi „za drogo”, „muszę się zastanowić” i „mamy już kogoś”. Odpowiadaj na głos. To trening przed rozmową, a nie scenariusz do odczytania." },
+        { "t": "Napisz do pięciu dawnych klientów osobiście", "d": "Krótka wiadomość od ciebie, bez szkicu z AI: co u nich słychać i jedno konkretne pytanie o projekt, który razem robiliście. Wiadomości pisane ręcznie różnią się od siebie, a klient to widzi." },
+        { "t": "Zanotuj po każdej rozmowie dwa zdania klienta", "d": "Dosłownie, jego słowami: jak nazwał problem i czego się obawia. Zapisz je w jednym pliku. To materiał do ofert i tekstów, którego nie ma w żadnym modelu." },
+        { "t": "Dopisz rozmowy do listy rzeczy nie do oddania", "d": "Po tym tygodniu uzupełnij stronę z pierwszego tygodnia o to, co w sprzedaży robisz zawsze osobiście: pierwsza rozmowa, cena, negocjacje, trudne wiadomości. Jedno zdanie uzasadnienia przy każdej." }
+      ]
+    },
+    {
+      "name": "Decyzje są twoje",
+      "tasks": [
+        { "t": "Podejmij jedną decyzję, którą odkładasz od tygodni", "star": true, "d": "Podwyżka cen, rezygnacja z klienta, nowa usługa, zakup sprzętu. AI może wypisać argumenty i pytania, ale nie zna twojej sytuacji i nie poniesie skutków. Zdecyduj do piątku, zapisz decyzję i pierwszy krok z datą." },
+        { "t": "Poproś AI o argumenty przeciw twojemu zdaniu", "d": "Opisz decyzję i to, ku czemu się skłaniasz. Poproś o pięć najmocniejszych argumentów za odwrotnym wyborem. AI chętnie przytakuje, więc o sprzeciw trzeba poprosić wprost." },
+        { "t": "Wypisz, czego AI nie wie o twojej sytuacji", "d": "Twoje oszczędności, relacja z konkretnym klientem, zdrowie, plany rodzinne, to, co naprawdę lubisz robić. Lista pokazuje, dlaczego odpowiedź z AI jest materiałem do namysłu, a nie werdyktem." },
+        { "t": "Porozmawiaj o decyzji z jedną osobą z branży", "d": "Zadzwoń do kogoś, kto przechodził podobny wybór. 20 minut rozmowy z człowiekiem, który zna rynek od środka, daje informacje, których żadne narzędzie ci nie poda." },
+        { "t": "Ustal, kiedy pytasz prawnika lub księgową zamiast AI", "d": "Umowy, podatki, ZUS, spory z klientem, dane osobowe. AI może pomóc przygotować pytania na spotkanie i wyjaśnić pojęcia. Odpowiedź, na której opierasz decyzję, bierzesz od osoby z uprawnieniami." }
+      ]
+    },
+    {
+      "name": "Odzyskany czas",
+      "tasks": [
+        { "t": "Przeznacz odzyskane godziny na klientów i wpisz je w kalendarz", "star": true, "d": "Policz, ile godzin tygodniowo oszczędzasz, i zablokuj je jako stały blok na rozmowy, kontakt z dawnymi klientami albo ofertę. Jeśli tego nie zrobisz, czas rozejdzie się na pocztę i drobiazgi w ciągu dwóch tygodni." },
+        { "t": "Zmierz czas pięciu zadań z AI i bez AI", "d": "Mail, notatka, oferta, research, tekst. Porównaj z szacunkami z pierwszego tygodnia i wlicz czas poprawiania. Zapisz wynik obok liczby godzin, którą chciałeś odzyskać." },
+        { "t": "Wyrzuć zastosowania AI, które nie oszczędzają czasu", "d": "Jeśli poprawianie trwa dłużej niż pisanie od zera, wracasz do pisania od zera. Bez żalu. Zostają te zastosowania, w których liczby z pomiaru są wyraźnie na plus." },
+        { "t": "Opisz jeden stały proces krok po kroku", "d": "Na przykład od zapytania do oferty: co robi AI, co sprawdzasz, co robisz osobiście, ile to trwa. Jedna strona z linkami do promptów. Możesz ją też dać osobie, która kiedyś ci pomoże." },
+        { "t": "Ustaw szablony tam, gdzie pracujesz na co dzień", "d": "Najczęstsze prompty jako skróty tekstowe w telefonie i komputerze albo zapisane polecenia w narzędziu. Jeśli po prompt trzeba sięgać dłużej niż 10 sekund, przestaniesz go używać." }
+      ]
+    },
+    {
+      "name": "System na stałe",
+      "tasks": [
+        { "t": "Zatwierdź swoje zasady pracy z AI na kolejny kwartał", "star": true, "d": "Jedna strona w trzech częściach: co robi AI, co sprawdzasz zawsze, czego nie oddajesz nigdy. Podpisz ją datą. To twoja umowa z samym sobą i odpowiedź, gdy klient zapyta, jak używasz AI w pracy dla niego." },
+        { "t": "Przejrzyj zasady poufności z drugiego tygodnia", "d": "Sprawdź, czy przez 10 tygodni się ich trzymałeś i czy pojawiły się nowe rodzaje danych. Zajrzyj ponownie do ustawień narzędzia, bo warunki potrafią się zmienić. Popraw kartkę." },
+        { "t": "Zdecyduj, czy i jak mówisz klientom o AI", "d": "Napisz dwa zdania, które możesz dodać do oferty albo powiedzieć na rozmowie: do czego używasz AI i że wynik zawsze sprawdzasz osobiście. Jasna informacja buduje więcej zaufania niż milczenie." },
+        { "t": "Uporządkuj dokument z promptami", "d": "Usuń prompty nieużywane od miesiąca, popraw te, które wymagają ciągłych poprawek, dopisz datę przeglądu. Powinno zostać od 8 do 12 pozycji, które naprawdę pracują." },
+        { "t": "Ustaw kwartalny przegląd pracy z AI", "d": "Powtarzające się wydarzenie w kalendarzu, 45 minut co trzy miesiące: pomiar czasu, zasady poufności, lista promptów, lista rzeczy nie do oddania. Narzędzia się zmieniają, a twoje granice ustalasz ty." }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "id": "plan-konsultacje",
+  "path": "/plan-konsultacje",
+  "order": 13,
+  "category": "Oferta i ceny",
+  "title": "Płatne konsultacje od zera",
+  "productName": "Gotowy plan: płatne konsultacje od zera (12 tygodni)",
+  "head": "Płatne konsultacje",
+  "em": "od zera",
+  "start": "Ludzie pytają cię o radę, a ty odpowiadasz za darmo",
+  "goal": "Konsultacje w stałej ofercie: strona zapisu, cena i pierwsze płatne sesje",
+  "lead": "Plan dla ekspertów, którzy chcą zacząć sprzedawać swoją wiedzę w formie konsultacji. Przez 12 tygodni wybierasz temat, ustalasz cenę, uruchamiasz zapis z płatnością i zapraszasz pierwsze osoby na płatne sesje. Co tydzień masz jasno wskazane, co zrobić.",
+  "pains": [
+    "Znajomi i obcy piszą „mogę cię o coś zapytać” i schodzi mi na to godzina dziennie.",
+    "Wiem dużo, ale nie mam pojęcia, ile wziąć za godzinę rozmowy i czy ktoś zapłaci.",
+    "Myślę o konsultacjach od roku, a nadal nie mam nawet strony, na której można się zapisać."
+  ],
+  "outcomes": [
+    "Jeden temat konsultacji z nazwą, opisem i ceną za sesję oraz za pakiet.",
+    "Strona zapisu z kalendarzem, płatnością z góry i formularzem przed sesją.",
+    "Odbyte sesje próbne i pierwsze płatne, z notatką dla klienta i zebranymi opiniami.",
+    "Gotowa odpowiedź na prośby o darmową radę i stałe dni konsultacji w kalendarzu."
+  ],
+  "forWho": [
+    "Dla specjalistów z kilkuletnim doświadczeniem, do których inni regularnie zwracają się po radę.",
+    "Dla freelancerów, którzy chcą obok zleceń mieć prostszą usługę: godzina rozmowy, konkretna pomoc.",
+    "Dla osób na etacie, które chcą sprawdzić, czy na ich wiedzę jest płacący klient."
+  ],
+  "notFor": [
+    "Nie dla osób, które dopiero uczą się swojej dziedziny. Na konsultacji klient płaci za doświadczenie.",
+    "Nie dla tych, którzy szukają sposobu na kurs online albo dużą publiczność. Tu pracujesz jeden na jeden."
+  ],
+  "faq": [
+    {
+      "q": "Co dokładnie kupuję?",
+      "a": "Plan na 12 tygodni rozpisany na zadania z opisami. Po zakupie od razu trafia do kalendarza Planline. W każdym tygodniu jedno zadanie to North Star z gwiazdką, a pozostałe je przygotowują. Płacisz 19 zł jednorazowo."
+    },
+    {
+      "q": "Nie mam publiczności ani listy mailowej. Czy to ma sens?",
+      "a": "Tak. Plan nie zakłada zasięgów. Pierwsze osoby zapraszasz bezpośrednio: tych, którzy już pytali cię o radę, dawnych klientów i znajomych z branży. Publikacje pojawiają się dopiero w dziesiątym tygodniu, jako uzupełnienie."
+    },
+    {
+      "q": "Pracuję na etacie. Ile czasu to wymaga?",
+      "a": "Od 2 do 5 godzin tygodniowo, w krótkich blokach wieczorem albo w weekend. Plan rusza w najbliższy poniedziałek, a zadania możesz przesuwać. Kwestie formalne, czyli jak rozliczać konsultacje w twojej sytuacji, sprawdź z księgową."
+    },
+    {
+      "q": "Czym to się różni od poradnika albo planu z ChatGPT?",
+      "a": "Poradnik powie, że trzeba ustalić cenę i zrobić stronę. Tu masz kolejność, terminy w kalendarzu i jedno najważniejsze zadanie na tydzień. AI pomoże ci napisać opis konsultacji. Nie napisze do dziesięciu osób i nie poprowadzi sesji."
+    },
+    {
+      "q": "Co, jeśli w którymś tygodniu nie dam rady?",
+      "a": "Przesuwasz zadania na kolejny tydzień. Jeśli czasu jest bardzo mało, zrób tylko zadanie z gwiazdką. Planline możesz wypróbować przez 14 dni bez karty i zobaczyć, czy taki rytm ci pasuje."
+    }
+  ],
+  "note": "Plan to lista kroków, a nie porada prawna, podatkowa ani finansowa. Nie gwarantuje sprzedaży konsultacji. Formę rozliczeń, regulamin i zasady przetwarzania danych klientów ustal z księgową lub prawnikiem, stosownie do swojej sytuacji.",
+  "phases": [
+    { "name": "Temat i cena", "weeks": 3 },
+    { "name": "Zapis i strona", "weeks": 2 },
+    { "name": "Pierwsze płatne sesje", "weeks": 4 },
+    { "name": "Powtarzalność", "weeks": 3 }
+  ],
+  "weeks": [
+    {
+      "name": "O co ludzie cię pytają",
+      "tasks": [
+        { "t": "Wybierz jeden temat konsultacji", "star": true, "d": "Z pogrupowanych pytań wybierz temat, o który pytają najczęściej i w którym masz własne doświadczenie. Jeden temat, jeden typ osoby. Zapisz go zdaniem „pomagam komu w czym” i trzymaj się go przez 12 tygodni." },
+        { "t": "Spisz 20 pytań, które dostałeś w ostatnim roku", "d": "Przejrzyj wiadomości prywatne, maile, komentarze i rozmowy po spotkaniach. Zapisuj pytania dosłownie, razem z tym, kto pytał. Godzina przeglądania wystarczy." },
+        { "t": "Pogrupuj pytania w 3-4 tematy", "d": "Połącz podobne pytania i nazwij każdą grupę. Policz, ile pytań ma każda. Zaznacz grupy, w których pytający miał realny problem do rozwiązania, a nie zwykłą ciekawość." },
+        { "t": "Sprawdź, gdzie masz własne wyniki", "d": "Przy każdym temacie zapisz, co sam zrobiłeś w tej sprawie: projekty, lata praktyki, konkretne efekty. Odrzuć tematy, w których znasz tylko teorię." },
+        { "t": "Opisz osobę, która przyjdzie na konsultację", "d": "Kilka zdań: kim jest, w jakim momencie się odzywa, co już próbowała i co chce wiedzieć po godzinie rozmowy. Oprzyj się na prawdziwych osobach z listy pytań." }
+      ]
+    },
+    {
+      "name": "Sesje próbne",
+      "tasks": [
+        { "t": "Przeprowadź 2 bezpłatne sesje próbne w zamian za opinię", "star": true, "d": "Pełne 60 minut, tak jak z płacącym klientem. Na koniec zapytaj, co było najbardziej przydatne i ile ta osoba byłaby gotowa za to zapłacić. Zapisz odpowiedzi od razu po rozmowie." },
+        { "t": "Zaproś 5 osób na sesję próbną", "d": "Napisz do osób z listy pytań, które pasują do opisu klienta. Powiedz wprost: testujesz nową usługę, sesja jest bezpłatna, w zamian prosisz o szczerą opinię. Dwie zgody z pięciu wystarczą." },
+        { "t": "Przygotuj przebieg sesji na 60 minut", "d": "Na przykład: 10 minut sytuacja klienta, 35 minut praca nad problemem, 10 minut plan kroków, 5 minut podsumowanie. Zapisz na kartce i trzymaj ją przed sobą." },
+        { "t": "Napisz notatkę po każdej sesji próbnej", "d": "Pół strony dla klienta: najważniejsze ustalenia i 3-5 kroków do zrobienia. Wyślij w ciągu 24 godzin. Zmierz, ile ci to zajęło, bo doliczysz ten czas do ceny." },
+        { "t": "Zapisz, co w sesji działało, a co nie", "d": "Po obu rozmowach zanotuj, gdzie zabrakło czasu, o co klient pytał najwięcej i co cię zaskoczyło. Popraw przebieg sesji przed kolejnym tygodniem." }
+      ]
+    },
+    {
+      "name": "Format i cena",
+      "tasks": [
+        { "t": "Ustal cenę jednej sesji", "star": true, "d": "Jedna kwota za 60 minut razem z notatką. Weź pod uwagę swój czas na przygotowanie, ceny na rynku i odpowiedzi z sesji próbnych. Zapisz kwotę i powiedz ją komuś na głos. Bez „na początek taniej”." },
+        { "t": "Sprawdź 5 cen konsultacji w twojej dziedzinie", "d": "Znajdź osoby o podobnym doświadczeniu, które podają ceny publicznie. Zanotuj kwotę, czas trwania i co klient dostaje po sesji. Szukasz przedziału, w którym się mieścisz." },
+        { "t": "Zdecyduj, co klient dostaje poza samą rozmową", "d": "Notatka z ustaleniami, nagranie, tydzień na pytania mailem. Wybierz jedną lub dwie rzeczy, które realnie dowieziesz przy każdej sesji." },
+        { "t": "Ułóż pakiet 3 sesji", "d": "Dla osób, którym jedna rozmowa nie wystarczy: trzy sesje w ciągu 6-8 tygodni, płatne z góry. Zapisz cenę pakietu i to, co dzieje się między spotkaniami." },
+        { "t": "Nazwij konsultację i opisz ją jednym zdaniem", "d": "Nazwa mówi o problemie klienta, na przykład „Przegląd oferty przed wysyłką”. Zdanie pod spodem: dla kogo, ile trwa, z czym klient wychodzi." }
+      ]
+    },
+    {
+      "name": "Zapis i płatność",
+      "tasks": [
+        { "t": "Uruchom zapis z płatnością z góry i zrób próbny zakup", "star": true, "d": "Przejdź całą drogę jak klient: wybór terminu, formularz, płatność, potwierdzenie mailem. Poproś jedną osobę, żeby zrobiła to samo na telefonie. Gotowe, gdy nic nie wymaga twojej ręcznej pracy." },
+        { "t": "Ustaw kalendarz rezerwacji z godzinami przyjęć", "d": "Wybierz popularne narzędzie do rezerwacji terminów i udostępnij 2-3 stałe okna w tygodniu. Ustaw przerwę między sesjami i minimum 24 godziny wyprzedzenia." },
+        { "t": "Ustal sposób płatności i dokument sprzedaży", "d": "Płatność online przy rezerwacji albo przelew przed sesją. Zapytaj księgową, jaki dokument wystawiasz i jak to rozliczasz w swojej sytuacji. Zapisz ustalenia w kilku punktach." },
+        { "t": "Spisz zasady odwoływania i przekładania sesji", "d": "Na przykład: bezpłatna zmiana terminu do 24 godzin przed sesją. Kilka prostych zdań, widocznych przy rezerwacji. Treść regulaminu daj do przejrzenia prawnikowi." },
+        { "t": "Zrób formularz przed sesją z 3 pytaniami", "d": "Jaka jest twoja sytuacja, co już próbowałeś, co chcesz wiedzieć po rozmowie. Klient wypełnia go przy zapisie, a ty przychodzisz przygotowany." }
+      ]
+    },
+    {
+      "name": "Strona konsultacji",
+      "tasks": [
+        { "t": "Opublikuj stronę konsultacji", "star": true, "d": "Jedna podstrona albo prosta strona z kreatora, z działającym przyciskiem zapisu. Wersja wystarczająco dobra dziś jest lepsza niż dopracowana za miesiąc. Wyślij link dwóm osobom i poproś o uwagi." },
+        { "t": "Napisz treść strony", "d": "Kolejność: dla kogo i z jakim problemem, jak wygląda sesja, co klient dostaje, cena, kim jesteś, przycisk zapisu. Krótkie zdania, bez życiorysu. Mniej więcej jeden ekran laptopa." },
+        { "t": "Dodaj 2 opinie z sesji próbnych", "d": "Poproś uczestników o 2-3 zdania i zgodę na publikację z imieniem. Najlepiej działa opinia, która mówi, co konkretnie zmieniło się po rozmowie." },
+        { "t": "Sprawdź stronę i zapis na telefonie", "d": "Otwórz link na swoim telefonie i przejdź do płatności. Sprawdź, czy cena i przycisk są widoczne bez przewijania i czy formularz da się wypełnić kciukiem." },
+        { "t": "Dodaj link do profili i stopki maila", "d": "LinkedIn, Instagram, podpis w poczcie, wizytówka na stronie. Wszędzie to samo zdanie opisujące konsultację i ten sam link." }
+      ]
+    },
+    {
+      "name": "Pierwsze zaproszenia",
+      "tasks": [
+        { "t": "Napisz do 10 osób, które pytały cię o radę", "star": true, "d": "Każda wiadomość osobno. Nawiąż do pytania, które ta osoba kiedyś zadała, powiedz, że prowadzisz teraz konsultacje, podaj cenę i link. Wyślij wszystkie jednego dnia." },
+        { "t": "Zrób listę 20 osób do zaproszenia", "d": "Osoby z listy pytań, dawni klienci, znajomi z branży, uczestnicy sesji próbnych, którzy mogą kogoś polecić. Przy każdym dopisz, z jakim problemem mogą przyjść." },
+        { "t": "Napisz wiadomość z zaproszeniem w 4 zdaniach", "d": "Nawiązanie, co proponujesz, cena i czas trwania, link do zapisu. Bez przepraszania i bez zniżek na start. Przeczytaj na głos i skreśl wszystko, co brzmi jak ulotka." },
+        { "t": "Ogłoś konsultacje jednym wpisem", "d": "Napisz tam, gdzie znają cię ludzie z branży: dla kogo są konsultacje, z jakim problemem warto przyjść, ile kosztują, gdzie się zapisać. Odpowiedz na każdy komentarz tego samego dnia." }
+      ]
+    },
+    {
+      "name": "Pierwsza płatna sesja",
+      "tasks": [
+        { "t": "Przeprowadź pierwszą płatną sesję", "star": true, "d": "Trzymaj się przebiegu i czasu. Ostatnie 10 minut zostaw na plan kroków dla klienta. Jeśli nikt się jeszcze nie zapisał, napisz dziś do kolejnych 10 osób z listy i zadzwoń do trzech z nich." },
+        { "t": "Przygotuj się do sesji na podstawie formularza", "d": "Dzień wcześniej przeczytaj odpowiedzi klienta, zobacz jego stronę lub profil i zapisz 3 przypuszczenia, gdzie leży problem. 30 minut przygotowania wystarczy." },
+        { "t": "Wyślij klientowi notatkę w ciągu 24 godzin", "d": "Ustalenia i 3-5 kroków z terminami. Pisz konkretnie, tak żeby klient mógł zacząć następnego dnia. Notatka decyduje o tym, jak zapamięta rozmowę." },
+        { "t": "Poproś o opinię tydzień po sesji", "d": "Zapytaj, co klient zrobił po rozmowie i co się zmieniło. Poproś o 2-3 zdania do publikacji. Opinia po tygodniu jest bardziej konkretna niż ta zaraz po spotkaniu." }
+      ]
+    },
+    {
+      "name": "Koniec darmowych porad",
+      "tasks": [
+        { "t": "Odpowiedz linkiem do konsultacji na prośbę o darmową radę", "star": true, "d": "Przy najbliższej wiadomości „mogę cię o coś zapytać” wyślij gotową odpowiedź zamiast godzinnego elaboratu. Zrób to przynajmniej dwa razy w tym tygodniu. Pierwszy raz jest najtrudniejszy." },
+        { "t": "Napisz gotową odpowiedź na pytania o radę", "d": "Trzy zdania: dziękujesz za pytanie, mówisz, że na takie sprawy masz konsultacje, podajesz link. Uprzejmie i bez tłumaczenia się. Zapisz w notatkach telefonu." },
+        { "t": "Zaproś kolejne 10 osób z listy", "d": "Druga połowa listy z szóstego tygodnia. Jeśli pierwsza wiadomość nie dała odpowiedzi, zmień pierwsze zdanie na bardziej osobiste i skróć resztę." },
+        { "t": "Przypomnij się osobom, które nie odpisały", "d": "Po tygodniu wyślij jedno zdanie z pytaniem, czy temat jest aktualny, i ponownie link. Jedno przypomnienie na osobę. Brak odpowiedzi też zapisz na liście." },
+        { "t": "Ustal, komu nadal pomagasz bez opłaty", "d": "Zapisz krótką listę wyjątków: rodzina, bliscy przyjaciele, jedna osoba w miesiącu, której chcesz pomóc. Reszta dostaje link. Jasna zasada zdejmuje poczucie winy." }
+      ]
+    },
+    {
+      "name": "Kolejne sesje i poprawki",
+      "tasks": [
+        { "t": "Zaproponuj pakiet 3 sesji na koniec konsultacji", "star": true, "d": "Gdy po rozmowie widać, że klient potrzebuje dalszej pracy, powiedz to wprost i podaj cenę pakietu. Jedno zdanie, bez nacisku. Zrób to przy każdej sesji w tym tygodniu, gdzie to uzasadnione." },
+        { "t": "Przeprowadź 2 kolejne płatne sesje", "d": "Jeśli kalendarz jest pusty, wróć do listy i poproś dotychczasowych uczestników o polecenie jednej osoby. Po każdej sesji zapisz, co poszło inaczej niż w planie." },
+        { "t": "Popraw przebieg sesji po pierwszych rozmowach", "d": "Sprawdź, na co regularnie brakuje czasu i jakie pytanie warto zadawać wcześniej. Zmień maksymalnie dwie rzeczy i przetestuj je na następnej sesji." },
+        { "t": "Zrób szablon notatki po sesji", "d": "Stałe nagłówki: sytuacja, ustalenia, kroki, materiały. Wypełnienie ma zajmować do 20 minut. Szablon skraca pracę i pilnuje, żeby każdy klient dostał to samo." },
+        { "t": "Dodaj nowe opinie na stronę", "d": "Podmień opinie z sesji próbnych na te od płacących klientów, gdy tylko je dostaniesz. Trzy krótkie wypowiedzi wystarczą. Umieść je blisko przycisku zapisu." }
+      ]
+    },
+    {
+      "name": "Stały kanał zaproszeń",
+      "tasks": [
+        { "t": "Opublikuj odpowiedź na najczęstsze pytanie klientów", "star": true, "d": "Weź pytanie, które padało na sesjach najczęściej, i napisz konkretny wpis z odpowiedzią. Na końcu jedno zdanie o konsultacjach i link. Nie podawaj szczegółów, po których dałoby się rozpoznać klienta." },
+        { "t": "Zaplanuj 4 wpisy na kolejne 4 tygodnie", "d": "Jeden tygodniowo, każdy odpowiada na jedno pytanie z twojej listy. Zapisz tytuły i daty w kalendarzu. Jeden dobry wpis w tygodniu wystarczy." },
+        { "t": "Poproś 3 klientów o polecenie", "d": "Napisz do osób po sesjach: jeśli znasz kogoś z podobnym problemem, przekaż mu ten link. Dołącz dwa zdania, które mogą po prostu przesłać dalej." },
+        { "t": "Przypnij informację o konsultacjach w profilu", "d": "Przypięty wpis na LinkedIn albo wyróżniona relacja na Instagramie z opisem konsultacji i linkiem. Osoba, która trafi na profil, widzi to jako pierwsze." }
+      ]
+    },
+    {
+      "name": "Cena i granice",
+      "tasks": [
+        { "t": "Zdecyduj o cenie po pierwszych sesjach", "star": true, "d": "Policz realny czas na jedną sesję i zobacz, jak klienci reagowali na kwotę. Zostaw cenę albo ją podnieś i wpisz datę zmiany na stronie. Zapisz powód decyzji w jednym zdaniu." },
+        { "t": "Policz, ile czasu naprawdę zajmuje jedna sesja", "d": "Przygotowanie, rozmowa, notatka, korespondencja przed i po. Podziel cenę przez sumę godzin. Porównaj wynik ze stawką za swoją zwykłą pracę." },
+        { "t": "Ustal limit sesji w tygodniu", "d": "Zdecyduj, ile konsultacji mieści się obok zleceń albo etatu, żeby nie odbiło się to na jakości. Ustaw tę liczbę w kalendarzu rezerwacji." },
+        { "t": "Spisz sytuacje, w których odsyłasz klienta dalej", "d": "Tematy poza twoją dziedziną, sprawy wymagające prawnika lub innego specjalisty, problemy za duże na godzinę. Przy każdej zapisz, kogo albo co polecasz." }
+      ]
+    },
+    {
+      "name": "Rytm na kolejne miesiące",
+      "tasks": [
+        { "t": "Napisz do klientów z pierwszych sesji z pytaniem, co dalej", "star": true, "d": "Krótka wiadomość do każdego: jak poszło wdrożenie kroków i czy przyda się kolejna rozmowa. Część osób wróci, część kogoś poleci. Wpisz taki kontakt jako stałe zadanie 4 tygodnie po każdej sesji." },
+        { "t": "Podsumuj 12 tygodni w liczbach", "d": "Zaproszenia, odpowiedzi, sesje próbne, sesje płatne, pakiety, polecenia. Zapisz, skąd przyszli płacący klienci. To źródło wzmacniasz w kolejnym kwartale." },
+        { "t": "Ustal stałe dni konsultacji", "d": "Wybierz dwa okna w tygodniu, które zostają na stałe, i zablokuj je w kalendarzu. Klienci szybciej się zapisują, gdy terminy są przewidywalne." },
+        { "t": "Ustaw cotygodniowe zadanie: 5 zaproszeń", "d": "Raz w tygodniu piszesz do pięciu osób, które mogą potrzebować konsultacji. 20 minut, stały dzień. Wpisz to jako powtarzające się zadanie w kalendarzu." },
+        { "t": "Zapisz jeden pomysł na kolejny krok", "d": "Na przykład drugi temat konsultacji, warsztat dla małej grupy albo stała współpraca doradcza. Wybierz jeden i wpisz datę, kiedy do niego wrócisz. Nie zaczynaj go teraz." }
+      ]
+    }
+  ]
+}

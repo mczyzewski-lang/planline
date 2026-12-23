@@ -1,0 +1,528 @@
+{
+  "id": "plan-etat",
+  "path": "/gotowy-plan",
+  "order": 1,
+  "category": "Start",
+  "title": "Z etatu na własną firmę",
+  "productName": "Gotowy plan: z etatu na własną firmę (20 tygodni)",
+  "head": "Z etatu",
+  "em": "na własną firmę",
+  "start": "Etat i pomysł w głowie",
+  "goal": "Własna firma z klientami od pierwszego dnia",
+  "lead": "Dla osób na etacie, które chcą odejść na swoje z klientami, a nie z samym pomysłem. Przez 20 tygodni po godzinach sprawdzasz usługę, zbierasz pierwsze zlecenia i poduszkę, a na końcu składasz wypowiedzenie z policzonym progiem.",
+  "pains": [
+    "Pomysł na własną firmę mam od lat, ale po pracy nie wiem, od czego zacząć.",
+    "Boję się odejść z etatu, bo nie wiem, czy ktokolwiek mi za to zapłaci.",
+    "Czytam o ZUS-ie, formach działalności i stronach, a nie mam jeszcze ani jednego klienta."
+  ],
+  "outcomes": [
+    "Jedna usługa sprawdzona w 10 rozmowach i oferta na jednej stronie",
+    "Pierwsze płatne zlecenia zrobione po godzinach, z opinią i policzoną stawką za godzinę",
+    "Policzone miesięczne minimum, osobne konto na poduszkę i próg odejścia zapisany liczbą",
+    "Data odejścia w kalendarzu i plan na pierwsze 90 dni we własnej firmie"
+  ],
+  "forWho": [
+    "Pracujesz na etacie i masz umiejętność, którą da się sprzedać jako usługę.",
+    "Możesz poświęcić 3-5 godzin w tygodniu po pracy przez kilka miesięcy.",
+    "Chcesz odejść dopiero wtedy, gdy liczby pokażą, że to ma sens."
+  ],
+  "notFor": [
+    "Chcesz rzucić pracę w przyszłym miesiącu. Ten plan prowadzi do odejścia spokojnie, przez 20 tygodni.",
+    "Planujesz sklep internetowy albo produkcję. Plan jest pisany pod usługi jednej osoby."
+  ],
+  "faq": [
+    {
+      "q": "Pracuję 8 godzin dziennie. Kiedy mam to robić?",
+      "a": "Plan zakłada 3-5 godzin w tygodniu, po pracy albo w weekend. Każdy tydzień ma jedno zadanie North Star, które naprawdę przesuwa sprawę, i kilka pomocniczych. Jeśli w danym tygodniu zrobisz tylko to jedno, i tak idziesz do przodu."
+    },
+    {
+      "q": "Co dokładnie dostaję za 19 zł?",
+      "a": "Plan na 20 tygodni wczytany do Planline jako zadania w kalendarzu. Każde zadanie ma opis: jak je zrobić i po czym poznać, że jest gotowe. Płacisz raz, 19 zł. Plan startuje w najbliższy poniedziałek, a Planline możesz używać przez 14 dni okresu próbnego bez podawania karty."
+    },
+    {
+      "q": "Czym to się różni od darmowej checklisty albo planu z ChatGPT?",
+      "a": "Checklistę czytasz raz i odkładasz. Tutaj zadania leżą w kalendarzu na konkretne dni, w kolejności, która ma sens: najpierw rozmowy i pierwsze zlecenie, dopiero potem konto firmowe i formalności. AI pomoże ci napisać ofertę, ale rozmowy z klientem i z szefem nie odbędzie za ciebie."
+    },
+    {
+      "q": "Co jeśli wypadnę z rytmu na tydzień albo dwa?",
+      "a": "Zadania można przesuwać. Wracasz do zadania North Star z tygodnia, na którym się zatrzymałeś, i idziesz dalej. Plan nie ma terminów, które przepadają."
+    },
+    {
+      "q": "Czy plan mówi, jaką formę działalności wybrać i co z zakazem konkurencji?",
+      "a": "Plan podpowiada, kiedy się tym zająć i o co zapytać. Nie zastąpi prawnika ani księgowej. Umowę o pracę, formę działalności i składki sprawdzasz ze specjalistą, a w planie masz na to osobne zadania."
+    }
+  ],
+  "note": "Plan to lista kroków, nie porada prawna ani podatkowa. Sprawy takie jak zakaz konkurencji, forma działalności i składki sprawdź z prawnikiem lub księgowym.",
+  "phases": [
+    {
+      "name": "Pomysł",
+      "weeks": 4
+    },
+    {
+      "name": "Pierwsze pieniądze",
+      "weeks": 4
+    },
+    {
+      "name": "Poduszka",
+      "weeks": 4
+    },
+    {
+      "name": "Powtarzalność",
+      "weeks": 4
+    },
+    {
+      "name": "Przejście",
+      "weeks": 4
+    }
+  ],
+  "weeks": [
+    {
+      "name": "Jedna usługa",
+      "tasks": [
+        {
+          "t": "Wybierz jedną usługę na początek",
+          "star": true,
+          "d": "Z listy umiejętności wybierz jedną rzecz, którą możesz zrobić dla klienta w dwa tygodnie po godzinach. Zapisz ją jednym zdaniem: co robisz i dla kogo. Resztę pomysłów odłóż na później."
+        },
+        {
+          "t": "Spisz, co umiesz najlepiej",
+          "d": "Wypisz 10 rzeczy, które robisz w pracy i poza nią, a inni proszą cię o pomoc. Przy każdej zaznacz, czy ktoś już kiedyś za coś podobnego płacił. Zajmie ci to około 30 minut."
+        },
+        {
+          "t": "Komu to realnie pomaga",
+          "d": "Zapisz trzy typy osób lub firm, które mają problem rozwiązywany przez twoją usługę. Przy każdym dopisz jedno imię i nazwisko kogoś, kogo znasz. Jeśli nie znasz nikogo, to sygnał, żeby wybrać inną grupę."
+        }
+      ]
+    },
+    {
+      "name": "Rozmowy",
+      "tasks": [
+        {
+          "t": "10 rozmów z możliwymi klientami",
+          "star": true,
+          "d": "Umów 10 krótkich rozmów, po 15-20 minut, z ludźmi, którzy mogliby kupić twoją usługę. Nie sprzedajesz, tylko pytasz. Gotowe, gdy masz 10 notatek z rozmów, a nie 10 wysłanych zaproszeń."
+        },
+        {
+          "t": "Zapytaj, jak dziś to rozwiązują",
+          "d": "W każdej rozmowie zapytaj, co robią teraz z tym problemem: sami, przez kogoś, wcale. Dowiesz się, z czym naprawdę konkurujesz. Najczęściej jest to „robię to sam wieczorami”."
+        },
+        {
+          "t": "Zapytaj, ile za to płacą",
+          "d": "Zapytaj wprost, ile ostatnio wydali na rozwiązanie tego problemu, w pieniądzach albo w godzinach. Zapisz kwoty. To twój punkt odniesienia do ceny za dwa tygodnie."
+        },
+        {
+          "t": "Notuj dokładne słowa",
+          "d": "Zapisuj zdania rozmówców tak, jak padły, bez wygładzania. Te sformułowania trafią potem do twojej oferty i postów. Po 10 rozmowach podkreśl te, które się powtarzają."
+        },
+        {
+          "t": "Poproś o kontakt do kolejnej osoby",
+          "d": "Na koniec każdej rozmowy zapytaj: „Kto jeszcze ma podobny kłopot?”. Poproś o imię i zgodę na powołanie się. Tak z 5 rozmów robi się 10 bez szukania obcych ludzi."
+        }
+      ]
+    },
+    {
+      "name": "Umowa o pracę",
+      "tasks": [
+        {
+          "t": "Sprawdź swoją umowę o pracę",
+          "star": true,
+          "d": "Przeczytaj całą umowę i regulamin pracy pod kątem dodatkowej działalności. Zaznacz fragmenty, których nie rozumiesz, i zapytaj o nie prawnika. Lepiej wiedzieć to teraz niż po pierwszej fakturze."
+        },
+        {
+          "t": "Zakaz konkurencji",
+          "d": "Sprawdź, czy masz w umowie albo w osobnym dokumencie zakaz konkurencji i co dokładnie obejmuje. Zapisz, których klientów i usług dotyczy. Wątpliwości rozstrzygnij z prawnikiem, nie z forum."
+        },
+        {
+          "t": "Okres wypowiedzenia",
+          "d": "Znajdź w umowie długość okresu wypowiedzenia i zapisz ją w notatce do planu. Od tej liczby zależy, kiedy najwcześniej możesz zacząć pracować tylko na swoje. Przyda się w tygodniu 18."
+        }
+      ]
+    },
+    {
+      "name": "Oferta",
+      "tasks": [
+        {
+          "t": "Oferta na jednej stronie",
+          "star": true,
+          "d": "Napisz jedną stronę: dla kogo, jaki problem, co dokładnie robisz, w jakim terminie i za ile. Użyj słów z rozmów. Gotowe, gdy możesz ją wysłać znajomemu jako PDF albo link bez tłumaczenia."
+        },
+        {
+          "t": "Cena testowa dla pierwszych 3 osób",
+          "d": "Ustal niższą cenę dla trzech pierwszych klientów w zamian za opinię i zgodę na opisanie efektu. Zapisz kwotę i to, że dotyczy tylko trzech osób. Nie pracuj za darmo."
+        },
+        {
+          "t": "Stałe godziny po pracy w kalendarzu",
+          "d": "Wpisz do kalendarza dwa albo trzy stałe bloki w tygodniu na firmę, na przykład wtorek i czwartek 19-21. Traktuj je jak spotkanie z klientem. Bez stałych godzin plan przegrywa ze zmęczeniem."
+        },
+        {
+          "t": "Osobny e-mail do zleceń",
+          "d": "Załóż osobny adres e-mail tylko do zleceń i podpisz go imieniem, nazwiskiem i usługą. Nie używaj skrzynki służbowej ani sprzętu pracodawcy. Zajmie ci to 15 minut."
+        },
+        {
+          "t": "Powiedz o planie najbliższym",
+          "d": "Powiedz partnerowi albo rodzinie, co planujesz i ile wieczorów w tygodniu to zajmie. Ustalcie, które godziny są twoje na firmę. Łatwiej utrzymać rytm, gdy dom o nim wie."
+        },
+        {
+          "t": "Jeden wolny dzień w tygodniu",
+          "d": "Wybierz jeden dzień, w którym nie robisz ani etatu, ani firmy, i zaznacz go w kalendarzu. Dwadzieścia tygodni to długi dystans. Bez odpoczynku odpadniesz około ósmego."
+        }
+      ]
+    },
+    {
+      "name": "Znajomi",
+      "tasks": [
+        {
+          "t": "Napisz do 20 znajomych",
+          "star": true,
+          "d": "Wyślij 20 osobnych wiadomości do ludzi, którzy cię znają: co teraz robisz, dla kogo i link do oferty. Pisz do każdego po imieniu, bez wysyłki zbiorczej. Gotowe, gdy poszło wszystkie 20."
+        },
+        {
+          "t": "Poproś o polecenie",
+          "d": "W każdej wiadomości dodaj jedno pytanie: „Znasz kogoś, komu to by się przydało?”. Większość pierwszych zleceń przychodzi od znajomych znajomych, nie od samych adresatów."
+        },
+        {
+          "t": "Post o tym, co robisz",
+          "d": "Opublikuj jeden post tam, gdzie masz najwięcej kontaktów: komu pomagasz, w czym i jak się z tobą skontaktować. Sprawdź wcześniej, czy umowa o pracę ci na to pozwala. Pięć zdań wystarczy."
+        },
+        {
+          "t": "Odpowiedz każdemu tego samego dnia",
+          "d": "Na każdą odpowiedź i pytanie odpisz przed końcem dnia, choćby krótko, z propozycją terminu rozmowy. Szybka odpowiedź to na początku twoja największa przewaga nad większymi firmami."
+        }
+      ]
+    },
+    {
+      "name": "Pierwsze zlecenie",
+      "tasks": [
+        {
+          "t": "Weź pierwsze płatne zlecenie",
+          "star": true,
+          "d": "Zaproponuj konkretnej osobie z rozmów albo z odpowiedzi zakres, termin i cenę testową. Poproś o decyzję do określonego dnia. Gotowe, gdy masz zgodę na piśmie, choćby w wiadomości."
+        },
+        {
+          "t": "Zaliczka na start",
+          "d": "Poproś o część kwoty przed rozpoczęciem pracy, na przykład 30-50%. Zaliczka pokazuje, że klient traktuje zlecenie poważnie. Sposób rozliczenia ustal wcześniej z księgową."
+        },
+        {
+          "t": "Umowa o dzieło lub zlecenie",
+          "d": "Spisz z klientem prostą umowę: zakres, termin, kwota, sposób zapłaty. Którą formę wybrać i jak ją rozliczyć bez firmy, zapytaj księgową lub prawnika. Nie zaczynaj pracy bez niczego na piśmie."
+        }
+      ]
+    },
+    {
+      "name": "Realizacja",
+      "tasks": [
+        {
+          "t": "Oddaj w terminie",
+          "star": true,
+          "d": "Dowieź zlecenie w umówionym dniu albo dzień wcześniej. Jeśli coś się sypie, napisz do klienta przed terminem, nie po. Pierwszy klient zapamięta termin lepiej niż szczegóły wykonania."
+        },
+        {
+          "t": "Poproś o opinię",
+          "d": "W dniu oddania poproś o dwa, trzy zdania: co było problemem i co się zmieniło. Zapytaj o zgodę na publikację z imieniem. Im dłużej czekasz, tym rzadziej ją dostaniesz."
+        },
+        {
+          "t": "Spisz, ile godzin to trwało",
+          "d": "Zsumuj cały czas spędzony na zleceniu: rozmowy, poprawki, maile, samą pracę. Zapisz jedną liczbę. Zwykle wychodzi o połowę więcej, niż ci się wydawało."
+        },
+        {
+          "t": "Policz stawkę za godzinę",
+          "d": "Podziel kwotę ze zlecenia przez liczbę godzin i porównaj z tym, ile zarabiasz za godzinę na etacie. Ta jedna liczba powie ci, czy cena testowa ma sens na dłużej."
+        },
+        {
+          "t": "Zapisz, co zrobisz inaczej",
+          "d": "Wypisz trzy rzeczy do zmiany przy następnym zleceniu: w zakresie, w cenie albo w sposobie pracy. Zrób to w ciągu dwóch dni od oddania, póki pamiętasz szczegóły."
+        }
+      ]
+    },
+    {
+      "name": "Kolejni klienci",
+      "tasks": [
+        {
+          "t": "Drugi i trzeci klient",
+          "star": true,
+          "d": "Wróć do osób z rozmów i poleceń i zaproponuj dwie kolejne realizacje na tych samych zasadach. Celem jest sprawdzenie, czy pierwsze zlecenie nie było przypadkiem. Gotowe, gdy masz dwie zgody."
+        },
+        {
+          "t": "Podnieś cenę",
+          "d": "Przy trzecim kliencie podaj cenę wyższą od testowej, opartą na policzonej stawce za godzinę. Powiedz ją spokojnie i poczekaj na odpowiedź. Jeśli nikt nie mrugnie, była za niska."
+        }
+      ]
+    },
+    {
+      "name": "Minimum",
+      "tasks": [
+        {
+          "t": "Policz swoje miesięczne minimum",
+          "star": true,
+          "d": "Zsumuj wszystko, co musisz zapłacić w miesiącu, żeby normalnie żyć. Zapisz jedną kwotę. To liczba, którą firma musi kiedyś pokryć, i od niej zależą trzy kolejne tygodnie."
+        },
+        {
+          "t": "Spisz stałe wydatki",
+          "d": "Przejrzyj wyciąg z ostatnich trzech miesięcy i wypisz stałe pozycje: mieszkanie, rachunki, raty, abonamenty, jedzenie, transport. Bierz liczby z konta, nie z pamięci."
+        },
+        {
+          "t": "Zetnij trzy z nich",
+          "d": "Wybierz trzy wydatki, z których możesz zrezygnować albo które możesz zmniejszyć na czas przejścia. Zrób to od razu: anuluj, zmień taryfę. Każde 100 zł mniej skraca drogę do progu odejścia."
+        },
+        {
+          "t": "Dolicz składki i podatki",
+          "d": "Zapytaj księgową albo użyj oficjalnego kalkulatora, ile wyniosą składki i podatki przy twoim przewidywanym przychodzie. Dolicz tę kwotę do minimum. Etatowa pensja „na rękę” to nie to samo co przychód firmy."
+        },
+        {
+          "t": "Porozmawiaj o liczbach w domu",
+          "d": "Usiądź z partnerem albo bliską osobą i pokaż minimum, wydatki i plan. Ustalcie, na co się oboje zgadzacie, jeśli pierwsze miesiące będą słabsze. Jedna rozmowa, około godziny."
+        }
+      ]
+    },
+    {
+      "name": "Osobne konto",
+      "tasks": [
+        {
+          "t": "Osobne konto na poduszkę",
+          "star": true,
+          "d": "Otwórz osobne konto albo konto oszczędnościowe tylko na poduszkę i nazwij je tak. Nie podpinaj do niego karty. Pieniądze, których nie widać na co dzień, trudniej wydać."
+        },
+        {
+          "t": "Stały przelew w dniu wypłaty",
+          "d": "Ustaw zlecenie stałe na konto poduszki na dzień wypłaty z etatu. Kwotę dobierz tak, żeby była odczuwalna, ale do utrzymania przez pół roku. Ustawiasz raz i dzieje się samo."
+        },
+        {
+          "t": "Cały dochód z firmy idzie tam",
+          "d": "Wszystko, co zarobisz na zleceniach po godzinach, przelewaj na konto poduszki w dniu wpływu. Na razie żyjesz z etatu. Dzięki temu zobaczysz też czarno na białym, ile firma naprawdę przynosi."
+        }
+      ]
+    },
+    {
+      "name": "Poduszka",
+      "tasks": [
+        {
+          "t": "Cel: 6 miesięcy życia",
+          "star": true,
+          "d": "Pomnóż miesięczne minimum przez sześć i zapisz tę kwotę jako cel poduszki. Policz, kiedy ją osiągniesz przy obecnym tempie odkładania. Jeśli data jest za daleko, zmień kwotę przelewu albo wydatki."
+        },
+        {
+          "t": "Spłać najdroższe raty",
+          "d": "Wypisz swoje raty i karty od najwyższego oprocentowania. Sprawdź, czy opłaca się wcześniej spłacić tę najdroższą. Mniejsze stałe zobowiązania to niższe minimum i mniej nerwów na starcie."
+        },
+        {
+          "t": "Wstrzymaj duże zakupy",
+          "d": "Spisz większe wydatki planowane na ten rok i zdecyduj, które mogą poczekać do pół roku po odejściu. Samochód, remont i nowy sprzęt przesuwają datę odejścia o miesiące."
+        },
+        {
+          "t": "Sprawdzaj stan konta raz w tygodniu",
+          "d": "Ustaw w kalendarzu 10 minut raz w tygodniu, o stałej porze. Zapisz stan poduszki i przychód z firmy w jednej tabeli. Po miesiącu widzisz trend, a nie wrażenie."
+        }
+      ]
+    },
+    {
+      "name": "Próg odejścia",
+      "tasks": [
+        {
+          "t": "Policz próg odejścia",
+          "star": true,
+          "d": "Zapisz dwie liczby: ile ma być na koncie poduszki i ile firma ma zarabiać miesięcznie, żebyś złożył wypowiedzenie. To twój próg. Decyzja opiera się wtedy na liczbach, a nie na gorszym dniu w pracy."
+        },
+        {
+          "t": "Ile zleceń daje minimum",
+          "d": "Podziel miesięczne minimum ze składkami przez średnią kwotę zlecenia. Wynik to liczba zleceń, której potrzebujesz co miesiąc. Sprawdź, czy mieści się w godzinach, które realnie masz."
+        },
+        {
+          "t": "Data decyzji w kalendarzu",
+          "d": "Wpisz do kalendarza dzień, w którym usiądziesz i porównasz liczby z progiem. Może to być koniec tego planu. Do tej daty nie rozważasz odejścia codziennie od nowa."
+        },
+        {
+          "t": "Spisz plan B",
+          "d": "Napisz, co zrobisz, jeśli po pół roku na swoim przychód będzie poniżej minimum: powrót na etat, praca na część etatu, zlecenia dla byłego pracodawcy. Plan B na papierze zmniejsza strach."
+        },
+        {
+          "t": "Sprawdź ubezpieczenie",
+          "d": "Sprawdź, co po odejściu stanie się z twoim ubezpieczeniem zdrowotnym, pakietem medycznym i polisą z pracy. Zapytaj w kadrach i u księgowej. Zapisz, co musisz załatwić sam i ile to kosztuje."
+        },
+        {
+          "t": "Zapisz, co musi być prawdą, żeby odejść",
+          "d": "Wypisz trzy do pięciu warunków, na przykład: poduszka na 6 miesięcy, trzech klientów naraz, jedna umowa miesięczna. Powieś tę listę w widocznym miejscu. Odhaczasz warunki, a nie nastroje."
+        }
+      ]
+    },
+    {
+      "name": "Trzech klientów",
+      "tasks": [
+        {
+          "t": "Prowadź 3 klientów równolegle",
+          "star": true,
+          "d": "Doprowadź do sytuacji, w której w tym samym czasie obsługujesz trzy zlecenia. Sprawdzasz, czy dajesz radę z terminami obok etatu. Jeśli się nie mieścisz, to wskazówka, co uprościć w usłudze."
+        },
+        {
+          "t": "Stały dzień na sprzedaż",
+          "d": "Wybierz jeden wieczór w tygodniu tylko na szukanie klientów: wiadomości, rozmowy, oferty. Wpisz go na stałe. Gdy masz dużo pracy, sprzedaż znika pierwsza, a za dwa miesiące brakuje zleceń."
+        },
+        {
+          "t": "Szablon oferty",
+          "d": "Zrób z dotychczasowych ofert jeden wzór, w którym zmieniasz tylko nazwę klienta, zakres i termin. Wysłanie oferty powinno zajmować 15 minut, nie cały wieczór."
+        }
+      ]
+    },
+    {
+      "name": "Proces",
+      "tasks": [
+        {
+          "t": "Prosty proces realizacji",
+          "star": true,
+          "d": "Spisz kroki zlecenia od pierwszej rozmowy do zapłaty, w punktach, na jednej stronie. Przejdź według nich jedno bieżące zlecenie i popraw to, co nie pasuje. Odtąd każde robisz tak samo."
+        },
+        {
+          "t": "Checklista na start",
+          "d": "Zrób listę rzeczy, których potrzebujesz od klienta przed startem: dostępy, materiały, osoba do kontaktu, termin. Wysyłaj ją zaraz po zgodzie. Oszczędza tydzień dopytywania."
+        },
+        {
+          "t": "Raport dla klienta",
+          "d": "Przygotuj krótki wzór podsumowania: co zrobione, jaki efekt, co dalej. Wysyłaj go przy oddaniu każdego zlecenia. Klient, który widzi efekt na piśmie, chętniej wraca i poleca."
+        },
+        {
+          "t": "Szablon umowy",
+          "d": "Na podstawie umów z pierwszych zleceń przygotuj jeden wzór i daj go do sprawdzenia prawnikowi. Jednorazowy koszt, a potem podpisanie umowy z nowym klientem zajmuje kilka minut."
+        },
+        {
+          "t": "Jedno miejsce na wszystkie pliki",
+          "d": "Załóż jeden folder na firmę i w nim podfolder dla każdego klienta o tej samej strukturze. Przenieś tam pliki z pulpitu, maila i telefonu. Nic firmowego nie trzymaj na sprzęcie pracodawcy."
+        }
+      ]
+    },
+    {
+      "name": "Stały przychód",
+      "tasks": [
+        {
+          "t": "Pierwsza umowa miesięczna",
+          "star": true,
+          "d": "Zaproponuj jednemu z dotychczasowych klientów stałą współpracę: określony zakres co miesiąc za stałą kwotę. Wybierz tego, u którego praca się powtarza. Gotowe, gdy macie to ustalone na piśmie."
+        },
+        {
+          "t": "Jeden kanał z zapytaniami",
+          "d": "Sprawdź, skąd przyszli twoi dotychczasowi klienci, i wybierz jedno źródło, w które włożysz czas: polecenia, jeden portal, jedna grupa. Pozostałe na razie odpuść."
+        },
+        {
+          "t": "Poproś o polecenia",
+          "d": "Napisz do każdego klienta, z którym skończyłeś pracę, z prośbą o wskazanie jednej osoby, której mógłbyś pomóc. Podaj gotowe zdanie do przekazania dalej. Zadowolony klient rzadko poleca sam z siebie."
+        },
+        {
+          "t": "Podnieś cenę dla nowych",
+          "d": "Ustal nową, wyższą cenę dla klientów, którzy przyjdą od dziś, i wpisz ją do szablonu oferty. Obecni zostają na starych warunkach. Masz już opinie i proces, więc cena testowa nie jest potrzebna."
+        }
+      ]
+    },
+    {
+      "name": "Połowa pensji",
+      "tasks": [
+        {
+          "t": "Przychód z firmy = połowa pensji",
+          "star": true,
+          "d": "Sprawdź w tabeli, czy miesięczny przychód z firmy doszedł do połowy twojej pensji z etatu. Jeśli nie, policz, ilu zleceń brakuje, i przeznacz na to dzień sprzedaży. To jeden z warunków progu."
+        },
+        {
+          "t": "Trzy miesiące z rzędu",
+          "d": "Zaznacz w tabeli miesiące, w których firma przekroczyła połowę pensji. Jeden dobry miesiąc to przypadek, trzy z rzędu to wzór. Jeśli seria się przerwie, zapisz dlaczego."
+        }
+      ]
+    },
+    {
+      "name": "Forma działalności",
+      "tasks": [
+        {
+          "t": "Wybierz formę działalności",
+          "star": true,
+          "d": "Podejmij decyzję, w jakiej formie będziesz działać i jak się opodatkujesz, po rozmowie z księgową. Zapisz wybór i powód. Decyzję podejmujesz ty, ale na podstawie jej wyliczeń, nie artykułów z sieci."
+        },
+        {
+          "t": "Rozmowa z księgową",
+          "d": "Umów godzinę z księgową i przynieś liczby: przewidywany przychód, koszty, typ klientów. Zapytaj o formy działalności, podatki, składki i terminy. Spisz odpowiedzi tego samego dnia."
+        },
+        {
+          "t": "Konto firmowe",
+          "d": "Porównaj dwie, trzy oferty kont dla firm pod kątem opłat i wygody. Wybierz jedno i przygotuj wniosek. Kiedy dokładnie je otworzyć, ustal z księgową razem z datą rejestracji."
+        },
+        {
+          "t": "Sprawdź ulgi na start",
+          "d": "Zapytaj księgową, z jakich ulg dla nowych firm możesz skorzystać i jakie warunki trzeba spełnić. Zwróć uwagę na ograniczenia przy pracy dla byłego pracodawcy. Zapisz, co cię dotyczy."
+        },
+        {
+          "t": "Wybierz program do faktur",
+          "d": "Przetestuj dwa popularne programy do faktur na wersji próbnej i wystaw w każdym fakturę na próbę. Zapytaj księgową, z którym woli pracować i co z KSeF. Wybierz jeden."
+        }
+      ]
+    },
+    {
+      "name": "Data odejścia",
+      "tasks": [
+        {
+          "t": "Ustal datę odejścia",
+          "star": true,
+          "d": "Porównaj liczby z progiem i warunkami z tygodnia 12. Jeśli są spełnione, wybierz dzień złożenia wypowiedzenia i policz, kiedy kończy się okres wypowiedzenia. Wpisz obie daty do kalendarza."
+        },
+        {
+          "t": "Rozmowa z szefem",
+          "d": "Przygotuj się do rozmowy: co powiesz, kiedy odchodzisz, jak przekażesz obowiązki. Powiedz szefowi osobiście, zanim dowie się od kogoś innego. Krótko, rzeczowo i bez tłumaczenia się."
+        },
+        {
+          "t": "Zapytaj: etat jako pierwszy klient?",
+          "d": "Rozważ, czy pracodawca mógłby zlecać ci część pracy jako firmie, i zapytaj o to w rozmowie. Wcześniej sprawdź z księgową, jak wpływa to na ulgi i podatki. Czasem to najprostszy stały klient."
+        }
+      ]
+    },
+    {
+      "name": "Wypowiedzenie",
+      "tasks": [
+        {
+          "t": "Złóż wypowiedzenie",
+          "star": true,
+          "d": "Złóż wypowiedzenie na piśmie w ustalonym dniu i poproś o potwierdzenie odbioru. Sprawdź wcześniej w umowie wymaganą formę. Od tej chwili obowiązuje data ostatniego dnia pracy."
+        },
+        {
+          "t": "Przekaż obowiązki",
+          "d": "Spisz swoje zadania, dostępy i otwarte sprawy w jednym dokumencie i przekaż go następcy albo przełożonemu. Zaproponuj krótkie wdrożenie. Porządne przekazanie zostaje w pamięci na lata."
+        },
+        {
+          "t": "Rozstań się w zgodzie",
+          "d": "Podziękuj osobiście ludziom, z którymi pracowałeś, i zostaw prywatny kontakt. Nie krytykuj firmy na odchodne. Byli współpracownicy to częste źródło poleceń w pierwszym roku."
+        },
+        {
+          "t": "Zabierz kontakty, nie dane firmy",
+          "d": "Zapisz prywatne kontakty do osób, z którymi chcesz zostać w relacji, najlepiej za ich zgodą. Nie kopiuj baz klientów, plików ani dokumentów pracodawcy. W razie wątpliwości zapytaj prawnika."
+        }
+      ]
+    },
+    {
+      "name": "Start",
+      "tasks": [
+        {
+          "t": "Plan na pierwsze 90 dni",
+          "star": true,
+          "d": "Rozpisz trzy miesiące: jeden cel przychodu, liczba klientów i trzy najważniejsze działania na każdy miesiąc. Jedna strona. Pierwszy tydzień bez szefa bywa pusty, jeśli nie masz planu."
+        },
+        {
+          "t": "Pierwszy dzień we własnej firmie",
+          "d": "Zacznij dzień o stałej godzinie od jednego zadania, które przynosi pieniądze: rozmowy, oferty albo pracy dla klienta. Papiery i porządki zostaw na popołudnie. Ten dzień ustawia nawyk."
+        },
+        {
+          "t": "Stały rytm tygodnia",
+          "d": "Ułóż wzór tygodnia: w które dni pracujesz dla klientów, kiedy sprzedajesz, kiedy kończysz. Wpisz go do kalendarza jako powtarzające się bloki. Zmienisz go po miesiącu, gdy zobaczysz, jak działa."
+        },
+        {
+          "t": "Dzień na sprzedaż, dzień na papiery",
+          "d": "Wyznacz jeden stały dzień na szukanie klientów i jedno stałe popołudnie na faktury, umowy i księgową. Dzięki temu ani sprzedaż, ani papiery nie rozlewają się na cały tydzień."
+        },
+        {
+          "t": "Cel przychodu na kwartał",
+          "d": "Zapisz jedną kwotę przychodu na pierwsze trzy miesiące, opartą na minimum i dotychczasowych zleceniach. Rozbij ją na liczbę zleceń. Sprawdzaj postęp w cotygodniowym przeglądzie konta."
+        },
+        {
+          "t": "Napisz do wszystkich klientów",
+          "d": "Wyślij do obecnych i byłych klientów osobną wiadomość: od dziś pracujesz tylko na swoje, masz więcej czasu i wolne terminy. Zapytaj, w czym możesz pomóc w tym kwartale."
+        },
+        {
+          "t": "Zrób sobie wolny piątek",
+          "d": "Wybierz jeden piątek w pierwszym miesiącu i nie pracuj. Po to między innymi odszedłeś. Zapisz, jak się z tym czułeś i co chcesz zachować w swoim rytmie na stałe."
+        }
+      ]
+    }
+  ]
+}

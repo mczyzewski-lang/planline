@@ -1,45 +1,80 @@
 import { addDays, today, weekStart, type ISODate } from '../dates'
 import { getState, importTasks, setMainGoal, type Task } from '../store'
-import { PLAN_B2B } from './planB2B'
-import { PLAN_ETAT } from './planEtat'
-import { PLAN_FIRMA } from './planFirma'
+import catalog from './catalog.json'
 
+/** Zadanie planu: tytuł, opis i oznaczenie zadania North Star (jedno na tydzień). */
+export interface PlanTask {
+  t: string
+  d: string
+  star?: boolean
+}
+/** Pełna treść planu razem ze stroną sprzedażową (src/shop/plans/<id>.json). */
 export interface Plan {
   id: string
-  title: string
-  start: string
-  goal: string
-  phases: readonly { name: string; weeks: number }[]
-  weeks: readonly { name: string; tasks: readonly string[] }[]
-}
-/** Strona sprzedażowa planu: adres, nagłówek w dwóch częściach, film (jeśli jest) i zastrzeżenie. */
-export interface PlanOffer {
-  plan: Plan
   path: string
+  category: string
+  title: string
+  productName: string
   head: string
   em: string
-  video?: { src: string; poster: string }
-  /** dopłata za wideo „krok po kroku” istnieje tylko dla planu, do którego je nagrano */
-  upsell?: boolean
+  start: string
+  goal: string
+  lead: string
+  pains: string[]
+  outcomes: string[]
+  forWho: string[]
+  notFor: string[]
+  faq: { q: string; a: string }[]
   note: string
+  phases: { name: string; weeks: number }[]
+  weeks: { name: string; tasks: PlanTask[] }[]
 }
-const NOTE = 'Plan to lista kroków, nie porada prawna ani podatkowa. Umowy, ceny i podatki sprawdź z prawnikiem lub księgowym.'
-export const OFFERS: PlanOffer[] = [
-  {
-    plan: PLAN_ETAT,
-    path: '/gotowy-plan',
-    head: 'Z etatu',
-    em: 'na własną firmę',
-    video: { src: './plan-media/vsl-etat.mp4', poster: './plan-media/vsl-etat.jpg' },
-    upsell: true,
-    note: 'Plan to lista kroków, nie porada prawna ani podatkowa. Sprawy takie jak zakaz konkurencji, forma działalności i składki sprawdź z prawnikiem lub księgowym.',
-  },
-  { plan: PLAN_FIRMA, path: '/plan-firma-uslugowa', head: 'Firma usługowa,', em: 'która zarabia', note: NOTE },
-  { plan: PLAN_B2B, path: '/plan-klienci-b2b', head: 'Pierwsi klienci', em: 'B2B', note: NOTE },
-]
+/** Treści reklam do planu (src/shop/ads/<id>.json) - widzi je tylko administrator. */
+export interface PlanAds {
+  audience: string
+  hooks: { angle: string; text: string }[]
+  ads: { angle: string; primary: string; headline: string; description: string; cta: string }[]
+  video: { shot: string; line: string }[]
+}
+/** Wpis w katalogu: tyle, ile trzeba do listy planów i rozpoznania adresu, bez treści zadań. */
+export interface PlanEntry {
+  id: string
+  path: string
+  category: string
+  title: string
+  productName: string
+  head: string
+  em: string
+  start: string
+  goal: string
+  weeks: number
+  tasks: number
+}
+export const CATALOG = catalog as PlanEntry[]
 export const PLAN_PRICE = 1900
-export const planTaskCount = (plan: Plan) => plan.weeks.reduce((n, w) => n + w.tasks.length, 0)
-export const offerAt = (pathname: string) => OFFERS.find((o) => o.path === pathname.replace(/\/$/, '').toLowerCase()) ?? null
+/** Film sprzedażowy i dopłata za wideo istnieją tylko dla planu, do którego je nagrano. */
+export const PLAN_VIDEO: Record<string, { src: string; poster: string }> = {
+  'plan-etat': { src: './plan-media/vsl-etat.mp4', poster: './plan-media/vsl-etat.jpg' },
+}
+export const hasUpsell = (id: string) => id === 'plan-etat'
+
+/** Którą stronę planu pokazuje adres: sprzedażową czy podgląd zadań (/demo). */
+export function planAt(pathname: string): { entry: PlanEntry; demo: boolean } | null {
+  const clean = pathname.replace(/\/$/, '').toLowerCase()
+  const demo = clean.endsWith('/demo')
+  const base = demo ? clean.slice(0, -5) : clean
+  const entry = CATALOG.find((e) => e.path === base)
+  return entry ? { entry, demo } : null
+}
+
+const planFiles = import.meta.glob<{ default: Plan }>('./plans/*.json')
+const adFiles = import.meta.glob<{ default: PlanAds }>('./ads/*.json')
+/** Treść planu ładuje się osobno dla każdego planu - katalog ma ich kilkadziesiąt. */
+export const fetchPlan = async (id: string): Promise<Plan | null> => (await planFiles[`./plans/${id}.json`]?.())?.default ?? null
+export const fetchAds = async (id: string): Promise<PlanAds | null> => (await adFiles[`./ads/${id}.json`]?.())?.default ?? null
+
+/** „12 tygodni”, ale „24 tygodnie” */
+export const weeksWord = (n: number) => `${n} ${n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'tygodnie' : 'tygodni'}`
 
 /** Kupione plany zapamiętane w tej przeglądarce: zamówienie i poniedziałek, od którego plan startuje. */
 const OWNED = 'planline:plans'
@@ -64,24 +99,24 @@ export function planStart(now: ISODate = today()): ISODate {
   return now <= addDays(monday, 2) ? monday : addDays(monday, 7)
 }
 
-/** Zadania planu rozłożone na tygodnie: priorytetowe w poniedziałek, reszta od wtorku do piątku. */
-export function planTasks(start: ISODate, plan: Plan = PLAN_ETAT): Task[] {
+/** Zadania planu rozłożone na tygodnie: North Star w poniedziałek, reszta od wtorku do piątku. */
+export function planTasks(start: ISODate, plan: Plan): Task[] {
   const out: Task[] = []
   plan.weeks.forEach((week, w) => {
     const monday = addDays(start, w * 7)
     let other = 0
-    week.tasks.forEach((raw, i) => {
-      const star = raw.startsWith('*')
+    week.tasks.forEach((task, i) => {
+      const star = task.star === true
       out.push({
         id: `${plan.id}-${String(w + 1).padStart(2, '0')}-${i}`,
-        title: star ? raw.slice(1) : raw,
+        title: task.t,
         date: star ? monday : addDays(monday, 1 + (other++ % 4)),
         time: null,
         duration: null,
         done: false,
         northStar: star,
         kind: 'task',
-        notes: `Plan „${plan.title}” · tydzień ${w + 1}: ${week.name}`,
+        notes: `${task.d}\n\nPlan „${plan.title}” · tydzień ${w + 1}: ${week.name}`,
         checklist: [],
         order: w * 100 + i,
       })
@@ -91,7 +126,7 @@ export function planTasks(start: ISODate, plan: Plan = PLAN_ETAT): Task[] {
 }
 
 /** Wczytuje kupiony plan do Planline (bezpieczne przy powtórzeniu). Zwraca liczbę dodanych zadań. */
-export function loadPlan(order: string, plan: Plan = PLAN_ETAT): number {
+export function loadPlan(order: string, plan: Plan): number {
   const owned = read<Record<string, Owned>>(OWNED) ?? {}
   const mine = (owned[plan.id] ??= { order, start: planStart() })
   localStorage.setItem(OWNED, JSON.stringify(owned))
@@ -103,9 +138,12 @@ export function loadPlan(order: string, plan: Plan = PLAN_ETAT): number {
 export function restoreOwnedPlans() {
   const owned = read<Record<string, Owned>>(OWNED)
   if (!owned) return
-  for (const { plan } of OFFERS) if (owned[plan.id]) importTasks(planTasks(owned[plan.id].start, plan))
+  for (const [id, mine] of Object.entries(owned))
+    void fetchPlan(id)
+      .then((plan) => plan && importTasks(planTasks(mine.start, plan)))
+      .catch(() => {})
 }
-export const ownedStart = (plan: Plan = PLAN_ETAT) => read<Record<string, Owned>>(OWNED)?.[plan.id]?.start ?? null
+export const ownedStart = (id: string) => read<Record<string, Owned>>(OWNED)?.[id]?.start ?? null
 
 /** Okres próbny Planline: zapisany lokalnie, bez karty i bez automatycznej płatności. */
 export function startTrial(): ISODate {

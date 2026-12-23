@@ -210,16 +210,13 @@ create table if not exists plan_backups (
 );
 `
 
-// produkty sklepu: ceny w groszach, brutto
-const PRODUCTS = {
-  'plan-etat': { name: 'Gotowy plan: z etatu na własną firmę (20 tygodni)', amount: 1900, page: '/gotowy-plan' },
-  'plan-firma': { name: 'Gotowy plan: firma usługowa, która zarabia (24 tygodnie)', amount: 1900, page: '/plan-firma-uslugowa' },
-  'plan-b2b': { name: 'Gotowy plan: pierwsi klienci B2B (12 tygodni)', amount: 1900, page: '/plan-klienci-b2b' },
-}
+// produkty sklepu: ceny w groszach, brutto; lista planów pochodzi z katalogu budowanego przez scripts/plans.mjs
+const PLAN_CATALOG = JSON.parse(readFileSync(new URL('../src/shop/catalog.json', import.meta.url), 'utf8'))
+const PRODUCTS = Object.fromEntries(PLAN_CATALOG.map((p) => [p.id, { name: p.productName, amount: 1900, page: p.path }]))
 const UPSELL = { name: 'Wideo: jak przejść plan krok po kroku', amount: 9700 }
 
 const ANGLES = ['outcome', 'identity', 'unfinished']
-const EVENTS = ['DoersLandingViewed', 'VSLStarted', 'VSLProgress', 'ChallengeCTAClicked', 'DemoTaskToggled', 'WorkbookStep', 'TaskDraftStarted', 'TaskDraftSubmitted', 'SignupStarted', 'SignupCompleted', 'ChallengeJoined', 'FirstTaskCompleted', 'ChallengeTaskCompleted', 'Day3Active', 'Day7Active', 'ChallengeEnded', 'ChallengeCompleted', 'ProgressShared', 'Day30Active', 'OfferViewed', 'OfferTimerStarted', 'CheckoutStarted', 'PurchaseDemo', 'PlanPageViewed', 'PlanVideoStarted', 'PlanCheckoutStarted', 'PlanPurchased', 'PlanLoaded', 'TrialStarted', 'UpsellViewed', 'UpsellPurchased', 'UpsellDeclined']
+const EVENTS = ['DoersLandingViewed', 'VSLStarted', 'VSLProgress', 'ChallengeCTAClicked', 'DemoTaskToggled', 'WorkbookStep', 'TaskDraftStarted', 'TaskDraftSubmitted', 'SignupStarted', 'SignupCompleted', 'ChallengeJoined', 'FirstTaskCompleted', 'ChallengeTaskCompleted', 'Day3Active', 'Day7Active', 'ChallengeEnded', 'ChallengeCompleted', 'ProgressShared', 'Day30Active', 'OfferViewed', 'OfferTimerStarted', 'CheckoutStarted', 'PurchaseDemo', 'PlanPageViewed', 'PlanVideoStarted', 'PlanCheckoutStarted', 'PlanPurchased', 'PlanLoaded', 'TrialStarted', 'UpsellViewed', 'UpsellPurchased', 'UpsellDeclined', 'PlansIndexViewed', 'PlanWelcomePlayed']
 const PROPS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'angle', 'day', 'total', 'days', 'tasks', 'count', 'pct', 'start', 'account', 'place', 'skipped', 'step', 'expired', 'mode', 'trial']
 /** Z właściwości zdarzenia zostają tylko znane klucze i krótkie, bezpieczne wartości - żadnego wolnego tekstu. */
 const cleanProps = (p) => {
@@ -2229,11 +2226,17 @@ if (existsSync(DIST)) {
       .replace('background: #fff;', 'background: #0d0e2b;')
     res.set('Cache-Control', 'no-cache').type('html').send(html)
   })
-  // /gotowy-plan: strona sprzedażowa planu - poza wyszukiwarkami, dopóki działa w trybie demo/testowym
-  app.get(/^\/(gotowy-plan|plan-firma-uslugowa|plan-klienci-b2b)\/?$/i, (req, res) => {
-    const product = Object.values(PRODUCTS).find((p) => p.page === req.path.replace(/\/$/, '').toLowerCase())
-    const meta = [`<title>${(product?.name ?? 'Gotowy plan').replace(/ \(.*\)$/, '')} | Planline</title>`, ...(SHOP_MODE === 'live' ? [] : ['<meta name="robots" content="noindex" />'])].join('\n    ')
-    res.set('Cache-Control', 'no-cache').type('html').send(readFileSync(path.join(DIST, 'index.html'), 'utf8').replace(/<title>.*?<\/title>/, meta))
+  // strony gotowych planów - poza wyszukiwarkami, dopóki sklep działa w trybie demo/testowym; podgląd /demo zawsze poza nimi
+  const planHtml = (title, noindex) =>
+    readFileSync(path.join(DIST, 'index.html'), 'utf8').replace(/<title>.*?<\/title>/, [`<title>${title} | Planline</title>`, ...(noindex ? ['<meta name="robots" content="noindex" />'] : [])].join('\n    '))
+  const planPages = new Map(Object.values(PRODUCTS).map((p) => [p.page, p]))
+  app.get(/^\/plany\/?$/i, (_req, res) => res.set('Cache-Control', 'no-cache').type('html').send(planHtml('Gotowe plany tydzień po tygodniu', SHOP_MODE !== 'live')))
+  app.get(/^\/[a-z0-9-]+(\/demo)?\/?$/i, (req, res, next) => {
+    const clean = req.path.replace(/\/$/, '').toLowerCase()
+    const demo = clean.endsWith('/demo')
+    const product = planPages.get(demo ? clean.slice(0, -5) : clean)
+    if (!product) return next()
+    res.set('Cache-Control', 'no-cache').type('html').send(planHtml(product.name.replace(/ \(.*\)$/, ''), demo || SHOP_MODE !== 'live'))
   })
   // panel administratora: ta sama aplikacja, ale poza wyszukiwarkami
   app.get(/^\/admin\/?$/i, (_req, res) => res.sendFile(path.join(DIST, 'index.html'), { headers: { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' } }))

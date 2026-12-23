@@ -1,0 +1,175 @@
+{
+  "id": "plan-kurs-online",
+  "path": "/plan-kurs-online",
+  "order": 40,
+  "category": "Produkty",
+  "title": "Pierwszy kurs online: od pomysłu do sprzedaży",
+  "productName": "Gotowy plan: pierwszy kurs online od pomysłu do sprzedaży (12 tygodni)",
+  "head": "Pierwszy kurs online:",
+  "em": "od pomysłu do sprzedaży",
+  "start": "Masz wiedzę na kurs, ale boisz się nagrać coś, czego nikt nie kupi",
+  "goal": "Pierwszy kurs online sprawdzony przedsprzedażą, nagrany i przerobiony z kursantami",
+  "lead": "Dla eksperta, który chce zamienić swoją wiedzę w kurs. Przez 12 tygodni najpierw sprawdzasz przedsprzedażą, czy ktoś za niego zapłaci, potem nagrywasz minimalną wersję, prowadzisz pierwszą grupę i poprawiasz kurs na podstawie ich uwag.",
+  "pains": [
+    "Mam rozpisane moduły w notatniku od roku i ani jednej nagranej lekcji.",
+    "Boję się, że spędzę trzy miesiące na nagraniach, a potem kupią to dwie osoby.",
+    "Nie wiem, czy zacząć od platformy, kamery czy programu."
+  ],
+  "outcomes": [
+    "Odpowiedź z rynku przed nagraniem pierwszej lekcji: stronę przedsprzedaży i policzone wpłaty.",
+    "Program kursu ułożony z kupującymi: jedna przemiana, kilka modułów, ćwiczenie w każdym.",
+    "Nagraną minimalną wersję kursu na platformie, przetestowaną z konta kursanta.",
+    "Pierwszą grupę przeprowadzoną przez kurs, ich uwagi i poprawione najsłabsze lekcje."
+  ],
+  "forWho": [
+    "Uczysz klientów w kółko tego samego i chcesz to nagrać raz, porządnie.",
+    "Masz komu o kursie powiedzieć: klientów, listę mailową albo aktywny profil.",
+    "Wolisz wypuścić prostą wersję dla 5 osób niż dopieszczać idealną przez rok."
+  ],
+  "notFor": [
+    "Dopiero uczysz się tematu, o którym chcesz nagrać kurs. Najpierw praktyka z klientami.",
+    "Zależy ci na dopracowanej produkcji od pierwszej wersji. Ten plan świadomie stawia na minimum."
+  ],
+  "faq": [
+    {
+      "q": "A jeśli w przedsprzedaży nikt nie kupi?",
+      "a": "To też jest wynik i dowiadujesz się o nim po 4 tygodniach, a nie po 4 miesiącach nagrań. W planie ustalasz z góry próg, na przykład 5 wpłat, i co robisz, gdy go nie osiągniesz. Plan nie obiecuje sprzedaży. Pilnuje, żebyś nie nagrywał kursu, na który nikt nie czeka."
+    },
+    {
+      "q": "Nie mam sprzętu ani doświadczenia przed kamerą. Dam radę?",
+      "a": "Plan zakłada telefon albo kamerę w laptopie, mikrofon za rozsądną kwotę i nagranie ekranu. W szóstym tygodniu nagrywasz jedną lekcję próbną i pokazujesz ją dwóm kupującym, zanim ruszysz z resztą. Pierwsi kursanci płacą za wiedzę i twoją obecność, a nie za montaż."
+    },
+    {
+      "q": "Czym to się różni od planu, który wygeneruje mi ChatGPT?",
+      "a": "AI dobrze pomoże przy konspektach lekcji i mailach. Nie porozmawia z pięcioma osobami, które mogłyby kupić, nie poprosi nikogo o wpłatę i nie stanie przed kamerą. W planie te zadania mają gwiazdkę, jedno na tydzień, i leżą w kalendarzu z opisem, jak się do nich zabrać."
+    },
+    {
+      "q": "Ile godzin w tygodniu to zajmuje?",
+      "a": "Zwykle 3 do 5 godzin. Tygodnie nagrań są cięższe, dlatego kurs w tej wersji ma kilka krótkich modułów. Zadania są w kalendarzu Planline i można je przesuwać, gdy tydzień się posypie."
+    },
+    {
+      "q": "Co dostaję po zakupie?",
+      "a": "12 tygodni zadań z opisami za 19 zł jednorazowo. Plan od razu ląduje w Planline jako zadania w kalendarzu, od najbliższego poniedziałku. Planline ma 14 dni okresu próbnego bez podawania karty."
+    }
+  ],
+  "note": "Plan to lista kroków, a nie gwarancja sprzedaży kursu. Nie jest poradą prawną ani podatkową. Regulamin sprzedaży treści cyfrowych, zasady przyjmowania wpłat i sposób ich rozliczania ustal z prawnikiem i księgową.",
+  "phases": [
+    { "name": "Sprawdzenie pomysłu", "weeks": 4 },
+    { "name": "Program", "weeks": 2 },
+    { "name": "Nagrania", "weeks": 2 },
+    { "name": "Pierwsi kursanci", "weeks": 4 }
+  ],
+  "weeks": [
+    {
+      "name": "Dla kogo i po co",
+      "tasks": [
+        { "t": "Porozmawiaj z 5 osobami, które mogłyby kupić kurs", "star": true, "d": "Po 20 minut. Pytaj, co już próbowały, na czym utknęły i ile je to kosztuje. Nie opowiadaj o kursie. Zapisuj ich zdania dosłownie, przydadzą się na stronie." },
+        { "t": "Spisz pytania, na które odpowiadasz w kółko", "d": "Przejrzyj maile, wiadomości i notatki ze spotkań z ostatnich miesięcy. Jeśli to samo tłumaczysz piąty raz, masz kandydata na lekcję." },
+        { "t": "Opisz jedną przemianę: skąd dokąd prowadzi kurs", "d": "Jedno zdanie o tym, co kursant umie i ma na końcu, a czego nie miał na początku. Kurs „o wszystkim” trudno komukolwiek polecić." },
+        { "t": "Sprawdź, co o tym temacie już jest dostępne", "d": "Przejrzyj kilka kursów i książek. Zanotuj, czego w nich brakuje i co ty robisz inaczej w pracy z klientami. Istniejące kursy to dobry znak: ludzie za ten temat płacą." }
+      ]
+    },
+    {
+      "name": "Obietnica i zarys",
+      "tasks": [
+        { "t": "Pokaż zarys kursu 5 osobom i zapytaj o cenę", "star": true, "d": "Wyślij jedną stronę z obietnicą i modułami. Zapytaj wprost, czy by to kupili i ile byliby gotowi zapłacić. Grzeczne „fajne” potraktuj jak odpowiedź odmowną." },
+        { "t": "Napisz obietnicę kursu jednym zdaniem", "d": "Kto, co osiągnie i w jakim czasie pracy. Bez obiecywania zarobków. Jeśli zdanie nie mieści się w jednej linijce, kurs jest za szeroki." },
+        { "t": "Rozpisz 4 do 6 modułów w punktach", "d": "Każdy moduł to jeden krok na drodze do obietnicy i kończy się czymś zrobionym przez kursanta. Na razie same tytuły i po jednym zdaniu opisu." },
+        { "t": "Ustal cenę przedsprzedaży i cenę docelową", "d": "Pierwsza grupa płaci mniej w zamian za uwagi i cierpliwość do niedoróbek. Zapisz obie kwoty i datę, od której obowiązuje wyższa. Tej daty potem dotrzymaj." }
+      ]
+    },
+    {
+      "name": "Strona przedsprzedaży",
+      "tasks": [
+        { "t": "Opublikuj stronę przedsprzedaży z datą startu kursu", "star": true, "d": "Obietnica, dla kogo, moduły, cena, data startu i uczciwa informacja, że kurs dopiero powstaje. Gotowe, gdy obca osoba może zapłacić bez pisania do ciebie." },
+        { "t": "Podłącz płatność i zrób zakup testowy", "d": "Wybierz popularnego operatora płatności albo prosty link do zapłaty. Kup sam za najniższą możliwą kwotę i sprawdź, czy przychodzi potwierdzenie." },
+        { "t": "Ustal próg przedsprzedaży i plan na oba wyniki", "d": "Zapisz liczbę wpłat, przy której nagrywasz, na przykład 5. Zapisz też, co robisz poniżej progu: oddajesz wpłaty i wracasz do rozmów. Napisz o tym na stronie." },
+        { "t": "Przygotuj regulamin i sposób wystawiania faktur", "d": "Sprzedaż treści cyfrowych konsumentom ma swoje wymagania. Skorzystaj ze sprawdzonego wzoru lub pomocy prawnika, a o dokumentowaniu sprzedaży porozmawiaj z księgową." },
+        { "t": "Napisz wiadomość powitalną dla kupujących", "d": "Co kupili, kiedy start, czego się spodziewać do tego czasu i jak się z tobą skontaktować. Wysyłana automatycznie po wpłacie." }
+      ]
+    },
+    {
+      "name": "Przedsprzedaż",
+      "tasks": [
+        { "t": "Napisz osobiście do 30 osób z ofertą przedsprzedaży", "star": true, "d": "Zacznij od rozmówców z pierwszego tygodnia i byłych klientów. Każda wiadomość nawiązuje do sytuacji tej osoby i zawiera link. Rozłóż to na trzy wieczory po 10 wiadomości." },
+        { "t": "Opublikuj 3 posty o tym, dlaczego powstaje ten kurs", "d": "Pierwszy o problemie, drugi o tym, jak rozwiązujesz go z klientami, trzeci o przedsprzedaży. W każdym link. Pisz własnymi słowami, tak jak mówisz." },
+        { "t": "Wyślij maila o przedsprzedaży do swojej listy", "d": "Jeden mail na start i jeden dwa dni przed końcem. Krótko: dla kogo, co, cena teraz i później, link. Jeśli nie masz listy, pomiń i dopisz 10 osobistych wiadomości." },
+        { "t": "Zapisuj każdą wątpliwość i każde „nie”", "d": "Kto odmówił i dlaczego: cena, czas, temat, forma. Po tygodniu widać wzór. Ta lista jest cenna także wtedy, gdy przedsprzedaż się uda." },
+        { "t": "Podlicz przedsprzedaż i podejmij decyzję", "d": "W ostatnim dniu porównaj liczbę wpłat z progiem. Nagrywasz albo robisz to, co zapisałeś na wypadek mniejszej liczby. Poinformuj wszystkich kupujących tego samego dnia." }
+      ]
+    },
+    {
+      "name": "Program z kupującymi",
+      "tasks": [
+        { "t": "Zadzwoń do 3 kupujących i zapytaj, czego najbardziej potrzebują", "star": true, "d": "Po 15 minut. Zapytaj, z którym modułem wiążą największą nadzieję i czego się obawiają. Zaczynasz budować kurs od tego, za co naprawdę zapłacili." },
+        { "t": "Rozpisz lekcje: jedna lekcja, jeden wynik", "d": "Do każdego modułu 2 do 4 lekcji po 5 do 12 minut. Przy każdej zdanie zaczynające się od „po tej lekcji umiesz”. Jeśli nie umiesz go dokończyć, lekcja jest zbędna." },
+        { "t": "Zaprojektuj jedno ćwiczenie do każdego modułu", "d": "Zadanie na 20 do 30 minut, po którym kursant ma coś gotowego: tekst, arkusz, plan. Bez ćwiczeń kurs się ogląda, zamiast go przerabiać." },
+        { "t": "Wytnij jedną trzecią materiału", "d": "Przejdź listę lekcji i skreśl to, co jest ciekawe, ale nie prowadzi do obietnicy. Skreślone tematy zapisz jako pomysły na dodatki do kolejnej wersji." }
+      ]
+    },
+    {
+      "name": "Lekcja próbna",
+      "tasks": [
+        { "t": "Nagraj jedną lekcję i wyślij ją 2 kupującym", "star": true, "d": "Wybierz lekcję ze środka kursu. Poproś o szczerą odpowiedź na trzy pytania: czy słychać, czy tempo jest dobre, czy wiedzą, co zrobić po obejrzeniu. Popraw sposób nagrywania przed resztą." },
+        { "t": "Urządź stałe miejsce do nagrań", "d": "Ciche pomieszczenie, światło z okna lub lampa na twarz, mikrofon blisko ust. Zrób zdjęcie ustawienia, żeby odtworzyć je w 5 minut przy każdym nagraniu." },
+        { "t": "Wybierz platformę kursu i załóż konto", "d": "Kryteria na pierwszą wersję: łatwe wgrywanie wideo, dostęp po zakupie i wygodne oglądanie na telefonie. Wybierz w jeden wieczór, zmienić da się później." },
+        { "t": "Napisz konspekty lekcji w punktach", "d": "Do każdej lekcji 5 do 7 punktów i przykład z pracy. Nie pisz pełnego tekstu do czytania, bo brzmi sztucznie. Konspekt trzymasz obok kamery." }
+      ]
+    },
+    {
+      "name": "Nagrania: pierwsza połowa",
+      "tasks": [
+        { "t": "Nagraj wszystkie lekcje pierwszej połowy kursu", "star": true, "d": "Zarezerwuj dwa bloki po 2 godziny i nagrywaj lekcje jedna po drugiej. Powtarzaj lekcję tylko przy błędzie merytorycznym. Przejęzyczenia zostają." },
+        { "t": "Przytnij nagrania i nadaj im porządne nazwy", "d": "Utnij początek i koniec, nic więcej. Nazwij pliki numerem modułu i lekcji. Montaż ozdobny odłóż do wersji, o którą ktoś poprosi." },
+        { "t": "Przygotuj materiały do ćwiczeń z tych modułów", "d": "Arkusz, szablon albo lista kontrolna do pobrania. Prosty dokument z instrukcją na górze. Sprawdź, czy otwiera się na telefonie." },
+        { "t": "Wgraj lekcje na platformę i ułóż moduły", "d": "Tytuł lekcji, jedno zdanie opisu i plik do pobrania. Obejrzyj początek każdej lekcji po wgraniu, żeby wyłapać złe pliki i brak dźwięku." }
+      ]
+    },
+    {
+      "name": "Nagrania: druga połowa",
+      "tasks": [
+        { "t": "Nagraj pozostałe lekcje i zamknij nagrania", "star": true, "d": "Znów dwa bloki po 2 godziny. Na koniec tygodnia nagrania są skończone, nawet jeśli coś chciałbyś powtórzyć. Lista poprawek czeka na uwagi kursantów." },
+        { "t": "Nagraj krótkie powitanie i lekcję „jak przerabiać kurs”", "d": "Trzy minuty: ile czasu zarezerwować w tygodniu, w jakiej kolejności iść, gdzie zadawać pytania. Wielu kursantów odpada na samym początku, bo nie wie, jak zacząć." },
+        { "t": "Przejdź cały kurs z konta kursanta", "d": "Załóż konto testowe, kup dostęp i kliknij każdą lekcję i każdy plik. Zrób to na telefonie. Zapisz i popraw wszystko, co nie działa." },
+        { "t": "Zaplanuj cotygodniowe wiadomości do kursantów", "d": "Jedna wiadomość na tydzień kursu: co przerabiamy, jakie ćwiczenie, kiedy spotkanie na żywo. Napisz je teraz i ustaw wysyłkę z wyprzedzeniem." }
+      ]
+    },
+    {
+      "name": "Start kursu",
+      "tasks": [
+        { "t": "Otwórz kurs i poprowadź spotkanie startowe na żywo", "star": true, "d": "45 minut: każdy mówi, po co przyszedł, ty pokazujesz, jak przerabiać kurs, i ustalacie rytm. Kursant, którego znasz z imienia, rzadziej znika po drugim module." },
+        { "t": "Wyślij dostępy i sprawdź, czy każdy się zalogował", "d": "Dwa dni po wysyłce sprawdź listę logowań. Do osób, które nie weszły, napisz osobno. Często to tylko mail w spamie albo literówka w adresie." },
+        { "t": "Uruchom jedno miejsce na pytania", "d": "Grupa, wątek albo zwykły adres e-mail. Jedno, nie trzy. Napisz, jak szybko odpowiadasz, na przykład w ciągu jednego dnia roboczego." },
+        { "t": "Zapisuj pytania kursantów w jednym dokumencie", "d": "Każde pytanie z numerem lekcji, której dotyczy. Po kursie zobaczysz, które lekcje są niejasne i czego brakuje w programie." }
+      ]
+    },
+    {
+      "name": "Prowadzenie grupy",
+      "tasks": [
+        { "t": "Napisz do każdego kursanta, który utknął", "star": true, "d": "Sprawdź postępy na platformie. Do osób, które stoją od tygodnia, napisz jedno pytanie: na czym się zatrzymały. Odpowiedzi pokażą słabe miejsca kursu lepiej niż ankieta." },
+        { "t": "Poprowadź sesję pytań na żywo", "d": "Godzina, pytania zebrane wcześniej i z sali. Nagraj i wgraj do kursu jako dodatek. Zanotuj pytania, które powinny stać się osobną lekcją." },
+        { "t": "Dograj jedną brakującą lekcję", "d": "Wybierz temat, o który pyta najwięcej osób, i nagraj krótką lekcję uzupełniającą. Powiedz kursantom, że powstała dzięki ich pytaniom." },
+        { "t": "Pokaż pracę jednego kursanta za jego zgodą", "d": "Omów wykonane ćwiczenie w grupie albo w cotygodniowej wiadomości: co jest dobre i co można poprawić. Reszta widzi, że da się to zrobić." }
+      ]
+    },
+    {
+      "name": "Uwagi i poprawki",
+      "tasks": [
+        { "t": "Porozmawiaj z 3 kursantami o tym, co im dał kurs", "star": true, "d": "Po 20 minut. Zapytaj, co zrobili dzięki kursowi, co pominęli i komu by go polecili. Na koniec poproś o zgodę na zacytowanie jednego zdania z imieniem." },
+        { "t": "Wyślij krótką ankietę do całej grupy", "d": "Pięć pytań: najlepsza lekcja, najsłabsza lekcja, czego zabrakło, co było zbędne, ocena ogólna. Ustaw termin na odpowiedź i przypomnij raz." },
+        { "t": "Popraw 3 najsłabsze lekcje", "d": "Wybierz je na podstawie ankiety i dokumentu z pytaniami. Nagraj ponownie albo dopisz wyjaśnienie i przykład. Trzy lekcje, nie cały kurs." },
+        { "t": "Zbierz opinie i dodaj je na stronę kursu", "d": "Tylko prawdziwe wypowiedzi, za zgodą, podpisane imieniem. Najlepsze są konkretne: co ktoś zrobił po kursie, a nie że było miło." }
+      ]
+    },
+    {
+      "name": "Sprzedaż w pełnej cenie",
+      "tasks": [
+        { "t": "Otwórz sprzedaż kursu w cenie docelowej i ogłoś ją", "star": true, "d": "Zmień cenę na stronie, napisz post i maila. Powiedz wprost, że pierwsza grupa już przez kurs przeszła i co zostało dzięki niej poprawione." },
+        { "t": "Przepisz stronę sprzedaży na podstawie doświadczeń grupy", "d": "Wymień zapowiedzi na fakty: ile lekcji, ile godzin, co kursanci robili w ćwiczeniach. Dodaj odpowiedzi na wątpliwości zapisane w przedsprzedaży." },
+        { "t": "Policz godziny i przychód z pierwszej edycji", "d": "Ile godzin włożyłeś, ile wpłynęło, ile kosztowały narzędzia. Zobaczysz, od ilu sprzedaży kurs zaczyna się opłacać. Koszty i rozliczenie omów z księgową." },
+        { "t": "Zaplanuj promocję kursu na najbliższe 4 tygodnie", "d": "Jedno działanie w tygodniu: post z historią kursanta, mail, rozmowa u kogoś z branży, darmowa lekcja. Wpisz każde do kalendarza z konkretnym dniem." },
+        { "t": "Zdecyduj o formie kolejnej edycji", "d": "Stała sprzedaż czy kolejna grupa z datą startu. Wybierz jedno na podstawie tego, ile osób skończyło kurs i ile pracy kosztowało cię prowadzenie grupy." }
+      ]
+    }
+  ]
+}

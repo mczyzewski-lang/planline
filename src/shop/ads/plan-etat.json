@@ -1,0 +1,86 @@
+{
+  "audience": "Osoby pracujące na etacie, zainteresowane własną działalnością, freelancingiem i usługami jako dodatkowym źródłem dochodu. Wiek 25-45, duże i średnie miasta w Polsce.",
+  "hooks": [
+    {
+      "angle": "Problem",
+      "text": "Pomysł na własną firmę leży w głowie trzeci rok, a w poniedziałek znowu etat."
+    },
+    {
+      "angle": "Pytanie",
+      "text": "Co musi być prawdą, żeby złożyć wypowiedzenie bez strachu?"
+    },
+    {
+      "angle": "Liczba",
+      "text": "20 tygodni po godzinach. Od pomysłu do daty odejścia w kalendarzu."
+    },
+    {
+      "angle": "Kontrariański",
+      "text": "Nie zaczynaj od logo i rejestracji firmy. Zacznij od 10 rozmów."
+    },
+    {
+      "angle": "AI nie zrobi tego za ciebie",
+      "text": "AI napisze ci ofertę w minutę. Rozmowy z szefem i z pierwszym klientem nie odbędzie."
+    },
+    {
+      "angle": "North Star",
+      "text": "Jedno zadanie w tygodniu, które naprawdę przybliża odejście z etatu. Reszta mu pomaga."
+    },
+    {
+      "angle": "Koszt zwłoki",
+      "text": "Każdy miesiąc „jeszcze nie teraz” to miesiąc bez poduszki i bez pierwszego klienta."
+    },
+    {
+      "angle": "Prosto z mostu",
+      "text": "Plan odejścia z etatu rozpisany na 20 tygodni. 19 zł, od razu w kalendarzu."
+    }
+  ],
+  "ads": [
+    {
+      "angle": "Problem",
+      "primary": "Po pracy siadasz do pomysłu na własną firmę i nie wiesz, od czego zacząć. Strona? Rejestracja? ZUS?\n\nTen plan układa to w kolejności. Najpierw jedna usługa i 10 rozmów. Potem pierwsze płatne zlecenie po godzinach. Potem poduszka i policzony próg odejścia. Wypowiedzenie dopiero na końcu.\n\n20 tygodni, tydzień po tygodniu. Każde zadanie z opisem, jak je zrobić.\n\nKosztuje 19 zł, jednorazowo. Po zakupie plan ląduje w kalendarzu Planline jako gotowe zadania i startuje w najbliższy poniedziałek.",
+      "headline": "Z etatu na własną firmę: plan",
+      "description": "20 tygodni zadań w kalendarzu. 19 zł.",
+      "cta": "Zobacz plan"
+    },
+    {
+      "angle": "North Star",
+      "primary": "Kiedy budujesz firmę po godzinach, masz może 4 godziny w tygodniu. Nie możesz ich wydać na poprawianie logo.\n\nDlatego każdy tydzień tego planu ma jedno zadanie North Star. W drugim tygodniu to 10 rozmów z możliwymi klientami. W szóstym pierwsze płatne zlecenie. W dwunastym policzony próg odejścia.\n\nReszta zadań tygodnia tylko mu pomaga. Jeśli zrobisz jedno, i tak idziesz do przodu.\n\nPlan na 20 tygodni, 19 zł jednorazowo. Od razu w kalendarzu Planline.",
+      "headline": "Jedno ważne zadanie na tydzień",
+      "description": "Plan odejścia z etatu na 20 tygodni.",
+      "cta": "Dowiedz się więcej"
+    },
+    {
+      "angle": "AI nie zrobi tego za ciebie",
+      "primary": "AI pomoże ci nazwać usługę, napisać ofertę i policzyć stawkę. To dobra pomoc.\n\nAle nie zadzwoni do 20 znajomych. Nie poprosi klienta o zaliczkę. Nie usiądzie z tobą do rozmowy o pieniądzach w domu i nie powie szefowi, że odchodzisz.\n\nTen plan pokazuje, które z tych rzeczy zrobić w którym tygodniu, żeby przejście z etatu na swoje oprzeć na liczbach.\n\n20 tygodni zadań z opisami. 19 zł, płacisz raz. Plan wczytuje się do kalendarza Planline i startuje w poniedziałek.",
+      "headline": "Tych kroków AI za ciebie nie zrobi",
+      "description": "Gotowy plan: z etatu na własną firmę.",
+      "cta": "Zobacz plan"
+    }
+  ],
+  "video": [
+    {
+      "shot": "Wieczór, biurowiec. Kobieta wychodzi z pracy z laptopem pod pachą, w tle gasną światła na piętrze.",
+      "line": "Pomysł na swoje masz od dawna."
+    },
+    {
+      "shot": "Kuchenny stół, lampka, otwarty notes z listą pomysłów i przekreśleniami.",
+      "line": "Tylko od czego zacząć po ośmiu godzinach pracy?"
+    },
+    {
+      "shot": "Zbliżenie na telefon z Planline: tydzień 2, zadanie z gwiazdką „10 rozmów z możliwymi klientami”.",
+      "line": "Od jednego zadania w tygodniu."
+    },
+    {
+      "shot": "Kawiarnia, rozmowa dwóch osób przy kawie, ona notuje w zeszycie.",
+      "line": "Tego AI nie zrobi za ciebie."
+    },
+    {
+      "shot": "Biurko w domu, kciuk odhacza zadanie w telefonie, obok kubek i wydrukowana oferta.",
+      "line": "20 tygodni. Od pomysłu do daty odejścia."
+    },
+    {
+      "shot": "Poranek, ta sama kobieta otwiera laptop przy oknie we własnym mieszkaniu, spokojny uśmiech.",
+      "line": "Gotowy plan w Planline. 19 zł, jednorazowo."
+    }
+  ]
+}

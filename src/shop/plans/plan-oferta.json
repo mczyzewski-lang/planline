@@ -1,0 +1,180 @@
+{
+  "id": "plan-oferta",
+  "path": "/plan-oferta",
+  "order": 10,
+  "category": "Oferta i ceny",
+  "title": "Oferta, którą łatwo kupić",
+  "productName": "Gotowy plan: oferta, którą łatwo kupić (12 tygodni)",
+  "head": "Oferta, którą",
+  "em": "łatwo kupić",
+  "start": "Robisz wszystko dla wszystkich i każdą wycenę piszesz od zera",
+  "goal": "Jedna jasna oferta z ceną, zakresem i dowodem, sprawdzona w rozmowach",
+  "lead": "Plan dla osób sprzedających usługi w pojedynkę. Przez 12 tygodni wybierasz jedną usługę, ustalasz jej zakres i cenę, zbierasz dowody i sprawdzasz ofertę w rozmowach z prawdziwymi klientami. Co tydzień wiesz, co jest do zrobienia.",
+  "pains": [
+    "Na pytanie „czym się zajmujesz” odpowiadam inaczej za każdym razem.",
+    "Każdą wycenę piszę od nowa i zgaduję cenę, a klient i tak znika po mailu.",
+    "Biorę wszystko, co wpadnie, bo boję się, że zawężenie zabierze mi zlecenia."
+  ],
+  "outcomes": [
+    "Jedna usługa na pierwszym miejscu, z obietnicą zapisaną w jednym zdaniu.",
+    "Oferta na jednej stronie: dla kogo, zakres, przebieg, termin i jedna cena.",
+    "Trzy opinie klientów i jeden opisany przykład zlecenia jako dowód.",
+    "Minimum 5 odbytych rozmów z ceną podaną wprost i oferta poprawiona po nich."
+  ],
+  "forWho": [
+    "Dla freelancerów i ekspertów, którzy mają za sobą przynajmniej kilka płatnych zleceń.",
+    "Dla osób, które robią dobrą robotę, ale nie umieją powiedzieć krótko, co sprzedają.",
+    "Dla tych, którzy chcą przestać pisać każdą wycenę od zera."
+  ],
+  "notFor": [
+    "Nie dla osób bez żadnego zlecenia na koncie. Plan opiera się na twoich dotychczasowych klientach.",
+    "Nie dla firm z działem sprzedaży i rozbudowanym cennikiem. Tu budujesz jedną ofertę."
+  ],
+  "faq": [
+    {
+      "q": "Co dokładnie dostaję za 19 zł?",
+      "a": "Plan na 12 tygodni rozpisany na zadania. Po zakupie od razu trafia do twojego kalendarza w Planline. Każdy tydzień ma jedno zadanie North Star oznaczone gwiazdką i kilka zadań, które je przygotowują. Każde zadanie ma opis, jak je zrobić. Płacisz raz, 19 zł."
+    },
+    {
+      "q": "Nie mam czasu. Ile to zajmuje w tygodniu?",
+      "a": "Od 2 do 5 godzin, w kilku krótkich posiedzeniach. Plan startuje w najbliższy poniedziałek. Zadania możesz przesuwać w kalendarzu, gdy trafi się gorszy tydzień."
+    },
+    {
+      "q": "Czym to się różni od darmowej checklisty albo odpowiedzi z ChatGPT?",
+      "a": "Lista mówi, co warto zrobić. Tu masz kolejność, terminy i jedno najważniejsze zadanie na tydzień. AI pomoże ci zredagować ofertę, ale nie zadzwoni do twoich klientów i nie powie ceny na głos. Te zadania są w planie oznaczone gwiazdką."
+    },
+    {
+      "q": "Czy to zadziała w mojej branży?",
+      "a": "Plan nie zależy od branży. Sprawdza się przy usługach sprzedawanych bezpośrednio klientowi: projektowanie, marketing, IT, szkolenia, księgowość, tłumaczenia, doradztwo. Przykłady w opisach zadań dopasujesz do siebie."
+    },
+    {
+      "q": "Co, jeśli wypadnę z rytmu?",
+      "a": "Przesuwasz zaległe zadania na kolejny tydzień i idziesz dalej. Jeśli brakuje czasu, zrób tylko zadanie z gwiazdką. Ono przesuwa cel najbardziej. Planline możesz wypróbować przez 14 dni bez podawania karty."
+    }
+  ],
+  "note": "Plan to lista kroków do samodzielnego wykonania. Nie jest poradą prawną, podatkową ani finansową i nie gwarantuje sprzedaży. Wynik zależy od twojej pracy, branży i rynku. Wzory umów i zasady płatności skonsultuj z prawnikiem lub księgową.",
+  "phases": [
+    { "name": "Wybór", "weeks": 3 },
+    { "name": "Budowa oferty", "weeks": 4 },
+    { "name": "Test w rozmowach", "weeks": 3 },
+    { "name": "Powtarzalność", "weeks": 2 }
+  ],
+  "weeks": [
+    {
+      "name": "Przegląd dotychczasowych zleceń",
+      "tasks": [
+        { "t": "Wybierz 3 zlecenia, które chcesz powtarzać", "star": true, "d": "Spójrz na listę zleceń i zaznacz trzy, które dały ci dobre pieniądze, zadowolonego klienta i nie zmęczyły cię ponad miarę. To z nich powstanie oferta. Gotowe, gdy przy każdym umiesz napisać jedno zdanie, dlaczego właśnie to." },
+        { "t": "Spisz wszystkie zlecenia z ostatnich 12 miesięcy", "d": "Otwórz faktury i skrzynkę. W arkuszu wpisz: klient, co zrobiłeś, kwota, miesiąc. Nie oceniaj, tylko spisuj. Zajmie to około godziny." },
+        { "t": "Policz, ile godzin zajęło każde zlecenie", "d": "Dopisz kolumnę z godzinami, razem z mailami, poprawkami i spotkaniami. Szacuj, jeśli nie mierzyłeś czasu. Podziel kwotę przez godziny i zobacz, które zlecenia opłacały się najbardziej." },
+        { "t": "Zaznacz klientów, z którymi dobrze się pracowało", "d": "Przy każdym zleceniu postaw plus albo minus: czy klient płacił w terminie, szanował ustalenia i czy chciałbyś pięciu takich. Minusy też są informacją." },
+        { "t": "Spisz prośby, na które zgadzasz się niechętnie", "d": "Wypisz rodzaje zleceń, które bierzesz tylko dlatego, że ktoś zapytał. Przy każdym zanotuj, ile takich było w roku. Ta lista przyda się w trzecim tygodniu." }
+      ]
+    },
+    {
+      "name": "Jeden klient, jeden problem",
+      "tasks": [
+        { "t": "Zadzwoń do 3 klientów i zapytaj, po co cię wynajęli", "star": true, "d": "Wybierz klientów z trzech najlepszych zleceń. Zapytaj, co się działo, zanim się odezwali, i co zmieniło się po twojej pracy. Słuchaj i notuj dosłownie. 15 minut na rozmowę wystarczy." },
+        { "t": "Przygotuj 5 pytań do rozmów z klientami", "d": "Na przykład: co było problemem, czego próbowali wcześniej, czemu wybrali ciebie, co dała współpraca, komu by cię polecili. Pytania otwarte, bez podpowiadania odpowiedzi." },
+        { "t": "Umów trzy rozmowy krótką wiadomością", "d": "Napisz trzy zdania: że porządkujesz ofertę, że prosisz o 15 minut i dwa terminy do wyboru. Wyślij do pięciu osób, bo nie każdy odpisze." },
+        { "t": "Opisz swojego klienta na pół strony", "d": "Po rozmowach zapisz: kim jest, w jakiej sytuacji się odzywa, co go do tego popycha i czego się obawia. Opisuj jedną konkretną osobę, a nie uśrednioną grupę." },
+        { "t": "Zapisz problem klienta jego słowami", "d": "Wybierz z notatek 5 zdań, które klienci powiedzieli dosłownie. Te sformułowania trafią później do oferty. Jeśli brzmią jak twój branżowy język, wróć do notatek." }
+      ]
+    },
+    {
+      "name": "Decyzja: co sprzedajesz",
+      "tasks": [
+        { "t": "Zdecyduj, którą jedną usługę stawiasz na pierwszym miejscu", "star": true, "d": "Jedna usługa dla jednego typu klienta. Pozostałe zlecenia nadal możesz brać, ale tę jedną pokazujesz i o niej mówisz. Zapisz decyzję jednym zdaniem i nie zmieniaj jej do końca planu." },
+        { "t": "Napisz obietnicę oferty w jednym zdaniu", "d": "Wzór: pomagam komu, w czym, żeby co. Bez przymiotników. Zrób 10 wersji w 20 minut i wybierz tę, którą bez wstydu powiesz przez telefon." },
+        { "t": "Sprawdź zdanie na osobie spoza branży", "d": "Przeczytaj obietnicę komuś, kto nie zna twojej pracy, i poproś, żeby powtórzył własnymi słowami, co robisz. Jeśli się myli, upraszczaj zdanie, aż trafi." },
+        { "t": "Spisz listę zleceń, których już nie pokazujesz", "d": "Weź listę z pierwszego tygodnia i zdecyduj, co znika ze strony i z profili. Nie musisz odmawiać stałym klientom. Chodzi o to, co widzi nowa osoba." }
+      ]
+    },
+    {
+      "name": "Zakres i przebieg pracy",
+      "tasks": [
+        { "t": "Ustal zakres: co wchodzi w cenę, a co nie", "star": true, "d": "Wypisz w dwóch kolumnach, co klient dostaje i czego oferta nie obejmuje. Podaj liczby: ile wersji, ile rund poprawek, ile spotkań. Gotowe, gdy klient nie musi o nic dopytywać." },
+        { "t": "Rozpisz przebieg pracy na 3-5 etapów", "d": "Nazwij każdy etap, napisz, co się w nim dzieje i co klient dostaje na koniec. Klient kupuje chętniej, gdy widzi drogę od pierwszej rozmowy do odbioru." },
+        { "t": "Ustal termin realizacji", "d": "Policz, ile dni roboczych zajmuje zlecenie przy twoim obecnym obłożeniu, i dodaj 20 procent zapasu. W ofercie podasz jedną liczbę, na przykład „3 tygodnie od wpłaty zaliczki”." },
+        { "t": "Spisz, czego potrzebujesz od klienta na start", "d": "Lista materiałów, dostępów i decyzji, bez których nie zaczniesz. Maksymalnie 7 punktów. Wyślesz ją każdemu nowemu klientowi w dniu startu." },
+        { "t": "Określ, co się dzieje, gdy klient chce więcej", "d": "Zapisz stawkę albo cenę za dodatkowe poprawki i prace spoza zakresu. Jedno zdanie w ofercie oszczędza trudnej rozmowy w połowie zlecenia." }
+      ]
+    },
+    {
+      "name": "Cena",
+      "tasks": [
+        { "t": "Ustal jedną cenę i powiedz ją komuś na głos", "star": true, "d": "Wybierz konkretną kwotę zamiast widełek. Powiedz ją głośno osobie, której ufasz, w zdaniu „ta usługa kosztuje tyle”. Powtarzaj, aż przestaniesz dodawać „ale możemy porozmawiać”." },
+        { "t": "Policz koszt wykonania zlecenia", "d": "Godziny pracy razy stawka, poniżej której nie schodzisz, plus narzędzia, podwykonawcy i podatki. Ta kwota to podłoga. Cena w ofercie ma być wyraźnie wyżej." },
+        { "t": "Sprawdź 5 cen podobnych usług na rynku", "d": "Poszukaj cenników, ofert i ogłoszeń osób o podobnym doświadczeniu. Zapisz kwoty i co obejmują. Szukasz orientacji, a nie średniej do skopiowania." },
+        { "t": "Ustal zasady płatności", "d": "Zdecyduj o zaliczce, terminie płatności reszty i formie rozliczenia. Zapisz to w dwóch zdaniach. Jeśli nie wiesz, jak ująć to na fakturze, zapytaj księgową." },
+        { "t": "Dodaj wariant rozszerzony oferty", "d": "Dopisz jedną droższą wersję z konkretnym dodatkiem, na przykład wdrożeniem albo opieką przez miesiąc. Dwie opcje wystarczą. Przy trzech i więcej klient zaczyna się wahać." }
+      ]
+    },
+    {
+      "name": "Dowód",
+      "tasks": [
+        { "t": "Poproś 3 klientów o opinię na piśmie", "star": true, "d": "Napisz do klientów z rozmów z drugiego tygodnia. Podeślij trzy pytania pomocnicze: sytuacja przed, przebieg współpracy, co mają teraz. Zapytaj o zgodę na publikację z imieniem i nazwą firmy." },
+        { "t": "Opisz jedno zlecenie jako przykład", "d": "Pół strony: punkt wyjścia klienta, co zrobiłeś krok po kroku, co klient ma teraz. Pisz o faktach i liczbach, które możesz potwierdzić. Daj klientowi do przeczytania przed publikacją." },
+        { "t": "Zbierz materiały, które pokazują efekt pracy", "d": "Zrzuty ekranu, zdjęcia, fragmenty realizacji, liczby przed i po. Wrzuć wszystko do jednego folderu. Usuń dane, których klient nie pozwolił pokazywać." },
+        { "t": "Napisz 3 zdania o sobie pod ofertę", "d": "Ile lat to robisz, dla kogo pracowałeś i jedna rzecz, która wyróżnia twój sposób pracy. Bez życiorysu. Dodaj aktualne zdjęcie twarzy." }
+      ]
+    },
+    {
+      "name": "Oferta na jednej stronie",
+      "tasks": [
+        { "t": "Pokaż ofertę 2 osobom podobnym do twoich klientów", "star": true, "d": "Daj im stronę do przeczytania i przez 3 minuty nic nie tłumacz. Potem zapytaj, co kupują, za ile i czego nie rozumieją. Zapisz każde pytanie. To lista poprawek." },
+        { "t": "Napisz ofertę na jednej stronie", "d": "Kolejność: dla kogo i jaki problem, obietnica, zakres, przebieg, termin, cena, dowód, jak zacząć. Użyj zdań klientów z drugiego tygodnia. Jedna strona A4, nie więcej." },
+        { "t": "Dopisz odpowiedzi na 5 najczęstszych pytań", "d": "Przypomnij sobie, o co klienci pytają przed decyzją: termin, poprawki, płatność, faktura, co jeśli coś pójdzie inaczej. Odpowiedz na każde w dwóch zdaniach." },
+        { "t": "Zrób z oferty plik PDF i podstronę", "d": "Ta sama treść w dwóch formach: plik do wysłania mailem i link do wklejenia w wiadomości. Sprawdź na telefonie, czy cenę widać bez powiększania." },
+        { "t": "Ustal jeden następny krok dla klienta", "d": "Zdecyduj, co klient robi po przeczytaniu: umawia 20 minut rozmowy albo odpisuje na maila. Jeden przycisk, jeden link. Usuń z oferty pozostałe drogi kontaktu." }
+      ]
+    },
+    {
+      "name": "Pierwsze wysyłki",
+      "tasks": [
+        { "t": "Wyślij ofertę do 10 osób z listy", "star": true, "d": "Każda wiadomość osobno, z jednym zdaniem napisanym tylko dla tej osoby. Zaproponuj 20 minut rozmowy i podaj dwa terminy. Wyślij wszystkie jednego dnia, żeby nie odkładać." },
+        { "t": "Zrób listę 20 osób, które mogą potrzebować tej usługi", "d": "Dawni klienci, osoby, które kiedyś pytały o wycenę, znajomi z branży klienta, kontakty z LinkedIn. Przy każdym nazwisku dopisz, skąd się znacie i dlaczego akurat ta osoba." },
+        { "t": "Napisz wiadomość z ofertą w 5 zdaniach", "d": "Powód, dla którego piszesz, obietnica, link do oferty, propozycja rozmowy, podpis. Bez załączników w pierwszej wiadomości i bez przeprosin, że zawracasz głowę." },
+        { "t": "Przygotuj plan rozmowy na 20 minut", "d": "10 minut pytań o sytuację klienta, 5 minut o ofercie, 5 minut na cenę i następny krok. Zapisz pytania na kartce. Cenę podajesz ty, zanim klient o nią zapyta." },
+        { "t": "Załóż tabelę rozmów", "d": "Kolumny: osoba, data wysyłki, odpowiedź, data rozmowy, zastrzeżenia, decyzja. Uzupełniaj tego samego dnia. Bez tej tabeli po miesiącu nie będziesz wiedzieć, co poprawić." }
+      ]
+    },
+    {
+      "name": "Rozmowy z ceną",
+      "tasks": [
+        { "t": "Przeprowadź 3 rozmowy i podaj cenę bez tłumaczenia się", "star": true, "d": "Powiedz kwotę jednym zdaniem i zamilknij. Niech pierwszy odezwie się klient. Po rozmowie zapisz dosłownie, co odpowiedział. Trzy rozmowy w tygodniu to pełny wynik." },
+        { "t": "Wyślij ofertę do kolejnych 10 osób", "d": "Druga połowa listy z ósmego tygodnia. Jeśli pierwsza wiadomość nie dawała odpowiedzi, zmień pierwsze zdanie i temat maila, a resztę zostaw." },
+        { "t": "Przypomnij się osobom, które nie odpisały", "d": "Po 5 dniach roboczych wyślij dwa zdania: nawiązanie do poprzedniej wiadomości i pytanie, czy temat jest teraz aktualny. Jedno przypomnienie wystarczy." },
+        { "t": "Zapisz zastrzeżenia klientów po każdej rozmowie", "d": "W tabeli rozmów notuj, na czym klient się zatrzymał: cena, termin, zakres, zaufanie, brak potrzeby. Pisz cytaty, a nie własne interpretacje." }
+      ]
+    },
+    {
+      "name": "Poprawki po rozmowach",
+      "tasks": [
+        { "t": "Poproś o decyzję każdą osobę po rozmowie", "star": true, "d": "Napisz albo zadzwoń z prostym pytaniem: zaczynamy czy nie teraz. Odmowa też jest wynikiem. Zapytaj wtedy, co musiałoby się zmienić. Gotowe, gdy w tabeli nie ma pozycji „czekam”." },
+        { "t": "Wypisz 3 najczęstsze zastrzeżenia", "d": "Przejrzyj tabelę i policz, co powtarzało się najczęściej. Jeśli jedno zastrzeżenie padło w trzech rozmowach, to sprawa oferty, a nie klienta." },
+        { "t": "Popraw ofertę w trzech miejscach", "d": "Na każde częste zastrzeżenie odpowiedz zmianą w treści: doprecyzuj zakres, dodaj dowód, przepisz niejasne zdanie. Zmień tylko te trzy rzeczy i zapisz nową wersję z datą." },
+        { "t": "Zdecyduj, czy cena zostaje", "d": "Jeśli nikt nie mrugnął przy cenie, rozważ podniesienie. Jeśli wszyscy odpadali przy cenie, sprawdź najpierw, czy rozmawiasz z właściwymi osobami. Zapisz decyzję i powód." },
+        { "t": "Przeprowadź 2 rozmowy z poprawioną ofertą", "d": "Umów dwie kolejne osoby z listy albo z poleceń i przejdź ten sam plan rozmowy. Porównaj reakcje z poprzednimi. Razem masz wtedy minimum pięć rozmów." }
+      ]
+    },
+    {
+      "name": "Ta sama oferta wszędzie",
+      "tasks": [
+        { "t": "Ogłoś ofertę publicznie jednym wpisem", "star": true, "d": "Napisz na LinkedIn albo tam, gdzie są twoi klienci: komu pomagasz, w czym, jak wygląda współpraca i jak się umówić. Podaj link. Opublikuj rano w dzień roboczy i odpowiedz na każdy komentarz." },
+        { "t": "Podmień opis na stronie i w profilach", "d": "Strona główna, nagłówek profilu, opis w wizytówce Google, bio. Wszędzie ta sama obietnica z trzeciego tygodnia i link do oferty. Usuń stare listy usług." },
+        { "t": "Dodaj ofertę do stopki maila", "d": "Jedno zdanie z obietnicą i link. Każdy mail, który wysyłasz, zaczyna wtedy pracować na ofertę. Zajmie to 5 minut." },
+        { "t": "Napisz odpowiedź na zapytania spoza oferty", "d": "Gotowe trzy zdania: dziękujesz, mówisz, czym się teraz zajmujesz, i polecasz kogoś albo podajesz warunki wyjątku. Zapisz jako szablon w poczcie." }
+      ]
+    },
+    {
+      "name": "Stały rytm sprzedaży",
+      "tasks": [
+        { "t": "Wyślij ofertę do 5 nowych osób i ustal stały dzień wysyłki", "star": true, "d": "Wybierz jeden dzień i godzinę w tygodniu na wysyłkę oferty. Zrób to pierwszy raz teraz, do pięciu osób spoza dotychczasowej listy. Wpisz to do kalendarza jako powtarzające się zadanie." },
+        { "t": "Podsumuj 12 tygodni w liczbach", "d": "Ile wysłanych ofert, ile odpowiedzi, ile rozmów, ile decyzji na tak. Zapisz obok, co zadziałało najlepiej. Te liczby to twój punkt odniesienia na kolejny kwartał." },
+        { "t": "Przygotuj wzór zamówienia lub umowy pod ofertę", "d": "Przenieś zakres, termin, cenę i zasady płatności do dokumentu, który klient może zaakceptować. Jeśli korzystasz z gotowego wzoru, daj go do sprawdzenia prawnikowi." },
+        { "t": "Uzupełniaj listę kontaktów co tydzień", "d": "Dopisz 10 nowych nazwisk i ustal, skąd weźmiesz kolejne: polecenia, wydarzenia branżowe, komentarze pod wpisami. Lista ma zawsze mieć zapas na dwa tygodnie wysyłek." },
+        { "t": "Zapisz, co sprawdzisz w ofercie za 3 miesiące", "d": "Wybierz jedną rzecz do przetestowania: cenę, wariant rozszerzony albo nową grupę klientów. Wpisz datę przeglądu do kalendarza. Do tego czasu oferty nie ruszasz." }
+      ]
+    }
+  ]
+}

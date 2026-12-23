@@ -1,0 +1,180 @@
+{
+  "id": "plan-google-lokalnie",
+  "path": "/plan-klienci-lokalni",
+  "order": 24,
+  "category": "Klienci",
+  "title": "Klienci lokalni z Google",
+  "productName": "Gotowy plan: klienci lokalni z Google (12 tygodni)",
+  "head": "Niech okolica",
+  "em": "znajdzie cię w Google",
+  "start": "Robisz dobrą robotę, ale w Google widać konkurencję, a nie ciebie",
+  "goal": "Pełna wizytówka Google, świeże opinie i strona, z której ludzie dzwonią",
+  "lead": "Dla lokalnych usługodawców: od hydraulika po gabinet. Przez 12 tygodni porządkujesz wizytówkę Google, zbierasz opinie od prawdziwych klientów, wgrywasz zdjęcia, stawiasz prostą stronę i ustawiasz ją pod lokalne frazy.",
+  "pains": [
+    "Klienci mówią, że ledwo mnie znaleźli. Firma dwie ulice dalej wyskakuje pierwsza.",
+    "Mam wizytówkę w Google, ale założyłem ją lata temu i nie pamiętam hasła.",
+    "Zadowoleni klienci nic nie piszą. Jedyna świeża opinia to ta jedna zła."
+  ],
+  "outcomes": [
+    "Zweryfikowana wizytówka Google wypełniona do końca: kategorie, usługi, godziny, obszar, opis.",
+    "Co najmniej 20 próśb o opinię wysłanych do klientów i stały moment, w którym o nią prosisz.",
+    "30 własnych zdjęć z pracy w wizytówce i prosta strona z numerem telefonu na samej górze.",
+    "Zapisane liczby z pierwszego i ostatniego tygodnia: telefony, prośby o trasę, pozycje na 5 fraz."
+  ],
+  "forWho": [
+    "Dla firm, do których klient przychodzi lub które dojeżdżają do klienta w jednej okolicy.",
+    "Dla usługodawców, którzy żyją z poleceń i chcą dołożyć do nich drugi stały kanał.",
+    "Dla właścicieli, którzy zrobią to sami telefonem, po godzinach, bez agencji."
+  ],
+  "notFor": [
+    "Nie dla sklepów internetowych i firm sprzedających na całą Polskę. Tu chodzi o mapę i okolicę.",
+    "Nie dla tych, którzy chcą kupić opinie albo dopisać je sami. Plan opiera się na prawdziwych klientach."
+  ],
+  "faq": [
+    {
+      "q": "Co dokładnie dostaję?",
+      "a": "Plan na 12 tygodni, który od razu po zakupie pojawia się w Planline jako zadania w kalendarzu. Każdy tydzień ma jedno zadanie North Star i 3-4 pomocnicze, z opisem krok po kroku. Kosztuje 19 zł jednorazowo. Start w najbliższy poniedziałek."
+    },
+    {
+      "q": "Pracuję od rana do wieczora. Kiedy mam to robić?",
+      "a": "Plan zakłada 2-3 godziny w tygodniu. Większość zadań zrobisz telefonem: w aucie między zleceniami albo wieczorem. Gdy tydzień jest pełny, robisz tylko zadanie z gwiazdką. Resztę przesuwasz w kalendarzu jednym ruchem."
+    },
+    {
+      "q": "Po co mi plan, skoro poradniki o wizytówce Google są za darmo?",
+      "a": "Poradnik czyta się raz i odkłada. Tutaj każdy krok ma swój tydzień w kalendarzu i wiesz, który jest najważniejszy. AI napisze ci opis firmy. Nie poprosi klienta o opinię i nie zrobi zdjęcia skończonej łazienki."
+    },
+    {
+      "q": "Czy to zadziała w mojej branży i w małej miejscowości?",
+      "a": "Kroki są takie same dla fryzjera, mechanika, fizjoterapeuty i ekipy remontowej. W małej miejscowości konkurencja w Google bywa słabsza, więc porządna wizytówka wyróżnia się szybciej. Pozycji w wynikach nikt nie może obiecać i my też tego nie robimy."
+    },
+    {
+      "q": "Nie znam się na stronach internetowych. Dam radę?",
+      "a": "Tak. Strona w tym planie to jedna prosta podstrona z kreatora: usługi, okolica, opinie, telefon. Zadania mówią, co na niej napisać i w jakiej kolejności. Możesz też zlecić samo postawienie strony i dać wykonawcy gotową treść. Planline ma 14 dni okresu próbnego bez karty."
+    }
+  ],
+  "note": "Plan to lista kroków, a nie gwarancja pozycji w Google ani liczby klientów. O wynikach wyszukiwania decyduje Google i może zmieniać swoje zasady. Opinie zbieraj tylko od prawdziwych klientów i bez nagród za wystawienie.",
+  "phases": [
+    { "name": "Wizytówka", "weeks": 3 },
+    { "name": "Opinie i wpisy", "weeks": 3 },
+    { "name": "Strona i lokalne frazy", "weeks": 3 },
+    { "name": "Telefon i stały rytm", "weeks": 3 }
+  ],
+  "weeks": [
+    {
+      "name": "Wizytówka pod twoją kontrolą",
+      "tasks": [
+        { "t": "Przejmij lub załóż wizytówkę Google i zacznij weryfikację", "star": true, "d": "Wyszukaj nazwę firmy w Mapach Google. Jeśli wizytówka istnieje, kliknij przejęcie własności. Jeśli nie, załóż nową. Weryfikacja kodem lub nagraniem wideo trwa kilka dni, dlatego zaczynasz od niej." },
+        { "t": "Wyszukaj swoją usługę tak, jak robi to klient", "d": "W oknie prywatnym wpisz 5 fraz typu „usługa + miejscowość”. Zapisz, czy jesteś w trójce na mapie i kto stoi wyżej. To twój punkt wyjścia do porównania w tygodniu 12." },
+        { "t": "Zapisz liczby wyjściowe z ostatniego miesiąca", "d": "Ile było telefonów od nowych klientów i skąd przyszli. Jeśli masz dostęp do statystyk wizytówki, zapisz połączenia, prośby o trasę i wejścia na stronę. Bez tego nie ocenisz, czy praca coś dała." },
+        { "t": "Znajdź i zgłoś zdublowane wizytówki firmy", "d": "Szukaj po nazwie, starym adresie i numerze telefonu. Duplikaty rozdzielają opinie i mylą klientów. Zgłoś je przez „Zaproponuj zmianę” albo poproś pomoc Google o połączenie." },
+        { "t": "Ustal jeden zapis nazwy, adresu i telefonu", "d": "Zapisz w notatkach dokładną wersję: nazwa bez dopisków reklamowych, adres ze skrótami pisanymi zawsze tak samo, jeden numer. Tej wersji będziesz używać wszędzie przez cały plan." }
+      ]
+    },
+    {
+      "name": "Profil wypełniony do końca",
+      "tasks": [
+        { "t": "Wybierz kategorię główną i wypełnij wszystkie pola profilu", "star": true, "d": "Kategoria główna to usługa, z której żyjesz, nie najszersza z listy. Podejrzyj, jaką mają firmy z góry wyników. Uzupełnij każde pole, które Google pokazuje. Gotowe, gdy profil nie podpowiada już braków." },
+        { "t": "Ustaw godziny otwarcia, także na święta", "d": "Wpisz godziny, w których naprawdę odbierasz telefon. Dodaj godziny specjalne na najbliższe święta. Klient, który przyjechał pod zamknięte drzwi, zwykle zostawia jedną gwiazdkę." },
+        { "t": "Dodaj listę usług z krótkimi opisami i ceną „od”", "d": "Każda usługa osobno, nazwana tak, jak mówią klienci, np. „wymiana baterii łazienkowej”. Jedno, dwa zdania opisu. Cena „od” odsiewa telefony od osób szukających czegoś innego." },
+        { "t": "Zaznacz obszar, w którym naprawdę działasz", "d": "Wpisz miejscowości i dzielnice, do których dojeżdżasz bez dopłaty. Zbyt szeroki obszar nie poprawi widoczności, a przyniesie zapytania z miejsc, gdzie ci się nie opłaca jechać." },
+        { "t": "Napisz opis firmy zwykłym językiem", "d": "Do 750 znaków: co robisz, gdzie, dla kogo, co cię wyróżnia, jak się umówić. Pierwsze dwa zdania są najważniejsze, bo resztę Google zwija. Bez haseł w rodzaju „najwyższa jakość”." }
+      ]
+    },
+    {
+      "name": "Zdjęcia z prawdziwej pracy",
+      "tasks": [
+        { "t": "Zrób i wgraj 15 własnych zdjęć z pracy", "star": true, "d": "Telefonem, w dzień, poziomo. Skończone realizacje, miejsce pracy, sprzęt, ty lub ekipa przy robocie. Bez zdjęć z banków zdjęć. Wgrywaj po kilka przez cały tydzień, nie wszystkie naraz." },
+        { "t": "Ustaw logo i zdjęcie główne wizytówki", "d": "Zdjęcie główne ma pokazywać efekt twojej pracy albo wejście do lokalu, tak by klient rozpoznał miejsce. Sprawdź na telefonie, jak wygląda w małej miniaturze obok konkurencji." },
+        { "t": "Zrób 3 pary zdjęć przed i po", "d": "Ten sam kadr, to samo miejsce, podobne światło. Zapytaj klienta o zgodę, jeśli widać jego dom, auto albo twarz. Takie pary wykorzystasz jeszcze we wpisach i na stronie." },
+        { "t": "Dodaj zdjęcie osoby, która przyjedzie do klienta", "d": "Twarz, uśmiech, strój roboczy. Ludzie wpuszczają do domu człowieka, nie logo. Jedno takie zdjęcie zmniejsza obawę przed telefonem do nieznanej firmy." },
+        { "t": "Ustal, kiedy robisz zdjęcie po każdej usłudze", "d": "Jedna zasada, np. zdjęcie przed spakowaniem narzędzi. Powiedz o niej pracownikom. Załóż w telefonie album „Do Google”, żeby zdjęcia nie ginęły w galerii." }
+      ]
+    },
+    {
+      "name": "Pierwsze prośby o opinie",
+      "tasks": [
+        { "t": "Poproś 10 zadowolonych klientów o opinię w Google", "star": true, "d": "Zadzwoń lub napisz osobiście do każdego, potem wyślij link. Poproś, żeby napisali, jaką usługę robiłeś i w jakiej miejscowości. Żadnych rabatów ani prezentów za opinię, bo zabraniają tego zasady Google." },
+        { "t": "Pobierz link do wystawiania opinii i zrób z niego kod QR", "d": "Link znajdziesz w panelu wizytówki pod „Poproś o opinie”. Zapisz go w notatkach telefonu. Kod QR zrobisz w darmowym generatorze. Sprawdź oba na cudzym telefonie." },
+        { "t": "Spisz 20 klientów z ostatniego roku, którzy byli zadowoleni", "d": "Przejrzyj telefon, faktury i wiadomości. Zacznij od tych, którzy sami dziękowali albo wrócili drugi raz. Dziesięciu weź na ten tydzień, dziesięciu zostaw na tydzień 11." },
+        { "t": "Napisz krótki wzór prośby o opinię", "d": "Trzy zdania i link: podziękowanie, prośba, informacja, że zajmie to minutę. Pisz tak, jak mówisz do klientów. Przed wysłaniem zawsze dopisz imię i czego dotyczyła usługa." }
+      ]
+    },
+    {
+      "name": "Opinie jako nawyk",
+      "tasks": [
+        { "t": "Proś o opinię każdego klienta tego tygodnia przy odbiorze pracy", "star": true, "d": "Powiedz to wprost, gdy klient jest zadowolony: czy mogę wysłać link do opinii, to dla nas dużo znaczy. Wyślij SMS, zanim odjedziesz. Policz na koniec tygodnia, ile próśb poszło i ile opinii przyszło." },
+        { "t": "Odpowiedz na wszystkie dotychczasowe opinie", "d": "Na każdą, także sprzed lat. Dwa zdania, po imieniu, z nazwą usługi. Odpowiedzi czytają przyszli klienci i widzą po nich, że firma działa i ktoś w niej słucha." },
+        { "t": "Napisz spokojną odpowiedź na najgorszą opinię", "d": "Odczekaj dobę. Bez tłumaczenia się i bez ataku: podziękuj, napisz, co ustaliłeś, zaproponuj kontakt telefoniczny. Piszesz dla osób, które to przeczytają, nie dla autora." },
+        { "t": "Wydrukuj kod QR i połóż go tam, gdzie klient płaci", "d": "Kartka przy kasie, naklejka na teczce z dokumentami albo wizytówka zostawiana po usłudze. Dopisz jedno zdanie prośby. Sprawdź, czy skanuje się z pół metra." },
+        { "t": "Ustaw powiadomienia o nowych opiniach w telefonie", "d": "Zainstaluj aplikację Map Google na koncie firmowym i włącz powiadomienia. Odpowiadaj w ciągu dwóch dni. Szybka odpowiedź zachęca kolejnych klientów do pisania." }
+      ]
+    },
+    {
+      "name": "Wpisy z realizacji",
+      "tasks": [
+        { "t": "Opublikuj w wizytówce pierwszy wpis z realizacji", "star": true, "d": "Zdjęcie przed i po, trzy zdania: z czym przyszedł klient, co zrobiłeś, w jakiej miejscowości. Na końcu przycisk „Zadzwoń”. Od tego tygodnia jeden taki wpis co tydzień." },
+        { "t": "Spisz 10 pytań, które klienci zadają przez telefon", "d": "Cena, termin, dojazd, gwarancja na usługę, sposób płatności. Zapisz odpowiedzi po jednym, dwóch zdaniach. To gotowy materiał na wpisy, opisy usług i stronę." },
+        { "t": "Przygotuj 4 wpisy na kolejny miesiąc", "d": "Jedna realizacja, jedno pytanie klienta z odpowiedzią, jedna informacja o terminach, jedna porada sezonowa. Zapisz teksty w notatkach, zdjęcia w albumie. Publikacja zajmie potem 5 minut." },
+        { "t": "Włącz wiadomości lub przycisk rezerwacji w wizytówce", "d": "Wybierz jeden kanał, który na pewno obsłużysz w ciągu dnia. Jeśli nie odpisujesz na wiadomości, zostaw sam telefon. Nieodczytane zapytanie szkodzi bardziej niż brak przycisku." }
+      ]
+    },
+    {
+      "name": "Prosta strona z telefonem",
+      "tasks": [
+        { "t": "Opublikuj jednostronicową stronę firmy", "star": true, "d": "W popularnym kreatorze albo u wykonawcy, ale w tym tygodniu ma być w sieci. Na samej górze: co robisz, gdzie i numer telefonu jako przycisk. Wklej jej adres do wizytówki Google." },
+        { "t": "Napisz treść strony w 5 sekcjach", "d": "Usługi z cenami „od”, obszar działania, jak wygląda współpraca, 3 opinie klientów, kontakt z godzinami. Krótkie zdania. Skorzystaj z odpowiedzi na pytania z zeszłego tygodnia." },
+        { "t": "Wstaw na stronę 6 swoich zdjęć i 3 opinie z Google", "d": "Zdjęcia zmniejsz przed wgraniem, żeby strona ładowała się szybko. Opinie przepisz dosłownie, z imieniem autora. Niczego w nich nie poprawiaj, poza usunięciem nazwiska na prośbę klienta." },
+        { "t": "Sprawdź stronę na telefonie klienta", "d": "Poproś kogoś spoza firmy, żeby otworzył stronę i zadzwonił do ciebie. Zmierz czas. Jeśli trwa to dłużej niż 10 sekund albo trzeba przewijać do numeru, popraw górę strony." },
+        { "t": "Kup własną domenę z nazwą firmy lub usługi", "d": "Krótka, bez myślników, z końcówką .pl. Wystarczy najprostszy pakiet na rok. Adres firmowy w domenie wygląda poważniej niż darmowy adres z nazwą kreatora." }
+      ]
+    },
+    {
+      "name": "Lokalne frazy",
+      "tasks": [
+        { "t": "Wybierz 5 fraz i wpisz je w tytuł oraz nagłówki strony", "star": true, "d": "Frazy typu „usługa + miejscowość”, po których chcesz być znajdowany. Główna trafia do tytułu strony i pierwszego nagłówka, pozostałe do nagłówków sekcji. Zdania mają dalej brzmieć naturalnie." },
+        { "t": "Sprawdź, jak ludzie wpisują twoją usługę w Google", "d": "Zacznij pisać nazwę usługi w wyszukiwarce i zanotuj podpowiedzi. Zajrzyj też na dół wyników, do podobnych wyszukiwań. Klient pisze „naprawa pralki”, a nie „serwis AGD”." },
+        { "t": "Dodaj osobną sekcję dla każdej głównej usługi", "d": "Trzy do pięciu usług, każda z nagłówkiem, 3-4 zdaniami opisu, ceną „od” i zdjęciem. Opisz, kiedy klient tego potrzebuje i jak długo trwa." },
+        { "t": "Wypisz na stronie obsługiwane miejscowości i dzielnice", "d": "Jedna sekcja z listą miejsc, do których dojeżdżasz, i czasem dojazdu. Nie twórz dziesiątek podstron różniących się tylko nazwą miasta. Google traktuje to jako spam." },
+        { "t": "Dopasuj nazwy usług w wizytówce do fraz ze strony", "d": "Te same słowa w usługach w wizytówce, w nagłówkach strony i we wpisach. Nazwa firmy zostaje bez dopisanych fraz, bo to łamie zasady Google i grozi zawieszeniem wizytówki." }
+      ]
+    },
+    {
+      "name": "Ślady firmy w okolicy",
+      "tasks": [
+        { "t": "Poproś 3 lokalne firmy o wzmiankę z linkiem do strony", "star": true, "d": "Hurtownia, w której kupujesz, sąsiedni lokal, firma, której polecasz klientów. Zadzwoń albo wstąp osobiście i zaproponuj wzajemne polecenie na stronach. Wystarczy, że zgodzi się jedna." },
+        { "t": "Dodaj firmę do 5 map i katalogów", "d": "Mapy w telefonach innych producentów, druga duża wyszukiwarka, dwa polskie katalogi firm, profil w mediach społecznościowych. Wszędzie wklej identyczną nazwę, adres i telefon z tygodnia 1." },
+        { "t": "Popraw stare dane firmy w miejscach, gdzie już jesteś", "d": "Wyszukaj stary numer telefonu i dawny adres w cudzysłowie. Zaloguj się albo zgłoś poprawkę wszędzie, gdzie wiszą. Rozbieżne dane mylą klientów i wyszukiwarkę." },
+        { "t": "Przedstaw się w jednej lokalnej grupie mieszkańców", "d": "Sprawdź regulamin, czy wolno. Jeden wpis: kim jesteś, co robisz, gdzie, zdjęcie z pracy. Potem odpowiadaj na pytania sąsiadów z twojej dziedziny, bez wklejania reklamy pod każdym postem." }
+      ]
+    },
+    {
+      "name": "Telefon, który ktoś odbiera",
+      "tasks": [
+        { "t": "Oddzwaniaj na każde nieodebrane połączenie w ciągu godziny", "star": true, "d": "Przez cały tydzień, bez wyjątków. Klient z Google dzwoni do kolejnych firm z listy i umawia się z pierwszą, która odbierze. Zapisuj każde oddzwonienie i to, czym się skończyło." },
+        { "t": "Pytaj każdego nowego klienta, skąd o tobie wie", "d": "Jedno pytanie na początku rozmowy. Odpowiedzi zapisuj kreskami na kartce albo w notatce: Google, polecenie, strona, inne. Po miesiącu wiesz, który kanał przynosi telefony." },
+        { "t": "Ustaw automatyczny SMS po nieodebranym połączeniu", "d": "Większość telefonów ma szybkie odpowiedzi przy odrzucaniu połączenia. Wpisz: pracuję u klienta, oddzwonię do konkretnej godziny. Klient wie, że nie trafił w próżnię." },
+        { "t": "Przygotuj odpowiedź na pytanie „ile to kosztuje”", "d": "Widełki dla trzech najczęstszych usług i to, od czego zależy cena. Powieś kartkę w aucie lub przy telefonie. Konkretna odpowiedź w pierwszej minucie zatrzymuje klienta przy tobie." },
+        { "t": "Zapisz godziny, w których telefon dzwoni najczęściej", "d": "Przejrzyj rejestr połączeń z dwóch tygodni. Jeśli szczyt wypada, gdy masz zajęte ręce, ustal przerwę na oddzwanianie właśnie wtedy albo poproś kogoś o odbieranie." }
+      ]
+    },
+    {
+      "name": "Dogonić firmy z góry wyników",
+      "tasks": [
+        { "t": "Porównaj się z 3 firmami z góry mapy i nadrób jedną różnicę", "star": true, "d": "Zestaw w tabeli: liczba opinii, data ostatniej, liczba zdjęć, kategorie, usługi, wpisy. Wybierz jedną rzecz, w której odstajesz najbardziej, i popraw ją w tym tygodniu." },
+        { "t": "Wyślij prośbę o opinię drugiej dziesiątce klientów", "d": "Wróć do listy z tygodnia 4. Poproś o wspomnienie konkretnej usługi i dodanie zdjęcia, jeśli klient je ma. Wysyłaj po dwie, trzy prośby dziennie, nie wszystkie jednego wieczoru." },
+        { "t": "Dograj 15 kolejnych zdjęć z ostatnich tygodni", "d": "Przejrzyj album „Do Google”. Wybierz ostre, jasne, różne ujęcia. Po tym zadaniu masz w wizytówce co najmniej 30 własnych zdjęć z ostatnich trzech miesięcy." },
+        { "t": "Przeczytaj 20 opinii konkurencji i wypisz, co klienci chwalą", "d": "Punktualność, sprzątanie po sobie, jasna cena. Zaznacz trzy rzeczy, które robisz, ale nigdzie o nich nie piszesz. Dopisz je do opisu firmy i na stronę." }
+      ]
+    },
+    {
+      "name": "Liczby i stały rytm",
+      "tasks": [
+        { "t": "Porównaj liczby z tygodniem 1 i zdecyduj, co robisz dalej", "star": true, "d": "Powtórz 5 wyszukiwań w oknie prywatnym. Zestaw telefony, prośby o trasę, liczbę opinii i źródła klientów. Zapisz jedną rzecz, którą kontynuujesz co tydzień, i jedną, którą odpuszczasz." },
+        { "t": "Wpisz do kalendarza cotygodniowe 20 minut na wizytówkę", "d": "Jeden stały termin: wpis z realizacji, 3 nowe zdjęcia, odpowiedzi na opinie. Ustaw jako zadanie powtarzające się. Wizytówka bez świeżych treści powoli traci miejsce." },
+        { "t": "Ustaw comiesięczny przegląd danych firmy", "d": "Pierwszy poniedziałek miesiąca, 15 minut: godziny, święta, ceny „od”, lista usług, numer telefonu. Dopisz do tego samego zadania sprawdzenie statystyk wizytówki." },
+        { "t": "Naucz jedną osobę proszenia o opinie i robienia zdjęć", "d": "Pracownik, wspólnik albo ktoś z rodziny. Pokaż link, kod QR, album i wzór prośby. Rytm, który zależy od jednej osoby, kończy się przy pierwszym urlopie." },
+        { "t": "Spisz na jednej kartce swoją instrukcję obsługi Google", "d": "Co robisz po każdej usłudze, co raz w tygodniu, co raz w miesiącu. Dodaj dane do logowania przechowywane w bezpiecznym miejscu. Powieś kartkę tam, gdzie planujesz tydzień." }
+      ]
+    }
+  ]
+}

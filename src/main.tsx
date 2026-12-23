@@ -4,6 +4,7 @@ import App from './App'
 import './arrows'
 import './styles.css'
 import { startGoogleWriteback } from './gsync'
+import { planAt } from './shop/plan'
 
 // /vsl to osobna strona (film o metodzie North Star) - ładuje się tylko tam
 const Vsl = lazy(() => import('./vsl/Vsl'))
@@ -13,9 +14,12 @@ const isOffer = /^\/metoda\/?$/i.test(location.pathname)
 // /doers: landing wyzwania 7 Days of Doing
 const Doers = lazy(() => import('./doers/Doers'))
 const isDoers = /^\/doers\/?$/i.test(location.pathname)
-// /gotowy-plan: strona sprzedażowa gotowego planu (płatność, wczytanie planu, dopłata za wideo)
+// strony gotowych planów (adresy z katalogu): sprzedaż, płatność, wczytanie planu; /<plan>/demo to podgląd zadań
 const PlanPage = lazy(() => import('./shop/PlanPage'))
-const isPlan = /^\/(gotowy-plan|plan-firma-uslugowa|plan-klienci-b2b)\/?$/i.test(location.pathname)
+const isPlan = !!planAt(location.pathname)
+// /plany: lista wszystkich gotowych planów
+const PlansIndex = lazy(() => import('./shop/PlansIndex'))
+const isPlans = /^\/plany\/?$/i.test(location.pathname)
 // /privacy i /terms: publiczne dokumenty, dostępne bez logowania
 const Legal = lazy(() => import('./legal/Legal'))
 const legal = location.pathname.match(/^\/(privacy|terms)\/?$/i)?.[1].toLowerCase() as 'privacy' | 'terms' | undefined
@@ -35,6 +39,10 @@ createRoot(document.getElementById('root')!).render(
     ) : legal ? (
       <Suspense fallback={null}>
         <Legal doc={legal} />
+      </Suspense>
+    ) : isPlans ? (
+      <Suspense fallback={null}>
+        <PlansIndex />
       </Suspense>
     ) : isPlan ? (
       <Suspense fallback={null}>

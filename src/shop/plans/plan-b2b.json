@@ -1,0 +1,356 @@
+{
+  "id": "plan-b2b",
+  "path": "/plan-klienci-b2b",
+  "order": 3,
+  "category": "Klienci",
+  "title": "Pierwsi klienci B2B",
+  "productName": "Gotowy plan: pierwsi klienci B2B (12 tygodni)",
+  "head": "Pierwsi klienci",
+  "em": "B2B",
+  "start": "Masz usługę, nie masz klientów",
+  "goal": "Pierwsze płatne współprace i polecenia",
+  "lead": "Dla osób, które mają usługę dla firm i pusty kalendarz rozmów. Przez 12 tygodni budujesz listę 100 firm, piszesz do nich codziennie, prowadzisz rozmowy i kończysz płatnymi pilotażami oraz prośbą o polecenie.",
+  "pains": [
+    "Mam dobrą usługę, ale firmy, które mogłyby ją kupić, nie wiedzą, że istnieję.",
+    "Wysłałem kilka maili, nikt nie odpisał i od tamtej pory czekam na polecenia.",
+    "Nie wiem, do kogo w firmie pisać ani co napisać, żeby nie brzmieć jak spam."
+  ],
+  "outcomes": [
+    "Opis idealnego klienta w jednym zdaniu i oferta, która mieści się na jednym ekranie",
+    "Lista 100 firm z imieniem i stanowiskiem osoby oraz szablon wiadomości poprawiony po 30 wysyłkach",
+    "Kilkanaście odbytych rozmów z notatkami i ofertami wysłanymi w 24 godziny",
+    "Płatne pilotaże z raportem efektu, case study z liczbami i plan na kolejny kwartał"
+  ],
+  "forWho": [
+    "Sprzedajesz usługę firmom: marketing, IT, szkolenia, doradztwo, projektowanie i podobne.",
+    "Pracujesz sam albo w małym zespole i sprzedaż robisz własnymi rękami.",
+    "Możesz codziennie rano poświęcić 30-40 minut na wiadomości do firm."
+  ],
+  "notFor": [
+    "Sprzedajesz klientom indywidualnym. Ten plan dotyczy sprzedaży do firm, z osobą decyzyjną i fakturą.",
+    "Nie masz jeszcze żadnej usługi do pokazania. Najpierw ją określ, potem wróć do tego planu."
+  ],
+  "faq": [
+    {
+      "q": "Nie mam czasu na sprzedaż. Ile to zajmuje?",
+      "a": "Około 30-40 minut rano w dni robocze na wiadomości i jedno dłuższe posiedzenie w tygodniu. Każdy tydzień ma jedno zadanie North Star, na przykład „10 wiadomości dziennie”. Jeśli zrobisz tylko je, plan dalej działa."
+    },
+    {
+      "q": "Czy to zadziała w mojej branży?",
+      "a": "Plan nie zależy od branży, bo opiera się na krokach wspólnych dla usług dla firm: konkretny klient, lista, wiadomość z jednym pytaniem, rozmowa, pilotaż. Treść wiadomości i ofertę wypełniasz swoją wiedzą. Wyniku nikt ci nie zagwarantuje, bo zależy od usługi i rynku."
+    },
+    {
+      "q": "Czym to się różni od szablonów maili z internetu albo z ChatGPT?",
+      "a": "Szablon to jedno zadanie z ponad 50. Tu dostajesz kolejność: do kogo, kiedy, co po odpowiedzi, co po rozmowie, jak domknąć pilotaż. AI pomoże ci wygładzić wiadomość, ale nie zadzwoni do osoby, która odpisała, i nie poprosi o polecenie."
+    },
+    {
+      "q": "Co dokładnie dostaję i ile to kosztuje?",
+      "a": "Plan na 12 tygodni wczytany do Planline jako zadania w kalendarzu, każde z opisem, jak je wykonać. Płacisz jednorazowo 19 zł. Plan startuje w najbliższy poniedziałek. Planline możesz używać przez 14 dni okresu próbnego bez podawania karty."
+    },
+    {
+      "q": "Co jeśli przez tydzień nie wyślę ani jednej wiadomości?",
+      "a": "Przesuwasz zadania i wracasz do zadania North Star z tygodnia, na którym stanąłeś. Lista firm i szablon czekają. W sprzedaży do firm liczy się powrót do rytmu, nie idealna seria."
+    }
+  ],
+  "note": "Plan to lista kroków, nie porada prawna ani podatkowa. Umowy, ceny i podatki sprawdź z prawnikiem lub księgowym.",
+  "phases": [
+    {
+      "name": "Kto i co",
+      "weeks": 3
+    },
+    {
+      "name": "Kontakt",
+      "weeks": 3
+    },
+    {
+      "name": "Rozmowy",
+      "weeks": 3
+    },
+    {
+      "name": "Domknięcie",
+      "weeks": 3
+    }
+  ],
+  "weeks": [
+    {
+      "name": "Idealny klient",
+      "tasks": [
+        {
+          "t": "Opisz idealnego klienta jednym zdaniem",
+          "star": true,
+          "d": "Napisz zdanie według wzoru: firma z jakiej branży, jakiej wielkości, z jakim kłopotem. Jeśli pasuje do niego połowa rynku, zawęź. Gotowe, gdy potrafisz z głowy wymienić trzy takie firmy."
+        },
+        {
+          "t": "Branża i wielkość firmy",
+          "d": "Wybierz jedną branżę i przedział wielkości, na przykład 10-50 osób. Kieruj się tym, gdzie masz już doświadczenie albo choć jedną realizację. Szeroki wybór brzmi bezpiecznie, ale utrudnia każdą wiadomość."
+        },
+        {
+          "t": "Kto podejmuje decyzję",
+          "d": "Ustal stanowisko osoby, która decyduje o zakupie takiej usługi jak twoja. W małej firmie to zwykle właściciel, w większej szef działu. Sprawdź to na trzech firmach, które znasz."
+        },
+        {
+          "t": "Kto płaci fakturę",
+          "d": "Sprawdź, czy osoba decyzyjna ma własny budżet, czy musi prosić o zgodę kogoś wyżej. Od tego zależy, ile rozmów trwa sprzedaż. Zapisz wniosek w notatce do opisu klienta."
+        },
+        {
+          "t": "Wypisz 5 firm, które pasują idealnie",
+          "d": "Wypisz z nazwy pięć firm, dla których chciałbyś pracować i które pasują do twojego zdania. Przy każdej zapisz, dlaczego pasuje. To wzorzec, do którego porównasz listę 100 firm."
+        }
+      ]
+    },
+    {
+      "name": "Problem",
+      "tasks": [
+        {
+          "t": "Nazwij problem, który rozwiązujesz",
+          "star": true,
+          "d": "Zapisz jednym zdaniem kłopot, za którego usunięcie firma jest gotowa zapłacić. Ma brzmieć jak skarga klienta, a nie jak nazwa usługi. Popraw je po rozmowach z tego tygodnia."
+        },
+        {
+          "t": "5 rozmów o tym problemie",
+          "d": "Umów pięć rozmów po 20 minut z osobami na stanowisku, które wskazałeś. Pytasz, jak sobie radzą z problemem i ile ich kosztuje. Niczego nie sprzedajesz. Zacznij od znajomych i byłych współpracowników."
+        },
+        {
+          "t": "Zapisz ich własne słowa",
+          "d": "Po każdej rozmowie przepisz trzy zdania dokładnie tak, jak padły. Zaznacz te, które powtórzyły się u co najmniej dwóch osób. Trafią do oferty i pierwszej wiadomości."
+        }
+      ]
+    },
+    {
+      "name": "Oferta",
+      "tasks": [
+        {
+          "t": "Zmieść ofertę na jednym ekranie",
+          "star": true,
+          "d": "Napisz ofertę, którą widać w całości bez przewijania: problem, co robisz, efekt, cena od, następny krok. Otwórz ją na telefonie. Jeśli trzeba przewijać, skracaj."
+        },
+        {
+          "t": "Trzy pakiety cenowe",
+          "d": "Ułóż trzy warianty: mały na start, główny i rozszerzony. Przy każdym zakres i cena. Główny ma być tym, który chcesz sprzedawać najczęściej. Klient wybiera wtedy między wariantami, a nie „tak albo nie”."
+        },
+        {
+          "t": "Odpowiedzi na 5 obiekcji",
+          "d": "Wypisz pięć zastrzeżeń, które usłyszałeś albo spodziewasz się usłyszeć: cena, czas, „mamy już kogoś”. Do każdego napisz dwa zdania odpowiedzi. Przydadzą się w rozmowach od tygodnia 7."
+        },
+        {
+          "t": "Jeden dowód: liczba albo opinia",
+          "d": "Dodaj do oferty jeden konkret: wynik z wcześniejszej pracy albo zdanie od osoby, której pomogłeś. Jeśli nie masz klienta, użyj efektu z etatu lub własnego projektu i nazwij go uczciwie."
+        },
+        {
+          "t": "Profil LinkedIn pod ofertę",
+          "d": "Zmień nagłówek profilu na zdanie o tym, komu pomagasz i w czym. Sekcja „O mnie” ma powtarzać ofertę, a nie życiorys. Osoba po twojej wiadomości zajrzy tam w pierwszej kolejności."
+        },
+        {
+          "t": "Link do kalendarza rozmów",
+          "d": "Ustaw w dowolnym popularnym narzędziu stronę z wolnymi terminami rozmów po 20-30 minut. Wklej link do oferty i podpisu w mailu. Umawianie terminu przez pięć maili gubi część chętnych."
+        }
+      ]
+    },
+    {
+      "name": "Lista 100 firm",
+      "tasks": [
+        {
+          "t": "Lista 100 firm",
+          "star": true,
+          "d": "Zbierz w jednej tabeli 100 firm pasujących do opisu klienta. Korzystaj z LinkedIn, katalogów branżowych, list wystawców targów. Rozłóż to na trzy posiedzenia. Gotowe, gdy tabela ma 100 wierszy."
+        },
+        {
+          "t": "Imię i stanowisko osoby",
+          "d": "Przy każdej firmie wpisz imię, nazwisko i stanowisko jednej osoby decyzyjnej. Wiadomość do „biura” prawie nigdy nie dociera tam, gdzie trzeba. Brak osoby oznacza skreślenie firmy z listy."
+        },
+        {
+          "t": "Jedno zdanie o każdej firmie",
+          "d": "Dopisz przy każdej firmie jedno zdanie, które pokazuje, że ją sprawdziłeś: nowy produkt, rekrutacja, wpis właściciela. Dwie minuty na firmę. To zdanie otworzy twoją wiadomość."
+        },
+        {
+          "t": "Sprawdź, czy adres jest służbowy",
+          "d": "Przejrzyj kolumnę z adresami i zostaw tylko służbowe, imienne adresy firmowe. Usuń prywatne skrzynki. Zasady kontaktu z firmami w sprawach handlowych sprawdź z prawnikiem."
+        }
+      ]
+    },
+    {
+      "name": "Wiadomości",
+      "tasks": [
+        {
+          "t": "10 wiadomości dziennie",
+          "star": true,
+          "d": "Przez pięć dni roboczych wysyłaj po 10 osobnych wiadomości do osób z listy, każdą z własnym pierwszym zdaniem. Gotowe, gdy w piątek tabela pokazuje 50 wysłanych. Liczy się seria, nie idealny tekst."
+        },
+        {
+          "t": "Szablon z jednym pytaniem",
+          "d": "Napisz wiadomość na 4-5 zdań: zdanie o firmie, problem ich słowami, jedno zdanie o tobie i jedno pytanie na koniec. Pytanie ma dać się odpisać jednym słowem."
+        },
+        {
+          "t": "Bez załączników i cennika",
+          "d": "W pierwszej wiadomości nie wysyłaj PDF-ów, prezentacji ani cen. Załączniki obniżają szansę, że mail dotrze i zostanie przeczytany. Ofertę wysyłasz dopiero po rozmowie."
+        },
+        {
+          "t": "Wysyłka rano, przed 9",
+          "d": "Zarezerwuj w kalendarzu 30-40 minut rano i wyślij dzienną porcję, zanim otworzysz własną skrzynkę. Po południu sprzedaż przegrywa z bieżącą pracą dla klientów."
+        },
+        {
+          "t": "Zapisuj każdą odpowiedź",
+          "d": "Dodaj do tabeli kolumny: data wysyłki, odpowiedź, następny krok. Uzupełniaj je raz dziennie. Po dwóch tygodniach wiesz, ile wiadomości trzeba na jedną rozmowę."
+        },
+        {
+          "t": "Popraw szablon po 30 wysłanych",
+          "d": "Po 30 wiadomościach policz odpowiedzi. Zmień jedną rzecz: temat, pierwsze zdanie albo pytanie. Tylko jedną naraz, żeby wiedzieć, co zadziałało przy kolejnych 30."
+        },
+        {
+          "t": "Podziękuj za każdą odmowę",
+          "d": "Na „nie, dziękuję” odpisz jednym uprzejmym zdaniem i zapytaj, czy możesz wrócić za pół roku. Zaznacz to w tabeli. Odmowa dziś bywa rozmową po zmianie budżetu."
+        }
+      ]
+    },
+    {
+      "name": "Przypomnienia",
+      "tasks": [
+        {
+          "t": "Przypomnij się po 3 i 7 dniach",
+          "star": true,
+          "d": "Do każdej osoby bez odpowiedzi wyślij krótkie przypomnienie po trzech dniach i drugie po siedmiu, w tym samym wątku. Dwa zdania, nowe ujęcie, to samo pytanie. Duża część odpowiedzi przychodzi dopiero wtedy."
+        },
+        {
+          "t": "Dzwoń, gdy ktoś odpisze",
+          "d": "Gdy ktoś odpisze z zainteresowaniem, zadzwoń albo zaproponuj rozmowę jeszcze tego samego dnia. Nie odpisuj długim mailem. Pięć minut przez telefon daje więcej niż trzy wymiany wiadomości."
+        }
+      ]
+    },
+    {
+      "name": "Rozmowy",
+      "tasks": [
+        {
+          "t": "8 rozmów w tygodniu",
+          "star": true,
+          "d": "Doprowadź do ośmiu rozmów w jednym tygodniu z osobami, które odpisały. Jeśli brakuje chętnych, dołóż wiadomości i przypomnień. Rozmowy po 20-30 minut, najlepiej w dwóch blokach dni."
+        },
+        {
+          "t": "Pytaj, zamiast prezentować",
+          "d": "Przez pierwsze 15 minut tylko pytaj i słuchaj. O usłudze mów dopiero, gdy rozmówca sam opisze problem i jego koszt. Dobry znak: mówisz mniej niż jedną trzecią czasu."
+        },
+        {
+          "t": "Lista 7 stałych pytań",
+          "d": "Spisz siedem pytań, które zadajesz zawsze: o sytuację dziś, koszt problemu, wcześniejsze próby, osobę decyzyjną, budżet, termin i następny krok. Miej je przed oczami w trakcie rozmowy."
+        },
+        {
+          "t": "Nagraj i odsłuchaj jedną rozmowę",
+          "d": "Za zgodą rozmówcy nagraj jedną rozmowę i odsłuchaj ją następnego dnia. Zanotuj, gdzie przerwałeś, gdzie mówiłeś za długo i które pytanie otworzyło rozmówcę."
+        }
+      ]
+    },
+    {
+      "name": "Oferta w 24 h",
+      "tasks": [
+        {
+          "t": "Wyślij ofertę w 24 godziny",
+          "star": true,
+          "d": "Po każdej rozmowie z zainteresowaną firmą wyślij ofertę najpóźniej następnego dnia. Jedna strona, problem słowami rozmówcy, zakres, cena, termin. Po tygodniu rozmowa jest już zapomniana."
+        },
+        {
+          "t": "Notatka po każdej rozmowie",
+          "d": "Zaraz po rozmowie zapisz pięć punktów: problem, koszt, kto decyduje, zastrzeżenia, następny krok. Pięć minut. Bez notatki oferta wychodzi ogólna i trafia do szuflady."
+        },
+        {
+          "t": "Termin decyzji na piśmie",
+          "d": "W ofercie i w mailu napisz, do kiedy czekasz na odpowiedź, i zaproponuj krótką rozmowę tego dnia. Ustalcie to już na końcu spotkania. Oferta bez terminu wisi tygodniami."
+        }
+      ]
+    },
+    {
+      "name": "Pilotaż",
+      "tasks": [
+        {
+          "t": "Płatny pilotaż dla 3 firm",
+          "star": true,
+          "d": "Zaproponuj trzem firmom z rozmów mały, płatny projekt na 2-4 tygodnie z jednym mierzalnym celem. Niższy próg wejścia ułatwia decyzję. Gotowe, gdy trzy firmy potwierdziły start."
+        },
+        {
+          "t": "Jasny zakres i termin",
+          "d": "Dla każdego pilotażu spisz na pół strony, co robisz, czego nie robisz, kiedy zaczynasz i kiedy oddajesz. Wyślij do akceptacji mailem. Niedopowiedziany zakres to najczęstsze źródło sporów."
+        },
+        {
+          "t": "Jedna liczba, którą poprawisz",
+          "d": "Ustal z klientem jeden wskaźnik, po którym ocenicie pilotaż, i zapisz jego wartość na starcie. Bez stanu „przed” nie pokażesz później efektu."
+        },
+        {
+          "t": "Cotygodniowa wiadomość o postępie",
+          "d": "W każdy piątek wyślij klientowi trzy zdania: co zrobione, co w przyszłym tygodniu, czego od niego potrzebujesz. Klient, który wie, co się dzieje, nie dopytuje i chętniej przedłuża."
+        },
+        {
+          "t": "Faktura przed startem",
+          "d": "Wystaw fakturę za pilotaż albo jego część przed rozpoczęciem pracy i zacznij po wpływie. Warunki płatności wpisz do zakresu. Płatność z góry odsiewa firmy, które nie są zdecydowane."
+        }
+      ]
+    },
+    {
+      "name": "Raport",
+      "tasks": [
+        {
+          "t": "Pokaż raport z efektu pilotażu",
+          "star": true,
+          "d": "Przygotuj na 1-2 strony raport: stan przed, co zrobiłeś, stan po, co rekomendujesz dalej. Przedstaw go na rozmowie, nie tylko mailem. Od tej rozmowy zależy, czy pilotaż zmieni się we współpracę."
+        },
+        {
+          "t": "Rozmowa o dalszej pracy",
+          "d": "Na spotkaniu z raportem zapytaj wprost, co klient chciałby osiągnąć w kolejnych miesiącach. Wysłuchaj, zanim cokolwiek zaproponujesz. Zanotuj jego priorytety jego słowami."
+        },
+        {
+          "t": "Propozycja umowy na 6 miesięcy",
+          "d": "W ciągu 24 godzin po rozmowie wyślij propozycję stałej współpracy na pół roku: zakres miesięczny, cena, sposób raportowania. Wzór umowy daj wcześniej do sprawdzenia prawnikowi."
+        }
+      ]
+    },
+    {
+      "name": "Polecenia",
+      "tasks": [
+        {
+          "t": "Poproś o polecenie",
+          "star": true,
+          "d": "Poproś każdego klienta z pilotażu o przedstawienie cię jednej konkretnej osobie. Podaj gotowe dwa zdania, które może przesłać dalej. Najlepszy moment to dzień po pokazaniu dobrego raportu."
+        },
+        {
+          "t": "Case study z liczbami",
+          "d": "Opisz jeden pilotaż na jednej stronie: firma, problem, działania, liczba przed i po. Poproś klienta o zgodę na publikację, w razie potrzeby bez nazwy firmy."
+        },
+        {
+          "t": "Opinia z imieniem i firmą",
+          "d": "Poproś klienta o 2-3 zdania opinii podpisane imieniem, stanowiskiem i nazwą firmy. Ułatw mu to: zaproponuj szkic na podstawie jego słów z rozmowy do poprawienia."
+        },
+        {
+          "t": "Zapytaj: kogo jeszcze to boli?",
+          "d": "Zapytaj klienta, w jakich firmach albo działach widzi ten sam problem. Zapisz nazwy i dodaj je do listy z dopiskiem, od kogo masz trop. Takie kontakty odpisują znacznie częściej."
+        },
+        {
+          "t": "Wyślij case study do 20 firm z listy",
+          "d": "Wybierz 20 firm, które nie odpisały albo odmówiły, i wyślij im krótką wiadomość z jednym zdaniem o wyniku i linkiem do opisu. Konkretny efekt u podobnej firmy to nowy powód do rozmowy."
+        },
+        {
+          "t": "Dodaj je do oferty",
+          "d": "Wstaw do oferty opinię i liczbę z case study w miejsce wcześniejszego dowodu. Zaktualizuj też profil LinkedIn. Sprawdź, czy oferta dalej mieści się na jednym ekranie."
+        }
+      ]
+    },
+    {
+      "name": "Powtórka",
+      "tasks": [
+        {
+          "t": "Podwój to, co zadziałało",
+          "star": true,
+          "d": "Sprawdź w tabeli, która branża, stanowisko i wersja wiadomości dały najwięcej rozmów. Zaplanuj na kolejny miesiąc dwa razy więcej dokładnie tego. Zapisz decyzję jednym zdaniem."
+        },
+        {
+          "t": "Wytnij to, co nie działa",
+          "d": "Wypisz działania z ostatnich 12 tygodni, które zabrały czas i nie dały ani jednej rozmowy. Skreśl co najmniej jedno z planu na kolejny kwartał. Zwolniony czas idzie na to, co działa."
+        },
+        {
+          "t": "Policz koszt zdobycia klienta",
+          "d": "Zsumuj godziny i wydatki z 12 tygodni i podziel przez liczbę płacących klientów. Porównaj z wartością jednego pilotażu i umowy. Wiesz wtedy, ile możesz włożyć w pozyskanie kolejnego."
+        },
+        {
+          "t": "Plan na kolejny kwartał",
+          "d": "Zapisz na jednej stronie cel na 12 tygodni: ile wiadomości, rozmów i nowych współprac. Dopisz 100 nowych firm do listy. Wpisz do kalendarza stałe pory na wysyłkę i rozmowy."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+{
+  "id": "plan-newsletter",
+  "path": "/plan-newsletter",
+  "order": 32,
+  "category": "Marketing",
+  "title": "Newsletter, który przyciąga klientów",
+  "productName": "Gotowy plan: newsletter, który przyciąga klientów (12 tygodni)",
+  "head": "Newsletter,",
+  "em": "który przyciąga klientów",
+  "start": "Chcesz mieć własną listę, ale start ciągle odkładasz",
+  "goal": "12 wysłanych wydań i pierwsza oferta wysłana do własnej listy",
+  "lead": "Dla osób sprzedających usługi lub wiedzę, które chcą mieć własną listę czytelników. Przez 12 tygodni wysyłasz 12 wydań, stawiasz stronę zapisu i magnes, a na koniec pokazujesz liście pierwszą ofertę. Pierwsze wydanie wychodzi już w tygodniu 1.",
+  "pains": [
+    "Od miesięcy wybieram narzędzie i nazwę, a pierwsze wydanie dalej nie wyszło.",
+    "Mam obserwujących w mediach społecznościowych, ale wystarczy zmiana algorytmu i zostaję z niczym.",
+    "Boję się, że po trzech wydaniach skończą mi się tematy i wszystko ucichnie."
+  ],
+  "outcomes": [
+    "12 wysłanych wydań w stałym dniu tygodnia i własny układ, który piszesz w godzinę.",
+    "Strona zapisu, magnes i wiadomości powitalne, które działają bez twojego udziału.",
+    "Lista czytelników zebrana osobistymi zaproszeniami i wymianą poleceń, nie kupiona.",
+    "Pierwsza oferta wysłana do listy i wnioski z rozmów z czytelnikami po niej."
+  ],
+  "forWho": [
+    "Masz wiedzę lub usługę i chcesz kanału kontaktu, który należy do ciebie.",
+    "Jesteś w stanie pisać jeden krótki tekst w tygodniu przez trzy miesiące.",
+    "Zaczynasz od zera albo masz listę, do której od dawna nic nie wysyłasz."
+  ],
+  "notFor": [
+    "Prowadzisz sklep i potrzebujesz automatyzacji koszyków oraz kampanii promocyjnych. To inny rodzaj wysyłek.",
+    "Chcesz szybko kupić albo ściągnąć skądś bazę adresów. Ten plan zakłada tylko zapisy za zgodą."
+  ],
+  "faq": [
+    {
+      "q": "Nie mam jeszcze żadnych czytelników. Od czego zaczynam?",
+      "a": "Od 10 osób, które znasz i które zgodzą się dostać pierwsze wydanie. Wysyłasz je w tygodniu 1 ze zwykłej poczty. Narzędzie i stronę zapisu stawiasz w tygodniu 2. Listę budujesz potem osobistymi zaproszeniami, magnesem i wymianą poleceń."
+    },
+    {
+      "q": "Ile czasu zajmuje to w tygodniu?",
+      "a": "Od 2 do 4 godzin: około godziny na napisanie wydania i reszta na zadania tygodnia. Każdy tydzień ma jedno zadanie North Star. Gdy brakuje czasu, robisz je i wysyłasz wydanie, a resztę przesuwasz w kalendarzu."
+    },
+    {
+      "q": "Czy AI nie może pisać newslettera za mnie?",
+      "a": "Może pomóc w redakcji i tytułach. Ludzie zostają jednak na liście dla twoich przykładów i twojego zdania. Poza tym zaproszenia do 30 osób, telefonu do czytelnika i decyzji, co sprzedajesz, AI za ciebie nie załatwi. Plan pilnuje właśnie tych kroków."
+    },
+    {
+      "q": "Co z RODO i zgodami?",
+      "a": "Plan wskazuje momenty, w których trzeba się tym zająć: formularz zapisu, wiadomość powitalna, wysyłka oferty. Nie jest poradą prawną. Treść zgód i klauzul skonsultuj z prawnikiem, najlepiej raz, na początku."
+    },
+    {
+      "q": "Co dokładnie kupuję?",
+      "a": "Plan na 12 tygodni: 60 zadań z opisami, w każdym tygodniu jedno oznaczone jako North Star. Jednorazowo 19 zł. Plan od razu pojawia się w Planline jako zadania w kalendarzu, ze startem w najbliższy poniedziałek. Zadania można przesuwać. Planline ma 14 dni okresu próbnego bez karty."
+    }
+  ],
+  "note": "Plan to lista kroków, a nie gwarancja liczby zapisów ani sprzedaży. Nie jest poradą prawną: zgody na wysyłkę informacji handlowych, klauzule informacyjne i zasady RODO skonsultuj z prawnikiem, zanim zaczniesz zbierać adresy.",
+  "phases": [
+    { "name": "Start i zapis", "weeks": 3 },
+    { "name": "Magnes i rytm", "weeks": 3 },
+    { "name": "Zaufanie", "weeks": 2 },
+    { "name": "Pierwsza oferta", "weeks": 4 }
+  ],
+  "weeks": [
+    {
+      "name": "Temat i wydanie nr 1",
+      "tasks": [
+        { "t": "Wyślij wydanie nr 1 do 10 osób, które się zgodziły", "star": true, "d": "Zwykły mail z twojej poczty, adresy w polu ukrytej kopii. 300-400 słów: jedna myśl, jeden przykład, jeden krok do zrobienia. Na końcu poproś o odpowiedź, co było przydatne. Wysłane wydanie uczy więcej niż miesiąc planowania." },
+        { "t": "Zapisz, dla kogo piszesz i co czytelnik z tego ma", "d": "Jedno zdanie: „Co tydzień [kto] dostaje [co], żeby [po co]”. Jeśli nie umiesz go dokończyć, zawęź grupę. To zdanie trafi za tydzień na stronę zapisu." },
+        { "t": "Zapytaj 15 znajomych osób, czy chcą dostawać twój newsletter", "d": "Klienci, byli współpracownicy, znajomi z branży. Krótka wiadomość z tematem i częstotliwością. Wysyłasz tylko do tych, którzy wyraźnie się zgodzą. Dziesięć zgód wystarczy na start." },
+        { "t": "Ustal stały układ wydania", "d": "Na przykład: krótki wstęp, główna myśl z przykładem, jedna rzecz do zrobienia, podpis. Stały układ skraca pisanie i uczy czytelnika, czego się spodziewać. Zapisz go jako szablon." },
+        { "t": "Wybierz dzień i godzinę wysyłki", "d": "Jeden dzień tygodnia na całe 12 tygodni, na przykład czwartek rano. Wpisz do kalendarza także stały blok na pisanie, najpóźniej dzień wcześniej. Regularność jest ważniejsza niż wybór idealnego dnia." }
+      ]
+    },
+    {
+      "name": "Narzędzie i strona zapisu",
+      "tasks": [
+        { "t": "Opublikuj stronę zapisu na newsletter", "star": true, "d": "Jedna prosta strona w narzędziu do wysyłki: dla kogo, co dostaje, jak często, pole na e-mail. Opublikuj i sprawdź zapis na telefonie własnym adresem. Od tej chwili masz link, który możesz podawać ludziom." },
+        { "t": "Wybierz narzędzie do wysyłki i załóż konto", "d": "Dowolne popularne narzędzie z darmowym planem na start, stroną zapisu i potwierdzeniem adresu. Daj sobie na wybór godzinę. Zmiana narzędzia za rok jest prostsza niż kolejny miesiąc porównywania." },
+        { "t": "Ustaw potwierdzenie zapisu i wiadomość powitalną", "d": "Włącz potwierdzanie adresu kliknięciem w link. W powitaniu napisz, kim jesteś, kiedy przychodzą wydania i zadaj jedno pytanie, na które można odpisać. Przetestuj cały proces od zapisu do powitania." },
+        { "t": "Skonsultuj z prawnikiem treść zgody i klauzuli przy zapisie", "d": "Zbierasz dane osobowe i wysyłasz treści, a później także ofertę. Zapytaj, jak ma brzmieć zgoda i klauzula informacyjna oraz co powinna zawierać stopka. Jedna konsultacja teraz oszczędza kłopotów później." },
+        { "t": "Wyślij wydanie nr 2 i zaproś pierwszych czytelników do zapisu", "d": "Ostatni raz wysyłasz ze zwykłej poczty. Dodaj link do strony zapisu i poproś, żeby każdy zapisał się sam. Dzięki temu masz udokumentowaną zgodę każdej osoby na liście." }
+      ]
+    },
+    {
+      "name": "Pierwsi czytelnicy",
+      "tasks": [
+        { "t": "Zaproś osobiście 30 osób do zapisu", "star": true, "d": "Trzydzieści osobnych wiadomości do ludzi, którym temat się przyda. Dwa zdania o tym, co dostaną, i link. Bez masowej wysyłki i bez dopisywania kogokolwiek samodzielnie. To niewygodne i właśnie dlatego działa." },
+        { "t": "Wyślij wydanie nr 3 już z narzędzia do wysyłki", "d": "Przed wysyłką wyślij test do siebie i otwórz go na telefonie. Sprawdź nadawcę, temat, link do wypisania się i stopkę. Temat maila ma mówić, co jest w środku, bez zagadek." },
+        { "t": "Dodaj link do zapisu w stopce maila i w profilach", "d": "Podpis w poczcie, opisy profili w mediach społecznościowych, strona internetowa. Jedno zdanie zachęty i link. Te miejsca przynoszą zapisy powoli, ale bez dodatkowej pracy." },
+        { "t": "Napisz post z fragmentem ostatniego wydania", "d": "Wklej najciekawszy akapit, dopisz, co tydzień dostają czytelnicy, i podaj link do zapisu. Sam komunikat „zapisz się na newsletter” rzadko kogoś przekonuje. Fragment pokazuje, czego się spodziewać." },
+        { "t": "Załóż listę 20 tematów na kolejne wydania", "d": "Pytania klientów, błędy, które widzisz, opisy przypadków, rzeczy, które zmieniły twoje podejście. Jedna linijka na temat. Po tym zadaniu obawa o brak tematów znika na kilka miesięcy." }
+      ]
+    },
+    {
+      "name": "Magnes na zapis",
+      "tasks": [
+        { "t": "Opublikuj magnes i podłącz go do strony zapisu", "star": true, "d": "Magnes to krótki materiał wysyłany po zapisie. Dodaj go do strony zapisu i sprawdź, czy przychodzi automatycznie. Pokaż stronę dwóm osobom i zapytaj, czy wiedzą, co dostaną. Popraw nagłówek po ich uwagach." },
+        { "t": "Wybierz jeden problem, który magnes rozwiązuje w 15 minut", "d": "Wąski i konkretny, związany z tym, co sprzedajesz. Lista kontrolna, wzór dokumentu, krótki przewodnik. Magnes ma dać szybki efekt, a nie streścić całą twoją wiedzę." },
+        { "t": "Przygotuj magnes na 1-2 stronach", "d": "Zwykły dokument zapisany jako PDF. Bez rozbudowanej grafiki. Liczy się to, czy ktoś użyje go jeszcze tego samego dnia. Daj do przeczytania jednej osobie z grupy docelowej, zanim opublikujesz." },
+        { "t": "Ustaw automatyczną wysyłkę magnesu po zapisie", "d": "Dodaj link do pliku w wiadomości powitalnej albo ustaw osobną wiadomość. Zapisz się testowym adresem i przejdź całą drogę. Sprawdź, czy mail nie trafia do folderu ze spamem." },
+        { "t": "Wyślij wydanie nr 4", "d": "Wspomnij w nim o magnesie i poproś czytelników o przekazanie linku jednej osobie, której się przyda. Obecni czytelnicy też powinni dostać magnes, więc dołącz link dla nich." }
+      ]
+    },
+    {
+      "name": "Rytm pisania",
+      "tasks": [
+        { "t": "Wyślij wydanie nr 5 z jednym pytaniem do czytelników", "star": true, "d": "Zakończ wydanie konkretnym pytaniem i prośbą o odpowiedź na maila. Na przykład: „Z czym masz teraz największy kłopot w [temat]”. Odpowiedzi to najlepsze źródło tematów i początek prawdziwych rozmów." },
+        { "t": "Napisz 2 wydania na zapas", "d": "Tematy ponadczasowe, niezależne od bieżących wydarzeń. Zapisz je jako szkice w narzędziu. Gdy wypadnie choroba albo duże zlecenie, wysyłasz jedno z nich i rytm zostaje nienaruszony." },
+        { "t": "Odpowiedz osobiście każdemu, kto odpisał", "d": "W ciągu dwóch dni, pełnym zdaniem, z nawiązaniem do tego, co ta osoba napisała. Na małej liście każda odpowiedź to relacja. Najciekawsze wątki zapisz na liście tematów." },
+        { "t": "Sprawdź otwarcia i kliknięcia pięciu wydań", "d": "Zobacz, które tematy maili były otwierane najczęściej i w co ludzie klikali. Przy małej liście to tylko wskazówki. Zapisz dwa wnioski i zastosuj je w temacie kolejnego wydania." },
+        { "t": "Skróć czas pisania wydania do godziny", "d": "Zmierz, ile zajmuje ci jedno wydanie. Podziel pracę: 10 minut na plan, 35 na pisanie, 15 na poprawki. Jeśli wychodzi dłużej, skróć wydanie, nie rezygnuj z wysyłki." }
+      ]
+    },
+    {
+      "name": "Zasięg poza własną listą",
+      "tasks": [
+        { "t": "Zaproponuj wymianę poleceń 5 autorom newsletterów", "star": true, "d": "Napisz do autorów o podobnej wielkości listy i pokrewnym temacie. Propozycja: ty polecasz ich w swoim wydaniu, oni ciebie w swoim. Krótko, z linkiem do twojego najlepszego wydania. Wystarczy jedna zgoda." },
+        { "t": "Wypisz 15 newsletterów czytanych przez twoich odbiorców", "d": "Zapytaj czytelników, co jeszcze czytają, i poszukaj w swojej branży. Przy każdym zapisz autora, temat i kontakt. Szukasz tematów uzupełniających twój, nie identycznych." },
+        { "t": "Wyślij wydanie nr 6", "d": "Wykorzystaj temat z odpowiedzi czytelników z tygodnia 5 i napisz o tym wprost: „Kilka osób zapytało o to samo”. Czytelnicy widzą wtedy, że odpisywanie ma sens." },
+        { "t": "Dodaj w stopce prośbę o przekazanie wydania dalej", "d": "Jedno zdanie i link do strony zapisu dla osoby, która dostała wydanie od znajomego. Przekazany mail to polecenie od kogoś zaufanego, a więc najlepszy rodzaj zapisu." },
+        { "t": "Opublikuj w mediach społecznościowych skrót jednego wydania", "d": "Trzy najważniejsze zdania i informacja, że pełna wersja poszła do czytelników listy. Link do zapisu w komentarzu albo w profilu. Rób to po każdym wydaniu, które wywołało odpowiedzi." }
+      ]
+    },
+    {
+      "name": "Rozmowy z czytelnikami",
+      "tasks": [
+        { "t": "Porozmawiaj z 3 czytelnikami przez telefon", "star": true, "d": "Poproś o 15 minut tych, którzy odpisują. Zapytaj, dlaczego się zapisali, co czytają do końca i w czym potrzebują pomocy. Notuj ich słowa. To pierwszy krok do oferty, której ktoś naprawdę chce." },
+        { "t": "Wyślij wydanie nr 7", "d": "Półmetek cyklu. Napisz o czymś, czego nauczyła cię własna pomyłka w pracy z klientem. Takie wydania zwykle zbierają najwięcej odpowiedzi i budują zaufanie szybciej niż porady." },
+        { "t": "Popraw stronę zapisu słowami czytelników", "d": "Zamień swoje sformułowania na te z rozmów i odpowiedzi. Dodaj jeden lub dwa cytaty czytelników za ich zgodą. Sprawdź, ile osób z odwiedzających się zapisuje, i zanotuj liczbę." },
+        { "t": "Uporządkuj listę tematów po 6 wydaniach", "d": "Skreśl tematy, które już cię nie ciekawią. Dopisz te z rozmów. Oznacz trzy, które prowadzą w stronę tego, co sprzedajesz. Przydadzą się w tygodniach 8-10." },
+        { "t": "Policz zapisy według źródeł", "d": "Zaproszenia osobiste, magnes, wymiana poleceń, media społecznościowe, stopka. Zapisz, ile osób przyszło z każdego źródła. W kolejnych tygodniach wkładasz czas w dwa najlepsze." }
+      ]
+    },
+    {
+      "name": "Dowody w wydaniach",
+      "tasks": [
+        { "t": "Wyślij wydanie nr 8 z opisem pracy z klientem", "star": true, "d": "Jedna historia: z czym klient przyszedł, co zostało zrobione, co się zmieniło. Na końcu wniosek dla czytelnika. Nie dodawaj jeszcze oferty. Czytelnik ma po prostu zobaczyć, jak wygląda twoja praca." },
+        { "t": "Uzyskaj zgodę klienta na opisanie jego przypadku", "d": "Wyślij mu gotowy fragment do akceptacji i zaproponuj wersję anonimową. Zgoda na piśmie, choćby w mailu. Bez niej opisz sytuację tak ogólnie, żeby nikt nie rozpoznał klienta." },
+        { "t": "Dodaj do stopki zdanie o tym, jak pracujesz z klientami", "d": "Jedno zdanie i link, bez nacisku: „Jeśli chcesz to zrobić ze mną, zobacz tutaj”. Czy taka informacja mieści się w zakresie zgody, którą zbierasz, potwierdź z prawnikiem." },
+        { "t": "Wypisz, o co czytelnicy pytają i proszą najczęściej", "d": "Przejrzyj odpowiedzi na wydania i notatki z rozmów. Pogrupuj prośby w 3-4 potrzeby. Przy każdej zapisz, czy umiesz na nią odpowiedzieć usługą albo produktem." },
+        { "t": "Ponów propozycję wymiany poleceń u 3 nowych autorów", "d": "Wybierz kolejne osoby z listy z tygodnia 6. Dołącz liczbę wydań, które już masz, i jedno zdanie o twoich czytelnikach. Z ośmioma wydaniami wyglądasz na kogoś, kto nie zniknie." }
+      ]
+    },
+    {
+      "name": "Wybór oferty",
+      "tasks": [
+        { "t": "Zdecyduj, jaką jedną ofertę pokażesz liście", "star": true, "d": "Jedna usługa albo jeden produkt, odpowiadający na potrzebę z tygodnia 8. Zapisz cenę, zakres, liczbę miejsc lub termin, jeśli są prawdziwe. Jedna oferta to jedna decyzja dla czytelnika. Trzy naraz to zwykle zero odpowiedzi." },
+        { "t": "Opisz ofertę na jednej stronie", "d": "Dla kogo, jaki problem rozwiązuje, co dokładnie zawiera, ile kosztuje, jak zacząć. Użyj słów czytelników z rozmów. Może to być prosta strona albo dokument z linkiem." },
+        { "t": "Pokaż ofertę 5 czytelnikom przed wysyłką", "d": "Napisz do osób, z którymi już masz kontakt. Poproś o szczerą opinię: co jest niejasne i czego brakuje. Część z nich może od razu zapytać o szczegóły. Popraw opis po ich uwagach." },
+        { "t": "Wyślij wydanie nr 9 z zapowiedzią", "d": "Zwykłe, wartościowe wydanie na temat związany z ofertą. W jednym akapicie na końcu napisz, że za tydzień pokażesz, jak można z tobą nad tym pracować." },
+        { "t": "Potwierdź z prawnikiem, że zgody obejmują wysyłkę oferty", "d": "Zapytaj, czy zgoda zebrana przy zapisie pozwala wysłać informację handlową i co powinno znaleźć się w takim mailu. Zrób to przed tygodniem 10, nie po wysyłce." }
+      ]
+    },
+    {
+      "name": "Oferta do listy",
+      "tasks": [
+        { "t": "Wyślij ofertę do całej listy", "star": true, "d": "Osobny mail, dwa dni po zwykłym wydaniu. Napisz wprost, co proponujesz i jak odpowiedzieć. Część osób się wypisze i to jest w porządku. Lista, której nigdy nic nie proponujesz, nie zbuduje ci klientów." },
+        { "t": "Napisz mail z ofertą", "d": "Temat mówi wprost, że to propozycja. W treści: problem, dla kogo, co zawiera, cena, jeden sposób odpowiedzi. 250-400 słów. Pisz tym samym głosem co wydania, bez tonu reklamy." },
+        { "t": "Wyślij wydanie nr 10", "d": "Wartościowy tekst na temat, który oferta rozwiązuje, najlepiej z przykładem. Wydanie idzie w stałym dniu jak zawsze. Rytm nie zmienia się w tygodniu sprzedaży." },
+        { "t": "Odpowiedz osobiście na każdą reakcję na ofertę", "d": "Na pytania, wątpliwości i odmowy. Tego samego dnia, jeśli się da. Zapisuj pytania, które się powtarzają, bo pokazują, czego brakuje w opisie oferty." },
+        { "t": "Wyślij jedno przypomnienie po 3 dniach", "d": "Krótki mail z odpowiedzią na najczęstsze pytanie i tym samym linkiem. Jedno przypomnienie, bez sztucznego odliczania. Termin podawaj tylko wtedy, gdy jest prawdziwy." }
+      ]
+    },
+    {
+      "name": "Wnioski po ofercie",
+      "tasks": [
+        { "t": "Porozmawiaj z 3 osobami, które pytały o ofertę, a nie kupiły", "star": true, "d": "Napisz krótko i bez nacisku: „Dzięki za pytania o ofertę. Czego zabrakło, żeby się zdecydować”. Jeśli nikt nie pytał, zapytaj trzech stałych czytelników. Nie sprzedawaj, tylko słuchaj. Te rozmowy pokażą, czy problem leży w ofercie, cenie czy momencie." },
+        { "t": "Wyślij wydanie nr 11", "d": "Wróć do zwykłego rytmu. Możesz odpowiedzieć w nim na pytanie, które padło po ofercie najczęściej. Czytelnicy, którzy nie kupili, nadal mają dostawać to, po co się zapisali." },
+        { "t": "Policz wynik pierwszej oferty", "d": "Ile osób otworzyło, kliknęło, odpowiedziało, kupiło i ile się wypisało. Zapisz liczby w jednym miejscu z datą. Przy małej liście to punkt wyjścia do porównań, nie ocena pomysłu." },
+        { "t": "Zapisz 3 zmiany na następną wysyłkę oferty", "d": "Na podstawie pytań i rozmów. Zwykle chodzi o jaśniejszy zakres, inny próg wejścia albo lepszy moment. Zapisz też, co zostaje bez zmian." },
+        { "t": "Rozbuduj powitanie do 3 wiadomości", "d": "Pierwsza: magnes i przedstawienie się. Druga po trzech dniach: twoje najlepsze wydanie. Trzecia po tygodniu: jak pracujesz z klientami. Nowy czytelnik poznaje cię bez czekania na kolejne wydania." }
+      ]
+    },
+    {
+      "name": "Plan na kolejne wydania",
+      "tasks": [
+        { "t": "Wyślij wydanie nr 12 i ogłoś, co dalej", "star": true, "d": "Podsumuj, czego nauczyło cię 12 wydań, i napisz czytelnikom, czego mogą się spodziewać w kolejnych miesiącach. Publiczna zapowiedź trzyma cię w rytmie, gdy plan się skończy." },
+        { "t": "Rozpisz tematy na następne 12 wydań", "d": "Skorzystaj z listy tematów, pytań po ofercie i rozmów z czytelnikami. Przypisz każdy temat do konkretnego tygodnia w kalendarzu. Co czwarte wydanie zaplanuj jako opis przypadku." },
+        { "t": "Spisz swoją procedurę wydania", "d": "Od pomysłu do wysyłki, w punktach: kiedy piszesz, co sprawdzasz przed wysyłką, co robisz dzień po. Jedna strona. Dzięki niej każde kolejne wydanie wymaga mniej decyzji." },
+        { "t": "Wyznacz termin kolejnej oferty", "d": "Konkretny tydzień w ciągu następnych trzech miesięcy. Wpisz do kalendarza razem z wydaniem zapowiadającym. Oferta raz na kwartał to rytm, który nie męczy ani ciebie, ani listy." },
+        { "t": "Podsumuj 12 tygodni w liczbach", "d": "Liczba czytelników, średnie otwarcia, liczba odpowiedzi, wynik oferty, dwa najlepsze źródła zapisów. Zapisz też jedną rzecz, którą przestajesz robić, bo nic nie dała." }
+      ]
+    }
+  ]
+}

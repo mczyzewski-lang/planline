@@ -1,0 +1,44 @@
+{
+  "audience": "Freelancerzy i jednoosobowe firmy usługowe: projektowanie, marketing, IT, szkolenia, doradztwo. Osoby zainteresowane pozyskiwaniem klientów, wyceną usług i prowadzeniem własnej działalności.",
+  "hooks": [
+    { "angle": "Problem", "text": "Kiedy na pytanie „czym się zajmujesz” za każdym razem odpowiadasz inaczej, klient nie wie, co ma kupić." },
+    { "angle": "Pytanie", "text": "Ile wycen napisanych od zera wysłałeś w tym roku i ile z nich wróciło z odpowiedzią?" },
+    { "angle": "Kontrariański", "text": "Szeroka oferta nie daje więcej zleceń. Daje więcej pytań o wycenę, po których zapada cisza." },
+    { "angle": "AI nie zrobi tego za ciebie", "text": "AI napisze ci ofertę w minutę. Nie zadzwoni do klienta i nie powie ceny na głos." },
+    { "angle": "North Star", "text": "Jedno zadanie w tygodniu, które naprawdę przesuwa ofertę do przodu. Reszta tylko je przygotowuje." },
+    { "angle": "Lista", "text": "Dla kogo, co, za ile, na kiedy i jaki masz dowód. Pięć rzeczy, które mieszczą się na jednej stronie." },
+    { "angle": "Koszt zwłoki", "text": "Każda wycena pisana od nowa to wieczór, którego nikt ci nie zapłaci." },
+    { "angle": "Prosto z mostu", "text": "12 tygodni, jedna usługa, jedna cena, minimum pięć rozmów z klientami. Plan za 19 zł." }
+  ],
+  "ads": [
+    {
+      "angle": "Problem",
+      "primary": "Robisz dobrą robotę, ale gdy ktoś pyta, co dokładnie sprzedajesz, zaczynasz od „to zależy”.\n\nPotem piszesz wycenę od zera, zgadujesz cenę i czekasz na odpowiedź, która nie przychodzi.\n\nPlan „Oferta, którą łatwo kupić” prowadzi przez 12 tygodni: wybierasz jedną usługę, ustalasz zakres i cenę, zbierasz opinie klientów i sprawdzasz ofertę w prawdziwych rozmowach.\n\nKosztuje 19 zł, jednorazowo. Po zakupie zadania od razu lądują w twoim kalendarzu w Planline, tydzień po tygodniu.",
+      "headline": "Jedna oferta zamiast dziesięciu wycen",
+      "description": "Plan na 12 tygodni w twoim kalendarzu",
+      "cta": "Zobacz plan"
+    },
+    {
+      "angle": "AI nie zrobi tego za ciebie",
+      "primary": "Tekst oferty da się dziś wygenerować w minutę.\n\nTrudniejsze jest to, czego nie zrobi żadne narzędzie: telefon do byłego klienta z pytaniem, po co cię wynajął. Cena powiedziana na głos bez „ale możemy porozmawiać”. Prośba o decyzję.\n\nW tym planie właśnie te zadania są oznaczone gwiazdką. Jedno na tydzień, przez 12 tygodni. Pozostałe zadania je przygotowują.\n\nGotowy plan kosztuje 19 zł jednorazowo i od razu trafia do kalendarza w Planline.",
+      "headline": "AI napisze ofertę. Ty ją sprawdzisz.",
+      "description": "12 tygodni, jedno ważne zadanie na tydzień",
+      "cta": "Dowiedz się więcej"
+    },
+    {
+      "angle": "Prosto z mostu",
+      "primary": "Co jest w planie „Oferta, którą łatwo kupić”:\n\nTygodnie 1-3: przegląd zleceń, rozmowy z klientami i decyzja, którą usługę stawiasz na pierwszym miejscu.\n\nTygodnie 4-7: zakres, przebieg, termin, cena, opinie i oferta na jednej stronie.\n\nTygodnie 8-10: wysyłka do 20 osób, rozmowy z ceną podaną wprost, poprawki.\n\nTygodnie 11-12: ta sama oferta na stronie i w profilach oraz stały dzień wysyłki.\n\n19 zł, płacisz raz. Zadania pojawiają się w kalendarzu Planline od najbliższego poniedziałku. Możesz je przesuwać.",
+      "headline": "Oferta z ceną, zakresem i dowodem",
+      "description": "Gotowy plan na 12 tygodni za 19 zł",
+      "cta": "Kup teraz"
+    }
+  ],
+  "video": [
+    { "shot": "Wieczór, biurko, laptop. Kobieta kasuje kolejną wersję wyceny i zaczyna pisać od nowa.", "line": "Kolejna wycena od zera." },
+    { "shot": "Zbliżenie na ekran: długa lista usług na stronie, kursor przewija bez końca.", "line": "Robisz wszystko. Dla wszystkich." },
+    { "shot": "Poranek, kawiarnia. Ta sama osoba otwiera Planline w telefonie, widać tydzień z jednym zadaniem z gwiazdką.", "line": "W tym tygodniu jedno zadanie jest najważniejsze." },
+    { "shot": "Stoi przy oknie z telefonem przy uchu, mówi spokojnie, kiwa głową i coś notuje.", "line": "Zadzwoń do klienta. Zapytaj, po co cię wynajął." },
+    { "shot": "Na stole leży jedna wydrukowana kartka. Dłoń przesuwa ją w stronę rozmówcy.", "line": "Jedna strona. Jedna cena." },
+    { "shot": "Telefon z Planline, kciuk odhacza zadanie z gwiazdką. Pojawia się logo.", "line": "Oferta, którą łatwo kupić. Gotowy plan na 12 tygodni, 19 zł." }
+  ]
+}

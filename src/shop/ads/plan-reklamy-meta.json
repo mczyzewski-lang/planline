@@ -1,0 +1,44 @@
+{
+  "audience": "Właściciele jednoosobowych firm usługowych i freelancerzy w Polsce, którzy prowadzą stronę firmową na Facebooku lub profil na Instagramie i interesują się marketingiem małej firmy oraz pozyskiwaniem klientów.",
+  "hooks": [
+    { "angle": "Problem", "text": "Kliknięte „Promuj post”, 200 zł mniej i żadnej wiedzy, co z tego wyszło." },
+    { "angle": "Pytanie", "text": "Ile trzeba wydać na reklamy, żeby w ogóle dało się coś ocenić?" },
+    { "angle": "Liczba", "text": "Jedna oferta, jedna strona, 3 kreacje, 4 tygodnie testu. Tyle wystarczy na pierwszą kampanię." },
+    { "angle": "Kontrariański", "text": "Pierwsza kampania nie ma zarobić. Ma odpowiedzieć na pytanie, czy reklamy są dla ciebie." },
+    { "angle": "AI nie zrobi tego za ciebie", "text": "AI napisze tekst reklamy. Do osoby, która zostawiła numer, oddzwonić musisz ty." },
+    { "angle": "North Star", "text": "W tym tygodniu jedno zadanie z gwiazdką: nagrać 30 sekund do kamery. Reszta może poczekać." },
+    { "angle": "Koszt zwłoki", "text": "Trzeci rok z rzędu „w tym roku w końcu spróbuję reklam”. Test da się zamknąć w 12 tygodni." },
+    { "angle": "Prosto z mostu", "text": "Plan pierwszych reklam na Facebooku i Instagramie. 12 tygodni zadań w kalendarzu, 19 zł." }
+  ],
+  "ads": [
+    {
+      "angle": "Problem",
+      "primary": "Menedżer reklam potrafi zniechęcić w pierwszej minucie. Cele, zestawy, piksele, odbiorcy. Łatwo kliknąć „Promuj post” i nie dowiedzieć się niczego.\n\nTen plan rozkłada pierwszą kampanię na 12 tygodni. Najpierw jedna oferta i strona docelowa. Potem konto, piksel i 3 kreacje. Na końcu 4 tygodnie testu na małym budżecie i rachunek.\n\nKażdy tydzień to kilka zadań z opisem, od razu w twoim kalendarzu Planline. Jedno ma gwiazdkę: to najważniejsze.\n\nPlan nie obiecuje wyników reklam. Prowadzi do uczciwego testu i decyzji opartej na twoich liczbach.\n\n19 zł, jednorazowo.",
+      "headline": "Pierwsza kampania krok po kroku",
+      "description": "12 tygodni zadań w kalendarzu Planline",
+      "cta": "Zobacz plan"
+    },
+    {
+      "angle": "AI nie zrobi tego za ciebie",
+      "primary": "Tekst reklamy napiszesz dziś z pomocą AI w pięć minut. Grafikę też.\n\nZostają rzeczy, których nikt za ciebie nie zrobi: wybrać jedną usługę, nagrać się telefonem, oddzwonić do osoby z zapytania tego samego dnia i po miesiącu uczciwie policzyć, czy to się opłaca.\n\nGotowy plan „Pierwsze reklamy na Facebooku i Instagramie” ustawia te rzeczy w kolejności. 12 tygodni, kilka zadań w tygodniu, jedno oznaczone gwiazdką jako najważniejsze.\n\nPo zakupie plan od razu ląduje w kalendarzu Planline. Koszt planu: 19 zł, jednorazowo. Budżet reklam ustalasz sam.",
+      "headline": "AI napisze tekst. Resztę robisz ty",
+      "description": "Plan pierwszych reklam, 19 zł",
+      "cta": "Dowiedz się więcej"
+    },
+    {
+      "angle": "Kontrariański",
+      "primary": "Pierwsza kampania reklamowa nie musi przynieść klientów. Ma przynieść odpowiedź.\n\nIle kosztuje jedno zapytanie w twojej branży. Która kreacja działa. Czy ludzie odpadają na reklamie, na stronie, czy w rozmowie. Z tym wiesz, co dalej: zwiększać, utrzymać czy wyłączyć.\n\nPlan na 12 tygodni prowadzi przez przygotowanie, test na małym budżecie i rachunek na końcu. Zadania z opisami trafiają do kalendarza Planline od najbliższego poniedziałku.\n\n19 zł, jednorazowo. Bez obietnic wyników, z konkretną listą kroków.",
+      "headline": "Najpierw test, potem budżet",
+      "description": "Gotowy plan na 12 tygodni",
+      "cta": "Zobacz plan"
+    }
+  ],
+  "video": [
+    { "shot": "Wieczór, mała pracownia. Kobieta patrzy w laptop z otwartym panelem reklamowym i odchyla się na krześle.", "line": "Sto ustawień. Od czego zacząć?" },
+    { "shot": "Zbliżenie na telefon: kalendarz Planline, tydzień z pięcioma zadaniami, pierwsze z gwiazdką.", "line": "Od jednego zadania w tygodniu." },
+    { "shot": "Ta sama kobieta stawia telefon na parapecie, poprawia włosy i zaczyna mówić do kamery.", "line": "W tym tygodniu: 30 sekund wideo." },
+    { "shot": "Telefon wibruje na blacie obok narzędzi. Ręka podnosi go i przykłada do ucha.", "line": "W kolejnym: oddzwonić tego samego dnia." },
+    { "shot": "Kartka z prostą tabelą: wydatek, zapytania, klienci. Długopis zakreśla jedną liczbę.", "line": "Na końcu liczysz i decydujesz." },
+    { "shot": "Ekran telefonu z planem w Planline, kciuk odhacza zadanie z gwiazdką.", "line": "Pierwsze reklamy. Plan na 12 tygodni, 19 zł." }
+  ]
+}

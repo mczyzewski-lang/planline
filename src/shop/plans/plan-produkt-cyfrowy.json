@@ -1,0 +1,178 @@
+{
+  "id": "plan-produkt-cyfrowy",
+  "path": "/plan-produkt-cyfrowy",
+  "order": 41,
+  "category": "Produkty",
+  "title": "Pierwszy produkt cyfrowy",
+  "productName": "Gotowy plan: pierwszy produkt cyfrowy (12 tygodni)",
+  "head": "Pierwszy produkt cyfrowy:",
+  "em": "gotowy i wystawiony na sprzedaż",
+  "start": "Sprzedajesz tylko swój czas i nie masz nic, co da się kupić bez ciebie",
+  "goal": "Pierwszy produkt cyfrowy w sprzedaży i opinie od pierwszych kupujących",
+  "lead": "Dla usługodawcy, który chce mieć w ofercie coś poza własnymi godzinami. Przez 12 tygodni wybierasz jeden problem, robisz e-book, szablon albo checklistę w 2 tygodnie, stawiasz stronę sprzedaży, pokazujesz produkt ludziom i zbierasz opinie.",
+  "pains": [
+    "Zacząłem pisać e-booka dwa lata temu. Ma 40 stron i żadnego zakończenia.",
+    "Mam w komputerze szablony, z których klienci korzystają, ale nigdy ich nie wystawiłem.",
+    "Nie wiem, co wybrać, więc co miesiąc mam nowy pomysł na produkt."
+  ],
+  "outcomes": [
+    "Jeden mały produkt skończony w 2 tygodnie i sprawdzony przez 3 osoby przed premierą.",
+    "Stronę sprzedaży z płatnością i automatyczną wysyłką pliku, przetestowaną własnym zakupem.",
+    "Ogłoszoną premierę i 20 osobistych wiadomości do osób, którym produkt może się przydać.",
+    "Opinie kupujących, poprawioną wersję i policzony wynik, na którym oprzesz decyzję o kolejnym kroku."
+  ],
+  "forWho": [
+    "Świadczysz usługi i masz wiedzę albo narzędzia, które klienci chętnie wzięliby na własność.",
+    "Chcesz zacząć od czegoś małego za kilkadziesiąt złotych, a nie od dużego kursu.",
+    "Masz skłonność do dopieszczania i potrzebujesz terminów, które wymuszą publikację."
+  ],
+  "notFor": [
+    "Liczysz na dochód bez pracy od pierwszego miesiąca. Mały produkt rzadko zastępuje usługi.",
+    "Nie masz jeszcze doświadczenia z klientami w temacie produktu. Wtedy nie ma z czego go zrobić."
+  ],
+  "faq": [
+    {
+      "q": "Nie wiem, jaki produkt zrobić. Czy plan mi w tym pomoże?",
+      "a": "Tak, na to są pierwsze dwa tygodnie. Pytasz 5 klientów, co chcieliby dostać gotowe, przeglądasz własne pliki z pracy i wybierasz jeden problem według prostych kryteriów. Potem pokazujesz spis treści 5 osobom, zanim cokolwiek napiszesz."
+    },
+    {
+      "q": "Czy dwa tygodnie wystarczą na zrobienie produktu?",
+      "a": "Na mały produkt tak. Plan ogranicza zakres: do 15 stron, jeden szablon albo jedna checklista. Termin jest krótki celowo, bo pierwszy produkt częściej umiera z przeciągania niż z braku jakości. Poprawki robisz później, na podstawie uwag kupujących."
+    },
+    {
+      "q": "Czym to się różni od darmowej checklisty albo podpowiedzi z ChatGPT?",
+      "a": "AI pomoże ci zredagować tekst i wymyślić nazwę. Nie zdecyduje za ciebie, który problem wybrać, nie da produktu trzem osobom do sprawdzenia i nie ogłosi premiery. Te kroki są w planie zadaniami z gwiazdką, po jednym na tydzień, ułożonymi w kalendarzu."
+    },
+    {
+      "q": "Ile czasu to zajmuje i co, jeśli wypadnę z rytmu?",
+      "a": "Około 2 do 5 godzin tygodniowo, najwięcej w dwóch tygodniach tworzenia. Zadania są w kalendarzu Planline i można je przesuwać. Jeśli stracisz tydzień, przesuwasz resztę i wracasz do zadania z gwiazdką."
+    },
+    {
+      "q": "Co dokładnie kupuję?",
+      "a": "12 tygodni zadań z opisami za 19 zł jednorazowo. Plan od razu pojawia się w Planline jako zadania w kalendarzu, ze startem w najbliższy poniedziałek. Planline ma 14 dni okresu próbnego bez karty."
+    }
+  ],
+  "note": "Plan to lista kroków, a nie gwarancja sprzedaży. Nie jest poradą prawną ani podatkową. Regulamin sprzedaży treści cyfrowych, faktury, VAT i ewidencję sprzedaży ustal z księgową lub prawnikiem.",
+  "phases": [
+    { "name": "Wybór problemu", "weeks": 2 },
+    { "name": "Produkt w 2 tygodnie", "weeks": 2 },
+    { "name": "Strona i premiera", "weeks": 3 },
+    { "name": "Sprzedaż i opinie", "weeks": 3 },
+    { "name": "Stałe miejsce w ofercie", "weeks": 2 }
+  ],
+  "weeks": [
+    {
+      "name": "Jeden problem",
+      "tasks": [
+        { "t": "Zapytaj 5 klientów, co chcieliby dostać od ciebie gotowe", "star": true, "d": "Krótka wiadomość albo telefon: gdybym miał przygotować jedną rzecz, z której skorzystasz bez mojej pomocy, co by to było. Zapisz odpowiedzi ich słowami." },
+        { "t": "Przejrzyj swoje pliki i wypisz to, czego używasz stale", "d": "Wzory maili, arkusze, listy kontrolne, instrukcje dla klientów. Wszystko, co otworzyłeś więcej niż 3 razy w ostatnim kwartale. To gotowy surowiec na produkt." },
+        { "t": "Spisz 10 problemów, które rozwiązujesz klientom", "d": "Małych i konkretnych, na przykład „jak przygotować się do sesji” zamiast „fotografia”. Przy każdym zaznacz, czy da się go rozwiązać plikiem bez twojego udziału." },
+        { "t": "Wybierz jeden problem według trzech kryteriów", "d": "Klienci o to pytają, umiesz to rozwiązać z pamięci, a rozwiązanie mieści się w jednym małym pliku. Problem, który spełnia wszystkie trzy, wygrywa. Resztę odkładasz." }
+      ]
+    },
+    {
+      "name": "Forma i obietnica",
+      "tasks": [
+        { "t": "Pokaż spis treści 5 osobom i zapytaj, ile to warte", "star": true, "d": "Wyślij pół strony: tytuł, dla kogo, co jest w środku. Zapytaj, czy by kupiły i za jaką kwotę. Jeśli nikt nie podaje ceny, wróć do listy problemów." },
+        { "t": "Wybierz formę: e-book, szablon albo checklista", "d": "Dobierz formę do tego, jak klient użyje produktu. Do czytania pasuje e-book. Do wypełnienia szablon. Do odhaczania checklista. Jedna forma, bez pakietów." },
+        { "t": "Napisz obietnicę produktu jednym zdaniem", "d": "Co kupujący zrobi dzięki produktowi i w jakim czasie. Bez słów „kompletny” i „wszystko”. To zdanie stanie się nagłówkiem strony sprzedaży." },
+        { "t": "Ogranicz zakres: zapisz, czego w produkcie nie będzie", "d": "Najwyżej 15 stron albo jeden plik. Wypisz 5 tematów, które kuszą, i skreśl je na piśmie. Mały produkt, który rozwiązuje jedną rzecz, jest łatwiejszy do kupienia." },
+        { "t": "Nadaj produktowi roboczą nazwę", "d": "Nazwa mówi, co to jest i do czego służy, na przykład „Checklista przed pierwszą sesją”. Sprawdź, czy da się ją powiedzieć przez telefon bez literowania." }
+      ]
+    },
+    {
+      "name": "Surowa wersja",
+      "tasks": [
+        { "t": "Skończ surową wersję całego produktu do piątku", "star": true, "d": "Cała treść od początku do końca, bez grafiki i bez poprawiania zdań. Trzy posiedzenia po 90 minut. W piątek plik istnieje w całości, nawet jeśli jest brzydki." },
+        { "t": "Rozpisz szkielet w punktach, zanim zaczniesz pisać", "d": "Kolejność kroków, które kupujący wykona. Jeden punkt to jeden akapit albo jedna rubryka. Na szkielet wystarczy 30 minut i jedna kartka." },
+        { "t": "Dodaj jeden wypełniony przykład", "d": "Pokaż, jak wygląda szablon albo checklista użyta w prawdziwej sytuacji. Na przykładzie kupujący najszybciej rozumie, jak korzystać z produktu." },
+        { "t": "Napisz instrukcję użycia na pół strony", "d": "Od czego zacząć, ile to zajmie, co przygotować. Pierwsza strona produktu. Kupujący, który nie wie, jak zacząć, zwykle zamyka plik i do niego nie wraca." }
+      ]
+    },
+    {
+      "name": "Test i wykończenie",
+      "tasks": [
+        { "t": "Daj produkt 3 osobom do użycia i zobacz, gdzie się gubią", "star": true, "d": "Poproś, żeby naprawdę z niego skorzystały, najlepiej przy tobie albo podczas rozmowy wideo. Nie tłumacz. Każde miejsce, w którym pytają „a to o co chodzi”, poprawiasz." },
+        { "t": "Popraw treść według uwag testerów", "d": "Zacznij od miejsc, na które wskazały co najmniej 2 osoby. Dopisz brakujące wyjaśnienia, usuń to, co wszyscy pominęli. Jedno posiedzenie, bez przepisywania całości." },
+        { "t": "Złóż produkt w czytelny plik", "d": "Jeden krój pisma, duże odstępy, numery stron, twoje dane kontaktowe na końcu. Prosty edytor wystarczy. Sprawdź, czy da się go wygodnie czytać na telefonie." },
+        { "t": "Przeczytaj całość na głos i popraw literówki", "d": "Czytanie na głos wyłapuje zdania, na których się potykasz. Na koniec uruchom sprawdzanie pisowni i poproś jedną osobę o przeczytanie pierwszych 3 stron." },
+        { "t": "Zapisz wersję 1.0 i przestań poprawiać", "d": "Zapisz plik z numerem wersji i datą. Kolejne zmiany wprowadzasz dopiero po uwagach kupujących. Od teraz pracujesz nad sprzedażą, nie nad treścią." }
+      ]
+    },
+    {
+      "name": "Cena i technika",
+      "tasks": [
+        { "t": "Ustal cenę i powiedz ją na głos dwóm osobom", "star": true, "d": "Weź kwoty z rozmów z drugiego tygodnia i wybierz jedną. Powiedz ją dwóm osobom z grupy docelowej i obserwuj reakcję. Potem zapisz i nie zmieniaj przez 4 tygodnie." },
+        { "t": "Wybierz narzędzie do sprzedaży plików", "d": "Kryteria: płatność BLIK-iem i kartą, automatyczna wysyłka pliku po zapłacie, potwierdzenie dla kupującego. Wybierz w jeden wieczór. Zmienić można po pierwszych sprzedażach." },
+        { "t": "Ustaw automatyczną dostawę i wiadomość po zakupie", "d": "Kupujący dostaje plik w ciągu minuty, razem z krótką wiadomością: jak zacząć i gdzie pisać z pytaniami. Bez ręcznego wysyłania czegokolwiek." },
+        { "t": "Kup własny produkt od początku do końca", "d": "Na telefonie, z prawdziwą płatnością. Sprawdź, czy plik przyszedł, czy się otwiera i czy mail nie wpadł do spamu. Zanotuj każdą niejasność po drodze." },
+        { "t": "Uzgodnij z księgową sposób dokumentowania sprzedaży", "d": "Sprzedaż treści cyfrowych osobom prywatnym ma własne zasady co do faktur, VAT-u i ewidencji. Zapytaj, zanim sprzedasz pierwszą sztukę. Przygotuj też regulamin ze sprawdzonego wzoru." }
+      ]
+    },
+    {
+      "name": "Strona sprzedaży",
+      "tasks": [
+        { "t": "Opublikuj stronę sprzedaży produktu", "star": true, "d": "Nagłówek z obietnicą, dla kogo, co jest w środku, cena i przycisk zakupu. Gotowe, gdy możesz wysłać link komuś obcemu i nie musisz niczego dopowiadać." },
+        { "t": "Pokaż wnętrze produktu na 3 obrazkach", "d": "Zrzuty prawdziwych stron: spis treści, jedna strona ze środka, wypełniony przykład. Ludzie chcą zobaczyć, co kupują, zanim zapłacą." },
+        { "t": "Dodaj sekcję „dla kogo” i „dla kogo nie”", "d": "Po 3 zdania. Uczciwe wskazanie, komu produkt się nie przyda, zmniejsza liczbę rozczarowanych kupujących i wzmacnia zaufanie pozostałych." },
+        { "t": "Odpowiedz na stronie na 4 najczęstsze pytania", "d": "Format pliku, jak szybko przychodzi, czy pasuje do danej branży, czy potrzebne są dodatkowe programy. Krótkie odpowiedzi pod przyciskiem zakupu." },
+        { "t": "Przejdź stronę na telefonie i policz kliknięcia do zakupu", "d": "Od wejścia do zapłaty najwyżej 3 kroki. Przycisk widoczny bez długiego przewijania. Popraw wszystko, co wymaga powiększania ekranu palcami." }
+      ]
+    },
+    {
+      "name": "Premiera",
+      "tasks": [
+        { "t": "Ogłoś produkt i napisz osobiście do 20 osób", "star": true, "d": "Zacznij od osób, które pytałeś w pierwszych tygodniach, i od klientów, których dotyczy problem. Każda wiadomość do jednej osoby, z jednym zdaniem, dlaczego właśnie do niej." },
+        { "t": "Opublikuj post o tym, skąd wziął się produkt", "d": "Historia problemu, który rozwiązujesz u klientów, i co teraz mogą zrobić sami. Na końcu link. Pisz zwyczajnie, bez języka wyprzedaży." },
+        { "t": "Wyślij maila do klientów i swojej listy", "d": "Krótko: co to jest, dla kogo, ile kosztuje, link. Jeśli nie masz listy, wyślij go pojedynczo do byłych klientów, którym produkt pasuje." },
+        { "t": "Dodaj link do produktu we wszystkich stałych miejscach", "d": "Stopka maila, opis profilu, strona główna, menu strony. Kwadrans pracy. Od teraz każdy, kto cię szuka, widzi, że produkt istnieje." }
+      ]
+    },
+    {
+      "name": "Pierwsi kupujący",
+      "tasks": [
+        { "t": "Napisz do każdego kupującego z jednym pytaniem", "star": true, "d": "Dwa dni po zakupie: czy udało się skorzystać i na czym się zatrzymałeś. Osobista wiadomość, nie automat. Z odpowiedzi powstaje lista poprawek i pierwsze opinie." },
+        { "t": "Opublikuj 3 posty z fragmentami produktu", "d": "Jedna wskazówka, jeden punkt z checklisty albo jedna strona. Pokazujesz jakość, zamiast o niej zapewniać. W każdym poście link do strony sprzedaży." },
+        { "t": "Odpowiedz na pytania osób, które nie kupiły", "d": "Jeśli ktoś dopytuje i nie kupuje, zapytaj, czego mu zabrakło. Zapisz odpowiedź. Często wystarczy dopisać jedno zdanie na stronie." },
+        { "t": "Zapisz liczby z dwóch tygodni sprzedaży", "d": "Wejścia na stronę, liczba zakupów, źródło każdego kupującego. Zapisz bez oceniania. Przy małej liczbie wejść kłopotem jest zasięg, a nie produkt." }
+      ]
+    },
+    {
+      "name": "Opinie i wersja 1.1",
+      "tasks": [
+        { "t": "Poproś 5 kupujących o opinię do opublikowania", "star": true, "d": "Zadaj dwa pytania: co zrobili dzięki produktowi i komu by go polecili. Poproś o zgodę na publikację z imieniem. Nie podsuwaj gotowego tekstu do podpisania." },
+        { "t": "Dodaj opinie na stronę sprzedaży", "d": "Dwie lub trzy, blisko przycisku zakupu. Dosłowne, z imieniem i zawodem. Jeśli opinii jeszcze nie masz, zostaw to miejsce puste. Nie wypełniaj go ogólnikami." },
+        { "t": "Wydaj poprawioną wersję 1.1", "d": "Wprowadź poprawki z wiadomości od kupujących: niejasne miejsca, brakujący przykład, literówki. Wyślij nową wersję wszystkim, którzy już kupili." },
+        { "t": "Przepisz nagłówek strony słowami kupujących", "d": "Sprawdź, jak kupujący opisują korzyść w opiniach i wiadomościach. Jeśli mówią o niej inaczej niż twój nagłówek, użyj ich sformułowania." }
+      ]
+    },
+    {
+      "name": "Nowi odbiorcy",
+      "tasks": [
+        { "t": "Zaproponuj 3 osobom pokazanie produktu ich odbiorcom", "star": true, "d": "Wybierz osoby z pokrewnych branż, których klienci mają ten sam problem. Zaproponuj coś w zamian: gościnny tekst, wspólną rozmowę na żywo albo egzemplarz dla ich klientów." },
+        { "t": "Przygotuj darmowy fragment produktu", "d": "Jedna strona albo skrócona wersja checklisty, z linkiem do pełnej wersji na końcu. Przyda się partnerom i jako odpowiedź dla osób, które jeszcze się wahają." },
+        { "t": "Napisz jeden dłuższy tekst o problemie z produktu", "d": "Artykuł na stronę albo obszerny post, który odpowiada na pytanie wpisywane przez klientów w wyszukiwarkę. Na końcu wspomnij o produkcie jednym akapitem." },
+        { "t": "Sprawdź, skąd przyszli dotychczasowi kupujący", "d": "Policz źródła: osobiste wiadomości, posty, mail, polecenia. Jedno źródło zwykle wyraźnie wygrywa. W kolejnym miesiącu poświęć mu najwięcej czasu." }
+      ]
+    },
+    {
+      "name": "Produkt obok usług",
+      "tasks": [
+        { "t": "Zaproponuj produkt osobom, którym odmawiasz usługi", "star": true, "d": "Gdy ktoś ma za mały budżet albo nie masz dla niego terminu, zamiast samego „nie” wyślij link do produktu. Przygotuj tę wiadomość i wyślij ją do zapytań z ostatnich 3 miesięcy." },
+        { "t": "Dodaj produkt do ofert i wycen usług", "d": "Jedna linijka w szablonie oferty: produkt jako tańsza opcja na start albo dodatek do zlecenia. Popraw szablon raz, a będzie pracował przy każdej wycenie." },
+        { "t": "Ustaw wiadomość 7 dni po zakupie", "d": "Automatyczny mail z pytaniem, jak poszło, i informacją, w czym pomagasz dalej w ramach usług. Jedna wiadomość, bez serii." },
+        { "t": "Wykorzystaj produkt w pracy z obecnymi klientami", "d": "Daj go klientom na starcie współpracy zamiast tłumaczyć to samo od nowa. Oszczędzasz godzinę na każdym zleceniu i zbierasz kolejne uwagi." }
+      ]
+    },
+    {
+      "name": "Rachunek i decyzja",
+      "tasks": [
+        { "t": "Zdecyduj: rozwijasz ten produkt, robisz drugi czy wracasz do usług", "star": true, "d": "Napisz decyzję jednym zdaniem i podeprzyj ją liczbami. Każda z trzech odpowiedzi jest w porządku, jeśli wynika z tego, co zobaczyłeś, a nie ze zmęczenia." },
+        { "t": "Policz wynik: godziny, sprzedaż, koszty", "d": "Ile godzin włożyłeś, ile sztuk sprzedałeś, ile kosztowały narzędzia. Dopisz to, czego nie widać w kwocie: zapytania o usługi od kupujących i zaoszczędzony czas." },
+        { "t": "Ustal miesięczny rytm pracy nad produktem", "d": "Dwie godziny w miesiącu: jeden post, jedna poprawka, przegląd liczb. Wpisz stały termin do kalendarza. Produkt bez opieki przestaje się sprzedawać." },
+        { "t": "Spisz, czego nauczył cię pierwszy produkt", "d": "Jedna strona: co poszło szybciej, niż myślałeś, co wolniej, czego nie powtórzysz. Przy drugim produkcie zaoszczędzisz dzięki niej połowę błędów." },
+        { "t": "Zapisz 3 pomysły na kolejny produkt z uwag kupujących", "d": "Przejrzyj wiadomości i pytania. Ludzie sami mówią, czego im jeszcze brakuje. Zapisz 3 pomysły i odłóż je do terminu, który wynika z twojej decyzji." }
+      ]
+    }
+  ]
+}

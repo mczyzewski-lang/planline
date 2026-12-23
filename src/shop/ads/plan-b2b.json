@@ -1,0 +1,86 @@
+{
+  "audience": "Freelancerzy, konsultanci i właściciele małych firm usługowych sprzedający innym firmom. Zainteresowania: sprzedaż B2B, LinkedIn, pozyskiwanie klientów, prowadzenie działalności.",
+  "hooks": [
+    {
+      "angle": "Problem",
+      "text": "Usługa gotowa, strona gotowa, a w skrzynce cisza. Firmy nie wiedzą, że istniejesz."
+    },
+    {
+      "angle": "Pytanie",
+      "text": "Do ilu firm napisałeś w tym tygodniu z własnej inicjatywy?"
+    },
+    {
+      "angle": "Liczba",
+      "text": "100 firm na liście, 10 wiadomości dziennie, 12 tygodni."
+    },
+    {
+      "angle": "Kontrariański",
+      "text": "W pierwszej wiadomości do firmy nie wysyłaj oferty ani cennika. Zadaj jedno pytanie."
+    },
+    {
+      "angle": "AI nie zrobi tego za ciebie",
+      "text": "AI wygładzi ci wiadomość. Nie zadzwoni do osoby, która właśnie odpisała."
+    },
+    {
+      "angle": "North Star",
+      "text": "W tym tygodniu liczy się jedno: lista 100 firm. Reszta zadań tylko jej pomaga."
+    },
+    {
+      "angle": "Historia",
+      "text": "Poniedziałek, 8:20. Dziesięć wiadomości wysłanych, zanim otworzysz własną skrzynkę."
+    },
+    {
+      "angle": "Prosto z mostu",
+      "text": "Plan zdobycia pierwszych klientów B2B rozpisany na 12 tygodni. 19 zł, od razu w kalendarzu."
+    }
+  ],
+  "ads": [
+    {
+      "angle": "Problem",
+      "primary": "Czekanie na polecenia to nie plan sprzedaży. Wiadomość do przypadkowych firm raz na miesiąc też nie.\n\nTen plan rozpisuje sprzedaż do firm na 12 tygodni. Najpierw jedno zdanie o idealnym kliencie i oferta na jednym ekranie. Potem lista 100 firm z nazwiskami. Potem 10 wiadomości dziennie, przypomnienia, rozmowy i płatny pilotaż.\n\nKażde zadanie ma opis, jak je zrobić i po czym poznać, że jest gotowe.\n\n19 zł, jednorazowo. Po zakupie plan jest w kalendarzu Planline jako zadania na kolejne tygodnie.",
+      "headline": "Pierwsi klienci B2B: gotowy plan",
+      "description": "12 tygodni zadań w kalendarzu. 19 zł.",
+      "cta": "Zobacz plan"
+    },
+    {
+      "angle": "AI nie zrobi tego za ciebie",
+      "primary": "Napisać wiadomość do firmy potrafi dziś każde narzędzie AI. Dlatego skrzynki są pełne wiadomości, które brzmią tak samo.\n\nRóżnicę robi to, czego AI nie zrobi: sprawdzenie firmy przed wysyłką, telefon po odpowiedzi, rozmowa, w której więcej pytasz niż mówisz, prośba o polecenie po dobrym raporcie.\n\nTen plan układa te kroki w 12 tygodni i mówi, co jest najważniejsze w każdym z nich.\n\nKosztuje 19 zł, płacisz raz. Zadania od razu lądują w kalendarzu Planline.",
+      "headline": "Sprzedaż do firm krok po kroku",
+      "description": "Gotowy plan na 12 tygodni w Planline.",
+      "cta": "Dowiedz się więcej"
+    },
+    {
+      "angle": "Liczba",
+      "primary": "100 firm na liście. 10 wiadomości dziennie. Przypomnienie po 3 i 7 dniach. 8 rozmów w tygodniu. Oferta w 24 godziny. Płatny pilotaż dla 3 firm.\n\nTo są zadania North Star z kolejnych tygodni tego planu. Jedno na tydzień. Pozostałe zadania przygotowują do niego grunt.\n\nNie obiecujemy, ilu klientów zdobędziesz. Obiecujemy, że co tydzień wiesz, co masz zrobić.\n\nPlan na 12 tygodni za 19 zł, jednorazowo. Wczytuje się do kalendarza Planline i startuje w najbliższy poniedziałek.",
+      "headline": "Jedno zadanie sprzedażowe na tydzień",
+      "description": "Plan: pierwsi klienci B2B. 19 zł.",
+      "cta": "Zobacz plan"
+    }
+  ],
+  "video": [
+    {
+      "shot": "Biurko rano, laptop z pustą skrzynką odbiorczą, mężczyzna odświeża pocztę i odkłada kubek.",
+      "line": "Usługa gotowa. Skrzynka pusta."
+    },
+    {
+      "shot": "Zbliżenie na ekran z tabelą: kolumny firma, osoba, status. Wiersze przybywają.",
+      "line": "Zacznij od listy 100 firm."
+    },
+    {
+      "shot": "Telefon z Planline: zadanie z gwiazdką „10 wiadomości dziennie”, kciuk je odhacza.",
+      "line": "Jedno zadanie w tygodniu, które naprawdę przesuwa sprzedaż."
+    },
+    {
+      "shot": "Kawiarnia, rozmowa dwóch osób nad laptopem, jedna słucha i notuje.",
+      "line": "Rozmowy AI za ciebie nie poprowadzi."
+    },
+    {
+      "shot": "Uścisk dłoni w małej sali konferencyjnej, na stole wydrukowany raport z wykresem.",
+      "line": "Pilotaż, raport, polecenie."
+    },
+    {
+      "shot": "Ekran telefonu z widokiem tygodnia w Planline, w tle biurko i okno.",
+      "line": "Plan na 12 tygodni. 19 zł, jednorazowo."
+    }
+  ]
+}

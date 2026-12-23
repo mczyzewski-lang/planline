@@ -1,0 +1,184 @@
+{
+  "id": "plan-youtube",
+  "path": "/plan-youtube",
+  "order": 33,
+  "category": "Marketing",
+  "title": "Kanał YouTube eksperta",
+  "productName": "Gotowy plan: kanał YouTube eksperta (12 tygodni)",
+  "head": "8 filmów na YouTube,",
+  "em": "nagranych telefonem",
+  "start": "Wiesz dużo, ale przed kamerą jeszcze cię nie było",
+  "goal": "Kanał z 8 filmami, stałym rytmem i jasną drogą do kontaktu",
+  "lead": "Dla ekspertów i usługodawców, którzy chcą odpowiadać na pytania klientów na wideo. Przez 12 tygodni nagrywasz telefonem i publikujesz 8 filmów, uczysz się tytułów i miniatur, a z każdego filmu prowadzi jasna droga do kontaktu z tobą.",
+  "pains": [
+    "Od roku mówię, że założę kanał, i wciąż czekam na lepszy sprzęt i więcej czasu.",
+    "Nie znoszę swojego głosu na nagraniu i kasuję każde podejście po minucie.",
+    "Nie wiem, o czym miałby być pierwszy film ani kto miałby go obejrzeć."
+  ],
+  "outcomes": [
+    "Kanał z opisem, 8 opublikowanymi filmami i playlistą dla nowego widza.",
+    "Miejsce do nagrań i sposób pracy, w którym film powstaje w 2-3 godziny.",
+    "Własny szablon miniatury i nawyk pisania 10 tytułów przed każdą publikacją.",
+    "Link i zaproszenie do kontaktu w każdym filmie oraz lista tematów na kolejny kwartał."
+  ],
+  "forWho": [
+    "Sprzedajesz usługi lub wiedzę i ciągle odpowiadasz klientom na te same pytania.",
+    "Masz telefon z dobrym aparatem i 3-5 godzin w tygodniu.",
+    "Chcesz kanału, który pokazuje, jak myślisz i pracujesz, a nie kanału rozrywkowego."
+  ],
+  "notFor": [
+    "Chcesz zarabiać na reklamach i wyświetleniach. Ten plan nie dotyczy monetyzacji kanału.",
+    "Szukasz kursu montażu i efektów. Tu filmy są proste: ty, telefon i konkretna odpowiedź."
+  ],
+  "faq": [
+    {
+      "q": "Nie mam kamery ani mikrofonu. Czy to ma sens?",
+      "a": "Tak. Plan zakłada telefon, światło z okna i prosty statyw. Jedyny zakup, który warto rozważyć, to niedrogi mikrofon przypinany do ubrania, bo dźwięk ma większe znaczenie niż obraz. Sprzętem zajmujesz się w tygodniu 2 i więcej do niego nie wracasz."
+    },
+    {
+      "q": "Źle się czuję przed kamerą. Dam radę?",
+      "a": "Większość ludzi tak ma na początku. Dlatego w tygodniu 1 nagrywasz próbny film tylko dla siebie, a w tygodniu 2 pokazujesz go trzem osobom. Pierwsza publikacja jest dopiero w tygodniu 3. Filmy mają format rozmowy z klientem, nie występu."
+    },
+    {
+      "q": "Ile czasu zajmuje jeden film?",
+      "a": "W planie 2-3 godziny: konspekt, nagranie w najwyżej trzech podejściach, prosty montaż w telefonie, tytuł i miniatura. Cały tydzień to 3-5 godzin. Gdy czasu brakuje, robisz zadanie North Star, a resztę przesuwasz w kalendarzu."
+    },
+    {
+      "q": "AI potrafi dziś generować filmy. Po co mam nagrywać siebie?",
+      "a": "AI pomoże ci z konspektem, tytułami i napisami. Klient wybiera jednak człowieka, którego widział i słyszał. Twojej twarzy, głosu i przykładów z praktyki nie da się wygenerować. Plan pilnuje, żeby co tydzień powstał film i żeby został opublikowany."
+    },
+    {
+      "q": "Co dokładnie dostaję za 19 zł?",
+      "a": "Plan na 12 tygodni: 60 zadań z opisami, jedno zadanie North Star w każdym tygodniu. Płatność jednorazowa. Plan od razu trafia do Planline jako zadania w kalendarzu i startuje w najbliższy poniedziałek. Planline ma 14 dni okresu próbnego bez karty."
+    }
+  ],
+  "note": "Plan to lista kroków, a nie gwarancja wyświetleń, subskrypcji ani zapytań. Wyniki zależą od tematu, regularności i czasu. Gdy pokazujesz w filmie klienta lub jego dane, zadbaj o jego zgodę, a wątpliwości dotyczące wizerunku i praw autorskich skonsultuj z prawnikiem.",
+  "phases": [
+    { "name": "Format i przygotowanie", "weeks": 2 },
+    { "name": "Pierwsze filmy", "weeks": 4 },
+    { "name": "Rytm i poprawki", "weeks": 4 },
+    { "name": "Zapytania i ciąg dalszy", "weeks": 2 }
+  ],
+  "weeks": [
+    {
+      "name": "Widz i format",
+      "tasks": [
+        { "t": "Nagraj telefonem próbny film i obejrzyj go do końca", "star": true, "d": "Trzy minuty odpowiedzi na jedno pytanie klienta. Bez publikacji, bez montażu. Obejrzyj całość i zapisz trzy rzeczy do poprawy oraz jedną, która wyszła dobrze. Pierwsze nagranie jest najtrudniejsze, więc miej je za sobą od razu." },
+        { "t": "Zapisz, kto ma oglądać kanał i po co", "d": "Jedno zdanie: „Kanał dla [kto], którzy chcą [co]”. Myśl o swoim najlepszym kliencie na miesiąc przed tym, jak do ciebie trafił. Czego wtedy szukał w internecie." },
+        { "t": "Wypisz 20 pytań klientów jako tematy filmów", "d": "Dosłownie tak, jak je zadają, bo tak samo wpisują je w wyszukiwarkę. Sprawdź kilka w wyszukiwarce YouTube i zobacz podpowiedzi. Zaznacz 8 pytań, na które odpowiadasz najczęściej." },
+        { "t": "Obejrzyj 10 filmów z twojej dziedziny z notatnikiem", "d": "Zwróć uwagę na pierwsze 30 sekund, długość, tytuł i miniaturę. Zapisz, w którym momencie masz ochotę wyłączyć i dlaczego. Szukasz wzorców, nie osób do naśladowania." },
+        { "t": "Wybierz jeden format na pierwsze 8 filmów", "d": "Najprostszy: jedno pytanie, jedna odpowiedź, 5-8 minut, mówisz do kamery. Stały format oznacza mniej decyzji przy każdym filmie. Do zmian wrócisz, gdy będziesz mieć dane z czterech publikacji." }
+      ]
+    },
+    {
+      "name": "Miejsce, dźwięk i kanał",
+      "tasks": [
+        { "t": "Pokaż próbny film 3 osobom i zbierz uwagi", "star": true, "d": "Nagraj drugą wersję w nowym ustawieniu i wyślij trzem osobom, w tym jednej podobnej do twojego klienta. Zapytaj, co było jasne, a gdzie się wyłączyły. Pokazanie filmu komukolwiek to próg, który trzeba przejść przed publikacją." },
+        { "t": "Urządź stałe miejsce do nagrań", "d": "Usiądź twarzą do okna, telefon na wysokości oczu, poziomo, na statywie albo stosie książek. Za tobą porządek i trochę głębi. Zrób zdjęcie ustawienia, żeby odtworzyć je w 5 minut." },
+        { "t": "Sprawdź dźwięk i zdecyduj o mikrofonie", "d": "Nagraj minutę wbudowanym mikrofonem i odsłuchaj w słuchawkach. Jeśli słychać pogłos, kup prosty mikrofon przypinany do ubrania albo nagrywaj w pokoju z dywanem i zasłonami." },
+        { "t": "Załóż albo uporządkuj kanał", "d": "Nazwa z twoim imieniem i nazwiskiem albo tematem, zdjęcie twarzy, opis w dwóch zdaniach: dla kogo i o czym. Dodaj link do strony lub kontaktu. Grafikę w tle zrób w 20 minut z gotowego szablonu." },
+        { "t": "Rozpisz konspekty pierwszych 4 filmów", "d": "Dla każdego: pytanie, odpowiedź w jednym zdaniu, trzy punkty z przykładami, zakończenie. Pół strony na film. Wybierz tematy, o których możesz mówić bez przygotowania." }
+      ]
+    },
+    {
+      "name": "Film nr 1",
+      "tasks": [
+        { "t": "Opublikuj film nr 1", "star": true, "d": "Ustaw jako publiczny i wyślij link trzem osobom z poprzedniego tygodnia. Film nie będzie idealny i nie musi. Pierwsze filmy ogląda niewiele osób, więc to najlepszy moment na naukę." },
+        { "t": "Napisz pierwsze 15 sekund filmu słowo w słowo", "d": "Zacznij od pytania widza i obietnicy odpowiedzi. Bez przedstawiania się, bez czołówki, bez „witam na moim kanale”. Resztę filmu mów z haseł, ale początek znaj na pamięć." },
+        { "t": "Nagraj film nr 1 w najwyżej trzech podejściach", "d": "Włącz tryb samolotowy, patrz w obiektyw, nie na ekran. Gdy się pomylisz, zrób pauzę i powtórz zdanie, pomyłkę wytniesz. Po trzecim podejściu wybierasz najlepsze i kończysz." },
+        { "t": "Zmontuj film w telefonie: początek, koniec, pomyłki", "d": "Użyj dowolnej darmowej aplikacji do montażu. Utnij ciszę na początku, wytnij pomyłki i dłuższe pauzy. Żadnych przejść i muzyki. Montaż pierwszego filmu ma trwać najwyżej godzinę." },
+        { "t": "Przygotuj tytuł i prostą miniaturę", "d": "Tytuł to pytanie klienta albo obietnica odpowiedzi, do 60 znaków. Miniatura: kadr z twoją twarzą i 2-4 słowa dużą czcionką. Sprawdź, czy da się ją odczytać na ekranie telefonu." }
+      ]
+    },
+    {
+      "name": "Film nr 2 i tytuły",
+      "tasks": [
+        { "t": "Opublikuj film nr 2 i wyślij go 10 osobom, którym się przyda", "star": true, "d": "Po publikacji napisz osobno do 10 klientów lub znajomych, których dotyczy temat. Jedno zdanie, dlaczego myślisz o tej osobie, i link. Na początku widzów zdobywa się pojedynczo." },
+        { "t": "Napisz 10 wersji tytułu do filmu nr 2", "d": "Pisz szybko, 15 minut. Sprawdzaj różne podejścia: pytanie, liczba, błąd, konkretny efekt. Wybierz ten, w który klient kliknąłby, szukając odpowiedzi. Bez obietnic, których film nie spełnia." },
+        { "t": "Zrób własny szablon miniatury", "d": "W darmowym programie graficznym ustaw stały układ: twoje zdjęcie po jednej stronie, tekst po drugiej, dwa kolory. Zapisz jako szablon. Kolejne miniatury zajmą ci 10 minut." },
+        { "t": "Nagraj i zmontuj film nr 2", "d": "Zastosuj jedną poprawkę z uwag do filmu nr 1. Tylko jedną. Porównaj czas pracy z poprzednim tygodniem i zapisz, co trwało najdłużej." },
+        { "t": "Napisz opis filmu z linkiem w pierwszych dwóch linijkach", "d": "Pierwsze zdanie streszcza odpowiedź, drugie zawiera link do kontaktu lub strony. Niżej punkty filmu z czasami. Zapisz ten układ jako wzór do wklejania przy kolejnych filmach." }
+      ]
+    },
+    {
+      "name": "Film nr 3 i stały dzień",
+      "tasks": [
+        { "t": "Opublikuj film nr 3 w stałym dniu tygodnia", "star": true, "d": "Wybierz dzień i godzinę, które utrzymasz do końca planu, i opublikuj dokładnie wtedy. Skorzystaj z zaplanowanej publikacji. Od dziś termin jest ważniejszy niż dopracowanie." },
+        { "t": "Ustal dzień nagrań i dzień publikacji", "d": "Dwa stałe bloki w kalendarzu: 2 godziny na nagranie i montaż, 30 minut na tytuł, miniaturę i publikację. Między nimi zostaw przynajmniej jeden dzień zapasu." },
+        { "t": "Nagraj filmy nr 3 i 4 na jednym posiedzeniu", "d": "Ustawienie robisz raz, więc drugi film kosztuje cię połowę czasu. Zmień koszulę między nagraniami. Miej oba konspekty wydrukowane lub na kartce obok telefonu." },
+        { "t": "Odpowiedz na wszystkie komentarze pod filmami", "d": "Także na krótkie i krytyczne, rzeczowo. Każde pytanie w komentarzu zapisz jako możliwy temat. Przy kilku filmach to 10 minut tygodniowo." },
+        { "t": "Popraw początek kolejnego filmu po obejrzeniu dwóch pierwszych", "d": "Obejrzyj pierwsze 30 sekund obu filmów jak obcy widz. Jeśli odpowiedź zaczyna się po 20 sekundach, to za późno. Przepisz początek filmu nr 4 tak, żeby konkret padł w pierwszych 10 sekundach." }
+      ]
+    },
+    {
+      "name": "Film nr 4 i droga do kontaktu",
+      "tasks": [
+        { "t": "Opublikuj film nr 4 z wyraźnym zaproszeniem do kontaktu", "star": true, "d": "Na końcu powiedz jednym zdaniem, w czym pomagasz i gdzie się zgłosić. Bez przepraszania i bez pięciu próśb naraz. Jeśli ty nie powiesz, że można cię wynająć, widz sam na to nie wpadnie." },
+        { "t": "Przygotuj jedno miejsce, do którego odsyłasz widzów", "d": "Strona usługi, formularz albo kalendarz rozmów. Jeden adres, krótki, łatwy do powiedzenia na głos. Wejdź w link z telefonu i przejdź drogę do wysłania zapytania." },
+        { "t": "Dodaj link i przypięty komentarz pod każdym filmem", "d": "W opisie w pierwszych dwóch linijkach i w przypiętym komentarzu. Uzupełnij też trzy wcześniejsze filmy. Sprawdź, czy link z kanału prowadzi w to samo miejsce." },
+        { "t": "Napisz zdanie zaproszenia i przećwicz je na głos", "d": "Na przykład: „Jeśli chcesz omówić swoją sytuację, link do rozmowy jest w opisie”. Powiedz to dziesięć razy, aż przestanie brzmieć sztucznie. Jedno zdanie, nie więcej." },
+        { "t": "Zajrzyj pierwszy raz w statystyki kanału", "d": "W YouTube Studio sprawdź dwie rzeczy: ile osób kliknęło w miniaturę po jej zobaczeniu i w którym momencie widzowie wychodzą. Zapisz liczby dla każdego filmu. Na razie tylko notujesz." }
+      ]
+    },
+    {
+      "name": "Film nr 5 po przeglądzie",
+      "tasks": [
+        { "t": "Zdecyduj, co zmieniasz po czterech filmach, i opublikuj nr 5", "star": true, "d": "Wybierz jedną zmianę na podstawie danych i uwag: początek, długość albo sposób tytułowania. Zapisz ją i zastosuj w filmie nr 5. Jedna zmiana naraz pozwala zobaczyć, co faktycznie pomogło." },
+        { "t": "Porównaj cztery filmy w jednej tabeli", "d": "Dla każdego: wyświetlenia, udział kliknięć w miniaturę, średni czas oglądania, komentarze. Zaznacz najlepszy i najsłabszy. Zapisz, czym się różnią tematem, tytułem i początkiem." },
+        { "t": "Znajdź moment, w którym widzowie wychodzą", "d": "Otwórz wykres utrzymania uwagi dwóch filmów. Obejrzyj fragment tuż przed spadkiem. Zwykle to długi wstęp, dygresja albo powtórzenie. W kolejnym konspekcie skreśl taki fragment." },
+        { "t": "Wymień tytuł i miniaturę najsłabszego filmu", "d": "Napisz 10 nowych tytułów i zrób nową miniaturę z szablonu. Zapisz datę zmiany i liczby sprzed. Za dwa tygodnie sprawdzisz, czy coś się ruszyło." },
+        { "t": "Rozpisz konspekty filmów nr 6, 7 i 8", "d": "Film nr 6: opis pracy z klientem. Film nr 7: odpowiedź na pytanie widza. Film nr 8: jak wygląda współpraca z tobą. Pół strony na każdy, z gotowym pierwszym zdaniem." }
+      ]
+    },
+    {
+      "name": "Film nr 6: przykład z pracy",
+      "tasks": [
+        { "t": "Opublikuj film nr 6 z opisem pracy z klientem", "star": true, "d": "Opowiedz jedną historię: z czym klient przyszedł, co zostało zrobione, co się zmieniło. Taki film pokazuje widzowi, jak wygląda współpraca z tobą, lepiej niż kolejna porada." },
+        { "t": "Poproś klienta o zgodę na opowiedzenie jego historii", "d": "Wyślij mu konspekt i zapytaj, czy wolisz podać nazwę firmy, czy zmienić szczegóły. Zgoda mailem wystarczy na start. Bez zgody opowiedz przypadek tak, żeby nikt go nie rozpoznał." },
+        { "t": "Nagraj film nr 6 z jednym rekwizytem lub ekranem", "d": "Pokaż coś konkretnego: dokument, wykres, efekt pracy, nagranie ekranu. Ukryj dane klienta. Jeden element do pokazania wystarczy, żeby film był łatwiejszy do śledzenia." },
+        { "t": "Wytnij z gotowych filmów 2 krótkie fragmenty pionowe", "d": "Po 30-50 sekund, każdy z jedną myślą, która broni się sama. Opublikuj jako krótkie filmy z odesłaniem do pełnej wersji. To dodatkowe wejścia na kanał bez nowego nagrania." },
+        { "t": "Ułóż filmy w playlistę „Zacznij tutaj”", "d": "Kolejność od najbardziej podstawowego pytania. Dodaj krótki opis playlisty i ustaw ją na stronie głównej kanału. Nowy widz powinien od razu wiedzieć, od czego zacząć." }
+      ]
+    },
+    {
+      "name": "Film nr 7: pytanie widza",
+      "tasks": [
+        { "t": "Opublikuj film nr 7 jako odpowiedź na pytanie widza", "star": true, "d": "Na początku powiedz, kto i o co zapytał, za zgodą tej osoby albo bez podawania imienia. Po publikacji wyślij jej link. Widzowie zobaczą, że na tym kanale pytania nie giną." },
+        { "t": "Zbierz pytania z komentarzy, maili i rozmów", "d": "Przejrzyj komentarze, skrzynkę i notatki z ostatnich rozmów z klientami. Wypisz wszystkie pytania i wybierz jedno, które wraca. Jeśli komentarzy brak, zapytaj trzech klientów wprost." },
+        { "t": "Dodaj ekran końcowy z następnym filmem", "d": "W ustawieniach każdego filmu wskaż kolejny do obejrzenia i przycisk subskrypcji. W nagraniu zostaw na końcu 10 sekund spokojnego kadru. Uzupełnij ekrany we wszystkich filmach." },
+        { "t": "Sprawdź efekt wymiany tytułu i miniatury z tygodnia 7", "d": "Porównaj udział kliknięć sprzed i po zmianie. Przy małych liczbach szukaj wyraźnej różnicy, nie drobnych wahań. Zapisz wniosek i zastosuj go w tytule filmu nr 8." },
+        { "t": "Dodaj rozdziały do opublikowanych filmów", "d": "Wpisz w opisie czasy i nazwy części, zaczynając od 0:00. Trzy do pięciu rozdziałów na film. Widz, który szuka konkretnej odpowiedzi, znajdzie ją i zostanie dłużej." }
+      ]
+    },
+    {
+      "name": "Film nr 8: jak pracujesz",
+      "tasks": [
+        { "t": "Opublikuj film nr 8 o tym, jak wygląda współpraca z tobą", "star": true, "d": "Dla kogo jest twoja usługa, jak przebiega krok po kroku, od czego zacząć. Mów spokojnie, jak na pierwszej rozmowie z klientem. To film, który będziesz wysyłać każdemu, kto zapyta o ofertę." },
+        { "t": "Napisz konspekt z odpowiedziami na 5 pytań przed zakupem", "d": "Ile to trwa, ile kosztuje albo od czego zależy cena, co klient musi przygotować, co dostaje, co jeśli coś pójdzie nie tak. Odpowiadaj wprost, także gdy odpowiedź nie jest wygodna." },
+        { "t": "Nagraj film nr 8 i obejrzyj go oczami klienta", "d": "Po nagraniu obejrzyj całość i zadaj sobie pytanie, czy po tym filmie wiesz, jak się zgłosić i czego się spodziewać. Jeśli nie, dograj zakończenie." },
+        { "t": "Ustaw film nr 8 jako zwiastun kanału", "d": "W ustawieniach kanału wybierz go jako film dla nowych widzów. Dodaj go też na początek playlisty „Zacznij tutaj” albo tuż po pierwszym filmie." },
+        { "t": "Dodaj filmy na swoją stronę i do stopki maila", "d": "Osadź film nr 8 na stronie usługi, a link do kanału dodaj w podpisie poczty i w profilach. Filmy pracują także poza YouTube, szczególnie u osób, które już rozważają kontakt." }
+      ]
+    },
+    {
+      "name": "Pierwsze zapytania",
+      "tasks": [
+        { "t": "Wyślij pasujący film 10 potencjalnym klientom", "star": true, "d": "Wybierz osoby, których dotyczy konkretne pytanie z któregoś filmu. Napisz dwa zdania: dlaczego ta osoba, i link. Na końcu zaproponuj krótką rozmowę. Film zrobił wstęp, ale rozmowę zaczynasz ty." },
+        { "t": "Wypisz 20 osób lub firm, którym filmy mogą pomóc", "d": "Dawni klienci, osoby, które kiedyś pytały o ofertę, kontakty z branży. Przy każdej zapisz, który film pasuje do jej sytuacji. Z tej listy wybierasz dziesięć do zadania z gwiazdką." },
+        { "t": "Napisz do osób, które zadały pytanie w komentarzach", "d": "Odpowiedz pod komentarzem pełniej niż zwykle i zaproponuj kontakt, jeśli sprawa wymaga indywidualnej odpowiedzi. Bez nacisku. Komentujący to widzowie, którzy są najbliżej decyzji." },
+        { "t": "Zacznij pytać każdego nowego klienta, skąd przyszedł", "d": "Dodaj pole „Skąd o mnie wiesz” w formularzu albo pytaj na pierwszej rozmowie. Zapisuj odpowiedzi w jednym miejscu. Statystyki kanału nie pokażą ci, kto po filmie napisał maila." },
+        { "t": "Używaj filmów jako odpowiedzi na powtarzające się pytania", "d": "Gdy klient pyta o coś, o czym masz film, odpisz dwoma zdaniami i dołącz link. Przygotuj listę: pytanie i odpowiadający mu film. Oszczędzasz czas, a klient poznaje cię lepiej." }
+      ]
+    },
+    {
+      "name": "Plan na kolejny kwartał",
+      "tasks": [
+        { "t": "Zdecyduj o rytmie na następne 12 tygodni i ogłoś go na kanale", "star": true, "d": "Co tydzień albo co dwa tygodnie, w tym samym dniu. Wybierz tempo, które utrzymasz przy pełnym obłożeniu pracą. Napisz o tym w zakładce społeczności albo powiedz w krótkim filmie." },
+        { "t": "Podsumuj 8 filmów w liczbach", "d": "Wyświetlenia, czas oglądania, subskrypcje, komentarze, zapytania i rozmowy, które zaczęły się od filmu. Zapisz dwa tematy, które zadziałały najlepiej, i jeden, który odpuszczasz." },
+        { "t": "Rozpisz 12 tematów kolejnych filmów", "d": "Pytania z komentarzy, rozwinięcia najlepszych filmów, kolejne opisy pracy z klientami. Przypisz każdy do tygodnia w kalendarzu. Co czwarty film zaplanuj jako historię klienta." },
+        { "t": "Spisz swoją procedurę filmu na jednej stronie", "d": "Od tematu do publikacji: konspekt, ustawienie, nagranie, montaż, tytuł, miniatura, opis, odpowiedzi na komentarze. Przy każdym kroku czas. Z listą film powstaje bez zastanawiania się, co dalej." },
+        { "t": "Nagraj 2 filmy na zapas", "d": "Tematy ponadczasowe, nagrane na jednym posiedzeniu i zaplanowane jako szkice. To zabezpieczenie na urlop, chorobę i tygodnie z dużym zleceniem. Po użyciu uzupełnij zapas." }
+      ]
+    }
+  ]
+}

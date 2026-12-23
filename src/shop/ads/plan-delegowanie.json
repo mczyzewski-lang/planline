@@ -1,0 +1,86 @@
+{
+  "audience": "Osoby prowadzące jednoosobową działalność usługową od co najmniej roku: freelancerzy, konsultanci, właściciele małych biznesów online. Zainteresowania: wirtualna asystentka, zarządzanie czasem, prowadzenie małej firmy.",
+  "hooks": [
+    {
+      "angle": "Problem",
+      "text": "Kiedy o 22:00 wystawiasz faktury, a praca dla klienta czeka od rana."
+    },
+    {
+      "angle": "Pytanie",
+      "text": "Które trzy zadania z tego tygodnia mógłby zrobić ktoś inny?"
+    },
+    {
+      "angle": "Liczba",
+      "text": "5 godzin pomocy tygodniowo. Od tego zaczyna się pierwsza osoba w firmie."
+    },
+    {
+      "angle": "Kontrariański",
+      "text": "Szybciej zrobię sam. To prawda tylko za pierwszym razem."
+    },
+    {
+      "angle": "AI nie zrobi tego za ciebie",
+      "text": "AI napisze ogłoszenie i instrukcję. Rozmowy z kandydatem i oddania zadania nie przeprowadzi."
+    },
+    {
+      "angle": "North Star",
+      "text": "Jedno zadanie w tygodniu, które przybliża cię do pierwszej osoby do pomocy. Reszta to przygotowanie."
+    },
+    {
+      "angle": "Historia",
+      "text": "Zlecił raz, poprawiał po nocach i uznał, że delegowanie nie działa. Zabrakło instrukcji i okresu próbnego."
+    },
+    {
+      "angle": "Prosto z mostu",
+      "text": "Plan na 12 tygodni: od wyboru zadań do sprawdzonej osoby do pomocy. 19 zł."
+    }
+  ],
+  "ads": [
+    {
+      "angle": "Problem",
+      "primary": "Prowadzisz firmę w pojedynkę i robisz wszystko: klienci, faktury, skrzynka, media społecznościowe. Wiesz, że część z tego mógłby robić ktoś inny.\n\nTylko od czego zacząć? Co oddać, komu, za ile i jak sprawdzić, czy ta osoba się nadaje?\n\nGotowy plan „Pierwsza osoba do pomocy” rozkłada to na 12 tygodni. Wybierasz zadania, nagrywasz instrukcje, publikujesz ogłoszenie, prowadzisz rozmowy i przechodzisz czterotygodniowy okres próbny.\n\nPlan od razu trafia do kalendarza Planline jako zadania tydzień po tygodniu. W każdym tygodniu jedno zadanie North Star, które naprawdę przesuwa sprawę.\n\n19 zł, jednorazowo.",
+      "headline": "Pierwsza osoba do pomocy w 12 tygodni",
+      "description": "Gotowy plan w kalendarzu Planline",
+      "cta": "Zobacz plan"
+    },
+    {
+      "angle": "AI nie zrobi tego za ciebie",
+      "primary": "AI w kilka minut napisze ci ogłoszenie, pytania na rozmowę i szkic instrukcji.\n\nNie zdecyduje za ciebie, które zadania oddać. Nie zadzwoni do kandydata z propozycją. Nie powie pomocnikowi po dwóch tygodniach, co musi się zmienić.\n\nTe kroki są w planie oznaczone gwiazdką. To zadania North Star: jedno w tygodniu, wymagające twojej decyzji albo rozmowy. Pozostałe zadania tygodnia je przygotowują.\n\n12 tygodni, od listy zadań do stałego rytmu współpracy. Plan ląduje w kalendarzu Planline zaraz po zakupie i startuje w najbliższy poniedziałek.\n\nCena: 19 zł, jednorazowo.",
+      "headline": "Tej rozmowy AI za ciebie nie odbędzie",
+      "description": "Plan na 12 tygodni, zadania w kalendarzu",
+      "cta": "Dowiedz się więcej"
+    },
+    {
+      "angle": "Kontrariański",
+      "primary": "„Zanim wytłumaczę, zrobię to sam”.\n\nZa pierwszym razem tak. Za dziesiątym już nie. Zadanie, które zajmuje ci godzinę tygodniowo, w rok zabiera ponad sześć dni roboczych.\n\nDlatego w tym planie najpierw nagrywasz, jak wykonujesz zadanie, i spisujesz je na jednej stronie. Dopiero potem szukasz osoby. Tłumaczysz raz, a instrukcja zostaje w firmie.\n\nGotowy plan „Pierwsza osoba do pomocy”: 12 tygodni zadań w kalendarzu Planline, 2-5 godzin pracy tygodniowo obok normalnych zleceń.\n\n19 zł, płacisz raz.",
+      "headline": "Wytłumacz raz, oddaj na stałe",
+      "description": "12 tygodni do sprawdzonej osoby do pomocy",
+      "cta": "Zobacz plan"
+    }
+  ],
+  "video": [
+    {
+      "shot": "Wieczór, biurko przy oknie. Kobieta zamyka jedną kartę przeglądarki, pod nią dziesięć kolejnych. Zimna herbata obok klawiatury.",
+      "line": "Wszystko w firmie przechodzi przez ciebie."
+    },
+    {
+      "shot": "Zbliżenie na dłoń, która zakreśla na kartce trzy pozycje z długiej listy zadań.",
+      "line": "Zacznij od trzech zadań."
+    },
+    {
+      "shot": "Telefon z Planline w dłoni. Na ekranie tydzień z zadaniem oznaczonym gwiazdką: rozmowy z kandydatami.",
+      "line": "Jedno zadanie North Star w tygodniu."
+    },
+    {
+      "shot": "Kawiarnia, laptop, rozmowa wideo. Dwie osoby uśmiechają się do siebie przez ekran.",
+      "line": "AI napisze ogłoszenie. Rozmowę prowadzisz ty."
+    },
+    {
+      "shot": "Ta sama kobieta zamyka laptopa za dnia i wychodzi z pracowni, w tle ktoś inny pracuje przy ekranie.",
+      "line": "12 tygodni do pierwszej osoby do pomocy."
+    },
+    {
+      "shot": "Ekran telefonu z planem w kalendarzu Planline, pod spodem logo.",
+      "line": "Gotowy plan. 19 zł, jednorazowo."
+    }
+  ]
+}

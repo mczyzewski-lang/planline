@@ -1,0 +1,175 @@
+{
+  "id": "plan-webinar",
+  "path": "/plan-webinar",
+  "order": 35,
+  "category": "Marketing",
+  "title": "Pierwszy webinar, który sprzedaje",
+  "productName": "Gotowy plan: pierwszy webinar, który sprzedaje (12 tygodni)",
+  "head": "Pierwszy webinar,",
+  "em": "który sprzedaje",
+  "start": "Chcesz zrobić webinar, ale od miesięcy nie ma daty",
+  "goal": "Pierwszy webinar poprowadzony na żywo, z ofertą na końcu i kontaktem po emisji",
+  "lead": "Dla eksperta i usługodawcy, który jeszcze nie prowadził webinaru. Przez 12 tygodni wybierasz temat, zbierasz zapisy, piszesz scenariusz, robisz próbę, prowadzisz spotkanie na żywo z ofertą i domykasz rozmowy po nim.",
+  "pains": [
+    "Mam temat w głowie od pół roku, ale bez ogłoszonej daty nic się nie dzieje.",
+    "Boję się, że zapisze się pięć osób, a przyjdą dwie.",
+    "Umiem uczyć, ale przejście do oferty brzmi u mnie jak przepraszanie."
+  ],
+  "outcomes": [
+    "Temat wybrany na podstawie 5 rozmów z klientami, a nie własnego przeczucia.",
+    "Stronę zapisu, potwierdzenie i przypomnienia, które działają bez twojego udziału.",
+    "Scenariusz na 60 minut z częścią ofertową przećwiczoną na głos i na próbie.",
+    "Odbyty webinar, nagranie, wysłane wiadomości po emisji i liczby z całej akcji."
+  ],
+  "forWho": [
+    "Masz usługę, kurs albo konsultacje, które już ktoś kupił, i chcesz pokazać je większej grupie naraz.",
+    "Masz choć małą grupę odbiorców: listę mailową, profil albo byłych klientów.",
+    "Wolisz mówić niż pisać i lepiej wypadasz na żywo niż w tekście."
+  ],
+  "notFor": [
+    "Nie masz jeszcze niczego do sprzedania. Najpierw oferta, webinar jest tylko sposobem jej pokazania.",
+    "Szukasz automatycznego webinaru z nagrania. Ten plan kończy się spotkaniem na żywo."
+  ],
+  "faq": [
+    {
+      "q": "A jeśli zapisze się mało osób?",
+      "a": "Przy pierwszym webinarze to częste i plan to zakłada. Dlatego w tygodniach zapisów zadaniem z gwiazdką są osobiste zaproszenia, a nie sam post. Webinar dla 8 osób, które przyszły po rozmowie z tobą, uczy więcej niż puste widowisko. Plan nie obiecuje liczby zapisów ani sprzedaży."
+    },
+    {
+      "q": "Nie umiem sprzedawać na żywo. Czy to dla mnie?",
+      "a": "Właśnie dla takiej osoby jest tydzień szósty i dziewiąty. Najpierw nagrywasz samą część z ofertą i ją oglądasz, potem prowadzisz pełną próbę przed dwiema osobami. Na emisji mówisz to po raz trzeci, a nie pierwszy."
+    },
+    {
+      "q": "Czym to się różni od listy kroków z ChatGPT?",
+      "a": "AI pomoże ci napisać tytuł i szkic slajdów, i plan do tego zachęca. Nie zapyta za ciebie klientów o temat, nie ogłosi daty i nie poprowadzi spotkania. Te rzeczy są w planie oznaczone gwiazdką, po jednej na tydzień, i czekają w kalendarzu."
+    },
+    {
+      "q": "Ile czasu potrzebuję w tygodniu?",
+      "a": "Zwykle 2 do 5 godzin. Więcej w tygodniu próby i emisji. Zadania są rozłożone tak, żeby dało się je robić obok pracy z klientami, i można je przesuwać w kalendarzu, jeśli coś wypadnie."
+    },
+    {
+      "q": "Co dostaję i kiedy zaczynam?",
+      "a": "Za 19 zł jednorazowo dostajesz 12 tygodni zadań z opisami. Plan od razu pojawia się w Planline jako zadania w kalendarzu, ze startem w najbliższy poniedziałek. Planline ma 14 dni okresu próbnego bez karty."
+    }
+  ],
+  "note": "Plan to lista kroków, a nie gwarancja liczby zapisów ani sprzedaży. Nie jest poradą prawną. Zasady zbierania adresów e-mail, zgód marketingowych i sprzedaży na odległość sprawdź samodzielnie albo z prawnikiem.",
+  "phases": [
+    { "name": "Temat i oferta", "weeks": 3 },
+    { "name": "Zapis i scenariusz", "weeks": 3 },
+    { "name": "Zaproszenia i próba", "weeks": 3 },
+    { "name": "Emisja i sprzedaż", "weeks": 3 }
+  ],
+  "weeks": [
+    {
+      "name": "Temat z rozmów",
+      "tasks": [
+        { "t": "Zapytaj 5 klientów, z czym teraz się mierzą", "star": true, "d": "Zadzwoń albo napisz do pięciu obecnych lub byłych klientów. Jedno pytanie: co w twojej dziedzinie sprawia im dziś największy kłopot. Zapisuj ich słowa dosłownie." },
+        { "t": "Przejrzyj skrzynkę i spisz powtarzające się pytania", "d": "Cofnij się o 3 miesiące w mailach i wiadomościach. Wypisz pytania, które padły więcej niż raz. Zwykle wystarcza 30 minut, żeby zobaczyć 3 lub 4 tematy." },
+        { "t": "Wypisz 10 możliwych tematów webinaru", "d": "Każdy jako problem do rozwiązania w godzinę, a nie jako dziedzina. „Jak wycenić pierwszy projekt” zamiast „Wycena”. Bez oceniania, sama lista." },
+        { "t": "Wybierz jeden temat, który prowadzi do twojej oferty", "d": "Dobry temat rozwiązuje pierwszy krok problemu, a twoja usługa rozwiązuje następny. Jeśli po webinarze nikt nie potrzebowałby oferty, wybierz inny temat z listy." }
+      ]
+    },
+    {
+      "name": "Oferta na koniec",
+      "tasks": [
+        { "t": "Zdecyduj, co sprzedajesz na końcu webinaru i za ile", "star": true, "d": "Jedna rzecz, jedna cena, jeden sposób zakupu. Zapisz to w trzech zdaniach. Dopóki nie ma tej decyzji, cała reszta jest tylko darmowym szkoleniem." },
+        { "t": "Opisz ofertę na jednej stronie", "d": "Dla kogo, co dostaje, jak to przebiega, ile kosztuje, jak zamówić. Bez ozdobników. Ta strona posłuży jako slajdy ofertowe i jako treść wiadomości po emisji." },
+        { "t": "Ustal, co wyróżnia zakup w tygodniu webinaru", "d": "Może to być dodatkowa konsultacja albo ograniczona liczba miejsc. Tylko prawdziwe ograniczenia: jeśli mówisz o 10 miejscach, jedenastej osobie odmawiasz." },
+        { "t": "Przygotuj prosty sposób zamówienia", "d": "Link do płatności, formularz albo rezerwacja rozmowy. Przejdź całą drogę sam, od kliknięcia do potwierdzenia. Zamówienie ma być możliwe z telefonu w 2 minuty." }
+      ]
+    },
+    {
+      "name": "Tytuł i data",
+      "tasks": [
+        { "t": "Ogłoś publicznie datę webinaru", "star": true, "d": "Napisz jeden post z tematem i datą za 7 tygodni, nawet bez strony zapisu. Od tej chwili termin jest prawdziwy i przestajesz go przesuwać w głowie." },
+        { "t": "Napisz 10 wersji tytułu i wybierz jedną", "d": "Tytuł mówi, co uczestnik będzie umiał po godzinie. Pokaż 3 najlepsze dwóm klientom i zapytaj, na który by się zapisali. Wygrywa ich wybór, nie twój." },
+        { "t": "Ustal dzień, godzinę i długość spotkania", "d": "Dla osób pracujących zwykle sprawdza się wieczór w środku tygodnia. Zaplanuj 45 minut treści, 15 minut oferty i czas na pytania. Sprawdź, czy data nie wypada w święto lub ferie." },
+        { "t": "Wybierz narzędzie do transmisji i przetestuj je", "d": "Weź to, które znasz z własnych spotkań albo które jest najprostsze dla uczestnika. Zrób 10-minutową transmisję próbną ze znajomym i sprawdź dźwięk, czat i nagrywanie." }
+      ]
+    },
+    {
+      "name": "Strona zapisu",
+      "tasks": [
+        { "t": "Opublikuj stronę zapisu na webinar", "star": true, "d": "Tytuł, data i godzina, 3 rzeczy, które uczestnik wyniesie, dwa zdania o tobie i formularz. Gotowe, gdy pierwsza osoba spoza twojego domu może się zapisać." },
+        { "t": "Ustaw wiadomość potwierdzającą zapis", "d": "Wysyłana od razu: data, godzina, link do spotkania i możliwość dodania do kalendarza. Zapisz się własnym adresem i sprawdź, czy mail nie trafia do spamu." },
+        { "t": "Zaplanuj 3 przypomnienia przed spotkaniem", "d": "Tydzień przed, dzień przed i godzinę przed. Każde krótkie, z linkiem na górze. Sporo zapisanych osób zapomina o terminie, więc przypomnienia robią dużą część frekwencji." },
+        { "t": "Sprawdź zgody przy formularzu zapisu", "d": "Zbierasz adresy e-mail, więc formularz powinien mówić, do czego ich użyjesz. Jeśli planujesz wysyłać ofertę, upewnij się, że masz na to podstawę. W razie wątpliwości zapytaj prawnika." }
+      ]
+    },
+    {
+      "name": "Scenariusz",
+      "tasks": [
+        { "t": "Opowiedz cały webinar jednej osobie w 10 minut", "star": true, "d": "Bez slajdów, przy kawie albo przez telefon. Poproś, żeby przerywała, gdy czegoś nie rozumie. Miejsca, w których się plączesz, to miejsca do przepisania." },
+        { "t": "Rozpisz szkielet: wstęp, 3 części, oferta, pytania", "d": "Do każdej części jedno zdanie o tym, co uczestnik ma z niej wynieść, i liczba minut. Całość na jednej kartce. Trzy części wystarczą, czwarta zwykle się nie mieści." },
+        { "t": "Dobierz po jednym przykładzie z pracy do każdej części", "d": "Prawdziwa sytuacja klienta, bez nazwiska albo za jego zgodą. Przykład zapamiętuje się lepiej niż zasada i pokazuje, że robisz to na co dzień." },
+        { "t": "Napisz przejście od treści do oferty", "d": "Trzy zdania łączące to, czego uczestnicy się nauczyli, z tym, w czym możesz pomóc dalej. Przeczytaj je na głos. Mają brzmieć jak naturalny następny krok." },
+        { "t": "Zaplanuj 3 momenty, w których pytasz uczestników", "d": "Proste pytania na czat, na przykład od ilu lat prowadzą firmę albo z czym mają największy kłopot. Pierwsze w ciągu 5 minut od startu, żeby rozruszać czat." }
+      ]
+    },
+    {
+      "name": "Slajdy i część ofertowa",
+      "tasks": [
+        { "t": "Nagraj samą część z ofertą i obejrzyj nagranie", "star": true, "d": "Włącz kamerę i powiedz ofertę od przejścia do ceny, bez zatrzymywania. Obejrzyj raz. Zanotuj, gdzie przyspieszasz, ściszasz głos albo przepraszasz za cenę." },
+        { "t": "Zrób slajdy: najwyżej 25, jedna myśl na slajd", "d": "Duży tekst, mało słów, zrzuty ekranu i zdjęcia z pracy zamiast ozdobników. Slajd ma być czytelny w oknie wielkości telefonu." },
+        { "t": "Spisz 5 wątpliwości i odpowiedz na każdą", "d": "Cena, czas, „czy to dla mojej branży”, „czy dam radę”, „dlaczego teraz”. Po dwa zdania odpowiedzi. Najczęstszą wątpliwość omów sam, zanim ktoś zapyta." },
+        { "t": "Przygotuj slajd z ofertą i linkiem do zamówienia", "d": "Co dostają, cena, termin, krótki adres strony i kod QR. Ten slajd zostaje na ekranie przez całą część z pytaniami, żeby nikt nie musiał szukać linku." }
+      ]
+    },
+    {
+      "name": "Zaproszenia osobiste",
+      "tasks": [
+        { "t": "Zaproś osobiście 20 osób wiadomością", "star": true, "d": "Każda wiadomość pisana do konkretnej osoby: dlaczego pomyślałeś właśnie o niej i link do zapisu. Bez kopiowania jednego tekstu do wszystkich. To najpewniejsze źródło pierwszych zapisów." },
+        { "t": "Opublikuj post z zaproszeniem na webinar", "d": "Zacznij od problemu, który rozwiązujesz, potem data i link. Przypnij post na profilu. Opublikuj go tam, gdzie twoi klienci naprawdę bywają." },
+        { "t": "Wyślij zaproszenie do swojej listy mailowej", "d": "Krótki mail z jednym linkiem. Jeśli nie masz listy, wyślij zaproszenie do byłych klientów pojedynczo, z osobistym zdaniem na początku." },
+        { "t": "Dodaj link do zapisu w stopce maila i w profilach", "d": "Stopka, opis profilu, strona główna, wizytówka w mapach. Pięć minut pracy, a link widzi każdy, z kim korespondujesz w tym miesiącu." }
+      ]
+    },
+    {
+      "name": "Zapisy trwają",
+      "tasks": [
+        { "t": "Poproś 3 osoby o przekazanie zaproszenia dalej", "star": true, "d": "Wybierz osoby, które mają kontakt z twoimi klientami: zaprzyjaźnioną firmę, organizatora grupy, byłego klienta. Daj im gotowy tekst na 3 zdania i link." },
+        { "t": "Opublikuj 3 krótkie posty z fragmentem treści", "d": "Każdy post to jedna wskazówka z webinaru i zdanie, że resztę pokażesz na żywo. Rozłóż je na trzy dni tygodnia, każdy z linkiem do zapisu." },
+        { "t": "Odpowiedz na pytania osób zapisanych", "d": "Sprawdź skrzynkę i komentarze. Pytania zapisz w notatce: te same padną na żywo, więc od razu masz gotowe odpowiedzi do części z pytaniami." },
+        { "t": "Policz zapisy i sprawdź, skąd przyszły", "d": "Liczba zapisanych i źródło każdej osoby, jeśli da się je ustalić. Zobaczysz, który kanał działa, i na nim skupisz się w ostatnim tygodniu przed emisją." }
+      ]
+    },
+    {
+      "name": "Próba generalna",
+      "tasks": [
+        { "t": "Poprowadź pełną próbę na żywo przed 2 osobami", "star": true, "d": "Ten sam sprzęt, to samo miejsce, pełny czas razem z ofertą. Poproś o uwagi po zakończeniu, nie w trakcie. Zmierz czas każdej części i skróć najdłuższą." },
+        { "t": "Sprawdź dźwięk, światło i łącze", "d": "Mikrofon blisko ust, światło na twarz, internet po kablu, jeśli to możliwe. Nagraj minutę i odsłuchaj w słuchawkach. Słaby dźwięk odstrasza szybciej niż słabe slajdy." },
+        { "t": "Przygotuj plan awaryjny na kartce", "d": "Co robisz, gdy padnie internet, slajdy albo narzędzie: zapasowy internet z telefonu, slajdy w pliku PDF, wiadomość do uczestników gotowa do wysłania." },
+        { "t": "Napisz 3 wiadomości na dni po emisji", "d": "Pierwsza z nagraniem i ofertą, druga z odpowiedziami na pytania, trzecia z przypomnieniem o terminie. Pisz je teraz, bo po webinarze nie będziesz mieć na to siły." }
+      ]
+    },
+    {
+      "name": "Emisja",
+      "tasks": [
+        { "t": "Poprowadź webinar na żywo i przedstaw ofertę", "star": true, "d": "Zacznij punktualnie, nawet przy małej sali. Powiedz ofertę w całości, z ceną, tak jak na próbie. Włącz nagrywanie przed pierwszym zdaniem." },
+        { "t": "Wyślij przypomnienie w dniu spotkania", "d": "Rano i godzinę przed startem, z linkiem w pierwszej linijce. Dopisz jedno zdanie o tym, co uczestnik zyska, jeśli będzie na żywo, a nie na nagraniu." },
+        { "t": "Przygotuj stanowisko godzinę przed startem", "d": "Wyłącz powiadomienia, zamknij zbędne karty, postaw wodę, otwórz link do zamówienia i kartkę ze scenariuszem. Wejdź do pokoju 15 minut wcześniej." },
+        { "t": "Wyślij nagranie i ofertę w ciągu 2 godzin", "d": "Pierwsza z przygotowanych wiadomości idzie do wszystkich zapisanych, także nieobecnych. Im szybciej po spotkaniu, tym więcej osób ją otworzy." },
+        { "t": "Zapisz liczby i wrażenia tego samego wieczoru", "d": "Ilu zapisanych, ilu obecnych, ilu zostało do oferty, ile zamówień i pytań. Dopisz trzy zdania o tym, co poszło dobrze i gdzie sala ucichła." }
+      ]
+    },
+    {
+      "name": "Po emisji",
+      "tasks": [
+        { "t": "Napisz osobiście do 10 najbardziej aktywnych uczestników", "star": true, "d": "Osoby, które pytały na czacie albo zostały do końca. Podziękuj, nawiąż do ich pytania i zapytaj, czy chcą porozmawiać o ofercie. Krótko i bez nacisku." },
+        { "t": "Wyślij wiadomość z odpowiedziami na pytania", "d": "Zbierz pytania z czatu, także te, na które zabrakło czasu, i odpowiedz na nie w jednym mailu. Na końcu przypomnij ofertę i termin jednym akapitem." },
+        { "t": "Odbądź umówione rozmowy z zainteresowanymi", "d": "Na każdą 20 minut. Najpierw pytasz o sytuację, potem mówisz, czy oferta pasuje. Jeśli nie pasuje, powiedz to wprost. Taka osoba chętniej cię później poleci." },
+        { "t": "Zamknij ofertę w zapowiedzianym terminie", "d": "Wyślij ostatnie przypomnienie w dniu końca i tego dnia zdejmij ofertę webinarową. Dotrzymany termin sprawia, że następnym razem ludzie potraktują go poważnie." }
+      ]
+    },
+    {
+      "name": "Wnioski i następny termin",
+      "tasks": [
+        { "t": "Ustal i ogłoś datę drugiego webinaru", "star": true, "d": "Wybierz termin za 6 do 8 tygodni i powiedz o nim uczestnikom pierwszego. Drugi webinar na ten sam temat wymaga ułamka pracy, bo masz już stronę, slajdy i wiadomości." },
+        { "t": "Policz całą drogę: zapisy, obecność, oferta, zamówienia", "d": "Cztery liczby i trzy proporcje między nimi. Zobaczysz, czy najwięcej tracisz na frekwencji, w trakcie spotkania, czy przy ofercie. Zapisz bez oceniania." },
+        { "t": "Zapytaj 5 uczestników, czego im zabrakło", "d": "Najlepiej tych, którzy nie kupili. Jedno pytanie: co by musiało być inaczej, żeby oferta była dla nich. Odpowiedzi trafiają prosto do poprawek." },
+        { "t": "Popraw scenariusz i slajdy, póki pamiętasz", "d": "Obejrzyj nagranie na przyspieszeniu i zaznacz miejsca, gdzie traciłeś tempo. Wytnij jedną część, dopisz jedną odpowiedź na wątpliwość. Na to wystarczy godzina." },
+        { "t": "Spisz listę kontrolną webinaru na jednej stronie", "d": "Wszystkie kroki od ogłoszenia daty do zamknięcia oferty, z terminami liczonymi od dnia emisji. Następnym razem przechodzisz ją punkt po punkcie." }
+      ]
+    }
+  ]
+}

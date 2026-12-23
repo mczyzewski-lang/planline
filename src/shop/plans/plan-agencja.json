@@ -1,0 +1,176 @@
+{
+  "id": "plan-agencja",
+  "path": "/plan-od-freelancera-do-agencji",
+  "order": 53,
+  "category": "Firma",
+  "title": "Od freelancera do małej agencji",
+  "productName": "Gotowy plan: od freelancera do małej agencji (12 tygodni)",
+  "head": "Od freelancera",
+  "em": "do małej agencji",
+  "start": "Masz więcej zleceń, niż dasz radę wykonać własnymi rękami",
+  "goal": "Projekty klientów realizowane przez podwykonawców pod moim nadzorem",
+  "lead": "Plan dla freelancerów z pełnym kalendarzem. Przez 12 tygodni zamieniasz swoją usługę w pakiet, liczysz marżę, sprawdzasz podwykonawców na płatnych próbach i oddajesz im pierwsze projekty klientów. Kończysz z dwoma projektami prowadzonymi przez zespół.",
+  "pains": [
+    "Odmawiam zleceń albo biorę je i pracuję w weekendy, bo doba się nie rozciąga.",
+    "Boję się, że podwykonawca zrobi gorzej i klient odejdzie, więc wszystko robię sam.",
+    "Nie wiem, ile musiałbym brać za projekt, żeby po opłaceniu wykonawcy coś mi zostało."
+  ],
+  "outcomes": [
+    "Jedna usługa opisana jako pakiet: zakres, etapy, checklista jakości i szablon briefu.",
+    "Wyliczona cena i marża na projekt po opłaceniu wykonawcy i twojego czasu prowadzenia.",
+    "Dwóch podwykonawców sprawdzonych płatnym zadaniem próbnym, z uzgodnionymi warunkami.",
+    "Dwa projekty klientów wykonane przez zespół i policzone po zakończeniu."
+  ],
+  "forWho": [
+    "Pracujesz jako freelancer od co najmniej roku i regularnie masz więcej zapytań, niż możesz przyjąć.",
+    "Twoja usługa powtarza się na tyle, że da się ją opisać i przekazać komuś do wykonania.",
+    "Chcesz sprawdzić model z podwykonawcami na małą skalę, zanim zmienisz sposób działania firmy."
+  ],
+  "notFor": [
+    "Nie dla osób, które dopiero szukają pierwszych klientów. Najpierw potrzebny jest stały popyt.",
+    "Nie dla ciebie, jeśli lubisz samo wykonywanie pracy i nie chcesz zarządzać ludźmi ani sprzedawać."
+  ],
+  "faq": [
+    {
+      "q": "Czy muszę zakładać spółkę albo zatrudniać ludzi na etat?",
+      "a": "Plan tego nie zakłada. Opiera się na współpracy z podwykonawcami przy konkretnych projektach. Formę prawną, umowy i rozliczenia ustalasz z księgową i prawnikiem. Plan wskazuje, w którym tygodniu warto zadać im pytania i jakie."
+    },
+    {
+      "q": "Mam pełny kalendarz. Kiedy mam to robić?",
+      "a": "Plan wymaga 2-5 godzin tygodniowo. Od tygodnia 7 część twojej pracy wykonują podwykonawcy, więc czas zaczyna wracać. Każdy tydzień ma jedno zadanie North Star i kilka krótkich zadań pomocniczych. Zadania możesz przesuwać w kalendarzu Planline."
+    },
+    {
+      "q": "Co, jeśli podwykonawca zrobi projekt gorzej niż ja?",
+      "a": "Na początku to prawdopodobne. Dlatego przed pierwszym projektem klienta jest płatne zadanie próbne, checklista jakości i punkty kontrolne w trakcie. Pierwszy projekt wybierasz u klienta, z którym masz dobrą relację, i odbierasz pracę sam, zanim trafi do niego."
+    },
+    {
+      "q": "Czym to się różni od poradnika o budowaniu agencji albo rozmowy z ChatGPT?",
+      "a": "Poradnik opisuje model. Tu masz 12 tygodni zadań w kolejności, od wyboru usługi do decyzji, co dalej. AI pomoże napisać brief i ofertę. Nie odda za ciebie projektu klienta w cudze ręce i nie powstrzyma cię przed poprawianiem po nocach."
+    },
+    {
+      "q": "Co dostaję i ile to kosztuje?",
+      "a": "19 zł jednorazowo. Plan na 12 tygodni od razu trafia do Planline jako zadania w kalendarzu, z opisem każdego kroku. Start w najbliższy poniedziałek. Planline ma 14-dniowy okres próbny bez podawania karty."
+    }
+  ],
+  "note": "Plan to lista kroków organizacyjnych, a nie porada prawna, podatkowa ani finansowa. Nie gwarantuje przychodu ani marży. Umowy z podwykonawcami, prawa autorskie, poufność i skutki podatkowe ustal z prawnikiem i księgową.",
+  "phases": [
+    { "name": "Usługa i liczby", "weeks": 3 },
+    { "name": "Podwykonawcy", "weeks": 3 },
+    { "name": "Pierwsze projekty", "weeks": 4 },
+    { "name": "Rola właściciela", "weeks": 2 }
+  ],
+  "weeks": [
+    {
+      "name": "Jedna usługa dla zespołu",
+      "tasks": [
+        { "t": "Wybierz jedną usługę, którą będzie wykonywał zespół", "star": true, "d": "Tę, którą sprzedajesz najczęściej i która przebiega podobnie u każdego klienta. Nie najciekawszą. Zapisz decyzję jednym zdaniem i przez 12 tygodni przekazuj tylko ją." },
+        { "t": "Przejrzyj dziesięć ostatnich projektów", "d": "Tabela: klient, rodzaj usługi, cena, liczba twoich godzin, co poszło gładko, co nie. Szukasz usługi, która się powtarza i ma przewidywalny czas." },
+        { "t": "Zapisz, co wchodzi w zakres usługi, a co nie", "d": "Dwie kolumny. Po lewej to, co klient dostaje, z liczbami: ile wersji, ile poprawek, jaki termin. Po prawej to, o co klienci proszą dodatkowo. Bez tej granicy nie policzysz marży." },
+        { "t": "Opisz usługę na jednej stronie jako pakiet", "d": "Nazwa, dla kogo, co zawiera, ile trwa, jak przebiega. Ta strona posłuży i podwykonawcy, i klientowi. Gotowe, gdy ktoś spoza branży rozumie, co kupuje." }
+      ]
+    },
+    {
+      "name": "Proces realizacji",
+      "tasks": [
+        { "t": "Rozdziel etapy na te dla ciebie i te do oddania", "star": true, "d": "Przy każdym etapie realizacji wpisz: ja albo wykonawca. Uczciwie. Zostaw sobie rozmowę z klientem na starcie, kierunek i odbiór. Jeśli zostawiasz więcej niż jedną trzecią czasu, wróć do listy." },
+        { "t": "Rozpisz realizację na etapy z czasem trwania", "d": "Od briefu do oddania, 5-8 etapów. Przy każdym wynik i liczba godzin na podstawie ostatnich projektów. To szkielet, na którym oprzesz cenę i harmonogram." },
+        { "t": "Przygotuj szablon briefu dla wykonawcy", "d": "Jedna strona: cel klienta, zakres, materiały, przykłady dobrego wyniku, termin, czego unikać. Wypełnij go na próbę dla zakończonego projektu i sprawdź, czego zabrakło." },
+        { "t": "Spisz checklistę jakości dla tej usługi", "d": "8-12 punktów, które sam sprawdzasz przed oddaniem pracy. Konkretne i sprawdzalne, bez haseł typu „ma być dobrze”. Wykonawca odhacza ją przed przekazaniem ci wyniku." }
+      ]
+    },
+    {
+      "name": "Cena i marża",
+      "tasks": [
+        { "t": "Ustal cenę pakietu, przy której zostaje marża", "star": true, "d": "Cena ma pokryć wykonawcę, twoje godziny prowadzenia i zostawić zapas na poprawki oraz zysk firmy. Jeśli dzisiejsza cena tego nie pokrywa, zapisz nową i od kiedy ją stosujesz." },
+        { "t": "Policz koszt wykonawcy na jeden projekt", "d": "Godziny etapów do oddania razy stawka, jakiej oczekują dobrzy specjaliści w twojej dziedzinie. Sprawdź stawki u dwóch lub trzech osób. Nie licz po najniższej." },
+        { "t": "Policz swoje godziny prowadzenia projektu", "d": "Brief, kontakt z klientem, punkty kontrolne, odbiór, poprawki. Zwykle wychodzi 20-30 procent czasu całego projektu. Wyceń je tak jak swoją normalną stawkę." },
+        { "t": "Wyznacz minimalną marżę, poniżej której odmawiasz", "d": "Jedna liczba w procentach. Projekt poniżej tej granicy robisz sam albo nie bierzesz go wcale. Zapisz ją obok ceny pakietu." },
+        { "t": "Zapytaj księgową o rozliczenia z podwykonawcami", "d": "Trzy pytania: jakie dokumenty są potrzebne, co wzrost przychodu zmienia w twoich podatkach i VAT, na co uważać przy stałej współpracy z jedną osobą. Zapisz odpowiedzi." }
+      ]
+    },
+    {
+      "name": "Szukanie podwykonawców",
+      "tasks": [
+        { "t": "Napisz do dziesięciu osób z pytaniem o współpracę", "star": true, "d": "Osobista wiadomość do każdej: co robisz, jakiej pomocy szukasz, propozycja płatnego zadania próbnego. Zacznij od osób, których pracę widziałeś. Wyślij wszystkie w tym tygodniu." },
+        { "t": "Opisz, kogo szukasz, w pięciu zdaniach", "d": "Umiejętności, poziom doświadczenia, dostępność w tygodniu, sposób komunikacji, przedział stawek. Ten opis wklejasz do wiadomości i dajesz znajomym, którzy mogą kogoś polecić." },
+        { "t": "Zbierz listę piętnastu kandydatów", "d": "Polecenia od znajomych z branży, osoby z grup zawodowych, autorzy prac, które ci się podobały. Przy każdym link do portfolio i kontakt." },
+        { "t": "Przygotuj płatne zadanie próbne z prawdziwego projektu", "d": "Fragment zakończonego zlecenia na 2-4 godziny pracy, z briefem na twoim szablonie. Ustal stawkę i termin. Wynik oceniasz własną checklistą jakości." }
+      ]
+    },
+    {
+      "name": "Płatne próby",
+      "tasks": [
+        { "t": "Zleć płatne zadanie próbne trzem osobom", "star": true, "d": "To samo zadanie, ten sam brief, ten sam termin. Zapłać każdemu bez względu na wynik. Wydajesz pieniądze, zanim cokolwiek zarobisz na zespole, i to jest właściwa kolejność." },
+        { "t": "Oceń wyniki według checklisty jakości", "d": "Te same punkty dla każdej pracy. Dodaj trzy obserwacje: czy dotrzymał terminu, o co dopytał, jak przyjął uwagi. Sposób pracy liczy się tak samo jak efekt." },
+        { "t": "Porozmawiaj po 30 minut z dwiema najlepszymi osobami", "d": "Zapytaj o dostępność w najbliższych trzech miesiącach, innych zleceniodawców i to, czego potrzebują, żeby dobrze pracować. Powiedz otwarcie, ile projektów miesięcznie przewidujesz." },
+        { "t": "Daj wzór umowy z podwykonawcą prawnikowi", "d": "Poproś o zapisy dotyczące praw autorskich, poufności, terminów i kontaktu z twoimi klientami. Jedna umowa ramowa i zlecenia na poszczególne projekty to częste rozwiązanie, ale wybór zostaw prawnikowi." }
+      ]
+    },
+    {
+      "name": "Wybór i warunki",
+      "tasks": [
+        { "t": "Wybierz dwóch podwykonawców i uzgodnij warunki", "star": true, "d": "Dwóch, żeby nie zależeć od jednej osoby. Zadzwoń do każdego i ustal stawkę, termin płatności, czas reakcji i liczbę rund poprawek w cenie. Potwierdź ustalenia na piśmie." },
+        { "t": "Spisz zasady współpracy na jednej stronie", "d": "Gdzie trafiają zlecenia, jak zgłaszać opóźnienie, kto kontaktuje się z klientem, kiedy płacisz. Wyślij obu osobom przed pierwszym projektem." },
+        { "t": "Przygotuj wspólne miejsce na pliki i zadania", "d": "Jeden folder na projekt według stałego wzoru i jedna tablica zadań. Nadaj dostępy tylko do tego, czego wykonawca potrzebuje. Dane klienta udostępniaj zgodnie z tym, co doradził prawnik." },
+        { "t": "Zachowaj kontakt z trzecią osobą z prób", "d": "Napisz, że chętnie odezwiesz się przy większej liczbie projektów. Rezerwowy wykonawca przydaje się przy pierwszej chorobie albo urlopie w zespole." }
+      ]
+    },
+    {
+      "name": "Pierwszy projekt w cudzych rękach",
+      "tasks": [
+        { "t": "Oddaj podwykonawcy pierwszy prawdziwy projekt klienta", "star": true, "d": "Wybierz zlecenie od klienta, z którym masz dobrą relację, i z zapasem czasu. Przekaż brief na rozmowie. Od tej chwili nie otwierasz plików, żeby coś poprawić samodzielnie." },
+        { "t": "Wypełnij brief i dodaj do terminu bufor", "d": "Termin dla wykonawcy ustaw 3-4 dni robocze przed terminem dla klienta. Ten zapas idzie na twój odbiór i jedną rundę poprawek." },
+        { "t": "Zdecyduj, jak mówisz klientom o zespole", "d": "Jedno zdanie, które jest prawdziwe i spokojne, na przykład: nad projektem pracuje ze mną sprawdzony specjalista, a ja odpowiadam za wynik. Używaj go w ofercie i w rozmowie." },
+        { "t": "Ustal dwa punkty kontrolne w trakcie realizacji", "d": "Pierwszy po około jednej czwartej pracy, żeby sprawdzić kierunek. Drugi przed końcem. Wpisz daty do kalendarza i poza nimi nie zaglądaj wykonawcy przez ramię." },
+        { "t": "Zapisuj każdą chęć przejęcia pracy", "d": "Za każdym razem, gdy chcesz zrobić coś samodzielnie, zanotuj, co to było i dlaczego. Po projekcie ta lista pokaże braki w briefie albo w twoim zaufaniu." }
+      ]
+    },
+    {
+      "name": "Odbiór i rozliczenie",
+      "tasks": [
+        { "t": "Odbierz pracę według checklisty i oddaj ją klientowi", "star": true, "d": "Sprawdź punkt po punkcie. Uwagi odeślij wykonawcy jedną listą, zamiast poprawiać samodzielnie. Klientowi oddajesz dopiero wersję, pod którą podpisałbyś się bez wahania." },
+        { "t": "Przekaż wykonawcy informację zwrotną po projekcie", "d": "15 minut rozmowy: co było dobre, co zmienić następnym razem, czego brakowało w briefie. Zapytaj też, co ty mógłbyś robić lepiej jako zlecający." },
+        { "t": "Zapłać podwykonawcy w uzgodnionym terminie", "d": "Także wtedy, gdy klient jeszcze nie zapłacił tobie. Terminowa płatność sprawia, że dobrzy wykonawcy biorą twoje projekty w pierwszej kolejności." },
+        { "t": "Policz rzeczywistą marżę pierwszego projektu", "d": "Cena minus wykonawca minus twoje faktyczne godziny. Porównaj z założeniem z tygodnia 3. Pierwszy projekt zwykle wypada słabiej, bo prowadzenie trwa dłużej." },
+        { "t": "Popraw brief i checklistę po pierwszym projekcie", "d": "Dopisz to, o co wykonawca musiał dopytać, i błędy złapane przy odbiorze. Każda poprawka skraca prowadzenie następnego projektu." }
+      ]
+    },
+    {
+      "name": "Sprzedaż pakietu",
+      "tasks": [
+        { "t": "Wyślij ofertę pakietu do pięciu klientów", "star": true, "d": "Obecni i byli klienci, którzy mogliby potrzebować tej usługi ponownie. Osobista wiadomość z opisem pakietu, ceną i najbliższym wolnym terminem. Zespół bez zleceń nie przetrwa miesiąca." },
+        { "t": "Przygotuj ofertę pakietu na jednej stronie", "d": "Na bazie opisu z tygodnia 1: co klient dostaje, etapy, termin, cena, warunki płatności. Nowa cena z tygodnia 3, bez przepraszania za podwyżkę." },
+        { "t": "Przygotuj odpowiedź na pytanie, kto będzie to robił", "d": "Dwa zdania: kto wykonuje, kto odpowiada za jakość i kontakt. Przećwicz na głos. Klienci pytają o to rzadziej, niż się obawiasz, ale odpowiedź warto mieć gotową." },
+        { "t": "Zaktualizuj opis usług na stronie i w profilu", "d": "Zmień opis z listy umiejętności na pakiet z zakresem i przebiegiem. Tam, gdzie to prawdziwe, pisz o zespole. 45 minut." }
+      ]
+    },
+    {
+      "name": "Dwa projekty naraz",
+      "tasks": [
+        { "t": "Poprowadź dwa projekty równolegle i nie wykonuj żadnego", "star": true, "d": "Po jednym u każdego podwykonawcy. Twoja praca to brief, punkty kontrolne, odbiór i klient. Jeśli w tym tygodniu otworzysz plik, żeby coś zrobić samodzielnie, zapisz powód." },
+        { "t": "Załóż tablicę ze wszystkimi projektami", "d": "Kolumny: brief, w realizacji, do odbioru, poprawki, oddane. Jedna karta na projekt z terminem i wykonawcą. Jedno spojrzenie rano ma wystarczyć, żeby wiedzieć, co wymaga ciebie." },
+        { "t": "Wprowadź cotygodniowe 20 minut z każdym wykonawcą", "d": "Stały dzień. Co w toku, co blokuje, co w przyszłym tygodniu. Krótka regularna rozmowa zastępuje dziesiątki wiadomości." },
+        { "t": "Odłóż rezerwę na płatności dla podwykonawców", "d": "Policz, ile wynosi miesiąc wynagrodzeń wykonawców, i odłóż tę kwotę na osobny rachunek. Klienci płacą po terminie, a ty swoim ludziom płacisz na czas." }
+      ]
+    },
+    {
+      "name": "Twoja nowa rola",
+      "tasks": [
+        { "t": "Zdecyduj, czego przestajesz robić własnoręcznie", "star": true, "d": "Wypisz trzy rzeczy z wykonawstwa, które oddajesz na stałe, i powiedz o tym podwykonawcom. Dla wielu freelancerów to najtrudniejszy tydzień, bo praca rękami była dotąd miarą własnej wartości." },
+        { "t": "Ułóż swój tydzień jako właściciela", "d": "Stałe bloki w kalendarzu: sprzedaż, odbiory i jakość, rozmowy z wykonawcami, liczby. Sprawdź, ile godzin zostaje na własne wykonawstwo, i zdecyduj, czy tyle chcesz." },
+        { "t": "Przelicz marżę obu ostatnich projektów", "d": "Te same rachunki co po pierwszym. Sprawdź, czy godziny prowadzenia spadły. Jeśli marża jest poniżej twojego minimum, do zmiany jest cena albo zakres, a nie stawka wykonawcy." },
+        { "t": "Zapytaj dwóch klientów o wrażenia ze współpracy", "d": "Krótka rozmowa po oddaniu projektu: co działało, co było inaczej niż wcześniej. Słuchaj, czy zauważyli różnicę w jakości i kontakcie." }
+      ]
+    },
+    {
+      "name": "Decyzja i kolejny kwartał",
+      "tasks": [
+        { "t": "Podejmij decyzję: rozwijasz zespół czy wracasz do solo", "star": true, "d": "Masz liczby z trzech projektów i własne odczucia z prowadzenia. Obie odpowiedzi są dobre. Zapisz decyzję i powód. Najgorszy wariant to trwanie w połowie drogi." },
+        { "t": "Zestaw trzy projekty w jednej tabeli", "d": "Cena, koszt wykonawcy, twoje godziny, marża, ocena klienta. Dodaj wiersz z projektem wykonanym samodzielnie dla porównania." },
+        { "t": "Porozmawiaj z podwykonawcami o kolejnych miesiącach", "d": "Powiedz, ile projektów przewidujesz, i zapytaj o ich dostępność oraz oczekiwania. Obiecuj tylko tyle, ile wynika z twojej sprzedaży." },
+        { "t": "Ustal cel sprzedażowy na następny kwartał", "d": "Liczba projektów w pakiecie, którą chcesz sprzedać, i liczba ofert, którą w tym celu wyślesz co tydzień. Wpisz jako główny cel w Planline." },
+        { "t": "Spisz, co zrobiłbyś inaczej, na jednej stronie", "d": "Brief, wybór ludzi, cena, własne nawyki. Pięć punktów. Wrócisz do nich, gdy będziesz wprowadzać do zespołu trzecią osobę." }
+      ]
+    }
+  ]
+}

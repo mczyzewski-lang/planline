@@ -37,6 +37,8 @@ export type EventName =
   | 'UpsellViewed'
   | 'UpsellPurchased'
   | 'UpsellDeclined'
+  | 'PlansIndexViewed'
+  | 'PlanWelcomePlayed'
 
 type Props = Record<string, string | number | boolean>
 

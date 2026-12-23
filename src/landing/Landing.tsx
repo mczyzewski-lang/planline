@@ -3,7 +3,7 @@ import { clientId, signIn } from '../auth'
 import { ArrowUp, Check, Logo, Play, Spaces, Star } from '../icons'
 import { HowVideo } from '../HowVideo'
 import { GoogleG, Login } from '../Login'
-import { OFFERS, PLAN_PRICE, planTaskCount } from '../shop/plan'
+import { CATALOG, PLAN_PRICE } from '../shop/plan'
 import { updateSettings } from '../store'
 import { locale, t } from '../i18n'
 import './landing.css'
@@ -180,14 +180,14 @@ export function Landing() {
           })}
         </p>
         <div className="lp-plan-grid">
-          {OFFERS.map(({ plan, path, head, em }) => (
-            <a key={plan.id} className="lp-plan" href={path}>
-              <small>{t('{w} tyg. · {n} zadań', { w: plan.weeks.length, n: planTaskCount(plan) })}</small>
+          {CATALOG.slice(0, 6).map(({ id, path, head, em, weeks, tasks, start, goal }) => (
+            <a key={id} className="lp-plan" href={path}>
+              <small>{t('{w} tyg. · {n} zadań', { w: weeks, n: tasks })}</small>
               <h3>
                 {t(head)} <em>{t(em)}</em>
               </h3>
               <p>
-                {t('Od „{start}” do celu: {goal}.', { start: t(plan.start).toLowerCase(), goal: t(plan.goal).toLowerCase() })}
+                {t('Od „{start}” do celu: {goal}.', { start: t(start).toLowerCase(), goal: t(goal).toLowerCase() })}
               </p>
               <span className="lp-plan-go">
                 <b>{(PLAN_PRICE / 100).toLocaleString(locale())} zł</b> {t('Zobacz plan')} <ArrowUp width={16} height={16} className="lp-arrow" />
@@ -195,6 +195,9 @@ export function Landing() {
             </a>
           ))}
         </div>
+        <a className="lp-plans-all" href="./plany">
+          {t('Zobacz wszystkie plany ({n})', { n: CATALOG.length })}
+        </a>
       </section>
 
       <section className="lp-sec">

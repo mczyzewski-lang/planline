@@ -3,7 +3,10 @@ import { dayMonth } from '../dates'
 import { anonId, track } from '../doers/track'
 import { Check, Close, Star } from '../icons'
 import { getState, updateSettings } from '../store'
-import { loadPlan, offerAt, OFFERS, ownedStart, planStart, planTaskCount, PLAN_PRICE, startTrial, TRIAL_DAYS, type PlanOffer } from './plan'
+import { AdsPin, useAdmin } from './AdsPin'
+import { PlanDemo } from './PlanDemo'
+import { Welcome } from './Welcome'
+import { fetchPlan, hasUpsell, loadPlan, ownedStart, planAt, planStart, PLAN_PRICE, PLAN_VIDEO, startTrial, TRIAL_DAYS, weeksWord, type Plan } from './plan'
 import './shop.css'
 
 type Mode = 'demo' | 'test' | 'live'
@@ -23,15 +26,14 @@ interface Order {
   url?: string
 }
 
-// który plan sprzedaje ta strona, wynika z adresu
-const OFFER: PlanOffer = offerAt(location.pathname) ?? OFFERS[0]
-const PLAN = OFFER.plan
-const PRODUCT = PLAN.id
+// który plan sprzedaje ta strona, wynika z adresu; /<plan>/demo to podgląd zadań dla administratora
+const AT = planAt(location.pathname)!
+const ENTRY = AT.entry
+const PRODUCT = ENTRY.id
 const zl = (grosze: number) => `${(grosze / 100).toLocaleString('pl-PL')} zł`
-const TASKS = planTaskCount(PLAN)
-/** „12 tygodni”, ale „24 tygodnie” */
-const weeksWord = (n: number) => `${n} ${n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'tygodnie' : 'tygodni'}`
-const WEEKS = weeksWord(PLAN.weeks.length)
+const TASKS = ENTRY.tasks
+const WEEKS = weeksWord(ENTRY.weeks)
+const VIDEO = PLAN_VIDEO[PRODUCT]
 
 async function api<T>(method: string, url: string, body?: unknown): Promise<T> {
   const res = await fetch(`/api/shop${url}`, { method, headers: { 'Content-Type': 'application/json', ...(localStorage.getItem('planline:session') ? { Authorization: `Bearer ${localStorage.getItem('planline:session')}` } : {}) }, body: body ? JSON.stringify(body) : undefined })
@@ -40,8 +42,9 @@ async function api<T>(method: string, url: string, body?: unknown): Promise<T> {
   return data as T
 }
 
-/** Strona gotowego planu: film, zawartość, płatność, a po niej wczytanie planu do Planline i dopłata za wideo. */
+/** Strona gotowego planu: obietnica, zawartość, płatność, a po niej wczytanie planu do Planline i film powitalny. */
 export default function PlanPage() {
+  const [plan, setPlan] = useState<Plan | null>(null)
   const [config, setConfig] = useState<Config | null>(null)
   const [order, setOrder] = useState<Order | null>(null)
   const [error, setError] = useState('')
@@ -49,8 +52,13 @@ export default function PlanPage() {
   const [consent, setConsent] = useState(false)
   const [trial, setTrial] = useState(true)
   const orderId = useRef(new URLSearchParams(location.search).get('order'))
+  const admin = useAdmin()
 
   useEffect(() => {
+    fetchPlan(PRODUCT)
+      .then(setPlan)
+      .catch(() => setError('Nie udało się wczytać planu. Odśwież stronę.'))
+    if (AT.demo) return
     api<Config>('GET', '/config')
       .then(setConfig)
       .catch((e) => setError(e.message))
@@ -58,27 +66,33 @@ export default function PlanPage() {
       api<Order>('GET', `/order/${encodeURIComponent(orderId.current)}`)
         .then(setOrder)
         .catch((e) => setError(e.message))
-    } else track('PlanPageViewed')
+    } else track('PlanPageViewed', { plan: PRODUCT })
   }, [])
 
   const buy = async () => {
-    if (!consent) return setError('Zaznacz zgodę na natychmiastowe dostarczenie planu.')
+    if (!consent) {
+      setError('Zaznacz zgodę na natychmiastowe dostarczenie planu.')
+      document.getElementById('zgoda')?.focus()
+      return
+    }
     setBusy(true)
     setError('')
     try {
       const o = await api<{ id: string; mode: Mode; url?: string }>('POST', '/checkout', { product: PRODUCT, trial, aid: anonId() })
-      track('PlanCheckoutStarted', { mode: o.mode, trial })
+      track('PlanCheckoutStarted', { mode: o.mode, trial, plan: PRODUCT })
       if (o.url) return location.assign(o.url)
       history.replaceState(null, '', `${location.pathname}?order=${encodeURIComponent(o.id)}`)
       orderId.current = o.id
       setOrder({ id: o.id, mode: o.mode, paid: false, trial, upsell: false, upsellOffered: false, videoUrl: null })
-      window.scrollTo(0, 0)
+      document.querySelector('.shop')?.scrollTo(0, 0)
     } catch (e) {
       setError((e as Error).message)
     } finally {
       setBusy(false)
     }
   }
+
+  if (AT.demo) return <PlanDemo entry={ENTRY} plan={plan} admin={admin} />
 
   const price = config?.products[PRODUCT]?.amount ?? PLAN_PRICE
   const mode = order?.mode ?? config?.mode
@@ -92,7 +106,13 @@ export default function PlanPage() {
         </p>
       )}
       {order?.paid ? (
-        <Confirmation order={order} setOrder={setOrder} upsellPrice={config?.upsell.amount ?? 9700} />
+        plan ? (
+          <Confirmation plan={plan} order={order} setOrder={setOrder} upsellPrice={config?.upsell.amount ?? 9700} />
+        ) : (
+          <main className="shop-main shop-center">
+            <p>{error || 'Wczytuję plan…'}</p>
+          </main>
+        )
       ) : order ? (
         <DemoPay order={order} price={price} setOrder={setOrder} />
       ) : orderId.current && !error ? (
@@ -100,13 +120,15 @@ export default function PlanPage() {
           <p>Sprawdzam płatność…</p>
         </main>
       ) : (
-        <Landing price={price} consent={consent} setConsent={setConsent} trial={trial} setTrial={setTrial} buy={buy} busy={busy} error={error} />
+        <Landing plan={plan} price={price} consent={consent} setConsent={setConsent} trial={trial} setTrial={setTrial} buy={buy} busy={busy} error={error} />
       )}
+      {admin && <AdsPin id={PRODUCT} demoHref={`${ENTRY.path}/demo`} />}
     </div>
   )
 }
 
 interface LandingProps {
+  plan: Plan | null
   price: number
   consent: boolean
   setConsent: (v: boolean) => void
@@ -116,27 +138,56 @@ interface LandingProps {
   busy: boolean
   error: string
 }
-function Landing({ price, consent, setConsent, trial, setTrial, buy, busy, error }: LandingProps) {
+function Landing({ plan, price, consent, setConsent, trial, setTrial, buy, busy, error }: LandingProps) {
   const started = useRef(false)
+  const hero = useRef<HTMLAnchorElement>(null)
+  const box = useRef<HTMLElement>(null)
+  const [sticky, setSticky] = useState(false)
+  // telefon: po przewinięciu poniżej pierwszego przycisku cena i przycisk zostają na dole, aż do okna zakupu
+  useEffect(() => {
+    if (!hero.current || !box.current || !('IntersectionObserver' in window)) return
+    const seen = new Map<Element, boolean>()
+    const io = new IntersectionObserver((list) => {
+      for (const e of list) seen.set(e.target, e.isIntersecting)
+      setSticky(seen.get(hero.current!) === false && seen.get(box.current!) === false)
+    })
+    io.observe(hero.current)
+    io.observe(box.current)
+    return () => io.disconnect()
+  }, [plan])
+  const stars = ENTRY.weeks
   let week = 0
   return (
     <main className="shop-main">
       <header className="shop-hero">
-        <img src="./logo-full.svg" alt="Planline" height={28} />
-        <p className="shop-kicker">Gotowy plan · tydzień po tygodniu</p>
-        <h1>
-          {OFFER.head} <em>{OFFER.em}</em>
-        </h1>
-        <p className="shop-lead">
-          {WEEKS}, {TASKS} zadań do odhaczenia. Od „{PLAN.start.toLowerCase()}” do celu: {PLAN.goal.toLowerCase()}.
+        <a href="./" aria-label="Planline">
+          <img src="./logo-full.svg" alt="" height={28} />
+        </a>
+        <p className="shop-kicker">
+          Gotowy plan · {WEEKS} · {TASKS} zadań
         </p>
+        <h1>
+          {ENTRY.head} <em>{ENTRY.em}</em>
+        </h1>
+        <p className="shop-lead">{plan?.lead ?? `Od „${ENTRY.start.toLowerCase()}” do celu: ${ENTRY.goal.toLowerCase()}.`}</p>
+        <div className="shop-route" aria-label="Skąd i dokąd prowadzi plan">
+          <span>
+            <small>Dziś</small>
+            {ENTRY.start}
+          </span>
+          <i aria-hidden="true" />
+          <span>
+            <small>Za {WEEKS}</small>
+            {ENTRY.goal}
+          </span>
+        </div>
       </header>
 
-      {OFFER.video && (
+      {VIDEO && (
         <figure className="shop-video">
           <video
-            src={OFFER.video.src}
-            poster={OFFER.video.poster}
+            src={VIDEO.src}
+            poster={VIDEO.poster}
             controls
             playsInline
             preload="metadata"
@@ -150,65 +201,179 @@ function Landing({ price, consent, setConsent, trial, setTrial, buy, busy, error
         </figure>
       )}
 
-      <a className="shop-cta" href="#kup">
-        Kup plan za {zl(price)}
-      </a>
+      <div className="shop-ctawrap">
+        <a className="shop-cta" href="#kup" ref={hero}>
+          Kup plan za {zl(price)}
+        </a>
+        <p className="shop-micro">Płacisz raz. Plan od razu ląduje w twoim kalendarzu Planline.</p>
+      </div>
 
-      <section className="shop-section">
-        <h2>Co jest w planie</h2>
-        <ol className="shop-phases">
-          {PLAN.phases.map((p, i) => {
-            const first = week
-            week += p.weeks
-            return (
-              <li key={p.name}>
-                <header>
-                  <b>{i + 1}</b>
-                  <strong>{p.name}</strong>
-                  <small>
-                    tygodnie {first + 1}–{week}
-                  </small>
-                </header>
-                <ul>
-                  {PLAN.weeks.slice(first, week).map((w, j) => (
-                    <li key={j}>
-                      <Star filled width={14} height={14} />
-                      <span>
-                        <small>Tydzień {first + j + 1}</small>
-                        {w.tasks.find((t) => t.startsWith('*'))?.slice(1)}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </li>
-            )
-          })}
-        </ol>
-        <p className="shop-note">Przy każdym tygodniu widzisz tu zadanie priorytetowe. W planie każdy tydzień ma też zadania pomocnicze.</p>
-      </section>
+      {plan && (
+        <>
+          <section className="shop-section">
+            <h2>Brzmi znajomo?</h2>
+            <ul className="shop-list shop-list--pain">
+              {plan.pains.map((x) => (
+                <li key={x}>{x}</li>
+              ))}
+            </ul>
+            <p className="shop-turn">
+              Nie brakuje ci wiedzy. Brakuje kolejności: <strong>co zrobić w tym tygodniu, a co może poczekać.</strong>
+            </p>
+          </section>
+
+          <section className="shop-section">
+            <h2>Po {ENTRY.weeks} tygodniach masz</h2>
+            <ul className="shop-list shop-list--ok">
+              {plan.outcomes.map((x) => (
+                <li key={x}>
+                  <Check width={16} height={16} />
+                  {x}
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section className="shop-section">
+            <h2>Zajrzyj do środka: tydzień 1</h2>
+            <p className="shop-note shop-note--top">Tak wygląda każdy tydzień: jedno zadanie North Star i kilka zadań, które je przygotowują. Każde z krótkim opisem, jak je zrobić.</p>
+            <ul className="shop-peek">
+              {plan.weeks[0].tasks.map((task) => (
+                <li key={task.t} className={task.star ? 'is-star' : ''}>
+                  <span className="shop-peek-mark" aria-hidden="true">
+                    {task.star ? <Star filled width={15} height={15} /> : null}
+                  </span>
+                  <span>
+                    {task.star && <small>North Star tygodnia</small>}
+                    <strong>{task.t}</strong>
+                    <p>{task.d}</p>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section className="shop-section">
+            <h2>Cały plan, tydzień po tygodniu</h2>
+            <ol className="shop-phases">
+              {plan.phases.map((p, i) => {
+                const first = week
+                week += p.weeks
+                return (
+                  <li key={p.name}>
+                    <header>
+                      <b>{i + 1}</b>
+                      <strong>{p.name}</strong>
+                      <small>{p.weeks === 1 ? `tydzień ${first + 1}` : `tygodnie ${first + 1}-${week}`}</small>
+                    </header>
+                    <ul>
+                      {plan.weeks.slice(first, week).map((w, j) => (
+                        <li key={j}>
+                          <Star filled width={14} height={14} />
+                          <span>
+                            <small>
+                              Tydzień {first + j + 1} · {w.name}
+                            </small>
+                            {w.tasks.find((t) => t.star)?.t}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </li>
+                )
+              })}
+            </ol>
+            <p className="shop-note">Widzisz tu zadanie North Star każdego tygodnia. W planie każdy tydzień ma też zadania pomocnicze z opisami.</p>
+          </section>
+
+          <section className="shop-section shop-ai">
+            <h2>
+              AI ułoży ci plan w minutę. <em>Tego zadania nie zrobi za ciebie.</em>
+            </h2>
+            <p>
+              Rozmowy z klientem, wysłania oferty, decyzji o cenie nie da się zlecić. Dlatego każdy tydzień ma jedno zadanie North Star: to, które naprawdę przesuwa cel. Robisz je najpierw. Reszta może poczekać.
+            </p>
+          </section>
+
+          <section className="shop-section">
+            <h2>Dla kogo jest ten plan</h2>
+            <ul className="shop-list shop-list--ok">
+              {plan.forWho.map((x) => (
+                <li key={x}>
+                  <Check width={16} height={16} />
+                  {x}
+                </li>
+              ))}
+            </ul>
+            <h3>A dla kogo nie</h3>
+            <ul className="shop-list shop-list--no">
+              {plan.notFor.map((x) => (
+                <li key={x}>
+                  <Close width={16} height={16} />
+                  {x}
+                </li>
+              ))}
+            </ul>
+          </section>
+        </>
+      )}
 
       <section className="shop-section">
         <h2>Jak to działa</h2>
         <ol className="shop-steps">
           <li>
-            <b>1</b>Płacisz {zl(price)} - jednorazowo.
+            <b>1</b>
+            <span>Płacisz {zl(price)}. Raz, bez abonamentu.</span>
           </li>
           <li>
-            <b>2</b>Plan od razu ląduje w Planline: zadania rozłożone na {WEEKS}, start w poniedziałek {dayMonth(planStart())}.
+            <b>2</b>
+            <span>
+              Plan od razu ląduje w Planline: zadania rozłożone na {WEEKS}, start w poniedziałek {dayMonth(planStart())}.
+            </span>
           </li>
           <li>
-            <b>3</b>Odhaczasz tydzień po tygodniu. Zadanie z gwiazdką robisz najpierw.
+            <b>3</b>
+            <span>Co tydzień robisz najpierw zadanie z gwiazdką. Resztę odhaczasz po kolei albo przesuwasz.</span>
           </li>
         </ol>
-        <p className="shop-note">
-          {OFFER.note}
-        </p>
       </section>
 
-      <section className="shop-buy" id="kup">
+      {plan && (
+        <section className="shop-section">
+          <h2>Pytania przed zakupem</h2>
+          <div className="shop-faq">
+            {plan.faq.map((f) => (
+              <details key={f.q}>
+                <summary>{f.q}</summary>
+                <p>{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <section className="shop-buy" id="kup" ref={box}>
         <h2>
           Cały plan: <em>{zl(price)}</em>
         </h2>
+        <ul className="shop-stack">
+          <li>
+            <Check width={16} height={16} />
+            {WEEKS} rozpisane zadanie po zadaniu
+          </li>
+          <li>
+            <Check width={16} height={16} />
+            {TASKS} zadań z opisem, jak je zrobić
+          </li>
+          <li>
+            <Check width={16} height={16} />
+            {stars} zadań North Star: po jednym na tydzień
+          </li>
+          <li>
+            <Check width={16} height={16} />
+            Plan w kalendarzu Planline od poniedziałku {dayMonth(planStart())}
+          </li>
+        </ul>
         <label className="shop-check">
           <input type="checkbox" checked={trial} onChange={(e) => setTrial(e.target.checked)} />
           <span>
@@ -216,7 +381,7 @@ function Landing({ price, consent, setConsent, trial, setTrial, buy, busy, error
           </span>
         </label>
         <label className="shop-check">
-          <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
+          <input id="zgoda" type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
           <span>
             Chcę dostać plan od razu po zapłacie i wiem, że po jego dostarczeniu tracę prawo odstąpienia od umowy. Akceptuję{' '}
             <a href="./terms" target="_blank" rel="noreferrer">
@@ -237,7 +402,23 @@ function Landing({ price, consent, setConsent, trial, setTrial, buy, busy, error
         <button className="shop-cta" onClick={buy} disabled={busy}>
           {busy ? 'Chwila…' : `Kup plan za ${zl(price)}`}
         </button>
+        <p className="shop-micro">Płatność jednorazowa. Bez abonamentu i bez ukrytych opłat.</p>
+        {plan && <p className="shop-note">{plan.note}</p>}
       </section>
+
+      <a className="shop-link shop-more" href="./plany">
+        Zobacz pozostałe gotowe plany
+      </a>
+
+      <div className={`shop-sticky ${sticky ? 'is-on' : ''}`} aria-hidden={!sticky}>
+        <span>
+          <strong>{zl(price)}</strong>
+          <small>jednorazowo</small>
+        </span>
+        <a className="shop-cta" href="#kup" tabIndex={sticky ? 0 : -1}>
+          Kup plan
+        </a>
+      </div>
     </main>
   )
 }
@@ -268,7 +449,7 @@ function DemoPay({ order, price, setOrder }: { order: Order; price: number; setO
   return (
     <main className="shop-main shop-center">
       <p className="shop-kicker">Płatność · tryb demo</p>
-      <h1>Plan „{PLAN.title}”</h1>
+      <h1>Plan „{ENTRY.title}”</h1>
       <p>
         W tym miejscu będzie okno płatności Stripe. W trybie demo przycisk tylko udaje zapłatę {zl(price)}.
       </p>
@@ -287,7 +468,7 @@ function DemoPay({ order, price, setOrder }: { order: Order; price: number; setO
   )
 }
 
-function Confirmation({ order, setOrder, upsellPrice }: { order: Order; setOrder: (o: Order) => void; upsellPrice: number }) {
+function Confirmation({ plan, order, setOrder, upsellPrice }: { plan: Plan; order: Order; setOrder: (o: Order) => void; upsellPrice: number }) {
   const [trialUntil, setTrialUntil] = useState<string | null>(null)
   const [popup, setPopup] = useState(false)
   const [busy, setBusy] = useState(false)
@@ -296,17 +477,17 @@ function Confirmation({ order, setOrder, upsellPrice }: { order: Order; setOrder
 
   // plan trafia do Planline od razu po potwierdzeniu płatności
   useEffect(() => {
-    const added = loadPlan(order.id, PLAN)
+    const added = loadPlan(order.id, plan)
     if (!getState().settings.user) updateSettings({ skippedLogin: true })
     if (added) {
-      track('PlanPurchased', { mode: order.mode, trial: order.trial }, undefined, `purchase-${order.id}`)
+      track('PlanPurchased', { mode: order.mode, trial: order.trial, plan: PRODUCT }, undefined, `purchase-${order.id}`)
       track('PlanLoaded', { tasks: added })
     }
     if (order.trial) {
       setTrialUntil(startTrial())
       if (added) track('TrialStarted')
     }
-    if (order.upsell || !order.upsellOffered || !OFFER.upsell || sessionStorage.getItem(dismissed)) return
+    if (order.upsell || !order.upsellOffered || !hasUpsell(PRODUCT) || sessionStorage.getItem(dismissed)) return
     const id = setTimeout(() => {
       setPopup(true)
       track('UpsellViewed')
@@ -340,13 +521,14 @@ function Confirmation({ order, setOrder, upsellPrice }: { order: Order; setOrder
       <span className="shop-done">
         <Check width={30} height={30} />
       </span>
-      <h1>Plan jest już w Twoim Planline</h1>
+      <h1>Plan jest już w twoim Planline</h1>
+      <Welcome weeks={ENTRY.weeks} />
       <ul className="shop-summary">
         <li>
           <strong>{TASKS} zadań</strong> rozłożonych na {WEEKS}
         </li>
         <li>
-          Start: <strong>poniedziałek {dayMonth(ownedStart(PLAN) ?? planStart())}</strong>
+          Start: <strong>poniedziałek {dayMonth(ownedStart(PRODUCT) ?? planStart())}</strong>
         </li>
         {trialUntil && (
           <li>
@@ -366,11 +548,11 @@ function Confirmation({ order, setOrder, upsellPrice }: { order: Order; setOrder
           </li>
         )}
       </ul>
-      <a className="shop-cta" href={`./?day=${ownedStart(PLAN) ?? ''}`}>
+      <a className="shop-cta" href={`./?day=${ownedStart(PRODUCT) ?? ''}`}>
         Otwórz mój plan
       </a>
       <p className="shop-note">Plan jest zapisany w tej przeglądarce. Zaloguj się w Planline przez Google, żeby mieć go także na innych urządzeniach.</p>
-      {!order.upsell && order.upsellOffered && OFFER.upsell && !popup && (
+      {!order.upsell && order.upsellOffered && hasUpsell(PRODUCT) && !popup && (
         <button className="shop-link" onClick={() => setPopup(true)}>
           Dodaj wideo do planu ({zl(upsellPrice)})
         </button>

@@ -1,0 +1,184 @@
+{
+  "id": "plan-90-dni",
+  "path": "/plan-90-dni",
+  "order": 60,
+  "category": "Skupienie",
+  "title": "90 dni na jeden duży cel",
+  "productName": "Gotowy plan: 90 dni na jeden duży cel (12 tygodni)",
+  "head": "90 dni",
+  "em": "na jeden duży cel",
+  "start": "Masz kilka celów naraz i żaden nie rusza z miejsca",
+  "goal": "Jeden duży cel doprowadzony do mety w 12 tygodni",
+  "lead": "Dla osób, które zaczynają dużo i kończą mało. Wybierasz jeden cel, dzielisz go na 12 kamieni milowych i co tydzień dowozisz jeden z nich. Kończysz z gotowym wynikiem i rytmem, który da się powtórzyć.",
+  "pains": [
+    "W styczniu miałem pięć celów. Dziś nie umiem powiedzieć, który z nich jest choćby w połowie.",
+    "Zaczynam z rozpędem, po trzech tygodniach coś wypada i już do tego nie wracam.",
+    "Cały tydzień jestem zajęty, a w piątek widzę, że duża rzecz znowu stała w miejscu."
+  ],
+  "outcomes": [
+    "Jeden cel zapisany jako wynik z datą i miarą, a reszta świadomie odłożona na później.",
+    "Mapa 12 kamieni milowych, z których każdy da się dowieźć w jeden tydzień.",
+    "12 przeglądów tygodnia po 20 minut i zapis tego, co działało, a co nie.",
+    "Własny plan powrotu po przerwie oraz cel wybrany na kolejne 90 dni."
+  ],
+  "forWho": [
+    "Prowadzisz firmę sam albo pracujesz na etacie i masz cel, który odkładasz od miesięcy.",
+    "Wiesz, co chcesz osiągnąć, ale gubisz się w tym, co robić w danym tygodniu.",
+    "Możesz dać swojemu celowi 3 do 5 godzin tygodniowo przez 12 tygodni."
+  ],
+  "notFor": [
+    "Nie dla ciebie, jeśli szukasz gotowego pomysłu na cel. Cel wstawiasz własny, plan daje kolejność i rytm.",
+    "Nie dla ciebie, jeśli chcesz prowadzić pięć celów równolegle. Tutaj wybierasz jeden i resztę odkładasz."
+  ],
+  "faq": [
+    {
+      "q": "Plan jest uniwersalny. Skąd mam wiedzieć, co konkretnie robić?",
+      "a": "W pierwszych dwóch tygodniach zamieniasz swój cel na 12 kamieni milowych, po jednym na tydzień. Od trzeciego tygodnia zadanie North Star to zawsze twój kamień milowy, a pozostałe zadania pomagają go dowieźć: przygotowanie, blok w kalendarzu, przegląd. Każde zadanie ma opis, jak je zrobić i po czym poznać, że jest gotowe."
+    },
+    {
+      "q": "Nie mam czasu. Ile to zajmuje w tygodniu?",
+      "a": "Od 3 do 5 godzin. Zadania są pocięte tak, żeby jedno mieściło się w jednym posiedzeniu. Najwięcej czasu bierze zadanie North Star, bo to ono przesuwa cel. Jeśli w danym tygodniu masz tylko godzinę, robisz samo zadanie z gwiazdką."
+    },
+    {
+      "q": "Co jeśli wypadnę z rytmu na tydzień albo dwa?",
+      "a": "To się zdarza prawie każdemu, dlatego siódmy tydzień jest o powrocie po przerwie. Zadania w Planline możesz przesuwać, więc plan nie przepada. Wracasz od najbliższego kamienia milowego w wersji minimalnej, bez nadrabiania wszystkiego naraz."
+    },
+    {
+      "q": "Czym to się różni od listy celów w notatniku albo planu z ChatGPT?",
+      "a": "Lista leży w notatniku, a ten plan leży w kalendarzu. Po zakupie 60 zadań trafia do Planline, tydzień po tygodniu, z jednym zadaniem North Star w każdym tygodniu. AI pomoże ci rozpisać kroki, ale wyboru celu i wykonania pracy nie zrobi za ciebie. Plan pilnuje właśnie tej części."
+    },
+    {
+      "q": "Co dokładnie dostaję za 19 zł?",
+      "a": "Plan na 12 tygodni: 60 zadań z opisami, w tym 12 zadań North Star. Płacisz jednorazowo 19 zł, plan od razu ląduje w Planline jako zadania w kalendarzu i startuje w najbliższy poniedziałek. Planline ma okres próbny 14 dni bez karty."
+    }
+  ],
+  "note": "Plan to lista kroków i sposób pracy, a nie gwarancja wyniku. To, czy osiągniesz cel, zależy od samego celu, twojej sytuacji i wykonanej pracy. Plan nie zastępuje porady prawnej, podatkowej, finansowej ani medycznej.",
+  "phases": [
+    { "name": "Wybór i mapa", "weeks": 2 },
+    { "name": "Rozpęd", "weeks": 3 },
+    { "name": "Środek drogi", "weeks": 4 },
+    { "name": "Finisz", "weeks": 3 }
+  ],
+  "weeks": [
+    {
+      "name": "Jeden cel zamiast pięciu",
+      "tasks": [
+        { "t": "Wybierz jeden cel na 90 dni i odłóż pozostałe", "star": true, "d": "Z listy celów zostaw ten, którego brak będzie cię najbardziej uwierał za trzy miesiące. Resztę przepisz na osobną kartkę z nagłówkiem „po 90 dniach”. Gotowe, gdy umiesz powiedzieć swój cel jednym zdaniem." },
+        { "t": "Spisz wszystkie cele, które chodzą ci po głowie", "d": "Ustaw minutnik na 15 minut i pisz bez oceniania: firma, pieniądze, zdrowie, nauka. Zwykle wychodzi od 8 do 15 pozycji. Dopiero taka lista pokazuje, ile rzeczy ciągniesz naraz." },
+        { "t": "Zapisz cel jako wynik z datą i miarą", "d": "Zamiast „rozwinąć firmę” napisz, co będzie istniało za 12 tygodni i po czym to poznasz, na przykład „strona z ofertą opublikowana i wysłana do 30 osób”. Dopisz datę końca." },
+        { "t": "Napisz pięć zdań o tym, po co ci ten cel", "d": "Co się zmieni w twoim tygodniu, gdy cel będzie gotowy. Pisz o konkretach, nie o marzeniach. Wrócisz do tej notatki w siódmym tygodniu, gdy zapał spadnie." },
+        { "t": "Powiedz o celu jednej osobie", "d": "Wybierz kogoś, kto zapyta cię o postępy: wspólnika, partnera, znajomego z branży. Wyślij wiadomość z celem i datą końca. Poproś o jedno pytanie „jak idzie” raz na dwa tygodnie." }
+      ]
+    },
+    {
+      "name": "Mapa 12 kamieni milowych",
+      "tasks": [
+        { "t": "Rozpisz cel na 12 kamieni milowych", "star": true, "d": "Zacznij od końca: co musi być gotowe w tygodniu 12, potem 11 i tak do dziś. Każdy kamień to jedna skończona rzecz na jeden tydzień. Jeśli któryś wymaga więcej niż 5 godzin, podziel go albo zmniejsz cel." },
+        { "t": "Zapisz stan na dziś w liczbach", "d": "Ile masz gotowe, ile rozmów odbytych, ile stron napisanych, ile złotych odłożonych. Jedna liczba główna i najwyżej dwie pomocnicze. Bez punktu startu nie zobaczysz postępu na półmetku." },
+        { "t": "Wypisz trzy przeszkody i sposób na każdą", "d": "Co najpewniej cię zatrzyma: wyjazd, sezon u klientów, brak wiedzy, zmęczenie wieczorem. Przy każdej zapisz jedno zdanie „jeśli to się stanie, to zrobię”. Zajmuje to 20 minut." },
+        { "t": "Zarezerwuj w kalendarzu dwa stałe bloki na cel", "d": "Dwa bloki po 90 minut w tych samych dniach i godzinach przez 12 tygodni. Wybierz porę, w której masz najwięcej energii, a nie tę, która została. Wpisz je jak spotkanie z klientem." },
+        { "t": "Ustal stałą porę przeglądu tygodnia", "d": "20 minut w piątek po południu albo w niedzielę wieczorem. Ustaw powtarzające się przypomnienie. Na przeglądzie odpowiadasz na trzy pytania: co dowiozłem, co stanęło, co jest North Star na kolejny tydzień." }
+      ]
+    },
+    {
+      "name": "Pierwszy krok na zewnątrz",
+      "tasks": [
+        { "t": "Zrób pierwszy krok, który widzi ktoś poza tobą", "star": true, "d": "Kamień numer 3 ma wyjść z szuflady: wysłana wiadomość, opublikowany szkic, umówiona rozmowa, zapis na egzamin. Dopóki cel istnieje tylko w twoich notatkach, łatwo go odkładać." },
+        { "t": "Podziel kamień milowy tygodnia na kroki po 30 minut", "d": "Wypisz od 3 do 6 kroków, z których każdy da się zacząć bez zastanawiania. Pierwszy krok zapisz tak, żeby było jasne, jaki plik otwierasz albo do kogo piszesz." },
+        { "t": "Przygotuj miejsce i materiały do pracy nad celem", "d": "Jeden folder, jeden dokument z notatkami, potrzebne dostępy i hasła pod ręką. Chodzi o to, żeby blok pracy zaczynał się od pracy, a nie od szukania plików przez 20 minut." },
+        { "t": "Poproś AI o listę braków w swoim planie", "d": "Wklej cel i 12 kamieni milowych, zapytaj, czego brakuje i co jest w złej kolejności. Potraktuj odpowiedź jak uwagi kolegi. Decyzję, co zmienić, podejmujesz sam i nanosisz ją na mapę." },
+        { "t": "Zrób pierwszy przegląd tygodnia", "d": "20 minut o ustalonej porze. Zapisz jedną rzecz dowiezioną, jedną, która stanęła, i powód. Na koniec przeczytaj kamień numer 4 i sprawdź, czy nadal mieści się w jednym tygodniu." }
+      ]
+    },
+    {
+      "name": "Rytm, który się trzyma",
+      "tasks": [
+        { "t": "Dowieź kamień milowy numer 4 do piątku", "star": true, "d": "Zacznij od niego w pierwszym bloku tygodnia, zanim otworzysz pocztę. Gotowe znaczy skończone w wersji wystarczającej, a nie idealnej. Jeśli w czwartek widzisz, że się nie mieści, obetnij zakres, ale zamknij." },
+        { "t": "Ustal sygnał startu bloku pracy", "d": "Jedna stała czynność przed każdym blokiem: kawa, słuchawki, telefon w innym pokoju, otwarty jeden dokument. Po dwóch tygodniach sam sygnał wystarcza, żeby wejść w pracę bez rozgrzewki." },
+        { "t": "Zapisz, co wybiło cię z bloku w tym tygodniu", "d": "Po każdym bloku jedna linijka: telefon, klient, zmęczenie, niejasny krok. Po tygodniu masz listę powodów i widzisz, który powtarza się najczęściej. Tym jednym zajmij się w pierwszej kolejności." },
+        { "t": "Przenieś jedno zobowiązanie, które koliduje z blokiem", "d": "Sprawdź kalendarz na cztery tygodnie do przodu. Jedno spotkanie albo stałe zajęcie wchodzi w twój blok. Przesuń je teraz, zamiast co tydzień rezygnować z pracy nad celem." },
+        { "t": "Zrób przegląd tygodnia numer 4", "d": "Sprawdź trzy tygodnie pracy: ile bloków odbyłeś z zaplanowanych. Jeśli mniej niż połowę, zmień dni albo godziny bloków. Pora, która nie działa przez trzy tygodnie, nie zacznie działać w czwartym." }
+      ]
+    },
+    {
+      "name": "Najtrudniejsza część celu",
+      "tasks": [
+        { "t": "Zrób tę część celu, którą odkładasz najdłużej", "star": true, "d": "W każdym celu jest fragment, wokół którego chodzisz: trudna rozmowa, wycena, nagranie, liczenie pieniędzy. Kamień numer 5 to właśnie on. Zarezerwuj na niego najlepszy blok tygodnia i nie zamieniaj go na łatwiejsze zadanie." },
+        { "t": "Nazwij na piśmie, czego się obawiasz", "d": "Napisz trzy zdania: co najgorszego może się stać, jak bardzo to prawdopodobne i co wtedy zrobisz. Zwykle po zapisaniu obawa okazuje się mniejsza niż w głowie. To 10 minut." },
+        { "t": "Przygotuj wersję roboczą trudnej części z pomocą AI", "d": "Poproś o szkic: plan rozmowy, strukturę dokumentu, listę pytań. To skraca przygotowanie z godziny do kwadransa. Samą rozmowę, decyzję albo wysyłkę wykonujesz ty i tego nie da się oddać." },
+        { "t": "Umów termin trudnej części z drugą osobą", "d": "Jeśli to rozmowa, wyślij zaproszenie z datą. Jeśli praca własna, napisz komuś, że pokażesz wynik w piątek. Termin z człowiekiem po drugiej stronie trzyma lepiej niż przypomnienie w telefonie." },
+        { "t": "Zrób przegląd tygodnia numer 5", "d": "Zapisz, jak poszła trudna część i ile naprawdę trwała w porównaniu z tym, czego się spodziewałeś. Ta różnica przyda się przy kolejnym zadaniu, które zaczniesz odkładać." }
+      ]
+    },
+    {
+      "name": "Półmetek: prawda w liczbach",
+      "tasks": [
+        { "t": "Zdecyduj na półmetku: trzymasz kurs czy zmieniasz mapę", "star": true, "d": "Porównaj liczby z drugiego tygodnia z dzisiejszymi. Masz trzy wyjścia: zostawić mapę, zmniejszyć cel albo przesunąć kolejność kamieni. Zapisz decyzję jednym zdaniem i popraw kamienie od 7 do 12 jeszcze dziś." },
+        { "t": "Policz, ile kamieni milowych masz zamkniętych", "d": "Sześć tygodni to sześć kamieni. Zaznacz przy każdym: zamknięty, w połowie, nieruszony. Bez usprawiedliwień w notatkach, sam stan. Trzy zamknięte z sześciu to informacja, a nie porażka." },
+        { "t": "Wypisz, co dało największy postęp", "d": "Przejrzyj przeglądy tygodni i zaznacz dwie albo trzy czynności, po których liczba główna naprawdę się ruszyła. W drugiej połowie planu to one dostają najlepsze bloki." },
+        { "t": "Wypisz, co zabierało czas i nic nie dało", "d": "Poprawianie w kółko, czytanie kolejnych poradników, dopieszczanie wyglądu. Wybierz jedną taką czynność i zapisz, że do końca planu jej nie robisz albo robisz ją najwyżej 30 minut tygodniowo." },
+        { "t": "Napisz do swojej osoby od postępów", "d": "Wyślij trzy zdania: gdzie jesteś, co zmieniasz, co dowieziesz do końca. Napisanie tego komuś zmusza do uczciwości bardziej niż notatka dla siebie." }
+      ]
+    },
+    {
+      "name": "Powrót po wypadnięciu z rytmu",
+      "tasks": [
+        { "t": "Dowieź kamień numer 7 w wersji minimalnej", "star": true, "d": "Ten tydzień ćwiczy powrót. Określ najmniejszą wersję kamienia, która nadal się liczy, i zamknij ją w jednym bloku. Mały zamknięty kamień odbudowuje rytm szybciej niż duży rozgrzebany." },
+        { "t": "Napisz swój plan powrotu na jednej kartce", "d": "Trzy punkty: po czym poznajesz, że wypadłeś (dwa opuszczone bloki z rzędu), co robisz pierwszego dnia (15 minut nad najbliższym kamieniem), czego nie robisz (nie nadrabiasz wszystkiego naraz)." },
+        { "t": "Przesuń zaległe zadania zamiast je nadrabiać", "d": "Otwórz Planline i przenieś nieskończone zadania na kolejne tygodnie albo usuń te, które straciły sens. Lista zaległości na czerwono zniechęca do otwierania planu. Po tym zadaniu ma być czysto." },
+        { "t": "Przeczytaj notatkę z pierwszego tygodnia", "d": "Wróć do pięciu zdań o tym, po co ci ten cel. Jeśli nadal są prawdziwe, dopisz jedno nowe. Jeśli nie, zapisz, co się zmieniło, i weź to pod uwagę przy kolejnym przeglądzie." },
+        { "t": "Ustal wersję minimalną na słabe tygodnie", "d": "Zdecyduj z góry, co robisz, gdy tydzień się sypie: jeden blok 45 minut nad zadaniem z gwiazdką i nic więcej. Zapisz to. W gorszym tygodniu nie musisz wtedy podejmować żadnej decyzji." }
+      ]
+    },
+    {
+      "name": "Cięcie zakresu",
+      "tasks": [
+        { "t": "Skreśl z planu wszystko, co nie prowadzi do mety", "star": true, "d": "Przejdź przez kamienie od 8 do 12 i przy każdym elemencie zapytaj, czy bez niego cel nadal będzie osiągnięty. Co nie jest konieczne, wykreśl albo przenieś na listę „po 90 dniach”. Potem dowieź okrojony kamień numer 8." },
+        { "t": "Opisz metę w wersji wystarczającej", "d": "Napisz od 3 do 5 warunków, po których spełnieniu uznasz cel za osiągnięty. Konkretne i sprawdzalne. Bez tej listy meta przesuwa się za każdym razem, gdy się do niej zbliżasz." },
+        { "t": "Odmów jednej nowej rzeczy do końca planu", "d": "W ośmiu tygodniach na pewno pojawił się nowy pomysł albo propozycja. Zapisz ją na liście „po 90 dniach” i odpowiedz, że wrócisz do tematu po konkretnej dacie. Jedna odmowa chroni kilka bloków." },
+        { "t": "Sprawdź, czy bloki nadal stoją w kalendarzu", "d": "Przejrzyj cztery ostatnie tygodnie planu. Święta, wyjazdy, terminy u klientów. Jeśli blok wypada, od razu wpisz zastępczy w tym samym tygodniu, zamiast liczyć, że jakoś się znajdzie." },
+        { "t": "Zrób przegląd tygodnia numer 8", "d": "Zapisz, co wyciąłeś i ile godzin to zwalnia. Sprawdź liczbę główną. Jeśli po cięciu meta nadal jest poza zasięgiem, zmniejsz cel teraz, a nie w ostatnim tygodniu." }
+      ]
+    },
+    {
+      "name": "Opinia z zewnątrz",
+      "tasks": [
+        { "t": "Pokaż niedokończony wynik osobie, której zdanie się liczy", "star": true, "d": "Wybierz kogoś, kto zna temat albo jest odbiorcą twojego celu: klienta, kolegę z branży, przyszłego użytkownika. Pokaż to, co masz, i zadaj trzy pytania. Lepiej usłyszeć uwagi teraz niż po zamknięciu planu." },
+        { "t": "Przygotuj trzy pytania do rozmowy o wyniku", "d": "Pytaj o konkret: co jest niejasne, czego brakuje, co byś usunął. Unikaj pytania „i jak, podoba się”, bo dostaniesz uprzejmą odpowiedź, z którą nic nie zrobisz." },
+        { "t": "Spisz uwagi i wybierz dwie do wdrożenia", "d": "Zanotuj wszystko zaraz po rozmowie. Potem wybierz dwie uwagi, które najbardziej zbliżają do mety, i wpisz je do kamieni 10 i 11. Reszta trafia na listę „po 90 dniach”." },
+        { "t": "Dowieź kamień milowy numer 9", "d": "Rozmowa o wyniku nie zastępuje pracy tygodnia. Zarezerwuj drugi blok na sam kamień i zamknij go w wersji wystarczającej. Jeśli uwagi zmieniają jego sens, zmień kamień, ale nie zostawiaj go otwartego." },
+        { "t": "Zrób przegląd tygodnia numer 9", "d": "Zostały trzy tygodnie. Zapisz, co musi się wydarzyć w każdym z nich, żeby warunki mety były spełnione. Jeśli lista nie mieści się w trzech tygodniach, tnij ją jeszcze raz." }
+      ]
+    },
+    {
+      "name": "Ostatnia prosta",
+      "tasks": [
+        { "t": "Dowieź najcięższy z pozostałych kamieni milowych", "star": true, "d": "Z tego, co zostało, wybierz kamień, który wymaga najwięcej wysiłku albo odwagi, i zrób go w tym tygodniu. Na łatwe rzeczy starczy sił w tygodniu 12. Na trudne już nie." },
+        { "t": "Zrób listę wszystkiego, co dzieli cię od mety", "d": "Jedna lista, każda pozycja z szacowanym czasem. Zsumuj godziny i porównaj z liczbą bloków, które ci zostały. Jeśli godzin jest więcej niż bloków, wykreśl pozycje od dołu." },
+        { "t": "Dodaj trzeci blok w tym i w kolejnym tygodniu", "d": "Na finiszu jeden dodatkowy blok 90 minut robi dużą różnicę. Znajdź go kosztem czegoś konkretnego: jednego wieczoru z serialem albo jednego spotkania, które może poczekać." },
+        { "t": "Załatw rzeczy, które zależą od innych ludzi", "d": "Akceptacje, materiały, odpowiedzi, podpisy. Wyślij prośby teraz i podaj termin. W ostatnim tygodniu nie będzie już czasu, żeby czekać na czyjąś odpowiedź." },
+        { "t": "Zrób przegląd tygodnia numer 10", "d": "Przejdź przez warunki mety z ósmego tygodnia i zaznacz spełnione. Przy niespełnionych zapisz dzień, w którym je zamykasz. Każdy warunek bez dnia to sygnał, że jeszcze go nie zaplanowałeś." }
+      ]
+    },
+    {
+      "name": "Domykanie",
+      "tasks": [
+        { "t": "Doprowadź cel do wersji, którą można pokazać", "star": true, "d": "Do końca tygodnia wynik ma działać od początku do końca, nawet jeśli nie jest dopracowany. Wszystkie części połączone, nic w stanie „prawie”. Tydzień 12 zostaje na poprawki, a nie na budowanie." },
+        { "t": "Przejdź przez wynik oczami odbiorcy", "d": "Otwórz, przeczytaj albo przetestuj wszystko tak, jak zrobi to osoba, dla której to powstało. Zapisz każde miejsce, w którym się zatrzymałeś. Zrób to rano, ze świeżą głową." },
+        { "t": "Popraw trzy najważniejsze usterki", "d": "Z listy potknięć wybierz trzy, które najbardziej psują odbiór. Tylko te. Pozostałe zapisz na później. Poprawianie wszystkiego to najczęstszy powód, dla którego gotowe rzeczy nie wychodzą." },
+        { "t": "Wybierz dzień i sposób ogłoszenia wyniku", "d": "Zdecyduj, komu i jak pokażesz efekt w tygodniu 12: wiadomość do klientów, post, rozmowa, zgłoszenie. Wpisz datę do kalendarza. Cel bez dnia ogłoszenia lubi zostać w szufladzie." },
+        { "t": "Zrób przegląd tygodnia numer 11", "d": "Sprawdź warunki mety jeszcze raz. Zapisz, co zostaje na ostatni tydzień, i ogranicz to do trzech pozycji. Jeśli czegoś na pewno nie zdążysz, zdecyduj teraz, że meta jest bez tego." }
+      ]
+    },
+    {
+      "name": "Meta i następne 90 dni",
+      "tasks": [
+        { "t": "Ogłoś wynik osobom, dla których powstał", "star": true, "d": "Wyślij, opublikuj albo pokaż efekt w dniu, który wybrałeś tydzień temu. Zrób to, nawet jeśli widzisz jeszcze rzeczy do poprawy. Cel jest osiągnięty dopiero wtedy, gdy zobaczył go ktoś poza tobą." },
+        { "t": "Zamknij ostatnie trzy pozycje z listy do mety", "d": "Tylko te, które zapisałeś na przeglądzie w tygodniu 11. Niczego nie dopisuj. Jeśli pojawia się nowy pomysł, trafia na listę „po 90 dniach”." },
+        { "t": "Porównaj liczby z początku i z końca", "d": "Wróć do stanu zapisanego w drugim tygodniu i wpisz obok dzisiejsze liczby. Dopisz, ile kamieni milowych zamknąłeś z dwunastu. To twój prawdziwy wynik, niezależnie od tego, jak go oceniasz." },
+        { "t": "Spisz, co powtórzysz, a co zmienisz", "d": "Przeczytaj 11 przeglądów i wypisz trzy rzeczy, które działały, oraz dwie, które zrobisz inaczej: pora bloków, wielkość kamieni, osoba od postępów. Ta kartka skraca start kolejnego celu o tydzień." },
+        { "t": "Wybierz cel na kolejne 90 dni", "d": "Otwórz listę „po 90 dniach” i wybierz jedną pozycję. Zapisz ją jako wynik z datą i miarą, tak jak w pierwszym tygodniu. Daj sobie tydzień przerwy przed startem i wpisz datę początku." }
+      ]
+    }
+  ]
+}

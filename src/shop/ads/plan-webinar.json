@@ -1,0 +1,44 @@
+{
+  "audience": "Eksperci, trenerzy, konsultanci i usługodawcy prowadzący jednoosobową działalność w Polsce, którzy interesują się szkoleniami online, marketingiem treści i sprzedażą własnych usług lub kursów.",
+  "hooks": [
+    { "angle": "Problem", "text": "Temat na webinar jest gotowy od pół roku. Brakuje tylko daty." },
+    { "angle": "Pytanie", "text": "Co jest gorsze: webinar dla ośmiu osób czy webinar, którego nigdy nie było?" },
+    { "angle": "Liczba", "text": "20 osobistych zaproszeń daje pierwszemu webinarowi więcej niż 20 postów." },
+    { "angle": "Kontrariański", "text": "Nie zaczynaj webinaru od slajdów. Zacznij od tego, co sprzedajesz na końcu." },
+    { "angle": "AI nie zrobi tego za ciebie", "text": "AI ułoży ci slajdy w kwadrans. Przed kamerą i przy cenie stajesz już bez pomocy." },
+    { "angle": "North Star", "text": "Jedno zadanie z gwiazdką na ten tydzień: ogłosić datę webinaru. Od tego rusza reszta." },
+    { "angle": "Historia", "text": "Próba przed dwiema osobami. Przy cenie głos sam ścisza się o połowę. Lepiej usłyszeć to przed emisją." },
+    { "angle": "Prosto z mostu", "text": "Od tematu do rozmów po emisji: plan pierwszego webinaru na 12 tygodni za 19 zł." }
+  ],
+  "ads": [
+    {
+      "angle": "Koszt zwłoki",
+      "primary": "Webinar, który „kiedyś zrobię”, zwykle ma już temat, kilka slajdów i zero daty.\n\nBez terminu nie ma zapisów, bez zapisów nie ma powodu, żeby kończyć scenariusz. I tak mija kolejny kwartał.\n\nTen plan ustawia wszystko w kolejności na 12 tygodni: temat z rozmów z klientami, oferta na koniec, strona zapisu, scenariusz, zaproszenia, próba, emisja i wiadomości po niej.\n\nW trzecim tygodniu zadaniem z gwiazdką jest ogłoszenie daty. Od tej chwili webinar jest prawdziwy.\n\n19 zł, jednorazowo. Zadania od razu w kalendarzu Planline.",
+      "headline": "Webinar z datą, nie z zamiarem",
+      "description": "Gotowy plan na 12 tygodni",
+      "cta": "Zobacz plan"
+    },
+    {
+      "angle": "AI nie zrobi tego za ciebie",
+      "primary": "Tytuł, szkic slajdów, maile przypominające. Z tym AI pomoże ci w jedno popołudnie.\n\nZostaje to, co decyduje o webinarze: zapytać pięciu klientów o temat, zaprosić osobiście 20 osób, powiedzieć cenę na głos bez przepraszania i napisać do uczestników po spotkaniu.\n\nPlan „Pierwszy webinar, który sprzedaje” prowadzi przez 12 tygodni. W każdym jest jedno zadanie z gwiazdką, właśnie z tych, których nikt za ciebie nie zrobi. Reszta zadań je przygotowuje.\n\nPlan kosztuje 19 zł jednorazowo i od razu trafia do kalendarza Planline. Nie obiecuje sprzedaży. Prowadzi do odbytego webinaru z ofertą.",
+      "headline": "Slajdy zrobi AI. Emisję ty",
+      "description": "Plan pierwszego webinaru, 19 zł",
+      "cta": "Dowiedz się więcej"
+    },
+    {
+      "angle": "Kontrariański",
+      "primary": "Wiele pierwszych webinarów kończy się zdaniem „to tyle, dziękuję, jakby co, piszcie”.\n\nGodzina dobrej treści i ani słowa o tym, co można kupić. Bo oferta była dopisana na końcu, w pośpiechu, bez próby.\n\nW tym planie jest odwrotnie. W drugim tygodniu decydujesz, co sprzedajesz i za ile. W szóstym nagrywasz samą część z ofertą i ją oglądasz. W dziewiątym robisz pełną próbę przed dwiema osobami.\n\n12 tygodni zadań z opisami, w kalendarzu Planline od najbliższego poniedziałku. 19 zł, jednorazowo.",
+      "headline": "Zacznij webinar od końca",
+      "description": "12 tygodni zadań w Planline",
+      "cta": "Zobacz plan"
+    }
+  ],
+  "video": [
+    { "shot": "Biurko wieczorem, laptop ze slajdem tytułowym. Mężczyzna patrzy w ekran, obok kubek zimnej kawy.", "line": "Temat masz od dawna." },
+    { "shot": "Zbliżenie na papierowy kalendarz ścienny bez żadnego zaznaczonego dnia.", "line": "Brakuje daty." },
+    { "shot": "Telefon w dłoni: kalendarz Planline, zadanie z gwiazdką „Ogłoś publicznie datę webinaru”.", "line": "Jedno zadanie na ten tydzień." },
+    { "shot": "Kawiarnia. Mężczyzna opowiada coś znajomej nad stolikiem, ona przerywa pytaniem, on notuje.", "line": "Potem próba przed jedną osobą." },
+    { "shot": "Domowe biuro, lampka świeci na twarz, na ekranie okno transmisji z czatem. Mężczyzna bierze oddech i zaczyna mówić.", "line": "A potem na żywo." },
+    { "shot": "Ekran telefonu, kciuk odhacza zadanie „Poprowadź webinar na żywo”.", "line": "Pierwszy webinar. Plan na 12 tygodni, 19 zł." }
+  ]
+}

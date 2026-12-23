@@ -1,0 +1,185 @@
+{
+  "id": "plan-cold-mail",
+  "path": "/plan-zimne-maile",
+  "order": 21,
+  "category": "Klienci",
+  "title": "Zimne maile, które umawiają rozmowy",
+  "productName": "Gotowy plan: zimne maile, które umawiają rozmowy (12 tygodni)",
+  "head": "Zimne maile,",
+  "em": "które umawiają rozmowy",
+  "start": "Chcesz pisać do firm, ale nie wiesz, do kogo ani co",
+  "goal": "Stała wysyłka 40 maili tygodniowo i rozmowy z firmami, które odpisały",
+  "lead": "Plan dla osób, które sprzedają usługi firmom i nie chcą czekać, aż klient sam je znajdzie. W 12 tygodni budujesz listę 200 firm, piszesz krótkie maile z follow-upami i wysyłasz je ręcznie, w stałym rytmie.",
+  "pains": [
+    "Wysłałem kiedyś 30 maili z ofertą w załączniku. Nie odpisał nikt, więc uznałem, że to nie działa.",
+    "Nie wiem, skąd wziąć adresy, ile maili wysyłać i czy nie wyląduję w spamie.",
+    "Piszę jednego maila godzinę, a i tak brzmi jak ulotka."
+  ],
+  "outcomes": [
+    "Lista 200 firm z nazwiskiem osoby decyzyjnej i powodem, dla którego do niej piszesz.",
+    "Sprawdzony mail do 90 słów, dwa follow-upy i gotowe odpowiedzi na typowe reakcje.",
+    "Kilkaset wysłanych maili i tabela z liczbami: wysłane, odpowiedzi, umówione rozmowy.",
+    "Tygodniowy rozkład wysyłki, który mieści się w 3-4 godzinach obok zleceń."
+  ],
+  "forWho": [
+    "Sprzedajesz usługi firmom i wiesz, jakiego klienta chcesz mieć więcej.",
+    "Twoja usługa kosztuje na tyle dużo, że opłaca się napisać do firmy osobno.",
+    "Wolisz napisać 20 przemyślanych maili niż kupić bazę i wysłać 5000."
+  ],
+  "notFor": [
+    "Sprzedajesz osobom prywatnym. Ten plan dotyczy wyłącznie korespondencji z firmami.",
+    "Szukasz narzędzia do masowej, automatycznej wysyłki. Tu każdy mail ma osobiste pierwsze zdanie."
+  ],
+  "faq": [
+    {
+      "q": "Czy wysyłanie zimnych maili do firm jest zgodne z prawem?",
+      "a": "To zależy od tego, do kogo, co i jak wysyłasz. Plan nie jest poradą prawną. W trzecim tygodniu masz zadanie: omówić zasady wysyłki z prawnikiem, w tym RODO i prawo komunikacji elektronicznej, i dopiero potem zacząć. Pierwszy mail wychodzi w czwartym tygodniu."
+    },
+    {
+      "q": "Ile czasu potrzebuję w tygodniu?",
+      "a": "Od 3 do 4 godzin. W tygodniach wysyłki to zwykle 30-40 minut dziennie: kilka maili z osobistym pierwszym zdaniem, follow-upy i odpowiedzi. Zadania są od razu rozłożone w kalendarzu Planline."
+    },
+    {
+      "q": "Czym to się różni od szablonów maili z internetu albo z ChatGPT?",
+      "a": "Szablon to jeden mail. Tu dostajesz kolejność pracy na 12 tygodni: oferta, lista, skrzynka, wysyłka, follow-upy, rozmowy, poprawki. AI pomoże ci wygładzić zdania, ale listy właściwych firm nie wybierze i na odpowiedź klienta nie zareaguje za ciebie."
+    },
+    {
+      "q": "Co, jeśli jeden tydzień mi wypadnie?",
+      "a": "Przesuwasz zadania w kalendarzu i wracasz. Jeśli czasu jest mało, zrób tylko zadanie z gwiazdką. W tygodniach wysyłki to właśnie wysłanie maili, więc licznik rośnie nawet w słabszym tygodniu."
+    },
+    {
+      "q": "Co dokładnie kupuję?",
+      "a": "Plan na 12 tygodni, około 60 zadań z opisami, który po zakupie ląduje w twoim kalendarzu Planline i startuje w najbliższy poniedziałek. Cena to 19 zł, jednorazowo. Planline ma 14 dni okresu próbnego bez karty."
+    }
+  ],
+  "note": "Plan to lista kroków, nie porada prawna ani gwarancja odpowiedzi czy zleceń. Zanim wyślesz pierwszy mail, sprawdź z prawnikiem zasady wysyłki do firm, w tym RODO i prawo komunikacji elektronicznej. Za sposób i treść wysyłki odpowiadasz ty.",
+  "phases": [
+    { "name": "Oferta, lista, skrzynka", "weeks": 3 },
+    { "name": "Pierwsze wysyłki", "weeks": 3 },
+    { "name": "Poprawki i większa lista", "weeks": 4 },
+    { "name": "Stały rytm", "weeks": 2 }
+  ],
+  "weeks": [
+    {
+      "name": "Jedna oferta dla jednej grupy firm",
+      "tasks": [
+        { "t": "Opowiedz swoją ofertę 3 osobom z docelowej branży", "star": true, "d": "Zadzwoń do znajomych albo dawnych klientów i powiedz ofertę w dwóch zdaniach. Zapytaj, co jest niejasne i czy odpisaliby na taki mail. Zapisz ich słowa, przydadzą się w treści." },
+        { "t": "Wybierz jedną grupę firm, do której będziesz pisać", "d": "Branża, wielkość, region, jedna cecha wspólna. Na przykład: sklepy internetowe z meblami, 5-30 osób. Im węższa grupa, tym łatwiej napisać mail, który brzmi jak do nich." },
+        { "t": "Przejrzyj 5 najlepszych zleceń z ostatnich 2 lat", "d": "Zapisz przy każdym: kto to był, jaki miał problem, co dostał, ile zapłacił. Szukasz zlecenia, które chcesz powtarzać. Ono wyznacza grupę firm i ofertę." },
+        { "t": "Zapisz ofertę w dwóch zdaniach", "d": "Pierwsze: jaki problem rozwiązujesz i komu. Drugie: jeden przykład efektu u podobnej firmy. Bez listy usług i bez przymiotników. Musi się zmieścić w jednym oddechu." },
+        { "t": "Ustal mały pierwszy krok, o który prosisz", "d": "Rozmowa na 15 minut, krótka analiza, odpowiedź na jedno pytanie. Nieznajomy nie kupi z maila, ale na mały krok może się zgodzić. Wybierz jeden i trzymaj się go." }
+      ]
+    },
+    {
+      "name": "Lista pierwszych 100 firm",
+      "tasks": [
+        { "t": "Zbuduj listę 100 firm z nazwiskiem osoby decyzyjnej", "star": true, "d": "Arkusz: firma, strona, imię i nazwisko, stanowisko, służbowy adres, źródło adresu. Rozłóż to na 4 sesje po 25 firm. Firma bez konkretnej osoby nie wchodzi na listę." },
+        { "t": "Wybierz 3 źródła, z których bierzesz firmy", "d": "Katalogi branżowe, listy wystawców targów, rankingi, mapy, LinkedIn. Zapisz źródła w arkuszu, żeby za miesiąc wiedzieć, skąd były firmy, które odpisały." },
+        { "t": "Ustal, do kogo w firmie piszesz", "d": "W małej firmie zwykle do właściciela, w większej do szefa działu, którego dotyczy problem. Zapisz jedno stanowisko główne i jedno zapasowe. Adresy typu biuro@ omijaj." },
+        { "t": "Dopisz przy 30 firmach powód kontaktu", "d": "Jedno zdanie z ich strony, oferty pracy albo wpisu: coś, co widzisz i co łączy się z twoją usługą. To będzie pierwsze zdanie maila. Dwie minuty na firmę wystarczą." },
+        { "t": "Oznacz 20 firm na pierwszą wysyłkę", "d": "Wybierz ze środka listy, nie te wymarzone. Na pierwszych mailach się uczysz, więc najlepsze firmy zostaw na moment, gdy treść będzie sprawdzona." }
+      ]
+    },
+    {
+      "name": "Skrzynka gotowa do wysyłki",
+      "tasks": [
+        { "t": "Omów zasady wysyłki do firm z prawnikiem", "star": true, "d": "Umów krótką konsultację i zapytaj o RODO oraz prawo komunikacji elektronicznej w twoim przypadku: do kogo wolno pisać, co musi być w treści, jak obsługiwać sprzeciw. Ustalenia zapisz na jednej stronie." },
+        { "t": "Poproś dostawcę poczty o sprawdzenie SPF, DKIM i DMARC", "d": "To ustawienia domeny, które potwierdzają, że mail naprawdę jest od ciebie. Bez nich wiadomości częściej trafiają do spamu. Dostawca poczty albo hostingu sprawdzi to w kilka minut." },
+        { "t": "Przygotuj stopkę z pełnymi danymi firmy", "d": "Imię i nazwisko, nazwa firmy, NIP, telefon, strona. Dodaj jedno zdanie, jak zrezygnować z dalszych wiadomości. Zwykły tekst, bez grafik i bez pięciu linków." },
+        { "t": "Załóż listę „nie pisać” w arkuszu", "d": "Osobna zakładka na firmy, które poprosiły o brak kontaktu, i na twoich obecnych klientów. Przed każdą wysyłką sprawdzasz z nią listę. Rezygnację wpisujesz tego samego dnia." },
+        { "t": "Wyślij testowy mail na 3 różne skrzynki", "d": "Na swoje prywatne adresy u różnych dostawców. Sprawdź, czy trafia do głównej skrzynki, jak wygląda na telefonie i czy stopka się nie rozjeżdża." },
+        { "t": "Ustal dzienny limit wysyłki", "d": "Na start nie więcej niż 10 maili dziennie, każdy wysyłany ręcznie. Wpisz limit do arkusza. Nagłe setki wiadomości z nowej skrzynki to najkrótsza droga do spamu." }
+      ]
+    },
+    {
+      "name": "Pierwszych 20 maili",
+      "tasks": [
+        { "t": "Wyślij 20 pierwszych maili, każdy ręcznie", "star": true, "d": "Po 4-5 dziennie, od wtorku do czwartku przed południem. Każdy z osobistym pierwszym zdaniem. Nie czekaj, aż treść będzie idealna: prawdziwe odpowiedzi nauczą cię więcej niż kolejna poprawka." },
+        { "t": "Napisz mail do 90 słów", "d": "Układ: powód kontaktu, problem, jeden przykład, prośba o mały krok. Bez załączników, bez linków w treści, bez „pozwalam sobie napisać”. Przeczytaj na głos i skreśl wszystko, co brzmi urzędowo." },
+        { "t": "Wymyśl 5 tematów maila i wybierz jeden", "d": "Do 5 słów, małymi literami, jak w mailu od znajomego z pracy. Bez słów „oferta” i „współpraca”. Dobry temat mówi, czego dotyczy mail, i niczego nie obiecuje." },
+        { "t": "Załóż tabelę wysyłek", "d": "Kolumny: data maila, data follow-upów, odpowiedź, rodzaj odpowiedzi, kolejny krok. Uzupełniasz po każdej sesji. Bez tabeli po dwóch tygodniach nie wiesz, komu co wysłałeś." },
+        { "t": "Odpowiedz na każdą odpowiedź w ciągu kilku godzin", "d": "Także na odmowy: krótko podziękuj i wpisz firmę na listę „nie pisać”. Na pytania odpowiadaj dwoma zdaniami i proponuj termin rozmowy." }
+      ]
+    },
+    {
+      "name": "Follow-upy",
+      "tasks": [
+        { "t": "Wyślij follow-up do każdego, kto nie odpisał", "star": true, "d": "Po 3-4 dniach roboczych, jako odpowiedź w tym samym wątku. Dwa zdania i nowa informacja albo prostsze pytanie. Duża część odpowiedzi przychodzi dopiero po drugim mailu." },
+        { "t": "Napisz dwa follow-upy", "d": "Pierwszy dodaje przykład albo liczbę. Drugi, po kolejnym tygodniu, pyta wprost, czy temat jest dla nich aktualny. Żaden nie zaczyna się od „przypominam się”." },
+        { "t": "Wyślij 20 maili do kolejnych firm z listy", "d": "Po 5 dziennie. Zanim zaczniesz, dopisz powód kontaktu przy każdej firmie. Jeśli nie umiesz znaleźć powodu w dwie minuty, przejdź do następnej." },
+        { "t": "Zapisz dosłownie każdą odpowiedź w tabeli", "d": "Słowa, którymi firmy odpisują, pokazują, jak rozumieją twój mail. Jeśli kilka osób pyta o to samo, ta informacja powinna trafić do treści." },
+        { "t": "Przygotuj gotowe odpowiedzi na 4 typowe reakcje", "d": "„Proszę przesłać ofertę”, „ile to kosztuje”, „mamy już kogoś”, „nie teraz”. Każda odpowiedź do 4 zdań i z propozycją kolejnego kroku. Zapisz je w jednym pliku." }
+      ]
+    },
+    {
+      "name": "Od odpowiedzi do rozmowy",
+      "tasks": [
+        { "t": "Zaproponuj termin rozmowy każdemu, kto odpisał z pytaniem", "star": true, "d": "Podaj dwa konkretne terminy zamiast „kiedy panu pasuje”. Rozmowa na 15-20 minut, przez telefon albo wideo. Jeśli odpowiedzi jeszcze nie ma, zadaniem tygodnia jest wysyłka 20 maili." },
+        { "t": "Przygotuj 5 pytań na pierwszą rozmowę", "d": "Jak jest teraz, co już próbowali, ile ich to kosztuje, co chcieliby zmienić, kto podejmuje decyzję. Ty mówisz o sobie najwyżej przez dwie minuty." },
+        { "t": "Wyślij drugi follow-up do pierwszej dwudziestki", "d": "Krótkie pytanie, czy temat jest aktualny, i informacja, że nie będziesz więcej pisać, jeśli nie. Po tym mailu zamykasz kontakt w tabeli." },
+        { "t": "Napisz do 20 następnych firm", "d": "Rytm zostaje: 5 maili dziennie plus follow-upy z poprzednich tygodni. Po tym tygodniu masz 60 firm w obiegu i pierwsze liczby do porównania." },
+        { "t": "Wyślij podsumowanie po każdej rozmowie", "d": "W ciągu 24 godzin, pięć zdań: co usłyszałeś, co proponujesz, kiedy kolejny krok. Jeśli rozmowy jeszcze nie było, przygotuj wzór takiego podsumowania." }
+      ]
+    },
+    {
+      "name": "Drugi wariant maila",
+      "tasks": [
+        { "t": "Wyślij 20 maili w nowym wariancie", "star": true, "d": "Do firm z tej samej grupy, w te same dni co wcześniej. W tabeli zaznacz, który wariant poszedł do kogo. Wynik porównasz za dwa tygodnie, po follow-upach." },
+        { "t": "Policz odpowiedzi z pierwszych 60 maili", "d": "Ile wysłanych, ile odpowiedzi, ile pozytywnych, ile rozmów. Przy tak małej próbie to wskazówka, nie wyrok. Mimo to zobaczysz, czy problem leży w temacie, czy w treści." },
+        { "t": "Napisz wariant B, zmieniając jedną rzecz", "d": "Temat, pierwsze zdanie albo prośbę na końcu. Tylko jedną, inaczej nie będziesz wiedzieć, co zadziałało. Resztę maila zostaw bez zmian." },
+        { "t": "Przeczytaj swoje maile oczami odbiorcy", "d": "Otwórz 5 wysłanych wiadomości na telefonie. Ile razy pada „ja”, „my”, „nasza firma”, a ile razy mowa o odbiorcy? Popraw proporcję na jego korzyść." },
+        { "t": "Zrób porządek w liście po pierwszych wysyłkach", "d": "Usuń adresy, z których wróciły zwrotki. Odmowy przenieś na listę „nie pisać”. Sprawdź, czy liczba zwrotek nie rośnie: to znak, że źródło adresów jest słabe." }
+      ]
+    },
+    {
+      "name": "Druga setka firm",
+      "tasks": [
+        { "t": "Wyślij 40 maili w jednym tygodniu", "star": true, "d": "Po 8 dziennie, lepszym z dwóch wariantów. To docelowe tempo planu. Jeśli osobiste pierwsze zdania zajmują za dużo czasu, przygotuj je dzień wcześniej dla całej porcji." },
+        { "t": "Dodaj do listy 100 nowych firm", "d": "Z tych źródeł, z których firmy najczęściej odpisywały. Jeśli jedna podgrupa reaguje wyraźnie lepiej, szukaj więcej takich. Łącznie masz 200 firm." },
+        { "t": "Nadrób wszystkie zaległe follow-upy", "d": "Przefiltruj tabelę po dacie pierwszego maila. Każdy kontakt ma dostać dwa follow-upy albo zostać zamknięty. Zaległe follow-upy to najtańsze odpowiedzi, jakie możesz zdobyć." },
+        { "t": "Sprawdź, czy maile nadal trafiają do głównej skrzynki", "d": "Powtórz test z trzeciego tygodnia na 3 swoich adresach. Jeśli coś ląduje w spamie, zmniejsz dzienną liczbę maili i uprość treść, zanim wyślesz kolejne." },
+        { "t": "Zarezerwuj dwa stałe okna na rozmowy w tygodniu", "d": "Na przykład wtorek i czwartek po południu. Te terminy proponujesz w odpowiedziach. Nie szukasz wtedy wolnej godziny przy każdej nowej rozmowie." }
+      ]
+    },
+    {
+      "name": "Rozmowy z firmami",
+      "tasks": [
+        { "t": "Zakończ każdą rozmowę konkretnym kolejnym krokiem", "star": true, "d": "Wycena do piątku, drugie spotkanie ze wspólnikiem, próbne zlecenie. Z datą i ustaleniem, kto co robi. Rozmowa, która kończy się na „będziemy w kontakcie”, zwykle kończy się na niczym." },
+        { "t": "Przygotuj propozycję na jedną stronę", "d": "Problem słowami klienta, co zrobisz, co dostanie, cena, termin, pierwszy krok. Szablon, który po rozmowie uzupełniasz w 20 minut i wysyłasz tego samego dnia." },
+        { "t": "Zrób 10 minut notatek po każdej rozmowie", "d": "Co ich boli, co powiedzieli o cenie, kto decyduje, co ustaliliście. Wpisz do tabeli. Te notatki poprawią też następne maile, bo zobaczysz, jakich słów używają." },
+        { "t": "Utrzymaj wysyłkę: kolejne 40 maili", "d": "Rozmowy kuszą, żeby odpuścić wysyłkę. Jeśli ją przerwiesz, za trzy tygodnie nie będzie z kim rozmawiać. 8 maili dziennie plus follow-upy." },
+        { "t": "Wróć do firm, które prosiły o ofertę i zamilkły", "d": "Napisz jedno zdanie z pytaniem, czy propozycja dotarła i co w niej budzi wątpliwości. Zaproponuj 10 minut rozmowy zamiast kolejnego dokumentu." }
+      ]
+    },
+    {
+      "name": "Odmowy i cisza",
+      "tasks": [
+        { "t": "Odezwij się do wszystkich, którzy odpisali „nie teraz”", "star": true, "d": "Zapytaj, kiedy warto wrócić do tematu i co musiałoby się zmienić. Jedno pytanie, bez ponawiania oferty. Wpisz datę powrotu do kalendarza i dotrzymaj jej." },
+        { "t": "Spisz 5 najczęstszych zastrzeżeń z odpowiedzi i rozmów", "d": "Cena, czas, „mamy to u siebie”, złe doświadczenia, brak budżetu. Do każdego dopisz spokojną odpowiedź w 2-3 zdaniach z przykładem." },
+        { "t": "Popraw mail o najczęstszą wątpliwość", "d": "Jeśli firmy ciągle pytają o to samo, odpowiedz na to jednym zdaniem już w pierwszym mailu. Mail nadal ma mieć do 90 słów, więc coś innego musi wypaść." },
+        { "t": "Zamknij kontakty po dwóch follow-upach bez odpowiedzi", "d": "Oznacz je w tabeli jako zamknięte i wpisz datę. Nie wysyłasz trzeciego ani czwartego przypomnienia. Lista ma być aktualna, a ty masz mieć czyste sumienie." },
+        { "t": "Wyślij 40 maili poprawioną wersją", "d": "Do drugiej setki firm. Po tym tygodniu masz wysłanych ponad 200 pierwszych maili i dość danych, żeby za tydzień podjąć decyzje." }
+      ]
+    },
+    {
+      "name": "Liczby i decyzje",
+      "tasks": [
+        { "t": "Zdecyduj, którą grupę firm i który mail zostawiasz", "star": true, "d": "Jedna grupa, jeden wariant, jeden pierwszy krok na kolejny kwartał. Zapisz decyzję w jednym zdaniu. Reszta wypada z planu, nawet jeśli szkoda włożonej pracy." },
+        { "t": "Policz drogę od maila do zlecenia", "d": "Wysłane, odpowiedzi, pozytywne odpowiedzi, rozmowy, propozycje, zlecenia. Sześć liczb. Zobaczysz, ile maili potrzeba na jedną rozmowę przy twojej ofercie." },
+        { "t": "Porównaj odpowiedzi według źródła i podgrupy firm", "d": "Przefiltruj tabelę po źródle adresu, branży i wielkości firmy. Szukasz podgrupy, która odpisuje wyraźnie częściej. Tam kierujesz następne wysyłki." },
+        { "t": "Wypisz 3 rzeczy, które zabierały czas bez efektu", "d": "Zbyt długie szukanie powodu kontaktu, poprawianie treści w nieskończoność, firmy spoza grupy. Do każdej dopisz, jak ją skrócisz albo czym zastąpisz." },
+        { "t": "Dokończ follow-upy i trwające rozmowy", "d": "Przejdź tabelę wiersz po wierszu. Każdy kontakt ma mieć status: w rozmowie, czeka na krok, zamknięty, wrócić w danym miesiącu." }
+      ]
+    },
+    {
+      "name": "Stały tydzień wysyłki",
+      "tasks": [
+        { "t": "Przeprowadź pełny tydzień: 40 maili, follow-upy, rozmowy", "star": true, "d": "Dokładnie według rozkładu, bez wyjątków. Ten tydzień pokazuje, czy rytm da się utrzymać obok zleceń. Jeśli nie, zmniejsz liczbę maili, ale nie rezygnuj ze stałych dni." },
+        { "t": "Spisz tygodniowy rozkład wysyłki", "d": "Poniedziałek: lista i powody kontaktu. Wtorek-czwartek: maile i follow-upy. Piątek: tabela i liczby. Wpisz to do kalendarza jako powtarzające się bloki." },
+        { "t": "Zbierz wszystkie wzory w jednym pliku", "d": "Mail, dwa follow-upy, odpowiedzi na typowe reakcje, podsumowanie rozmowy, propozycja. Jeden dokument, który otwierasz na początku każdej sesji." },
+        { "t": "Przygotuj listę firm na następny miesiąc", "d": "160 firm z najlepszej podgrupy, z nazwiskami i adresami. Powody kontaktu dopisujesz co tydzień dla bieżącej porcji. Zapas listy chroni przed przerwą w wysyłce." },
+        { "t": "Ustal cel na kolejny kwartał", "d": "Liczba rozmów miesięcznie, którą dasz radę obsłużyć, i wynikająca z niej liczba maili. Wpisz ją jako główny cel w Planline i zaplanuj pierwszy tydzień." }
+      ]
+    }
+  ]
+}

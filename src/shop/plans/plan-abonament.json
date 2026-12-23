@@ -1,0 +1,178 @@
+{
+  "id": "plan-abonament",
+  "path": "/plan-abonament",
+  "order": 12,
+  "category": "Oferta i ceny",
+  "title": "Stały przychód: klienci na abonament",
+  "productName": "Gotowy plan: stały przychód, klienci na abonament (12 tygodni)",
+  "head": "Stały przychód:",
+  "em": "klienci na abonament",
+  "start": "Żyjesz od zlecenia do zlecenia i każdy miesiąc zaczynasz od zera",
+  "goal": "Pakiet miesięczny zaproponowany klientom i pierwsze umowy o stałą współpracę",
+  "lead": "Plan dla osób, które sprzedają usługi jednorazowo i chcą przejść na stałą współpracę miesięczną. Przez 12 tygodni układasz pakiet, cenę i umowę, a potem proponujesz abonament klientom, którzy już cię znają. Tydzień po tygodniu, w ustalonej kolejności.",
+  "pains": [
+    "Pierwszego dnia miesiąca nie wiem, ile zarobię, choć pracuję bez przerwy.",
+    "Ci sami klienci wracają co kilka tygodni, a ja za każdym razem wyceniam od nowa.",
+    "Chciałbym zaproponować stałą współpracę, ale nie wiem, co do niej włożyć i ile za to wziąć."
+  ],
+  "outcomes": [
+    "Pakiet miesięczny opisany na jednej stronie: co klient dostaje, w jakim czasie i za ile.",
+    "Zasady współpracy i wzór umowy z okresem wypowiedzenia oraz płatnością z góry.",
+    "Minimum 5 rozmów z obecnymi klientami zakończonych konkretną propozycją abonamentu.",
+    "Raport miesięczny, stałe dni pracy dla abonentów i limit miejsc, który udźwigniesz."
+  ],
+  "forWho": [
+    "Dla freelancerów i małych firm usługowych, do których klienci wracają z kolejnymi zleceniami.",
+    "Dla osób, których praca ma naturalny rytm: marketing, grafika, IT, księgowość, treści, obsługa.",
+    "Dla tych, którzy mają przynajmniej kilku zadowolonych klientów i chcą pracować z nimi stale."
+  ],
+  "notFor": [
+    "Nie dla osób, które robią duże, jednorazowe projekty i klient potem nie ma po co wracać.",
+    "Nie dla tych, którzy nie mają jeszcze klientów. Plan zaczyna się od rozmów z obecnymi."
+  ],
+  "faq": [
+    {
+      "q": "Co dostaję po zakupie?",
+      "a": "Plan na 12 tygodni podzielony na zadania z opisami. Od razu pojawia się w kalendarzu Planline. Każdy tydzień ma jedno zadanie North Star z gwiazdką oraz kilka zadań przygotowujących. Kosztuje 19 zł i jest to opłata jednorazowa."
+    },
+    {
+      "q": "Czy abonament pasuje do mojej usługi?",
+      "a": "Pasuje, jeśli klient potrzebuje cię regularnie: co tydzień, co miesiąc albo zawsze, gdy coś się zmienia. W pierwszych dwóch tygodniach sprawdzasz to na własnych zleceniach i w rozmowach z klientami. Jeśli wyjdzie, że potrzeba się nie powtarza, dowiesz się tego wcześnie."
+    },
+    {
+      "q": "Mam mało czasu przy bieżących zleceniach. Dam radę?",
+      "a": "Zadania zajmują 2-4 godziny w tygodniu i dzielą się na krótkie posiedzenia. Plan zaczyna się w najbliższy poniedziałek. Każde zadanie możesz przesunąć w kalendarzu na inny dzień albo tydzień."
+    },
+    {
+      "q": "Po co mi plan, skoro mogę poprosić AI o wzór oferty abonamentowej?",
+      "a": "Wzór oferty to jedno zadanie z kilkudziesięciu. AI pomoże ci go napisać. Nie zapyta twoich klientów, co robią sami między zleceniami, i nie zaproponuje im stałej współpracy w rozmowie. Plan pilnuje, żeby te kroki naprawdę się wydarzyły."
+    },
+    {
+      "q": "A jeśli przez dwa tygodnie nic nie zrobię?",
+      "a": "Wracasz do ostatniego zadania z gwiazdką i przesuwasz resztę. Plan nie znika z kalendarza. Planline ma 14 dni okresu próbnego bez podawania karty, więc zobaczysz, czy taki sposób pracy ci odpowiada."
+    }
+  ],
+  "note": "Plan to lista kroków, a nie porada prawna, podatkowa ani finansowa. Nie gwarantuje podpisania umów ani określonego przychodu. Wzór umowy o stałą współpracę i sposób fakturowania skonsultuj z prawnikiem i księgową.",
+  "phases": [
+    { "name": "Rozpoznanie", "weeks": 2 },
+    { "name": "Pakiet i zasady", "weeks": 4 },
+    { "name": "Propozycje dla klientów", "weeks": 4 },
+    { "name": "Obsługa i rytm", "weeks": 2 }
+  ],
+  "weeks": [
+    {
+      "name": "Co się u klientów powtarza",
+      "tasks": [
+        { "t": "Zapytaj 3 klientów, co robią sami między zleceniami", "star": true, "d": "Zadzwoń do trzech klientów, którzy wracali. Zapytaj, co z twojej dziedziny robią sami, co odkładają i co ich przy tym męczy. Nie proponuj jeszcze niczego. Notuj dosłownie, 15 minut na rozmowę." },
+        { "t": "Spisz zlecenia z 12 miesięcy i zaznacz powtarzalne", "d": "Arkusz z kolumnami: klient, co zrobiłeś, kwota, miesiąc. Zaznacz kolorem prace, które u tego samego klienta pojawiły się co najmniej dwa razy." },
+        { "t": "Zrób listę klientów, którzy wrócili minimum 2 razy", "d": "Przy każdym dopisz, co ile tygodni się odzywa i z czym. Jeśli lista ma mniej niż trzy pozycje, dopisz klientów, u których widzisz stałą potrzebę, choć jeszcze nie wrócili." },
+        { "t": "Policz przychód miesiąc po miesiącu", "d": "Zsumuj faktury dla każdego z 12 miesięcy i zaznacz najlepszy oraz najsłabszy. Różnica między nimi pokazuje, ile nerwów kosztuje cię brak stałych umów." }
+      ]
+    },
+    {
+      "name": "Kandydaci do abonamentu",
+      "tasks": [
+        { "t": "Wybierz 5 klientów, którym zaproponujesz stałą współpracę", "star": true, "d": "Kryteria: potrzeba wraca regularnie, płacą w terminie, dobrze się z nimi pracuje. Zapisz pięć nazwisk w kolejności od najbardziej prawdopodobnego. To twoja lista na tygodnie 7-9." },
+        { "t": "Zapisz stałą potrzebę każdego z pięciu klientów", "d": "Jedno zdanie na klienta: co musi się u niego dziać co miesiąc, żeby miał spokój. Oprzyj się na rozmowach z pierwszego tygodnia, a nie na tym, co chciałbyś sprzedać." },
+        { "t": "Wybierz usługę, która nadaje się na abonament", "d": "Szukaj pracy, którą da się zaplanować z góry i powtarzać w podobnym kształcie. Prace wymagające wyceny za każdym razem zostaw poza pakietem." },
+        { "t": "Sprawdź, ile godzin w miesiącu możesz oddać abonentom", "d": "Od wszystkich godzin pracy odejmij trwające projekty, sprzedaż i administrację. Wynik to twoja pojemność. Zapisz ją, bo od niej zależy liczba miejsc." }
+      ]
+    },
+    {
+      "name": "Zawartość pakietu",
+      "tasks": [
+        { "t": "Zdecyduj, co klient dostaje co miesiąc", "star": true, "d": "Zapisz pakiet w rzeczach, a nie w godzinach: na przykład 8 wpisów, 2 kampanie, przegląd strony i raport. Klient ma widzieć, co kupuje. Gotowe, gdy lista mieści się w pięciu punktach." },
+        { "t": "Określ, co jest poza pakietem i ile kosztuje", "d": "Wypisz prace dodatkowe i podaj stawkę albo cenę za sztukę. Jedno jasne zdanie o dodatkach chroni przed pakietem, który puchnie z miesiąca na miesiąc." },
+        { "t": "Ustal czas reakcji i kanał kontaktu", "d": "Zapisz, gdzie klient zgłasza sprawy i w jakim czasie odpowiadasz, na przykład w ciągu jednego dnia roboczego. Abonament nie oznacza dyżuru pod telefonem." },
+        { "t": "Zdecyduj, co z niewykorzystaną częścią pakietu", "d": "Przepada, przechodzi na kolejny miesiąc albo przechodzi tylko raz. Wybierz jedną zasadę i zapisz ją. Najwięcej sporów bierze się z tego, że nikt tego nie ustalił." },
+        { "t": "Nazwij pakiet zwykłymi słowami", "d": "Nazwa ma mówić, co klient ma z głowy, na przykład „Stała opieka nad stroną”. Unikaj nazw typu Gold i Premium. Sprawdź, czy klient zrozumie ją bez wyjaśnień." }
+      ]
+    },
+    {
+      "name": "Cena miesięczna",
+      "tasks": [
+        { "t": "Ustal miesięczną cenę pakietu i powiedz ją komuś na głos", "star": true, "d": "Jedna kwota netto za miesiąc. Powiedz ją zaufanej osobie w zdaniu „stała współpraca kosztuje tyle miesięcznie”. Jeśli dodajesz usprawiedliwienia, powtórz jeszcze raz." },
+        { "t": "Policz, ile godzin naprawdę zajmie pakiet", "d": "Rozpisz każdy element pakietu na godziny i dodaj kontakt z klientem, poprawki i raport. Do sumy dolicz 20 procent zapasu. Pomnóż przez swoją stawkę godzinową." },
+        { "t": "Policz, ile abonamentów udźwigniesz", "d": "Podziel pojemność z drugiego tygodnia przez godziny jednego pakietu. Zaokrąglij w dół. To maksymalna liczba miejsc i zarazem uczciwy argument w rozmowie z klientem." },
+        { "t": "Dodaj mniejszy i większy wariant pakietu", "d": "Trzy poziomy różniące się liczbą rzeczy, a nie jakością. Klient, dla którego środkowy jest za drogi, ma wtedy prostą drogę do mniejszego zamiast do rezygnacji." },
+        { "t": "Ustal termin i sposób płatności", "d": "Najprostsza zasada: faktura pierwszego dnia miesiąca, płatność z góry w ciągu 7 dni. Zapisz też, co się dzieje, gdy płatność się spóźnia. Szczegóły faktur omów z księgową." }
+      ]
+    },
+    {
+      "name": "Umowa i zasady",
+      "tasks": [
+        { "t": "Ustal okres wypowiedzenia i minimalny czas współpracy", "star": true, "d": "Zdecyduj o dwóch liczbach, na przykład 3 miesiące na start i miesiąc wypowiedzenia. Od nich zależy, czy abonament daje ci przewidywalność. Zapisz je i nie zmieniaj dla każdego klienta osobno." },
+        { "t": "Spisz zasady współpracy na jednej stronie", "d": "Pakiet, cena, płatność, zgłoszenia, czas reakcji, dodatki, wypowiedzenie. Prostym językiem, w punktach. Tę stronę klient przeczyta w całości, a umowy zwykle nie." },
+        { "t": "Przygotuj wzór umowy o stałą współpracę", "d": "Przenieś zasady do umowy. Jeśli zaczynasz od gotowego wzoru, daj go do sprawdzenia prawnikowi. To koszt jednorazowy, a z umowy skorzystasz przy każdym kliencie." },
+        { "t": "Ustaw fakturę cykliczną w programie do faktur", "d": "Przygotuj szablon z opisem pakietu i terminem płatności. Sprawdź, czy program wyśle fakturę sam pierwszego dnia miesiąca. Uruchomisz go po pierwszym podpisie." },
+        { "t": "Przygotuj jedno miejsce na zgłoszenia klienta", "d": "Wspólna tablica, arkusz albo jeden adres mailowy. Klient ma wiedzieć, gdzie pisze i gdzie widzi, co jest w toku. Zrób wzór, który skopiujesz dla każdego abonenta." }
+      ]
+    },
+    {
+      "name": "Propozycja na papierze",
+      "tasks": [
+        { "t": "Pokaż propozycję jednemu zaufanemu klientowi", "star": true, "d": "Wybierz klienta, z którym masz najlepszy kontakt. Powiedz, że szykujesz stałą współpracę i prosisz o szczerą opinię. Zapytaj, co jest niejasne i co by go powstrzymało. Nie sprzedawaj w tej rozmowie." },
+        { "t": "Napisz propozycję abonamentu na jedną stronę", "d": "Kolejność: sytuacja klienta, co ma z głowy co miesiąc, zawartość pakietu, cena, zasady, jak zacząć. Użyj słów klientów z pierwszego tygodnia." },
+        { "t": "Policz dla klienta porównanie z pojedynczymi zleceniami", "d": "Zestaw, ile klient zapłacił za zlecenia w ostatnim roku, z roczną ceną pakietu. Dopisz to, czego w cenie nie widać: stały termin, brak wycen, pierwszeństwo w kolejce." },
+        { "t": "Przygotuj odpowiedzi na 4 pytania klientów", "d": "Co, jeśli w danym miesiącu nie mam zleceń. Czy mogę zrezygnować. Dlaczego z góry. Czy mogę zacząć od mniejszego pakietu. Dwa zdania na każde." },
+        { "t": "Popraw propozycję po opinii klienta", "d": "Zmień to, czego klient nie zrozumiał albo co go zatrzymało. Jeśli pytał o coś dwa razy, dopisz to wprost. Zapisz wersję do wysyłki jako PDF." }
+      ]
+    },
+    {
+      "name": "Pierwsze propozycje",
+      "tasks": [
+        { "t": "Zaproponuj abonament 2 klientom w rozmowie", "star": true, "d": "Rozmowa na żywo albo przez wideo, 30 minut. Zacznij od pytań o plany klienta na kolejne miesiące, potem pokaż pakiet i podaj cenę. Zakończ ustaleniem, do kiedy klient da odpowiedź." },
+        { "t": "Umów rozmowy krótką wiadomością", "d": "Trzy zdania: masz pomysł, jak uprościć waszą współpracę, prosisz o 30 minut, dwa terminy do wyboru. Nie wysyłaj propozycji przed rozmową." },
+        { "t": "Przygotuj podsumowanie współpracy dla każdego klienta", "d": "Kilka punktów: co dla niego zrobiłeś, jakie były efekty, co widzisz do zrobienia w kolejnych miesiącach. Od tego zaczynasz rozmowę. Pół godziny na klienta." },
+        { "t": "Wyślij propozycję tego samego dnia po rozmowie", "d": "PDF z propozycją, zasady na jednej stronie i przypomnienie ustalonej daty odpowiedzi. Im dłużej czekasz, tym mniej klient pamięta z rozmowy." }
+      ]
+    },
+    {
+      "name": "Kolejne rozmowy",
+      "tasks": [
+        { "t": "Zaproponuj abonament 3 pozostałym klientom z listy", "star": true, "d": "Ten sam przebieg rozmowy, z poprawkami po pierwszych dwóch. Jeśli ktoś z listy odpadł, weź kolejnego klienta z arkusza zleceń. Cel tygodnia to pięć propozycji łącznie." },
+        { "t": "Przypomnij się klientom po 5 dniach roboczych", "d": "Dwa zdania: nawiązanie do rozmowy i pytanie, czy czegoś brakuje do decyzji. Zadzwoń, jeśli zwykle rozmawiacie przez telefon. Jedno przypomnienie, bez nacisku." },
+        { "t": "Zapisz zastrzeżenia klientów w tabeli", "d": "Kolumny: klient, data rozmowy, reakcja, zastrzeżenie, następny krok. Po pięciu rozmowach widać, czy problemem jest cena, zakres czy samo zobowiązanie." },
+        { "t": "Przygotuj wariant na start: trzy miesiące na próbę", "d": "Dla klientów, którzy boją się zobowiązania: ten sam pakiet i cena, umowa na trzy miesiące, potem wspólna decyzja. Nie obniżaj ceny za okres próbny." }
+      ]
+    },
+    {
+      "name": "Pierwsza umowa",
+      "tasks": [
+        { "t": "Poproś każdego klienta o decyzję i podpisz pierwszą umowę", "star": true, "d": "Zadzwoń do wszystkich pięciu z pytaniem: zaczynamy od przyszłego miesiąca czy nie teraz. Chętnym wyślij umowę tego samego dnia. Jeśli nikt się nie zdecydował, zapytaj wprost, czego zabrakło." },
+        { "t": "Wystaw pierwszą fakturę abonamentową", "d": "Zgodnie z umową, z góry za pierwszy miesiąc. Uruchom fakturę cykliczną przygotowaną w piątym tygodniu. Sprawdź kwotę i termin płatności przed wysyłką." },
+        { "t": "Przeprowadź rozmowę startową z nowym abonentem", "d": "45 minut: ustalcie priorytety na pierwszy miesiąc, osoby do kontaktu i potrzebne dostępy. Po rozmowie wyślij plan miesiąca w pięciu punktach." },
+        { "t": "Uruchom miejsce na zgłoszenia dla klienta", "d": "Skopiuj wzór z piątego tygodnia, wpisz pierwsze zadania i pokaż klientowi, jak z niego korzystać. Od tej chwili prośby wysłane innym kanałem przenosisz tam sam." }
+      ]
+    },
+    {
+      "name": "Abonament w stałej ofercie",
+      "tasks": [
+        { "t": "Zaproponuj abonament 5 dawnym klientom", "star": true, "d": "Napisz do osób, z którymi pracowałeś ponad pół roku temu. Jedno zdanie o tym, co dla nich zrobiłeś, jedno o stałej współpracy i propozycja krótkiej rozmowy. Każda wiadomość osobno." },
+        { "t": "Zrób listę 5 dawnych klientów do odnowienia kontaktu", "d": "Wróć do arkusza zleceń i wybierz osoby, u których potrzeba mogła wrócić. Sprawdź, czy nadal pracują w tej samej firmie i co się u nich zmieniło." },
+        { "t": "Dodaj abonament do strony i oferty", "d": "Krótki opis pakietu, dla kogo jest, cena albo „od” i sposób kontaktu. Umieść go przed usługami jednorazowymi, jeśli tego chcesz sprzedawać najwięcej." },
+        { "t": "Dopisz zdanie o stałej współpracy do każdej wyceny", "d": "Na końcu wzoru wyceny dodaj akapit: po zakończeniu zlecenia możesz przejść na pakiet miesięczny, z linkiem do opisu. Nowy klient od początku wie, że jest taka droga." },
+        { "t": "Zaproponuj pakiet na zakończenie trwającego zlecenia", "d": "Przy odbiorze pracy powiedz klientowi, co warto robić dalej co miesiąc i że masz na to gotowy pakiet. To najlepszy moment, bo efekt jest świeży." }
+      ]
+    },
+    {
+      "name": "Obsługa abonenta",
+      "tasks": [
+        { "t": "Wyślij klientowi pierwszy raport miesięczny", "star": true, "d": "Jedna strona: co zostało zrobione, jaki jest efekt, co planujesz na kolejny miesiąc. Wyślij w ostatnim tygodniu miesiąca, zanim przyjdzie kolejna faktura. Raport przypomina klientowi, za co płaci." },
+        { "t": "Zrób szablon raportu miesięcznego", "d": "Stałe nagłówki, miejsce na 3-5 punktów i jedną liczbę lub zrzut ekranu. Wypełnienie ma zajmować do 30 minut. Jeśli trwa dłużej, uprość szablon." },
+        { "t": "Zablokuj stałe dni pracy dla abonentów", "d": "Wpisz do kalendarza powtarzające się bloki na każdego klienta. Praca abonamentowa ma swoje miejsce w tygodniu i nie przegrywa z pilnymi zleceniami jednorazowymi." },
+        { "t": "Zapisuj prośby spoza pakietu", "d": "Każdą prośbę ponad zakres notuj z datą i szacowanym czasem. Raz w miesiącu pokaż listę klientowi z wyceną dodatków albo propozycją większego pakietu." }
+      ]
+    },
+    {
+      "name": "Stały rytm",
+      "tasks": [
+        { "t": "Ustal limit miejsc i powiedz o nim klientom", "star": true, "d": "Na podstawie realnych godzin z pierwszych tygodni obsługi zdecyduj, ilu abonentów przyjmujesz. Dopisz liczbę wolnych miejsc do oferty. Decyzja jest gotowa, gdy wiesz, komu odmówisz." },
+        { "t": "Policz udział stałego przychodu", "d": "Suma abonamentów podzielona przez średni miesięczny przychód z pierwszego tygodnia. Zapisz procent i cel na kolejny kwartał. Sprawdzaj tę liczbę pierwszego dnia każdego miesiąca." },
+        { "t": "Wpisz przegląd współpracy po 3 miesiącach", "d": "Dla każdego abonenta ustaw w kalendarzu rozmowę przeglądową: co działa, co zmienić, czy pakiet jest dobrze dobrany. To także moment na rozmowę o większym wariancie." },
+        { "t": "Spisz, co robisz, gdy klient wypowiada umowę", "d": "Kilka punktów: rozmowa o powodach, przekazanie materiałów i dostępów, ostatnia faktura, prośba o opinię. Uporządkowane zakończenie zostawia otwarte drzwi." },
+        { "t": "Ustaw comiesięczne zadanie: jedna nowa propozycja", "d": "Raz w miesiącu proponujesz abonament jednej osobie: obecnemu klientowi po zleceniu albo dawnemu kontaktowi. Wpisz to jako powtarzające się zadanie w kalendarzu." }
+      ]
+    }
+  ]
+}

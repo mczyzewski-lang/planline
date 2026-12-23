@@ -737,3 +737,10 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
+.lp-plans-all {
+  display: inline-block;
+  margin-top: 18px;
+  font-weight: 700;
+  color: inherit;
+}

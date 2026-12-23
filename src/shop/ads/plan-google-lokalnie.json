@@ -1,0 +1,44 @@
+{
+  "audience": "Właściciele małych lokalnych firm usługowych: remonty, hydraulika, warsztaty, salony fryzjerskie i kosmetyczne, gabinety, serwisy. Zainteresowani pozyskiwaniem klientów z okolicy, wizytówką Google i opiniami.",
+  "hooks": [
+    { "angle": "Problem", "text": "Klient wpisuje twoją usługę i miejscowość. Na mapie wyskakują trzy firmy. Twojej wśród nich nie ma." },
+    { "angle": "Pytanie", "text": "Kiedy ostatnio ktoś wystawił twojej firmie opinię w Google? W tym miesiącu czy dwa lata temu?" },
+    { "angle": "Liczba", "text": "20 próśb o opinię, 30 zdjęć z pracy, 5 lokalnych fraz. Tyle porządków w Google na 12 tygodni." },
+    { "angle": "Kontrariański", "text": "Na start nie potrzebujesz reklam w Google. Najpierw wizytówka, w której wszystko się zgadza." },
+    { "angle": "AI nie zrobi tego za ciebie", "text": "AI napisze opis firmy. Nie poprosi pani Ewy o opinię i nie zrobi zdjęcia skończonej łazienki." },
+    { "angle": "North Star", "text": "Jedno zadanie na tydzień. W tym: poproś 10 zadowolonych klientów o opinię. Reszta może poczekać." },
+    { "angle": "Historia", "text": "Robota skończona, klient zadowolony, narzędzia spakowane. I znowu nikt nie poprosił o opinię." },
+    { "angle": "Prosto z mostu", "text": "Gotowy plan: klienci lokalni z Google. 12 tygodni zadań w kalendarzu za 19 zł." }
+  ],
+  "ads": [
+    {
+      "angle": "Problem",
+      "primary": "Ktoś w twojej okolicy właśnie szuka w telefonie usługi, którą wykonujesz. Dzwoni do pierwszej firmy z mapy, która ma świeże opinie i zdjęcia.\n\nWizytówka założona lata temu, dwie opinie i brak godzin otwarcia przegrywają, nawet gdy robota jest lepsza.\n\nGotowy plan „Klienci lokalni z Google” rozkłada porządki na 12 tygodni: wizytówka, opinie od prawdziwych klientów, zdjęcia, prosta strona, lokalne frazy.\n\nZadania od razu trafiają do kalendarza Planline. Co tydzień jedno najważniejsze i kilka pomocniczych, do zrobienia telefonem po pracy.\n\n19 zł, jednorazowo.",
+      "headline": "Niech okolica znajdzie cię w Google",
+      "description": "Plan na 12 tygodni, od razu w kalendarzu",
+      "cta": "Zobacz plan"
+    },
+    {
+      "angle": "AI nie zrobi tego za ciebie",
+      "primary": "Opis firmy do wizytówki Google możesz dziś wygenerować w minutę. To akurat najmniejsza część roboty.\n\nNikt za ciebie nie poprosi klienta o opinię, kiedy stoi zadowolony w drzwiach. Nikt nie zrobi zdjęcia przed spakowaniem narzędzi. Nikt nie oddzwoni na nieodebrany telefon w ciągu godziny.\n\nTo drobne rzeczy. Robione co tydzień sprawiają, że firmę widać w okolicy.\n\nGotowy plan na 12 tygodni podaje je po kolei, jako zadania w kalendarzu Planline. W każdym tygodniu jedno zadanie North Star.\n\n19 zł, jednorazowo. Start w najbliższy poniedziałek.",
+      "headline": "Opinii nie poprosi za ciebie AI",
+      "description": "12 tygodni małych kroków w kalendarzu",
+      "cta": "Dowiedz się więcej"
+    },
+    {
+      "angle": "Lista",
+      "primary": "Plan „Klienci lokalni z Google” w skrócie:\n\nTygodnie 1-3: przejmujesz wizytówkę, wypełniasz ją do końca, wgrywasz własne zdjęcia.\nTygodnie 4-6: prosisz klientów o opinie, odpowiadasz na stare, publikujesz wpisy z realizacji.\nTygodnie 7-9: stawiasz prostą stronę z telefonem na górze i ustawiasz lokalne frazy.\nTygodnie 10-12: pilnujesz telefonu, porównujesz się z firmami z góry mapy i ustawiasz stały rytm.\n\nPozycji w Google nikt uczciwie nie obieca. Plan daje ci porządek i kolejność, 2-3 godziny pracy w tygodniu.\n\n12 tygodni zadań w kalendarzu Planline. 19 zł, jednorazowo.",
+      "headline": "Wizytówka, opinie, strona, frazy",
+      "description": "Gotowy plan dla lokalnej firmy za 19 zł",
+      "cta": "Kup teraz"
+    }
+  ],
+  "video": [
+    { "shot": "Ulica małego miasta o poranku. Ręka trzyma telefon z otwartą mapą i trzema firmami na liście.", "line": "Ktoś właśnie szuka tego, co robisz." },
+    { "shot": "Warsztat. Fachowiec wyciera ręce, patrzy na telefon z wizytówką bez zdjęć i z dwiema starymi opiniami.", "line": "Co widzi, kiedy trafia na ciebie?" },
+    { "shot": "Skończona realizacja. Fachowiec robi telefonem zdjęcie, zanim spakuje narzędzia.", "line": "Tydzień 3: zdjęcia z prawdziwej pracy." },
+    { "shot": "Drzwi mieszkania. Zadowolona klientka podaje rękę, fachowiec pokazuje jej kod QR na telefonie.", "line": "Tydzień 4: poproś o opinię. Tego nikt nie zrobi za ciebie." },
+    { "shot": "Kabina auta. Telefon z kalendarzem Planline, palec odhacza zadanie z gwiazdką.", "line": "Jedno najważniejsze zadanie w tygodniu." },
+    { "shot": "Telefon dzwoni na desce rozdzielczej, fachowiec odbiera z uśmiechem.", "line": "Klienci lokalni z Google. Plan na 12 tygodni, 19 zł." }
+  ]
+}

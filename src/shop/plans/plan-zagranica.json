@@ -1,0 +1,182 @@
+{
+  "id": "plan-zagranica",
+  "path": "/plan-klienci-z-zagranicy",
+  "order": 25,
+  "category": "Klienci",
+  "title": "Pierwsi klienci z zagranicy",
+  "productName": "Gotowy plan: pierwsi klienci z zagranicy (12 tygodni)",
+  "head": "Pierwsze rozmowy z klientami",
+  "em": "z zagranicy",
+  "start": "Pracujesz dla polskich firm i od dawna myślisz o klientach z zagranicy",
+  "goal": "Oferta po angielsku, 40 kontaktów na jednym rynku i pierwsze rozmowy",
+  "lead": "Dla freelancerów i ekspertów, którzy mają już klientów w Polsce. Przez 12 tygodni wybierasz jeden rynek, przygotowujesz ofertę i profil po angielsku, ustalasz rozliczenia z księgową i prowadzisz pierwsze rozmowy z firmami za granicą.",
+  "pains": [
+    "Wiem, że za granicą płacą lepiej, ale nie wiem, od którego kraju zacząć.",
+    "Mój angielski jest w porządku w mailach. Na myśl o rozmowie z klientem robi mi się gorąco.",
+    "Odkładam to, bo nie wiem, jak wystawić fakturę zagranicznej firmie i co z VAT."
+  ],
+  "outcomes": [
+    "Jeden wybrany rynek, jedna usługa i cena podana w walucie klienta.",
+    "Oferta na jedną stronę i profil po angielsku, sprawdzone przez osobę znającą ten rynek.",
+    "Ustalenia z księgową na piśmie: faktura, waluta, płatność. Do tego gotowy wzór faktury po angielsku.",
+    "Co najmniej 40 wysłanych wiadomości, tabela odpowiedzi i przećwiczona rozmowa wideo po angielsku."
+  ],
+  "forWho": [
+    "Dla osób, które świadczą usługę zdalnie i mają już choć kilka realizacji dla polskich klientów.",
+    "Dla tych, którzy piszą i czytają po angielsku swobodnie, nawet jeśli mówią z oporami.",
+    "Dla solo przedsiębiorców, którzy chcą sprawdzić zagraniczny rynek bez wyjeżdżania z Polski."
+  ],
+  "notFor": [
+    "Nie dla osób bez żadnych realizacji. Zagraniczny klient zapyta o dowody szybciej niż polski.",
+    "Nie dla tych, którzy szukają porady podatkowej. Plan mówi, o co zapytać księgową, ale jej nie zastąpi."
+  ],
+  "faq": [
+    {
+      "q": "Co dostaję po zakupie?",
+      "a": "Plan na 12 tygodni, który od razu ląduje w Planline jako zadania w kalendarzu. W każdym tygodniu jedno zadanie North Star i 3-4 pomocnicze, każde z opisem. Płacisz 19 zł jednorazowo. Plan startuje w najbliższy poniedziałek."
+    },
+    {
+      "q": "Mój angielski nie jest idealny. Czy to ma sens?",
+      "a": "Tak, jeśli rozumiesz i piszesz bez tłumacza przy każdym zdaniu. Plan ma osobne zadania na korektę tekstów przez drugą osobę, słowniczek branżowy i próbę rozmowy na głos. Klient zagraniczny ocenia przede wszystkim, czy rozumiesz jego problem."
+    },
+    {
+      "q": "Czy plan wyjaśnia VAT i faktury dla zagranicznych firm?",
+      "a": "Nie udziela porad podatkowych. Daje listę pytań do księgowej, zadanie umówienia tej rozmowy i spisania ustaleń, zanim wyślesz pierwszą propozycję. Zasady zależą od twojej formy działalności, kraju klienta i rodzaju usługi."
+    },
+    {
+      "q": "Mam mało czasu przy obecnych klientach. Ile to zajmuje?",
+      "a": "Około 3-4 godzin w tygodniu. Zadania są krótkie i każde da się zrobić w jednym posiedzeniu. Gdy przyjdzie gorący okres, zrób samo zadanie z gwiazdką i przesuń resztę w kalendarzu na kolejny tydzień."
+    },
+    {
+      "q": "Czym to się różni od poradnika z internetu albo rozmowy z AI?",
+      "a": "AI przetłumaczy ofertę i poprawi gramatykę. Nie wybierze za ciebie rynku, nie napisze do czterdziestu firm i nie usiądzie przed kamerą. Plan ustawia te kroki w kalendarzu po kolei. Planline możesz testować 14 dni bez karty."
+    }
+  ],
+  "note": "Plan to lista kroków, a nie porada podatkowa, prawna ani gwarancja zdobycia klienta. Zasady VAT, fakturowania i umów z zagranicznymi firmami ustal z księgową lub doradcą podatkowym dla swojej sytuacji.",
+  "phases": [
+    { "name": "Rynek i oferta", "weeks": 3 },
+    { "name": "Profil, dowody, rozliczenia", "weeks": 3 },
+    { "name": "Pierwsze kontakty", "weeks": 3 },
+    { "name": "Rozmowy i propozycje", "weeks": 3 }
+  ],
+  "weeks": [
+    {
+      "name": "Jeden rynek",
+      "tasks": [
+        { "t": "Wybierz jeden kraj i jedną usługę, z którą tam wchodzisz", "star": true, "d": "Zapisz decyzję jednym zdaniem, np. „audyty sklepów internetowych dla firm z Niemiec”. Jeden rynek na 12 tygodni. Rozproszenie na cały świat kończy się wiadomościami, które nie trafiają do nikogo." },
+        { "t": "Porównaj 3 rynki w prostej tabeli", "d": "Kolumny: język kontaktu, różnica czasu, typowe stawki za twoją usługę, czy masz tam choć jeden kontakt, czy znasz realia branży. Wypełnienie zajmie godzinę i zwykle samo wskazuje wybór." },
+        { "t": "Przeczytaj 10 ogłoszeń o zleceniach z wybranego kraju", "d": "Szukaj na międzynarodowych portalach z ofertami i na LinkedIn. Zanotuj, jak firmy nazywają twoją usługę, jakich narzędzi wymagają i jak opisują budżet. Te same słowa trafią do twojej oferty." },
+        { "t": "Porozmawiaj z jedną osobą, która pracuje dla klientów stamtąd", "d": "Znajdź ją wśród znajomych albo w branżowej grupie. Zapytaj o trzy rzeczy: jak zdobyła pierwszego klienta, co ją zaskoczyło i czego by dziś nie powtórzyła." },
+        { "t": "Nagraj 2 minuty opowieści o swojej pracy po angielsku", "d": "Telefonem, bez kartki. Odsłuchaj i zapisz 5 miejsc, w których brakowało ci słowa. To uczciwy pomiar na start i lista do przećwiczenia przed pierwszą rozmową." }
+      ]
+    },
+    {
+      "name": "Klient i cena w jego walucie",
+      "tasks": [
+        { "t": "Ustal cenę w walucie klienta i zapisz ją jedną liczbą", "star": true, "d": "Cena za projekt lub pakiet, w euro, funtach albo dolarach. Oprzyj ją na stawkach z tamtego rynku. Samo przeliczenie polskiej ceny po kursie zwykle daje kwotę za niską." },
+        { "t": "Sprawdź stawki 5 wykonawców z wybranego kraju", "d": "Zajrzyj na ich strony, profile i do raportów płacowych dla freelancerów. Zapisz widełki. Zbyt niska cena budzi tam nieufność, więc celuj w dolną część środka." },
+        { "t": "Opisz firmę, do której chcesz trafić", "d": "Branża, wielkość, kto podejmuje decyzję, jaki ma problem i dlaczego mogłaby zlecić to komuś zdalnie. Pięć zdań. Znajdź dwie prawdziwe firmy pasujące do opisu." },
+        { "t": "Ustal godziny, w których jesteś dostępny dla klienta", "d": "Przelicz swoje popołudnia i poranki na czas klienta. Zapisz jedno zdanie do oferty, np. dostępność między 9 a 15 czasu londyńskiego. To pierwsza obawa przy pracy z kimś z innego kraju." },
+        { "t": "Wypisz, co wyróżnia cię dla zagranicznej firmy", "d": "Trzy konkretne rzeczy: doświadczenie w wąskiej branży, szybkość, znajomość rynku Europy Środkowej, konkretne narzędzia. Sama niższa cena to słaby argument i łatwo ją przebić." }
+      ]
+    },
+    {
+      "name": "Oferta po angielsku",
+      "tasks": [
+        { "t": "Daj swoją ofertę po angielsku do przeczytania osobie z tego rynku", "star": true, "d": "Wyślij jedną stronę komuś, kto tam mieszka lub pracuje. Zapytaj, co jest niejasne i co brzmi nienaturalnie. Pokazanie tekstu przed publikacją kosztuje trochę odwagi i oszczędza wstydu przy kliencie." },
+        { "t": "Napisz ofertę na jedną stronę po angielsku", "d": "Układ: dla kogo, jaki problem rozwiązujesz, co klient dostaje, ile trwa, ile kosztuje, jak zacząć. Pisz od razu po angielsku, krótkimi zdaniami. Tłumaczenie polskiego tekstu słowo w słowo brzmi sztucznie." },
+        { "t": "Ułóż jedno zdanie o tym, czym się zajmujesz", "d": "Wzór: pomagam komuś osiągnąć coś dzięki czemuś. Po angielsku, do 20 słów. Powiedz je na głos dziesięć razy. Będzie otwierać profil, wiadomości i każdą rozmowę." },
+        { "t": "Zbierz słowniczek 30 zwrotów z twojej branży", "d": "Z ogłoszeń, stron tamtejszych firm i profili wykonawców. Zapisz zwrot i przykład zdania. Klient rozpoznaje praktyka po słowach, których używa na co dzień w pracy." },
+        { "t": "Popraw ofertę po uwagach i zamknij wersję pierwszą", "d": "Wprowadź poprawki, przepuść tekst przez narzędzie do korekty i zapisz jako plik PDF. Nie szlifuj dalej. Kolejne zmiany zrobisz po pierwszych rozmowach, na podstawie pytań klientów." }
+      ]
+    },
+    {
+      "name": "Profil, który rozumie obcokrajowiec",
+      "tasks": [
+        { "t": "Opublikuj profil LinkedIn po angielsku", "star": true, "d": "Nagłówek, sekcja o tobie, ostatnie dwa stanowiska i usługi. Możesz dodać angielską wersję profilu obok polskiej. Gotowe, gdy osoba z zagranicy po 10 sekundach wie, co robisz i dla kogo." },
+        { "t": "Przepisz nagłówek profilu pod wybrany rynek", "d": "Użyj zdania z zeszłego tygodnia i nazwy usługi takiej, jaką widziałeś w ogłoszeniach. Bez polskich nazw stanowisk, których nikt za granicą nie zna." },
+        { "t": "Napisz sekcję o sobie w 5 krótkich akapitach", "d": "Komu pomagasz, z jakim problemem, jak pracujesz, dwa przykłady z liczbami, jak się umówić na rozmowę. Dodaj strefę czasową i informację, że pracujesz zdalnie z Polski." },
+        { "t": "Ustaw podpis w poczcie i stopkę po angielsku", "d": "Imię i nazwisko bez polskich skrótów tytułów, czym się zajmujesz, strona, profil, kraj. Jeśli twoje imię trudno wymówić, dopisz w nawiasie prostą podpowiedź albo krótszą formę." },
+        { "t": "Załóż kalendarz do umawiania rozmów z przeliczaniem stref", "d": "Popularne narzędzia do rezerwacji terminów pokazują godziny w czasie klienta. Ustaw rozmowę 30-minutową i okna z tygodnia 2. Umów testowe spotkanie sam ze sobą." }
+      ]
+    },
+    {
+      "name": "Dowody zrozumiałe za granicą",
+      "tasks": [
+        { "t": "Poproś 2 klientów o rekomendację po angielsku", "star": true, "d": "Napisz do dwóch klientów, z którymi dobrze ci się pracowało. Poproś o 3-4 zdania po angielsku albo o zgodę na przetłumaczenie ich polskiej opinii. Wyślij im do akceptacji gotowe tłumaczenie." },
+        { "t": "Opisz 2 realizacje po angielsku", "d": "Każda na pół strony: kim był klient, jaki miał problem, co zrobiłeś, jaki był efekt. Dopisz jedno zdanie o firmie klienta, bo za granicą nikt nie zna polskich marek." },
+        { "t": "Przelicz liczby w realizacjach na zrozumiałe za granicą", "d": "Kwoty podaj w euro lub w procentach. Zamiast lokalnych nazw napisz, co to za typ firmy i jakiej wielkości. Liczba bez kontekstu nic nie mówi komuś z innego kraju." },
+        { "t": "Postaw jedną podstronę po angielsku", "d": "Oferta, dwie realizacje, rekomendacje, link do kalendarza. Wystarczy jedna strona w kreatorze albo podstrona twojej obecnej witryny. Sprawdź, czy otwiera się szybko poza Polską." },
+        { "t": "Sprawdź, co widać po wpisaniu twojego nazwiska w Google", "d": "Otwórz okno prywatne i wyszukaj siebie. Zagraniczny klient zrobi to samo przed rozmową. Zadbaj, żeby na pierwszej stronie był angielski profil lub strona." }
+      ]
+    },
+    {
+      "name": "Rozliczenia ustalone z księgową",
+      "tasks": [
+        { "t": "Odbądź rozmowę z księgową o sprzedaży usług za granicę", "star": true, "d": "Umów 30 minut i przejdź przez listę pytań. Spisz ustalenia w jednym dokumencie i poproś o potwierdzenie mailem. Zrób to przed pierwszą propozycją dla klienta, nie po pierwszej fakturze." },
+        { "t": "Spisz listę pytań do księgowej", "d": "Faktura dla firmy z Unii i spoza niej, VAT i potrzebne rejestracje, waluta i kurs, język faktury, KSeF przy kliencie zagranicznym, dokumenty do zachowania. Plan podaje pytania, odpowiedzi daje specjalista." },
+        { "t": "Porównaj 3 sposoby przyjmowania płatności w walucie", "d": "Rachunek walutowy w banku, konto wielowalutowe, operator płatności. Zapisz koszt przyjęcia przelewu i przewalutowania dla przykładowej kwoty. Wybierz jeden i przygotuj dane do faktury." },
+        { "t": "Przygotuj wzór faktury po angielsku", "d": "W swoim programie do faktur ustaw wersję dwujęzyczną lub angielską, zgodnie z ustaleniami z księgową. Wystaw fakturę próbną i sprawdź dane do przelewu międzynarodowego." },
+        { "t": "Ustal warunki płatności i kto przygotuje wzór umowy", "d": "Zdecyduj o zaliczce, terminie zapłaty i walucie. Krótką umowę po angielsku zleć prawnikowi albo daj mu do sprawdzenia wzór. Zapisz, jakie prawo i który sąd w niej wskazujecie." }
+      ]
+    },
+    {
+      "name": "Pierwsze wiadomości",
+      "tasks": [
+        { "t": "Wyślij 10 wiadomości do firm z wybranego kraju", "star": true, "d": "Do konkretnej osoby, po imieniu. Jedno zdanie o czymś, co zauważyłeś w ich firmie, jedno o tym, co robisz, jedno pytanie na koniec. Bez załączników. Wszystkie wpisz do tabeli tego samego dnia." },
+        { "t": "Zbuduj listę 40 firm z jednego rynku", "d": "LinkedIn, katalogi branżowe, listy uczestników konferencji, strony z ofertami pracy. Zapisz firmę, osobę decyzyjną, kontakt i powód, dla którego pasuje. Dziesięć firm dziennie przez cztery dni." },
+        { "t": "Napisz wiadomość otwierającą w 5 zdaniach", "d": "Po angielsku, prostym językiem, bez zwrotów grzecznościowych na trzy linijki. W wielu krajach pisze się krócej i bardziej wprost niż w Polsce. Daj ją do sprawdzenia tej samej osobie co ofertę." },
+        { "t": "Załóż tabelę kontaktów zagranicznych", "d": "Kolumny: firma, osoba, kraj, data, kanał, treść, odpowiedź, następny krok i jego data. Prosty arkusz wystarczy. Po miesiącu zobaczysz w nim, które otwarcie działa." }
+      ]
+    },
+    {
+      "name": "Wejście przez ludzi",
+      "tasks": [
+        { "t": "Poproś 5 osób o przedstawienie cię komuś za granicą", "star": true, "d": "Klienci z oddziałami w innych krajach, znajomi pracujący w zagranicznych firmach, osoby na emigracji. Napisz dokładnie, kogo szukasz, i dołącz gotowy akapit o sobie do przekazania dalej." },
+        { "t": "Wypisz 15 osób z twojej sieci z kontaktami za granicą", "d": "Przejrzyj kontakty na LinkedIn i w telefonie. Filtruj po kraju i po firmach międzynarodowych. Przy każdej osobie zapisz, kogo konkretnie mogłaby znać." },
+        { "t": "Dołącz do 2 społeczności branżowych z wybranego rynku", "d": "Grupy, fora lub kanały, na których rozmawiają twoi klienci, nie inni wykonawcy. Przez pierwszy tydzień czytaj i odpowiedz merytorycznie na trzy pytania. Oferty tam nie wklejaj." },
+        { "t": "Wyślij drugą dziesiątkę wiadomości do firm z listy", "d": "Zmień pierwsze zdanie, jeśli z pierwszej dziesiątki nikt nie odpisał. Wysyłaj w godzinach pracy klienta, najlepiej we wtorek, środę lub czwartek rano jego czasu." },
+        { "t": "Wypełnij profil na jednej międzynarodowej platformie zleceń", "d": "Jedna platforma, profil skończony w całości: opis z oferty, realizacje, stawka w walucie. Traktuj ją jako kanał dodatkowy. Sprawdź prowizję i zasady wypłat, zanim przyjmiesz zlecenie." }
+      ]
+    },
+    {
+      "name": "Przypomnienia i trzecia fala",
+      "tasks": [
+        { "t": "Przypomnij się każdemu, kto nie odpisał, i wyślij 10 nowych", "star": true, "d": "Przypomnienie to dwa zdania i coś użytecznego: krótka obserwacja albo link do realizacji z ich branży. Po tym tygodniu masz 30 firm w tabeli. Odpowiedź po drugiej wiadomości to nic nietypowego." },
+        { "t": "Opublikuj po angielsku wpis o jednej realizacji", "d": "Na LinkedIn, 8-10 zdań: problem, co zrobiłeś, efekt, jedna lekcja. Osoby, do których piszesz, zajrzą na twój profil. Niech znajdą tam coś świeżego w swoim języku." },
+        { "t": "Przygotuj odpowiedzi na 4 typowe wątpliwości", "d": "Różnica czasu, język, umowa i płatność, brak znanych im klientów. Po dwa zdania po angielsku na każdą. Zapisz w notatkach, żeby odpisywać tego samego dnia." },
+        { "t": "Podsumuj tabelę: co działa po 30 wiadomościach", "d": "Policz odpowiedzi według kanału, typu firmy i pierwszego zdania. Zaznacz jeden wzorzec, który powtarzasz w ostatniej dziesiątce, i jeden, z którego rezygnujesz." }
+      ]
+    },
+    {
+      "name": "Rozmowa po angielsku",
+      "tasks": [
+        { "t": "Odbądź rozmowę wideo po angielsku z firmą z twojej listy", "star": true, "d": "Zaproponuj 20-30 minut każdemu, kto odpisał. Jeśli nikt jeszcze nie odpisał, umów rozmowę z osobą z branży z tego kraju i poproś o uwagi do oferty. Ważne, żeby pierwsza rozmowa była za tobą." },
+        { "t": "Wyślij ostatnią dziesiątkę wiadomości z listy 40 firm", "d": "Zastosuj wzorzec, który wypadł najlepiej w podsumowaniu. Po tym zadaniu cała lista jest wykorzystana, a tabela pokazuje pełny obraz twojej pierwszej kampanii." },
+        { "t": "Przygotuj otwarcie rozmowy na 60 sekund", "d": "Kim jesteś, komu pomagasz, jeden przykład, pytanie do rozmówcy. Zapisz hasła, nie pełne zdania. Czytany tekst słychać od razu, a hasła pozwalają mówić swoimi słowami." },
+        { "t": "Przećwicz rozmowę na głos z drugą osobą", "d": "Pół godziny z kimś, kto dobrze mówi po angielsku. Niech zapyta o cenę, termin i doświadczenie. Nagraj próbę i odsłuchaj fragment o cenie. Tam najczęściej głos się łamie." },
+        { "t": "Naucz się 6 zdań ratunkowych", "d": "Prośba o powtórzenie, o wolniejsze tempo, o chwilę na zastanowienie, potwierdzenie, że dobrze rozumiesz, obietnica odpowiedzi mailem, podsumowanie ustaleń. Z nimi żadna cisza nie jest groźna." }
+      ]
+    },
+    {
+      "name": "Propozycja współpracy",
+      "tasks": [
+        { "t": "Wyślij propozycję z ceną w walucie klienta", "star": true, "d": "W ciągu doby od rozmowy, na jednej stronie: cel klienta jego słowami, zakres, termin, cena, warunki płatności, jak zacząć. Jeśli nie było rozmowy handlowej, wyślij trzem firmom ofertę małego płatnego projektu." },
+        { "t": "Przygotuj wzór propozycji po angielsku", "d": "Dokument, w którym podmieniasz nazwę firmy, cel, zakres i kwotę. Wklej do niego warunki ustalone w tygodniu 6. Daj wzór do jednego czytania osobie z rynku." },
+        { "t": "Opisz mały projekt próbny na 1-2 tygodnie", "d": "Wąski zakres, stała cena, jasny efekt, np. audyt, jeden moduł albo pierwszy etap. Firmie łatwiej zaryzykować małą kwotę z nieznanym wykonawcą z innego kraju niż duży kontrakt." },
+        { "t": "Wyślij podsumowanie rozmowy tego samego dnia", "d": "Pięć zdań mailem: co ustaliliście, co robisz ty, co robi klient, kiedy następny krok. Pisemne podsumowanie wyłapuje nieporozumienia językowe, zanim zaczną kosztować." },
+        { "t": "Odezwij się po 3 dniach bez odpowiedzi na propozycję", "d": "Krótko i rzeczowo: czy propozycja dotarła, czy coś doprecyzować, propozycja terminu rozmowy. Jeśli cena jest przeszkodą, zmniejsz zakres. Stawka zostaje." }
+      ]
+    },
+    {
+      "name": "Decyzja i stały rytm",
+      "tasks": [
+        { "t": "Podsumuj 12 tygodni i zdecyduj, co robisz na tym rynku dalej", "star": true, "d": "Policz wiadomości, odpowiedzi, rozmowy i propozycje. Zapisz decyzję: zostajesz przy tym kraju i usłudze, zmieniasz jedno z nich albo robisz przerwę. Powiedz o niej komuś, kto zapyta cię za miesiąc." },
+        { "t": "Poproś rozmówców o szczerą uwagę do twojej oferty", "d": "Napisz do każdego, z kim rozmawiałeś, także do tych, którzy odmówili. Jedno pytanie: co zadecydowało. Dwie, trzy odpowiedzi powiedzą ci więcej niż miesiąc domysłów." },
+        { "t": "Ustaw tygodniową liczbę nowych kontaktów na kolejny kwartał", "d": "Liczba, którą utrzymasz przy obecnych klientach, np. 5 nowych wiadomości i 5 przypomnień. Wpisz to jako powtarzające się zadanie w stałym dniu tygodnia." },
+        { "t": "Popraw ofertę i profil po tym, o co pytali klienci", "d": "Przejrzyj notatki z rozmów i odpowiedzi w tabeli. Dopisz do oferty to, o co pytano najczęściej, i usuń to, czego nikt nie zauważył. Jedno posiedzenie, wersja druga." },
+        { "t": "Zrób listę 40 kolejnych firm", "d": "Ten sam rynek albo nowy, zgodnie z decyzją. Szukaj firm podobnych do tych, które odpisały. Gotowa lista sprawia, że w poniedziałek zaczynasz od wysyłania, a nie od szukania." }
+      ]
+    }
+  ]
+}

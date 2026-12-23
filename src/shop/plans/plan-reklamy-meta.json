@@ -1,0 +1,181 @@
+{
+  "id": "plan-reklamy-meta",
+  "path": "/plan-pierwsze-reklamy",
+  "order": 34,
+  "category": "Marketing",
+  "title": "Pierwsze reklamy na Facebooku i Instagramie",
+  "productName": "Gotowy plan: pierwsze reklamy na Facebooku i Instagramie (12 tygodni)",
+  "head": "Pierwsze reklamy",
+  "em": "na Facebooku i Instagramie",
+  "start": "Chcesz spróbować reklam, ale boisz się przepalić budżet",
+  "goal": "Pierwsza kampania przetestowana i decyzja, co dalej z reklamami",
+  "lead": "Dla usługodawcy, który nigdy nie puszczał płatnych reklam. Przez 12 tygodni przygotowujesz jedną ofertę, stronę, piksel i 3 kreacje, robisz test za małe pieniądze i kończysz z policzonym wynikiem oraz decyzją, czy reklamy są dla ciebie.",
+  "pains": [
+    "Kliknąłem kiedyś „Promuj post”, zeszło 200 zł i do dziś nie wiem, co z tego miałem.",
+    "Otwieram Menedżera reklam, widzę sto ustawień i zamykam kartę.",
+    "Nie wiem, ile trzeba wydać, żeby w ogóle dało się coś ocenić."
+  ],
+  "outcomes": [
+    "Stronę docelową z jedną ofertą i formularzem, sprawdzoną na telefonie i na żywych ludziach.",
+    "Konto reklamowe z limitem wydatków i piksel, który rejestruje zapytania.",
+    "3 kreacje przetestowane na małym budżecie i arkusz z wynikami tydzień po tygodniu.",
+    "Policzony koszt zapytania i klienta oraz zapisaną decyzję: zwiększasz, utrzymujesz czy wyłączasz."
+  ],
+  "forWho": [
+    "Sprzedajesz usługę i masz już klientów z poleceń, ale chcesz sprawdzić drugie źródło.",
+    "Możesz przeznaczyć na test kwotę, której strata nie zachwieje firmą.",
+    "Wolisz zrozumieć reklamy na własnym koncie, zanim oddasz je komuś w obsługę."
+  ],
+  "notFor": [
+    "Nie masz jeszcze usługi, którą ktoś kiedykolwiek kupił. Reklama nie naprawi oferty, której nikt nie chce.",
+    "Prowadzisz sklep internetowy z setkami produktów. To inna praca niż reklama jednej usługi."
+  ],
+  "faq": [
+    {
+      "q": "Ile muszę wydać na same reklamy?",
+      "a": "Plan kosztuje 19 zł jednorazowo. Budżet reklamowy ustalasz sam w pierwszym tygodniu i płacisz go bezpośrednio Meta. W planie liczysz kwotę testu tak, żeby jej strata cię nie zabolała, i ustawiasz na koncie limit wydatków. Nie podajemy jednej kwoty dla wszystkich, bo koszty różnią się między branżami i miastami."
+    },
+    {
+      "q": "Czy po tym planie będę mieć klientów z reklam?",
+      "a": "Tego nikt uczciwie nie obieca. Plan prowadzi do rzetelnego testu i decyzji opartej na twoich liczbach. Wynik może brzmieć „reklamy mi się opłacają” albo „na razie nie”. Obie odpowiedzi są warte więcej niż zgadywanie."
+    },
+    {
+      "q": "Czym to się różni od poradnika z internetu albo pytania do ChatGPT?",
+      "a": "Poradnik powie ci, co kliknąć. Plan układa całą drogę w kolejności i wkłada ją do kalendarza Planline jako zadania na 12 tygodni. W każdym tygodniu jedno zadanie ma gwiazdkę: to, którego nie da się zlecić AI, na przykład nagranie wideo albo telefon do osoby z zapytania."
+    },
+    {
+      "q": "Nie mam czasu. Ile to zajmuje w tygodniu?",
+      "a": "Od 2 do 5 godzin, w kilku krótkich posiedzeniach. Najwięcej pracy jest przy stronie i kreacjach. Kiedy kampania już działa, wystarcza kilka minut dziennie i jedno dłuższe podsumowanie w tygodniu. Zadania możesz przesuwać w kalendarzu."
+    },
+    {
+      "q": "Co dokładnie dostaję po zakupie?",
+      "a": "12 tygodni zadań z opisami, od razu w Planline, rozłożonych w kalendarzu od najbliższego poniedziałku. Jeśli nie masz konta, zakładasz je przy zakupie. Planline ma 14 dni okresu próbnego bez podawania karty."
+    }
+  ],
+  "note": "Plan to lista kroków, a nie gwarancja wyników reklam ani porada prawna czy podatkowa. Koszty i skuteczność reklam zależą od branży, oferty i rynku. Zasady reklamowe Meta oraz wymagania dotyczące zgód i danych osobowych sprawdź samodzielnie w aktualnych źródłach.",
+  "phases": [
+    { "name": "Oferta i strona", "weeks": 3 },
+    { "name": "Konto i kreacje", "weeks": 3 },
+    { "name": "Test na żywo", "weeks": 4 },
+    { "name": "Rachunek i decyzja", "weeks": 2 }
+  ],
+  "weeks": [
+    {
+      "name": "Jedna oferta, jeden klient",
+      "tasks": [
+        { "t": "Wybierz jedną usługę, którą będziesz reklamować", "star": true, "d": "Weź tę, którą klienci kupują najchętniej i którą umiesz opisać jednym zdaniem. Zapisz nazwę, cenę albo widełki i dla kogo jest. Reszta oferty czeka do końca testu." },
+        { "t": "Opisz klienta, do którego kierujesz reklamę", "d": "Pół strony: czym się zajmuje, gdzie mieszka, w jakiej sytuacji zaczyna szukać takiej usługi. Opieraj się na 3 prawdziwych klientach, a nie na wyobrażeniu." },
+        { "t": "Spisz 10 zdań, którymi klienci opisują swój problem", "d": "Przejrzyj wiadomości, maile i notatki z rozmów. Przepisz zdania dosłownie, razem z potocznymi słowami. Z tej listy powstaną nagłówki i teksty reklam." },
+        { "t": "Ustal, co ma zrobić osoba po kliknięciu reklamy", "d": "Jedno działanie: wypełnić formularz, umówić rozmowę albo napisać wiadomość. Wybierz to, które już dziś najczęściej kończy się zleceniem." },
+        { "t": "Policz budżet testu i zapisz górną granicę", "d": "Ustal kwotę na 4 tygodnie reklam, której strata nie zachwieje firmą. Podziel ją na 28 dni. Tak powstaje budżet dzienny. Zapisz obie liczby w jednym miejscu." }
+      ]
+    },
+    {
+      "name": "Strona docelowa",
+      "tasks": [
+        { "t": "Opublikuj stronę docelową z jedną ofertą", "star": true, "d": "Jedna strona, jedna usługa, jeden przycisk. Bez menu i linków w bok. Gotowe, gdy działa pod własnym adresem i da się z niej wysłać zapytanie." },
+        { "t": "Napisz nagłówek strony słowami klienta", "d": "Weź najmocniejsze zdanie z listy z pierwszego tygodnia i dopisz, co klient dostaje. Napisz 5 wersji i wybierz tę, którą zrozumie ktoś spoza branży." },
+        { "t": "Dodaj formularz z najwyżej trzema polami", "d": "Imię, telefon albo e-mail i jedno pytanie o potrzebę. Każde dodatkowe pole zmniejsza liczbę zapytań. Wyślij formularz sam i sprawdź, gdzie trafia zgłoszenie." },
+        { "t": "Dodaj dowód, że robisz to naprawdę", "d": "Dwa zdjęcia z pracy, krótki opis jednego zlecenia albo opinia klienta, który się na to zgodził. Tylko prawdziwe rzeczy, podpisane imieniem lub firmą." },
+        { "t": "Sprawdź stronę na telefonie od góry do dołu", "d": "Większość osób z reklamy wejdzie z telefonu. Zmierz czas ładowania, przeczytaj nagłówek bez przewijania i kliknij przycisk kciukiem. Popraw to, co się rozjeżdża." }
+      ]
+    },
+    {
+      "name": "Strona przed ludźmi",
+      "tasks": [
+        { "t": "Pokaż stronę 5 osobom i zapytaj, co tu można kupić", "star": true, "d": "Daj telefon ze stroną na 10 sekund, zabierz i zapytaj, czego dotyczy oferta i co mają kliknąć. Jeśli 2 osoby odpowiedzą źle, przepisz nagłówek jeszcze w tym tygodniu." },
+        { "t": "Przygotuj stronę z podziękowaniem po wysłaniu formularza", "d": "Osobny adres z informacją, kiedy i jak się odezwiesz. Ten adres przyda się w przyszłym tygodniu do liczenia zapytań przez piksel." },
+        { "t": "Ustal, jak szybko odpowiadasz na zapytania", "d": "Zapisz zasadę, na przykład telefon tego samego dnia do 18:00. Ustaw powiadomienie o nowym zgłoszeniu na telefonie. Zapytanie z reklamy stygnie w kilka godzin." },
+        { "t": "Napisz wzór pierwszej odpowiedzi na zapytanie", "d": "Trzy zdania: podziękowanie, jedno pytanie doprecyzowujące i propozycja terminu rozmowy. Zapisz jako szablon w telefonie, żeby wysłać go w minutę." },
+        { "t": "Sprawdź zgody i politykę prywatności na stronie", "d": "Zbierasz dane osobowe, więc strona powinna mówić, kto i po co je przetwarza, oraz pytać o zgodę na pliki cookie. Jeśli nie masz pewności, zapytaj prawnika lub użyj sprawdzonego wzoru." }
+      ]
+    },
+    {
+      "name": "Konto reklamowe i piksel",
+      "tasks": [
+        { "t": "Zainstaluj piksel i potwierdź, że widzi zapytanie", "star": true, "d": "Dodaj kod piksela Meta do strony, wyślij formularz testowy i sprawdź w Menedżerze zdarzeń, czy pojawiło się zdarzenie kontaktu. Bez tego nie ocenisz kampanii." },
+        { "t": "Załóż konto firmowe Meta i konto reklamowe", "d": "Zrób to z własnego profilu, pod danymi swojej firmy, z walutą PLN i polską strefą czasową. Waluty nie da się potem zmienić." },
+        { "t": "Podłącz stronę na Facebooku i profil na Instagramie", "d": "Reklamy wyświetlają się w imieniu strony firmowej. Uzupełnij zdjęcie, opis i dane kontaktowe, bo część osób przed kliknięciem zajrzy na profil." },
+        { "t": "Dodaj metodę płatności i limit wydatków konta", "d": "Podepnij kartę firmową i ustaw limit wydatków równy kwocie testu z pierwszego tygodnia. Limit zatrzyma reklamy, nawet jeśli pomylisz się w ustawieniach." },
+        { "t": "Włącz dwuetapowe logowanie do konta", "d": "Ustaw potwierdzanie logowania aplikacją lub SMS-em na profilu, z którego zarządzasz reklamami. Przejęte konto reklamowe to częsty i kosztowny kłopot." }
+      ]
+    },
+    {
+      "name": "Trzy kreacje",
+      "tasks": [
+        { "t": "Nagraj 30 sekund wideo, w którym mówisz do kamery", "star": true, "d": "Telefon pionowo, światło z okna, bez montażu. Pierwsze zdanie to problem klienta, potem co robisz i co ma kliknąć. Nagraj 5 podejść i wybierz najbardziej naturalne." },
+        { "t": "Przygotuj kreację ze zdjęciem z prawdziwej pracy", "d": "Zdjęcie ciebie przy pracy albo efektu zlecenia, z jednym zdaniem na grafice. Zdjęcia ze stoków wyglądają jak reklama i ludzie je przewijają." },
+        { "t": "Przygotuj kreację opartą na pytaniu klienta", "d": "Weź najczęstsze pytanie z rozmów i odpowiedz na nie na grafice lub w krótkim wideo. Format kwadratowy i pionowy, tekst czytelny na małym ekranie." },
+        { "t": "Napisz po jednym tekście do każdej kreacji", "d": "Każdy tekst: sytuacja klienta, co oferujesz, co się stanie po kliknięciu. Do 5 zdań. Żadnych obietnic wyniku, których nie umiesz dotrzymać." },
+        { "t": "Przeczytaj zasady reklamowe Meta dla swojej branży", "d": "Zdrowie, finanse, uroda i praca mają osobne ograniczenia. Sprawdź je przed publikacją w oficjalnych zasadach. Odrzucona reklama to kilka dni opóźnienia." }
+      ]
+    },
+    {
+      "name": "Start kampanii",
+      "tasks": [
+        { "t": "Uruchom kampanię z budżetem dziennym", "star": true, "d": "Kliknij „Opublikuj” w Menedżerze reklam. Wcześniej sprawdź trzy rzeczy: budżet dzienny, adres strony docelowej i datę zakończenia po 28 dniach." },
+        { "t": "Utwórz kampanię z celem pozyskiwania kontaktów", "d": "Wybierz cel nastawiony na kontakty i wskaż zdarzenie z piksela jako wynik. Jedna kampania, jeden zestaw reklam. Im prostsza struktura, tym łatwiej przeczytać wynik." },
+        { "t": "Ustaw odbiorców: miejsce, wiek i nic więcej", "d": "Wskaż obszar, w którym naprawdę obsługujesz klientów, i zakres wieku. Na start nie zawężaj zainteresowaniami. Przy małym budżecie wąska grupa szybko się wyczerpuje." },
+        { "t": "Dodaj 3 kreacje do jednego zestawu reklam", "d": "Wgraj wideo i obie grafiki z tekstami z zeszłego tygodnia. Obejrzyj podgląd w aktualnościach i w relacjach. Sprawdź, czy nic nie ucina tekstu." },
+        { "t": "Załóż arkusz wyników na 4 tygodnie", "d": "Kolumny: data, wydatek, kliknięcia, zapytania, rozmowy, klienci. Jedna linia na dzień. Liczby z konta wpisujesz ręcznie, żeby je naprawdę zobaczyć." }
+      ]
+    },
+    {
+      "name": "Pierwszy tydzień emisji",
+      "tasks": [
+        { "t": "Oddzwoń do każdej osoby z reklamy tego samego dnia", "star": true, "d": "Reklama kupuje tylko zapytanie. Klienta robi rozmowa. Dzwoń lub pisz w ciągu kilku godzin i po każdej rozmowie zanotuj w arkuszu, jak się skończyła." },
+        { "t": "Sprawdź, czy reklamy przeszły weryfikację", "d": "Dzień po starcie zajrzyj do statusów. Jeśli coś odrzucono, przeczytaj powód, popraw tekst lub grafikę i wyślij ponownie. Nie zakładaj nowego konta." },
+        { "t": "Zaglądaj do wyników raz dziennie przez 5 minut", "d": "Wpisz liczby do arkusza i zamknij kartę. Przez pierwsze 7 dni niczego nie zmieniaj. System uczy się, komu pokazywać reklamy, a każda zmiana cofa tę naukę." },
+        { "t": "Odpowiedz na komentarze pod reklamami", "d": "Pytania pod reklamą widzą kolejni odbiorcy. Odpowiadaj rzeczowo w ciągu doby. Obraźliwe komentarze ukryj, a krytyczne zostaw i odpowiedz spokojnie." },
+        { "t": "Zapisz, o co pytają osoby z reklamy", "d": "Po każdej rozmowie jedno zdanie: czego nie zrozumiały, co je zaskoczyło, o co dopytywały. Po tygodniu masz listę poprawek do strony i kreacji." }
+      ]
+    },
+    {
+      "name": "Czytanie wyników",
+      "tasks": [
+        { "t": "Wyłącz najsłabszą kreację i zapisz dlaczego", "star": true, "d": "Porównaj koszt zapytania z każdej kreacji po co najmniej 7 dniach. Najsłabszą zatrzymaj. Zapisz jednym zdaniem, co ją różniło od najlepszej. To pierwsza decyzja oparta na liczbach." },
+        { "t": "Policz koszt jednego zapytania", "d": "Wydatek podziel przez liczbę zapytań z arkusza, a nie tylko z panelu. Odejmij zgłoszenia pomyłkowe i spam. Zapisz liczbę bez oceniania, czy jest dobra." },
+        { "t": "Sprawdź, gdzie ludzie odpadają: reklama czy strona", "d": "Dużo wyświetleń i mało kliknięć oznacza kłopot z kreacją. Dużo kliknięć i mało zapytań oznacza kłopot ze stroną. Zapisz, który przypadek jest twój." },
+        { "t": "Zapytaj 3 osoby z zapytań, co je przekonało", "d": "Podczas rozmowy dopytaj, co zobaczyły w reklamie i czego im brakowało na stronie. Zapisz ich słowa dosłownie. Przydadzą się w nowej kreacji." }
+      ]
+    },
+    {
+      "name": "Druga runda",
+      "tasks": [
+        { "t": "Opublikuj nową kreację opartą na najlepszej", "star": true, "d": "Weź zwycięską kreację i zmień tylko pierwsze zdanie albo pierwszą sekundę wideo. Dodaj ją do tego samego zestawu. Zmieniasz jedną rzecz, żeby wiedzieć, co zadziałało." },
+        { "t": "Nagraj wideo z odpowiedzią na najczęstszą wątpliwość", "d": "Wybierz pytanie, które padało w rozmowach najczęściej, i odpowiedz na nie w 20 sekund. Mów tak, jak tłumaczysz to klientowi przez telefon." },
+        { "t": "Zmień jeden element strony docelowej", "d": "Jeśli kłopot był po stronie strony, popraw nagłówek albo skróć formularz. Jedna zmiana naraz i data w arkuszu, żeby dało się porównać tydzień przed i po." },
+        { "t": "Uzupełnij arkusz o rozmowy i klientów", "d": "Dla każdego zapytania wpisz: była rozmowa czy nie, kupił czy nie, a jeśli nie, to dlaczego. Bez tej kolumny reklamy oceniasz po kliknięciach, a nie po sprzedaży." }
+      ]
+    },
+    {
+      "name": "Powracający odbiorcy",
+      "tasks": [
+        { "t": "Zadzwoń do osób, które zostawiły kontakt i zamilkły", "star": true, "d": "Wypisz zapytania bez odpowiedzi z ostatnich 4 tygodni i odezwij się do każdego raz, krótko i bez nacisku. Zapisz, ile osób wróciło do rozmowy." },
+        { "t": "Utwórz grupę odbiorców z osób, które były na stronie", "d": "W koncie reklamowym zbuduj grupę z odwiedzających stronę w ostatnich 30 dniach. Jeśli jest za mała, by ruszyć z reklamą, zapisz jej wielkość i wróć do niej za miesiąc." },
+        { "t": "Przygotuj reklamę przypominającą dla tej grupy", "d": "Jedna kreacja z dowodem: opis zlecenia albo opinia za zgodą klienta. Budżet to najwyżej jedna piąta całości. Uruchom tylko wtedy, gdy grupa jest wystarczająco duża." },
+        { "t": "Sprawdź, jak często te same osoby widzą reklamy", "d": "Zajrzyj do częstotliwości w raportach. Gdy jedna osoba widzi reklamę wiele razy w tygodniu, kreacja się zużywa i warto ją podmienić." }
+      ]
+    },
+    {
+      "name": "Rachunek",
+      "tasks": [
+        { "t": "Policz, ile kosztowało pozyskanie jednego klienta", "star": true, "d": "Cały wydatek na reklamy podziel przez liczbę klientów, którzy zapłacili. Porównaj z tym, co zarabiasz na jednym zleceniu. Jeśli klientów było zero, zapisz to wprost." },
+        { "t": "Zestaw wydatki z konta z fakturami od Meta", "d": "Pobierz dokumenty rozliczeniowe z ustawień płatności i porównaj z arkuszem. Przekaż je do księgowości. O sposób rozliczenia podatkowego zapytaj swoją księgową." },
+        { "t": "Policz drogę od zapytania do klienta", "d": "Ile zapytań, ile rozmów, ile zleceń. Zobaczysz, czy tracisz ludzi na reklamie, na stronie, czy dopiero w rozmowie. Każde z tych miejsc poprawia się inaczej." },
+        { "t": "Porównaj reklamy z innymi źródłami klientów", "d": "Wypisz klientów z ostatnich 3 miesięcy i źródło każdego: polecenie, wyszukiwarka, reklama, stały klient. Sprawdź, ile czasu kosztowało cię każde źródło." },
+        { "t": "Spisz 5 wniosków z całego testu", "d": "Co zadziałało, co nie, co cię zaskoczyło, co zrobisz inaczej, czego nadal nie wiesz. Jedna strona, pisana od razu po rachunku, póki pamiętasz szczegóły." }
+      ]
+    },
+    {
+      "name": "Decyzja",
+      "tasks": [
+        { "t": "Zdecyduj: zwiększasz, utrzymujesz czy wyłączasz reklamy", "star": true, "d": "Napisz decyzję jednym zdaniem i uzasadnij liczbami z arkusza. Wyłączenie reklam po uczciwym teście to też dobry wynik. Zapisz datę, kiedy do tematu wrócisz." },
+        { "t": "Ustal miesięczny budżet i zasadę zatrzymania", "d": "Jeśli kontynuujesz, zapisz kwotę na miesiąc i próg, przy którym wyłączasz kampanię, na przykład koszt zapytania wyższy niż ustalona liczba przez 2 tygodnie." },
+        { "t": "Wpisz do kalendarza cotygodniowy przegląd reklam", "d": "Stały termin, 20 minut: liczby do arkusza, jedna decyzja, jedna zmiana. Poza tym terminem nie zaglądasz do panelu, żeby nie poprawiać kampanii pod wpływem jednego dnia." },
+        { "t": "Zapisz instrukcję uruchomienia kampanii na jednej stronie", "d": "Kroki, ustawienia i błędy, które popełniłeś. Za pół roku odtworzysz kampanię w godzinę albo przekażesz ją komuś bez tłumaczenia od zera." },
+        { "t": "Zaplanuj jeden następny test", "d": "Wybierz jedną rzecz do sprawdzenia w kolejnym miesiącu: nową kreację, inną usługę albo inny obszar. Jedną. Zapisz, po czym poznasz, że test się udał." }
+      ]
+    }
+  ]
+}

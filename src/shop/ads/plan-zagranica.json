@@ -1,0 +1,44 @@
+{
+  "audience": "Freelancerzy i jednoosobowe firmy usługowe pracujące zdalnie: IT, projektowanie, marketing, tłumaczenia, konsulting. Zainteresowani pracą dla zagranicznych firm, eksportem usług i rozliczeniami w walutach.",
+  "hooks": [
+    { "angle": "Problem", "text": "Klienci z zagranicy są w planach od lat. Zawsze jest pilniejsze zlecenie od kogoś z Polski." },
+    { "angle": "Pytanie", "text": "Do ilu firm spoza Polski napisałeś w tym roku? Do ilu po angielsku, z konkretną ofertą?" },
+    { "angle": "Liczba", "text": "1 rynek, 1 strona oferty po angielsku, 40 wiadomości. Rozłożone na 12 tygodni." },
+    { "angle": "Kontrariański", "text": "Nie potrzebujesz perfekcyjnego angielskiego. Potrzebujesz jednego kraju i listy 40 firm." },
+    { "angle": "AI nie zrobi tego za ciebie", "text": "AI przetłumaczy ofertę. Nie wybierze za ciebie rynku i nie usiądzie przed kamerą na rozmowie z klientem." },
+    { "angle": "North Star", "text": "Jedno zadanie w tygodniu. W tym: wyślij 10 wiadomości do firm z jednego kraju. Reszta to przygotowanie." },
+    { "angle": "Lista", "text": "Rynek. Cena w walucie. Oferta. Profil. Księgowa. Wiadomości. Rozmowa. W tej kolejności." },
+    { "angle": "Koszt zwłoki", "text": "Pytanie o fakturę dla zagranicznej firmy zajmuje 30 minut u księgowej. Odkładane trwa latami." }
+  ],
+  "ads": [
+    {
+      "angle": "Problem",
+      "primary": "Masz klientów w Polsce i dobre realizacje. O firmach z zagranicy myślisz od dawna, ale za każdym razem kończy się na tych samych pytaniach.\n\nOd którego kraju zacząć. Jak podać cenę. Co z fakturą i VAT. Czy angielski wystarczy na rozmowę.\n\nGotowy plan „Pierwsi klienci z zagranicy” ustawia te sprawy po kolei na 12 tygodni: jeden rynek, oferta i profil po angielsku, rozmowa z księgową, 40 wiadomości do firm, pierwsza rozmowa wideo.\n\nZadania od razu pojawiają się w kalendarzu Planline. Każdy tydzień ma jedno zadanie North Star.\n\n19 zł, jednorazowo. Plan nie zastępuje porady podatkowej i nie obiecuje kontraktu. Porządkuje drogę.",
+      "headline": "Zagraniczni klienci krok po kroku",
+      "description": "12 tygodni zadań w kalendarzu Planline",
+      "cta": "Zobacz plan"
+    },
+    {
+      "angle": "AI nie zrobi tego za ciebie",
+      "primary": "Tłumaczenie oferty na angielski to dziś kwestia minuty. Dlatego nie tu leży trudność.\n\nTrudne są decyzje i kontakt: wybrać jeden kraj, podać cenę w euro bez zaniżania, napisać do obcej firmy, powiedzieć na głos, czym się zajmujesz, gdy po drugiej stronie ktoś słucha.\n\nTych kroków nie da się zlecić narzędziu. Da się je ustawić w kolejności.\n\nPlan na 12 tygodni podaje jedno takie zadanie na każdy tydzień i kilka mniejszych, które je przygotowują. Wszystko od razu w kalendarzu Planline, z opisami.\n\n19 zł, jednorazowo. Start w najbliższy poniedziałek.",
+      "headline": "AI przetłumaczy. Rozmawiasz ty",
+      "description": "Plan wejścia na jeden zagraniczny rynek",
+      "cta": "Dowiedz się więcej"
+    },
+    {
+      "angle": "Kontrariański",
+      "primary": "Częsty początek wygląda tak: profil na pięciu platformach, oferta „dla klientów z całego świata” i cisza.\n\nTen plan zaczyna od zawężenia. Jeden kraj. Jedna usługa. Jedna cena w walucie klienta. Lista 40 firm, do których piszesz po imieniu.\n\nW środku jest tydzień, który wiele osób pomija: rozmowa z księgową o fakturach i płatnościach, zanim pojawi się pierwszy klient.\n\n12 tygodni, zadania tydzień po tygodniu w kalendarzu Planline. Około 3-4 godzin pracy tygodniowo, obok obecnych zleceń.\n\n19 zł, jednorazowo.",
+      "headline": "Jeden kraj zamiast całego świata",
+      "description": "Gotowy plan na 12 tygodni za 19 zł",
+      "cta": "Kup teraz"
+    }
+  ],
+  "video": [
+    { "shot": "Domowe biuro, wieczór. Osoba przy laptopie przewija listę polskich zleceń, obok kubek i mapa Europy na ścianie.", "line": "Klienci z zagranicy. Od lat w planach." },
+    { "shot": "Zbliżenie na dłoń, która zakreśla na kartce jeden kraj z trzech wypisanych.", "line": "Tydzień 1: jeden rynek." },
+    { "shot": "Ekran laptopa z jedną stroną oferty po angielsku, kursor przy cenie w euro.", "line": "Oferta i cena w walucie klienta." },
+    { "shot": "Telefon z kalendarzem Planline, zadanie z gwiazdką: wyślij 10 wiadomości.", "line": "Co tydzień jedno zadanie, które naprawdę przesuwa cel." },
+    { "shot": "Ta sama osoba poprawia słuchawki, bierze oddech i dołącza do rozmowy wideo. Na ekranie uśmiechnięty rozmówca w biurze.", "line": "AI przetłumaczy ofertę. Rozmowę prowadzisz ty." },
+    { "shot": "Ekran Planline z planem na 12 tygodni.", "line": "Pierwsi klienci z zagranicy. Gotowy plan, 19 zł." }
+  ]
+}

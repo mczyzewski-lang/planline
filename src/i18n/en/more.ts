@@ -312,6 +312,7 @@ export default {
   '{who} dołącza do przestrzeni': '{who} joined the space',
   'Nowa osoba': 'New member',
   'Wysłano': 'Sent',
+  'Zobacz wszystkie plany ({n})': 'See all plans ({n})',
   'Kopie planu': 'Plan backups',
   'Codziennie zapisuję stan zadań sprzed pierwszej zmiany. Kopie trzymam 14 dni.': 'Every day I save your tasks as they were before the first change. Backups are kept for 14 days.',
   'Pokaż': 'Show',
