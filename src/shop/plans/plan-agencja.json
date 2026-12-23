@@ -12,8 +12,8 @@
   "lead": "Plan dla freelancerów z pełnym kalendarzem. Przez 12 tygodni zamieniasz swoją usługę w pakiet, liczysz marżę, sprawdzasz podwykonawców na płatnych próbach i oddajesz im pierwsze projekty klientów. Kończysz z dwoma projektami prowadzonymi przez zespół.",
   "pains": [
     "Odmawiam zleceń albo biorę je i pracuję w weekendy, bo doba się nie rozciąga.",
-    "Boję się, że podwykonawca zrobi gorzej i klient odejdzie, więc wszystko robię sam.",
-    "Nie wiem, ile musiałbym brać za projekt, żeby po opłaceniu wykonawcy coś mi zostało."
+    "Boję się, że podwykonawca zrobi gorzej i klient odejdzie, więc wszystko robię w pojedynkę.",
+    "Nie wiem, ile brać za projekt, żeby po opłaceniu wykonawcy coś mi zostało."
   ],
   "outcomes": [
     "Jedna usługa opisana jako pakiet: zakres, etapy, checklista jakości i szablon briefu.",
@@ -41,7 +41,7 @@
     },
     {
       "q": "Co, jeśli podwykonawca zrobi projekt gorzej niż ja?",
-      "a": "Na początku to prawdopodobne. Dlatego przed pierwszym projektem klienta jest płatne zadanie próbne, checklista jakości i punkty kontrolne w trakcie. Pierwszy projekt wybierasz u klienta, z którym masz dobrą relację, i odbierasz pracę sam, zanim trafi do niego."
+      "a": "Na początku to prawdopodobne. Dlatego przed pierwszym projektem klienta jest płatne zadanie próbne, checklista jakości i punkty kontrolne w trakcie. Pierwszy projekt wybierasz u klienta, z którym masz dobrą relację, i odbierasz pracę osobiście, zanim trafi do niego."
     },
     {
       "q": "Czym to się różni od poradnika o budowaniu agencji albo rozmowy z ChatGPT?",
@@ -161,17 +161,17 @@
         { "t": "Zdecyduj, czego przestajesz robić własnoręcznie", "star": true, "d": "Wypisz trzy rzeczy z wykonawstwa, które oddajesz na stałe, i powiedz o tym podwykonawcom. Dla wielu freelancerów to najtrudniejszy tydzień, bo praca rękami była dotąd miarą własnej wartości." },
         { "t": "Ułóż swój tydzień jako właściciela", "d": "Stałe bloki w kalendarzu: sprzedaż, odbiory i jakość, rozmowy z wykonawcami, liczby. Sprawdź, ile godzin zostaje na własne wykonawstwo, i zdecyduj, czy tyle chcesz." },
         { "t": "Przelicz marżę obu ostatnich projektów", "d": "Te same rachunki co po pierwszym. Sprawdź, czy godziny prowadzenia spadły. Jeśli marża jest poniżej twojego minimum, do zmiany jest cena albo zakres, a nie stawka wykonawcy." },
-        { "t": "Zapytaj dwóch klientów o wrażenia ze współpracy", "d": "Krótka rozmowa po oddaniu projektu: co działało, co było inaczej niż wcześniej. Słuchaj, czy zauważyli różnicę w jakości i kontakcie." }
+        { "t": "Zapytaj dwóch klientów o wrażenia ze współpracy", "d": "Krótka rozmowa po oddaniu projektu: co działało, co było inaczej niż wcześniej. Słuchaj, czy zauważyli różnicę w jakości i kontakcie." },
+        { "t": "Zestaw trzy projekty w jednej tabeli", "d": "Cena, koszt wykonawcy, twoje godziny, marża, ocena klienta. Dodaj wiersz z projektem wykonanym samodzielnie dla porównania. Ta tabela jest podstawą decyzji w przyszłym tygodniu." }
       ]
     },
     {
       "name": "Decyzja i kolejny kwartał",
       "tasks": [
-        { "t": "Podejmij decyzję: rozwijasz zespół czy wracasz do solo", "star": true, "d": "Masz liczby z trzech projektów i własne odczucia z prowadzenia. Obie odpowiedzi są dobre. Zapisz decyzję i powód. Najgorszy wariant to trwanie w połowie drogi." },
-        { "t": "Zestaw trzy projekty w jednej tabeli", "d": "Cena, koszt wykonawcy, twoje godziny, marża, ocena klienta. Dodaj wiersz z projektem wykonanym samodzielnie dla porównania." },
-        { "t": "Porozmawiaj z podwykonawcami o kolejnych miesiącach", "d": "Powiedz, ile projektów przewidujesz, i zapytaj o ich dostępność oraz oczekiwania. Obiecuj tylko tyle, ile wynika z twojej sprzedaży." },
+        { "t": "Podejmij decyzję: rozwijasz zespół czy wracasz do solo", "star": true, "d": "Masz tabelę z liczbami trzech projektów i własne odczucia z prowadzenia. Obie odpowiedzi są dobre. Zapisz decyzję i powód. Najgorszy wariant to trwanie w połowie drogi." },
+        { "t": "Porozmawiaj z podwykonawcami o kolejnych miesiącach", "d": "Powiedz o swojej decyzji i o tym, ile projektów przewidujesz. Zapytaj o ich dostępność oraz oczekiwania. Obiecuj tylko tyle, ile wynika z twojej sprzedaży." },
         { "t": "Ustal cel sprzedażowy na następny kwartał", "d": "Liczba projektów w pakiecie, którą chcesz sprzedać, i liczba ofert, którą w tym celu wyślesz co tydzień. Wpisz jako główny cel w Planline." },
-        { "t": "Spisz, co zrobiłbyś inaczej, na jednej stronie", "d": "Brief, wybór ludzi, cena, własne nawyki. Pięć punktów. Wrócisz do nich, gdy będziesz wprowadzać do zespołu trzecią osobę." }
+        { "t": "Spisz na jednej stronie, co następnym razem zrobisz inaczej", "d": "Brief, wybór ludzi, cena, własne nawyki. Pięć punktów. Wrócisz do nich, gdy będziesz wprowadzać do zespołu trzecią osobę." }
       ]
     }
   ]

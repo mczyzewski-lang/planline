@@ -1,8 +1,8 @@
 {
   "audience": "Jednoosobowe firmy usługowe, konsultanci, freelancerzy i eksperci z kilkoma lub kilkunastoma zrealizowanymi projektami. Zainteresowani sprzedażą usług, ofertowaniem, marketingiem eksperckim i podnoszeniem cen.",
   "hooks": [
-    { "angle": "Problem", "text": "Klienci chwalą cię w mailach. Nowy klient widzi na stronie tylko to, co sam o sobie napisałeś." },
-    { "angle": "Pytanie", "text": "Co odpowiadasz, kiedy ktoś pyta: a dla kogo już to robiłeś? Za każdym razem to samo?" },
+    { "angle": "Problem", "text": "Klienci chwalą cię w mailach. Nowy klient widzi na stronie tylko twoje własne słowa o sobie." },
+    { "angle": "Pytanie", "text": "Co odpowiadasz, kiedy ktoś pyta o twoich dotychczasowych klientów? Za każdym razem to samo?" },
     { "angle": "Liczba", "text": "10 próśb o opinię, 3 rozmowy po 30 minut, 3 case studies. Rozpisane na 12 tygodni." },
     { "angle": "Kontrariański", "text": "Dwadzieścia opinii „polecam, profesjonalnie” znaczy mniej niż jedna historia z nazwiskiem i efektem." },
     { "angle": "AI nie zrobi tego za ciebie", "text": "AI wygładzi tekst case study. Nie zadzwoni do klienta i nie dostanie od niego zgody na publikację." },
@@ -20,7 +20,7 @@
     },
     {
       "angle": "AI nie zrobi tego za ciebie",
-      "primary": "Case study da się dziś napisać w kwadrans. Wystarczy podać narzędziu kilka zdań o projekcie.\n\nTylko że taki tekst niczego nie dowodzi. Dowodem jest dopiero to, co powiedział klient, i jego zgoda, żeby to pokazać.\n\nA to wymaga rzeczy, których nie zrobi za ciebie żadne narzędzie: napisać do klienta, zadzwonić, zapytać, co się u niego zmieniło, wysłać tekst do akceptacji.\n\nPlan na 12 tygodni ustawia te kroki w kalendarzu Planline. W każdym tygodniu jedno zadanie North Star, zwykle rozmowa albo wysyłka, i kilka zadań przygotowujących.\n\n19 zł, jednorazowo. Tylko prawdziwe opinie, tylko za zgodą.",
+      "primary": "Case study da się dziś napisać w kwadrans. Wystarczy podać narzędziu kilka zdań o projekcie.\n\nTylko że taki tekst niczego nie dowodzi. Dowodem jest dopiero to, co powiedział klient, i jego zgoda, żeby to pokazać.\n\nA to wymaga rzeczy, których nie zrobi za ciebie żadne narzędzie: napisać do klienta, zadzwonić, zapytać, co się u niego zmieniło, wysłać tekst do akceptacji.\n\nPlan na 12 tygodni ustawia te kroki w kalendarzu Planline. W każdym tygodniu jedno zadanie North Star, zwykle rozmowa albo wysyłka, i kilka zadań pomocniczych.\n\n19 zł, jednorazowo. Tylko prawdziwe opinie, tylko za zgodą.",
       "headline": "Case study zaczyna się od telefonu",
       "description": "12 tygodni zadań w kalendarzu za 19 zł",
       "cta": "Dowiedz się więcej"

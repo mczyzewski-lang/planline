@@ -2,7 +2,7 @@
   "audience": "Osoby na etacie lub studiach zainteresowane freelancingiem, pracą zdalną i zleceniami: copywriting, grafika, strony, montaż wideo, tłumaczenia. Obserwują kursy i grupy ze zleceniami, ale jeszcze nie sprzedały własnej usługi.",
   "hooks": [
     { "angle": "Problem", "text": "Bez portfolio nie ma zleceń, a bez zleceń nie ma portfolio. Z tego kółka da się wyjść w trzy tygodnie." },
-    { "angle": "Pytanie", "text": "Ile ofert wysłałeś w tym miesiącu? Nie kursów obejrzanych, tylko ofert." },
+    { "angle": "Pytanie", "text": "Ile ofert poszło od ciebie w tym miesiącu? Nie kursów obejrzanych, tylko ofert." },
     { "angle": "Liczba", "text": "3 próbki, 40 ofert, 1 zlecenie od wyceny do opinii. Rozpisane na 12 tygodni." },
     { "angle": "Kontrariański", "text": "Logo, nazwa i wizytówki nie są potrzebne do pierwszego zlecenia. Potrzebna jest jedna usługa i cena." },
     { "angle": "AI nie zrobi tego za ciebie", "text": "AI napisze ci ofertę w minutę. Nie zdecyduje, co sprzedajesz, i nie kliknie „wyślij” do obcej firmy." },
@@ -20,7 +20,7 @@
     },
     {
       "angle": "AI nie zrobi tego za ciebie",
-      "primary": "AI pomoże ci napisać ofertę, opis usługi i wiadomość do klienta. To się przydaje.\n\nNie wybierze jednak za ciebie, co sprzedajesz. Nie powie twojej ceny na głos. Nie wyśle dziesięciu wiadomości do firm, które cię nie znają, i nie odbierze telefonu, gdy ktoś odpisze.\n\nTe kroki trzeba zrobić samemu. Łatwiej, gdy wiesz, który jest na ten tydzień.\n\nGotowy plan pierwszych zleceń to 12 tygodni zadań w kalendarzu Planline. W każdym tygodniu jedno zadanie North Star: decyzja, wysyłka albo rozmowa. Reszta to przygotowanie.\n\n19 zł, jednorazowo. Plan trafia do kalendarza od razu po zakupie.",
+      "primary": "AI pomoże ci napisać ofertę, opis usługi i wiadomość do klienta. To się przydaje.\n\nNie wybierze jednak za ciebie, co sprzedajesz. Nie powie twojej ceny na głos. Nie wyśle dziesięciu wiadomości do firm, które cię nie znają, i nie odbierze telefonu, gdy ktoś odpisze.\n\nTe kroki są po twojej stronie. Łatwiej, gdy wiesz, który jest na ten tydzień.\n\nGotowy plan pierwszych zleceń to 12 tygodni zadań w kalendarzu Planline. Każdy tydzień zaczyna się od jednego zadania North Star: decyzji, wysyłki, publikacji albo próbki do pokazania. Reszta zadań mu pomaga.\n\n19 zł, jednorazowo. Plan trafia do kalendarza od razu po zakupie.",
       "headline": "AI napisze ofertę. Ty ją wyślesz",
       "description": "12 tygodni, jedno ważne zadanie na tydzień",
       "cta": "Dowiedz się więcej"

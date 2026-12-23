@@ -3,9 +3,9 @@
   "hooks": [
     { "angle": "Problem", "text": "Najlepszy klient zeszłego roku przyszedł z polecenia. Kto go polecił i czy usłyszał „dziękuję”?" },
     { "angle": "Pytanie", "text": "Skoro tylu klientów przychodzi z polecenia, to ile próśb o polecenie padło w tym miesiącu?" },
-    { "angle": "Liczba", "text": "15 próśb, 5 opinii, 5 rozmów z partnerami. Tyle jest do zrobienia w tym planie przez 12 tygodni." },
+    { "angle": "Liczba", "text": "15 próśb o polecenie, 5 próśb o opinię, 5 rozmów z partnerami. Tyle jest do zrobienia w tym planie przez 12 tygodni." },
     { "angle": "Kontrariański", "text": "Polecenia nie biorą się z samej dobrej roboty. Zadowolony klient po prostu nie wie, że szukasz kolejnych." },
-    { "angle": "AI nie zrobi tego za ciebie", "text": "AI napisze ładną prośbę o polecenie. Do klienta, z którym pracowałeś pół roku, zadzwonić musisz sam." },
+    { "angle": "AI nie zrobi tego za ciebie", "text": "AI napisze ładną prośbę o polecenie. Do klienta po półrocznej współpracy trzeba zadzwonić osobiście." },
     { "angle": "North Star", "text": "Jedno zadanie z gwiazdką w tym tygodniu: poprosić 5 zadowolonych klientów o polecenie. Reszta może poczekać." },
     { "angle": "Historia", "text": "Dobra robota, zadowolony klient, faktura, koniec. I tak przy każdym zleceniu, bez jednego pytania na koniec." },
     { "angle": "Tożsamość", "text": "Dla tych, którzy wolą rozmowę z kimś poleconym niż kolejną kampanię reklamową do nieznajomych." }

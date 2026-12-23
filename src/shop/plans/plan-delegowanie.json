@@ -7,12 +7,12 @@
   "productName": "Gotowy plan: pierwsza osoba do pomocy (12 tygodni)",
   "head": "Pierwsza osoba",
   "em": "do pomocy w firmie",
-  "start": "Wszystko robisz sam i brakuje ci na to tygodnia",
+  "start": "Wszystko robisz w pojedynkę i brakuje ci na to tygodnia",
   "goal": "Sprawdzona osoba, która co tydzień przejmuje ode mnie stałe zadania",
   "lead": "Plan dla osób prowadzących firmę w pojedynkę. Przez 12 tygodni wybierasz, co oddać, opisujesz zadania, znajdujesz asystenta lub podwykonawcę i przechodzisz z nim okres próbny. Kończysz ze stałym rytmem współpracy.",
   "pains": [
-    "Wiem, że powinienem coś oddać, ale wytłumaczenie tego komuś zajmie dłużej, niż zrobienie samemu.",
-    "Raz już komuś zleciłem i skończyło się na tym, że poprawiałem wszystko po nocach.",
+    "Wiem, że trzeba coś oddać, ale wytłumaczenie tego komuś zajmie dłużej niż zrobienie od ręki.",
+    "Mam za sobą jedno zlecenie komuś i skończyło się poprawianiem wszystkiego po nocach.",
     "Nie wiem, od czego zacząć: kogo szukać, ile płacić i jak sprawdzić, czy ta osoba się nadaje."
   ],
   "outcomes": [
@@ -23,7 +23,7 @@
   ],
   "forWho": [
     "Prowadzisz jednoosobową firmę usługową i regularnie pracujesz wieczorami nad sprawami, które nie wymagają ciebie.",
-    "Masz budżet na kilka godzin pomocy tygodniowo, ale nigdy nikogo nie zatrudniałeś ani nie zlecałeś na stałe.",
+    "Masz budżet na kilka godzin pomocy tygodniowo, ale stałe zlecanie komuś pracy to dla ciebie nowość.",
     "Chcesz zacząć od małego zakresu i sprawdzić współpracę, zanim się zobowiążesz."
   ],
   "notFor": [
@@ -57,23 +57,24 @@
     { "name": "Decyzja, co oddać", "weeks": 3 },
     { "name": "Szukanie osoby", "weeks": 3 },
     { "name": "Okres próbny", "weeks": 4 },
-    { "name": "Stały rytm", "weeks": 2 }
+    { "name": "Decyzja i stały rytm", "weeks": 2 }
   ],
   "weeks": [
     {
       "name": "Gdzie ucieka twój czas",
       "tasks": [
-        { "t": "Wybierz trzy zadania, które oddasz jako pierwsze", "star": true, "d": "Na koniec tygodnia weź swoje zapiski i wskaż trzy powtarzalne zadania, które nie wymagają twojej wiedzy. Zapisz je na kartce i powieś przy biurku. To decyzja, od której zależy reszta planu." },
-        { "t": "Zapisuj przez 5 dni roboczych, na co idzie twój czas", "d": "Notuj w telefonie lub w arkuszu każde zajęcie dłuższe niż 15 minut. Bez oceniania, sama nazwa i czas. W piątek masz mieć listę z całego tygodnia." },
-        { "t": "Oznacz zadania, które możesz zrobić tylko ty", "d": "Przejdź listę i postaw znak przy tym, czego klient oczekuje właśnie od ciebie: rozmowy sprzedażowe, kluczowa część usługi, decyzje. Typowy błąd: zaznaczenie prawie wszystkiego. Zostaw najwyżej jedną trzecią." },
+        { "t": "Zapisuj przez 5 dni roboczych, na co idzie twój czas", "star": true, "d": "Zacznij dziś od pierwszego wpisu. Notuj w telefonie lub w arkuszu każde zajęcie dłuższe niż 15 minut: sama nazwa i czas, bez oceniania. W piątek masz mieć listę z całego tygodnia. Od niej zależy, co oddasz, więc nie odtwarzaj jej z pamięci." },
+        { "t": "Wypisz z pamięci zadania, które wracają co tydzień", "d": "Faktury, skrzynka, umawianie terminów, publikacje, raporty dla klientów. Dziesięć minut i jedna lista. W piątek porównaj ją z zapisem czasu. Różnica pokazuje, czego na co dzień nie widzisz." },
+        { "t": "Oznacz zadania, które możesz zrobić tylko ty", "d": "Pod koniec tygodnia przejdź zapis czasu i postaw znak przy tym, czego klient oczekuje właśnie od ciebie: rozmowy sprzedażowe, kluczowa część usługi, decyzje. Typowy błąd: zaznaczenie prawie wszystkiego. Zostaw najwyżej jedną trzecią." },
         { "t": "Policz, ile godzin tygodniowo chcesz odzyskać", "d": "Zsumuj czas zadań bez znaku. Zapisz jedną liczbę, na przykład 6 godzin tygodniowo, i jedno zdanie, na co te godziny przeznaczysz." }
       ]
     },
     {
       "name": "Budżet i zakres pomocy",
       "tasks": [
-        { "t": "Zdecyduj, ile miesięcznie przeznaczasz na pomoc", "star": true, "d": "Zapisz kwotę, którą możesz płacić przez trzy miesiące bez nerwów, nawet jeśli przychód się nie zmieni. Jedna liczba, na piśmie. Bez niej każda rozmowa z kandydatem skończy się wahaniem." },
+        { "t": "Wybierz trzy zadania, które oddasz jako pierwsze", "star": true, "d": "Weź zapis czasu z zeszłego tygodnia i wskaż trzy powtarzalne zadania, przy których nie ma znaku „tylko ja”. Zapisz je na kartce i powieś przy biurku. To decyzja, od której zależy reszta planu." },
         { "t": "Policz, ile warta jest godzina twojej pracy", "d": "Podziel przychód z ostatnich 3 miesięcy przez liczbę przepracowanych godzin. Wynik porównaj ze stawką, jaką zapłacisz pomocnikowi. Różnica pokazuje, które zadania opłaca się oddać." },
+        { "t": "Zdecyduj, ile miesięcznie przeznaczasz na pomoc", "d": "Zapisz kwotę, którą możesz płacić przez trzy miesiące bez nerwów, nawet jeśli przychód się nie zmieni. Jedna liczba, na piśmie. Bez niej każda rozmowa z kandydatem skończy się wahaniem." },
         { "t": "Określ wymiar pomocy w godzinach na tydzień", "d": "Zacznij od małej liczby, na przykład 5 godzin tygodniowo. Zapisz, w które dni i w jakich porach pomoc jest ci potrzebna, a kiedy pora nie ma znaczenia." },
         { "t": "Zapytaj księgową o możliwe formy współpracy", "d": "Wyślij krótką wiadomość: kogo szukasz, na ile godzin i za jaką kwotę. Poproś o wskazanie dostępnych form i kosztów po twojej stronie. Decyzję o umowie podejmij dopiero po tej odpowiedzi." },
         { "t": "Spisz, do czego pomocnik dostanie dostęp", "d": "Wypisz narzędzia, skrzynki i pliki potrzebne do trzech wybranych zadań. Przy każdym zaznacz, czy wystarczy podgląd, czy potrzebna jest edycja. Do konta bankowego nie dajesz dostępu na starcie." }
@@ -86,44 +87,42 @@
         { "t": "Spisz instrukcję do nagrania na jednej stronie", "d": "Kroki w punktach, po jednym zdaniu. Na górze cel zadania i jak często się je wykonuje. Możesz poprosić AI o szkic z transkrypcji nagrania, ale sprawdź każdy krok samodzielnie." },
         { "t": "Opisz, po czym poznasz dobrze wykonane zadanie", "d": "Dopisz do instrukcji 3-5 warunków odbioru, na przykład: wysłane do 12:00, bez literówek, kopia w folderze klienta. To oszczędzi wam obojgu sporów o gust." },
         { "t": "Przygotuj płatne zadanie próbne na 1-2 godziny", "d": "Wytnij z prawdziwego zadania mały fragment, który da się ocenić. Zapisz polecenie, termin i stawkę. Zadanie próbne ma pokazać sposób pracy, a nie dać ci darmową robotę." },
-        { "t": "Załóż wspólny folder na instrukcje i nagrania", "d": "Jeden folder w chmurze, trzy podfoldery: instrukcje, nagrania, wzory. Wrzuć tam to, co już masz. Odtąd każda nowa instrukcja trafia tylko tutaj." }
+        { "t": "Załóż wspólny folder na instrukcje i nagrania", "d": "Jeden folder w chmurze, trzy podfoldery: instrukcje, nagrania, wzory. Wrzuć tam to, co już masz. Odtąd każda nowa instrukcja trafia tylko tutaj." },
+        { "t": "Napisz ogłoszenie na pół strony z pytaniami sprawdzającymi", "d": "Czym zajmuje się firma, jakie trzy zadania są do wzięcia, ile godzin tygodniowo, stawka lub widełki. Dodaj trzy pytania: o podobne zadania, dostępność i jedno małe polecenie, na przykład określone słowo w tytule wiadomości. Od razu widać, kto czyta uważnie." }
       ]
     },
     {
       "name": "Ogłoszenie i poszukiwania",
       "tasks": [
-        { "t": "Opublikuj ogłoszenie i wyślij je do 10 znajomych z branży", "star": true, "d": "Wstaw ogłoszenie w wybranych miejscach i tego samego dnia napisz osobiście do 10 osób z prośbą o polecenie. Polecenia zwykle dają lepszych kandydatów niż ogłoszenie, więc nie pomijaj tej części." },
-        { "t": "Napisz ogłoszenie na pół strony", "d": "Podaj: czym zajmuje się firma, jakie trzy zadania są do wzięcia, ile godzin tygodniowo, stawkę lub widełki i sposób zgłoszenia. Bez listy dwudziestu wymagań." },
-        { "t": "Wybierz dwa miejsca publikacji ogłoszenia", "d": "Na przykład grupa branżowa i portal z ogłoszeniami o pracy zdalnej albo twój profil zawodowy. Dwa miejsca wystarczą. Więcej oznacza więcej zgłoszeń do przeczytania, a nie lepszych kandydatów." },
-        { "t": "Dodaj do zgłoszenia trzy pytania sprawdzające", "d": "Zapytaj o podobne zadania wykonywane wcześniej, dostępność w tygodniu i jedno małe polecenie, na przykład wpisanie określonego słowa w tytule wiadomości. Od razu widać, kto czyta uważnie." },
-        { "t": "Ustal datę zamknięcia zgłoszeń i wpisz ją do ogłoszenia", "d": "Daj 7-10 dni. Wpisz w kalendarzu dzień, w którym czytasz wszystkie zgłoszenia naraz. Czytanie na bieżąco rozbija tydzień i faworyzuje pierwszych." }
+        { "t": "Opublikuj ogłoszenie i wyślij je do 10 znajomych z branży", "star": true, "d": "Wstaw ogłoszenie w dwóch miejscach, na przykład w grupie branżowej i w serwisie z ofertami pracy zdalnej. Jako termin zgłoszeń podaj czwartek. Tego samego dnia napisz osobiście do 10 osób z prośbą o polecenie. Tej części nie pomijaj." },
+        { "t": "Nagraj i opisz drugie zadanie", "d": "Tak samo jak pierwsze: nagranie ekranu z komentarzem, jedna strona kroków, warunki odbioru. Zrób to teraz, kiedy czekasz na zgłoszenia. Gotowe, gdy leży we wspólnym folderze." },
+        { "t": "Przygotuj sześć pytań na rozmowę", "d": "Pytaj o konkretne sytuacje: ostatnie zadanie z niejasnym poleceniem, spóźniony termin, ulubiony sposób otrzymywania zadań. Te same pytania zadaj każdemu, żeby dało się porównać odpowiedzi." },
+        { "t": "Wybierz pięć zgłoszeń i zaproś te osoby na rozmowy", "d": "W piątek przeczytaj wszystkie zgłoszenia naraz, bo czytanie na bieżąco faworyzuje pierwszych. Odrzuć te bez odpowiedzi na pytania sprawdzające. Pięć osób z najbardziej podobnym doświadczeniem zaproś na rozmowy na początek przyszłego tygodnia." }
       ]
     },
     {
       "name": "Rozmowy z kandydatami",
       "tasks": [
-        { "t": "Przeprowadź od 3 do 5 rozmów z kandydatami", "star": true, "d": "Po 30 minut każda, najlepiej w dwa dni. Połowę czasu oddaj kandydatowi: niech opowie, jak wykonał podobne zadanie i o co by dopytał. Nie zatrudniaj nikogo na samej rozmowie." },
-        { "t": "Wybierz pięć zgłoszeń do rozmowy", "d": "Odrzuć zgłoszenia bez odpowiedzi na pytania sprawdzające. Z reszty wybierz pięć osób z najbardziej podobnym doświadczeniem. Zapisz przy każdej jedno zdanie, dlaczego właśnie ona." },
-        { "t": "Przygotuj sześć pytań na rozmowę", "d": "Pytaj o konkretne sytuacje: ostatnie zadanie z niejasnym poleceniem, spóźniony termin, ulubiony sposób otrzymywania zadań. Te same pytania zadaj każdemu, żeby dało się porównać odpowiedzi." },
-        { "t": "Zleć płatne zadanie próbne dwóm lub trzem osobom", "d": "Wyślij przygotowane polecenie z terminem i stawką. Zapłać każdemu, niezależnie od wyniku. Zwróć uwagę na pytania, które padną przed rozpoczęciem pracy." },
-        { "t": "Zapisz notatkę zaraz po każdej rozmowie", "d": "Pięć minut od razu po rozmowie: co zrobiło dobre wrażenie, co cię zaniepokoiło, ocena od 1 do 5. Po tygodniu rozmowy zlewają się w jedną." }
+        { "t": "Przeprowadź od 3 do 5 rozmów z kandydatami", "star": true, "d": "Po 30 minut każda, w terminach umówionych tydzień temu, najlepiej w dwa dni. Połowę czasu oddaj kandydatowi: niech opowie, jak wykonał podobne zadanie i o co by dopytał. Nie zatrudniaj nikogo na samej rozmowie." },
+        { "t": "Zapisz notatkę zaraz po każdej rozmowie", "d": "Pięć minut od razu po rozmowie: co zrobiło dobre wrażenie, co cię zaniepokoiło, ocena od 1 do 5. Po tygodniu rozmowy zlewają się w jedną." },
+        { "t": "Zleć płatne zadanie próbne dwóm lub trzem osobom", "d": "Wyślij przygotowane polecenie ze stawką i terminem na czwartek. Zapłać każdemu, niezależnie od wyniku. Zwróć uwagę na pytania, które padną przed rozpoczęciem pracy." },
+        { "t": "Porównaj zadania próbne według warunków odbioru", "d": "Oceń każdą pracę tymi samymi kryteriami z instrukcji. Dodaj dwa: dotrzymanie terminu i jakość pytań. Wybierz jedną osobę i jedną rezerwową. W poniedziałek dzwonisz do pierwszej z propozycją." }
       ]
     },
     {
       "name": "Wybór i warunki",
       "tasks": [
         { "t": "Zaproponuj współpracę wybranej osobie", "star": true, "d": "Zadzwoń, zamiast pisać. Powiedz wprost: zakres, liczba godzin, stawka, start i czterotygodniowy okres próbny. Poproś o odpowiedź w ciągu dwóch dni." },
-        { "t": "Porównaj zadania próbne według warunków odbioru", "d": "Oceń każdą pracę tymi samymi kryteriami, które spisałeś w instrukcji. Dodaj dwa: dotrzymanie terminu i jakość pytań. Wybierz jedną osobę i jedną rezerwową." },
         { "t": "Daj projekt umowy do przejrzenia prawnikowi", "d": "Przekaż zakres zadań, wymiar, stawkę i zasady okresu próbnego. Poproś o zapisy dotyczące poufności i dostępu do danych klientów. Nie podpisuj wzoru z internetu bez sprawdzenia." },
         { "t": "Odpisz wszystkim pozostałym kandydatom", "d": "Krótka, uprzejma wiadomość z podziękowaniem. Osobę rezerwową zapytaj, czy możesz się odezwać w ciągu dwóch miesięcy. To 20 minut, a zostawia po firmie dobre wrażenie." },
-        { "t": "Spisz zasady okresu próbnego na pół strony", "d": "Cztery tygodnie, trzy zadania, rozmowa po dwóch tygodniach i decyzja na końcu. Zapisz, po czym obie strony poznają, że współpraca działa. Wyślij przed pierwszym dniem." }
+        { "t": "Spisz zasady okresu próbnego na pół strony", "d": "Cztery tygodnie, trzy zadania, rozmowa po dwóch tygodniach i decyzja na końcu. Zapisz, po czym obie strony poznają, że współpraca działa. Wyślij przed pierwszym dniem." },
+        { "t": "Nadaj dostępy przez osobne konta", "d": "Po uzgodnieniu warunków, przed pierwszym dniem pracy. Tam, gdzie narzędzie na to pozwala, załóż pomocnikowi własne konto z ograniczonymi uprawnieniami. Haseł nie wysyłaj wiadomością, użyj menedżera haseł. Zapisz listę nadanych dostępów." }
       ]
     },
     {
       "name": "Pierwszy tydzień razem",
       "tasks": [
         { "t": "Przekaż pierwsze zadanie podczas rozmowy na żywo", "star": true, "d": "Spotkanie 45 minut z udostępnionym ekranem. Przejdź instrukcję, pokaż przykład dobrego wyniku i ustal termin. Na koniec poproś, żeby pomocnik własnymi słowami powtórzył, co ma zrobić." },
-        { "t": "Nadaj dostępy przez osobne konta", "d": "Tam, gdzie narzędzie na to pozwala, załóż pomocnikowi własne konto z ograniczonymi uprawnieniami. Haseł nie wysyłaj wiadomością, użyj menedżera haseł. Zapisz listę nadanych dostępów." },
         { "t": "Ustal jeden kanał kontaktu i godziny odpowiedzi", "d": "Wybierzcie jedno miejsce na pytania i ustalcie, kiedy każde z was odpowiada. Na przykład: pytania do 10:00, odpowiedź tego samego dnia. Sprawy pilne telefonicznie." },
         { "t": "Umów 15 minut na sprawdzenie w środku tygodnia", "d": "Krótka rozmowa w środę: co zrobione, gdzie się zatrzymało, czego brakuje w instrukcji. Lepiej złapać nieporozumienie po dwóch dniach niż po oddaniu całej pracy." },
         { "t": "Oceń pierwszy wynik i powiedz, co poprawić", "d": "Sprawdź pracę według warunków odbioru. Powiedz o dwóch rzeczach dobrych i jednej do zmiany, na konkretnym przykładzie. Uwagi zapisz w instrukcji, żeby nie wracały." }
@@ -148,32 +147,32 @@
       ]
     },
     {
-      "name": "Decyzja po okresie próbnym",
+      "name": "Ostatni tydzień próby",
       "tasks": [
-        { "t": "Podejmij decyzję: zostajecie razem czy kończycie", "star": true, "d": "Usiądź z liczbami i notatkami i zapisz decyzję jednym zdaniem. Przeciąganie próby o kolejny miesiąc rzadko cokolwiek zmienia. Jeśli się wahasz, sprawdź, czy problemem jest osoba, czy zakres." },
-        { "t": "Policz godziny odzyskane w czterech tygodniach", "d": "Od czasu trzech oddanych zadań odejmij minuty, które poszły na tłumaczenie i sprawdzanie. Porównaj ostatni tydzień z pierwszym. Liczy się kierunek." },
-        { "t": "Zestaw koszt pomocy z odzyskanym czasem", "d": "Kwota wypłacona pomocnikowi podzielona przez odzyskane godziny daje cenę jednej twojej wolnej godziny. Porównaj ją z wartością twojej godziny z tygodnia 2." },
-        { "t": "Powiedz pomocnikowi o decyzji w rozmowie", "d": "Niezależnie od wyniku zadzwoń. Przy dalszej współpracy potwierdź zakres i stawkę. Przy zakończeniu podziękuj, rozlicz się w terminie i odbierz dostępy tego samego dnia." },
-        { "t": "Wróć do osoby rezerwowej, jeśli kończysz współpracę", "d": "Napisz do kandydata z drugiego miejsca i zaproponuj start od tygodnia 7 planu. Instrukcje masz gotowe, więc drugie podejście trwa krócej. Jeśli zostajecie razem, odhacz to zadanie." }
+        { "t": "Ustal, co pomocnik rozstrzyga bez pytania", "star": true, "d": "Spisz 5-7 sytuacji, na przykład przesunięcie terminu spotkania, zakup do określonej kwoty, odpowiedź na typowe pytanie klienta. Powiedz o nich pomocnikowi w rozmowie. W ostatnim tygodniu próby zobaczysz, jak pracuje z większą swobodą." },
+        { "t": "Przenieś wszystkie zlecenia na jedną listę zadań", "d": "Jedno miejsce, w którym widać zadanie, termin i stan. Koniec z poleceniami rozrzuconymi po wiadomościach. Gotowe, gdy oboje wiecie, gdzie zajrzeć rano." },
+        { "t": "Policz godziny odzyskane w czterech tygodniach", "d": "Pod koniec tygodnia od czasu trzech oddanych zadań odejmij minuty, które poszły na tłumaczenie i sprawdzanie. Porównaj ostatni tydzień z pierwszym. Liczy się kierunek." },
+        { "t": "Zestaw koszt pomocy z odzyskanym czasem", "d": "Kwota wypłacona pomocnikowi podzielona przez odzyskane godziny daje cenę jednej twojej wolnej godziny. Porównaj ją z wartością twojej godziny z tygodnia 2. Te liczby bierzesz w poniedziałek do decyzji." }
       ]
     },
     {
-      "name": "Stały rytm współpracy",
+      "name": "Decyzja i stały rytm",
       "tasks": [
-        { "t": "Ustal stałe cotygodniowe spotkanie na 30 minut", "star": true, "d": "Ten sam dzień i godzina co tydzień. Porządek: co zrobione, co na ten tydzień, co blokuje. Wpisz jako cykliczne w kalendarzu i nie odwołuj przez pierwsze dwa miesiące." },
-        { "t": "Przenieś wszystkie zlecenia na jedną listę zadań", "d": "Jedno miejsce, w którym widać zadanie, termin i stan. Koniec z poleceniami rozrzuconymi po wiadomościach. Gotowe, gdy oboje wiecie, gdzie zajrzeć rano." },
-        { "t": "Ustal, co pomocnik rozstrzyga bez pytania", "d": "Spisz 5-7 sytuacji, na przykład przesunięcie terminu spotkania, zakup do określonej kwoty, odpowiedź na typowe pytanie klienta. Każda taka zgoda to mniej przerw w twoim dniu." },
+        { "t": "Podejmij decyzję: zostajecie razem czy kończycie", "star": true, "d": "Cztery tygodnie próby minęły. Usiądź z liczbami z zeszłego tygodnia i notatkami i zapisz decyzję jednym zdaniem. Przeciąganie próby o kolejny miesiąc rzadko cokolwiek zmienia. Jeśli się wahasz, sprawdź, czy problemem jest osoba, czy zakres." },
+        { "t": "Powiedz pomocnikowi o decyzji w rozmowie", "d": "Niezależnie od wyniku zadzwoń. Przy dalszej współpracy potwierdź zakres i stawkę. Przy zakończeniu podziękuj, rozlicz się w terminie i odbierz dostępy tego samego dnia." },
+        { "t": "Wróć do osoby rezerwowej, jeśli kończysz współpracę", "d": "Napisz do kandydata z drugiego miejsca i zaproponuj start od tygodnia 7 planu. Instrukcje masz gotowe, więc drugie podejście trwa krócej. Jeśli zostajecie razem, odhacz to zadanie." },
+        { "t": "Ustal stałe cotygodniowe spotkanie na 30 minut", "d": "Ten sam dzień i godzina co tydzień. Porządek: co zrobione, co na ten tydzień, co blokuje. Wpisz jako cykliczne w kalendarzu i nie odwołuj przez pierwsze dwa miesiące." },
         { "t": "Wprowadź zasadę pytań zbiorczych raz dziennie", "d": "Pomocnik zbiera pytania i wysyła je o jednej porze. Ty odpowiadasz na wszystkie naraz. Wyjątkiem są sprawy, które blokują pracę na dłużej niż dwie godziny." }
       ]
     },
     {
       "name": "Odzyskany czas i co dalej",
       "tasks": [
-        { "t": "Zarezerwuj odzyskane godziny w kalendarzu", "star": true, "d": "Wpisz na stałe bloki na to, po co zaczynałeś: sprzedaż, praca nad ofertą albo wolne popołudnie. Czas, który nie ma przeznaczenia, w dwa tygodnie zapełni się drobiazgami." },
+        { "t": "Zarezerwuj odzyskane godziny w kalendarzu", "star": true, "d": "Wpisz na stałe bloki na to, co zapisane w tygodniu 1: sprzedaż, praca nad ofertą albo wolne popołudnie. Czas, który nie ma przeznaczenia, w dwa tygodnie zapełni się drobiazgami." },
         { "t": "Wybierz kolejne trzy zadania do oddania", "d": "Wróć do listy z tygodnia 1. Wybierz trzy następne pozycje i zaplanuj, kiedy nagrasz każdą z nich. Jedno nowe zadanie co dwa tygodnie to rozsądne tempo." },
         { "t": "Rozlicz pierwszy pełny miesiąc w terminie", "d": "Sprawdź godziny, zapłać w ustalonym dniu i przekaż dokumenty księgowej. Terminowa płatność to najtańszy sposób, żeby dobra osoba chciała zostać." },
         { "t": "Ustal, co się dzieje, gdy pomocnik jest nieobecny", "d": "Zapisz, które zadania mogą poczekać, a które wracają do ciebie. Ustalcie, z jakim wyprzedzeniem zgłasza się urlop. Dzięki instrukcjom zastępstwo jest możliwe." },
-        { "t": "Podsumuj 12 tygodni na jednej stronie", "d": "Zapisz: co oddałeś, ile godzin tygodniowo odzyskałeś, ile to kosztuje i co zrobiłbyś inaczej. Te notatki skrócą szukanie następnej osoby." }
+        { "t": "Podsumuj 12 tygodni na jednej stronie", "d": "Zapisz: które zadania są oddane, ile godzin tygodniowo wraca do ciebie, ile to kosztuje i co warto zrobić inaczej. Te notatki skrócą szukanie następnej osoby." }
       ]
     }
   ]

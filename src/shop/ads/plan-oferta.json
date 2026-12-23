@@ -2,10 +2,10 @@
   "audience": "Freelancerzy i jednoosobowe firmy usługowe: projektowanie, marketing, IT, szkolenia, doradztwo. Osoby zainteresowane pozyskiwaniem klientów, wyceną usług i prowadzeniem własnej działalności.",
   "hooks": [
     { "angle": "Problem", "text": "Kiedy na pytanie „czym się zajmujesz” za każdym razem odpowiadasz inaczej, klient nie wie, co ma kupić." },
-    { "angle": "Pytanie", "text": "Ile wycen napisanych od zera wysłałeś w tym roku i ile z nich wróciło z odpowiedzią?" },
+    { "angle": "Pytanie", "text": "Ile wycen pisanych od zera poszło od ciebie w tym roku i ile z nich wróciło z odpowiedzią?" },
     { "angle": "Kontrariański", "text": "Szeroka oferta nie daje więcej zleceń. Daje więcej pytań o wycenę, po których zapada cisza." },
     { "angle": "AI nie zrobi tego za ciebie", "text": "AI napisze ci ofertę w minutę. Nie zadzwoni do klienta i nie powie ceny na głos." },
-    { "angle": "North Star", "text": "Jedno zadanie w tygodniu, które naprawdę przesuwa ofertę do przodu. Reszta tylko je przygotowuje." },
+    { "angle": "North Star", "text": "Jedno zadanie w tygodniu, które naprawdę przesuwa ofertę do przodu. Reszta zadań mu pomaga." },
     { "angle": "Lista", "text": "Dla kogo, co, za ile, na kiedy i jaki masz dowód. Pięć rzeczy, które mieszczą się na jednej stronie." },
     { "angle": "Koszt zwłoki", "text": "Każda wycena pisana od nowa to wieczór, którego nikt ci nie zapłaci." },
     { "angle": "Prosto z mostu", "text": "12 tygodni, jedna usługa, jedna cena, minimum pięć rozmów z klientami. Plan za 19 zł." }
@@ -20,7 +20,7 @@
     },
     {
       "angle": "AI nie zrobi tego za ciebie",
-      "primary": "Tekst oferty da się dziś wygenerować w minutę.\n\nTrudniejsze jest to, czego nie zrobi żadne narzędzie: telefon do byłego klienta z pytaniem, po co cię wynajął. Cena powiedziana na głos bez „ale możemy porozmawiać”. Prośba o decyzję.\n\nW tym planie właśnie te zadania są oznaczone gwiazdką. Jedno na tydzień, przez 12 tygodni. Pozostałe zadania je przygotowują.\n\nGotowy plan kosztuje 19 zł jednorazowo i od razu trafia do kalendarza w Planline.",
+      "primary": "Tekst oferty da się dziś wygenerować w minutę.\n\nTrudniejsze jest to, czego nie zrobi żadne narzędzie: telefon do byłego klienta z pytaniem, po co cię wynajął. Cena powiedziana na głos bez „ale możemy porozmawiać”. Prośba o decyzję.\n\nW tym planie właśnie takie zadania są oznaczone gwiazdką. Jedno na tydzień, przez 12 tygodni. Pozostałe zadania tygodnia mu pomagają.\n\nGotowy plan kosztuje 19 zł jednorazowo i od razu trafia do kalendarza w Planline.",
       "headline": "AI napisze ofertę. Ty ją sprawdzisz.",
       "description": "12 tygodni, jedno ważne zadanie na tydzień",
       "cta": "Dowiedz się więcej"

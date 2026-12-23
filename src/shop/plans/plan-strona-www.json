@@ -63,29 +63,29 @@
     {
       "name": "Jedna usługa, jeden klient",
       "tasks": [
-        { "t": "Wybierz jedną usługę i jednego klienta, dla których powstaje strona", "star": true, "d": "Zapisz jedno zdanie: „Ta strona jest dla [kto], który potrzebuje [co]”. Jeśli wpisujesz dwie grupy, wybierz tę, z którą pracuje ci się najlepiej. Bez tej decyzji każdy kolejny tydzień będzie pisaniem dla wszystkich." },
-        { "t": "Wypisz 10 ostatnich zleceń i zaznacz trzy najlepsze", "d": "Przy każdym zleceniu zapisz: kto, co, za ile, jak się pracowało. Zaznacz trzy, które chcesz powtarzać. To one podpowiedzą, o jakiej usłudze ma być strona. Zajmie ci to około 30 minut." },
+        { "t": "Wybierz jedną usługę i jednego klienta, dla których powstaje strona", "star": true, "d": "Zapisz jedno zdanie: „Ta strona jest dla [kto], który potrzebuje [co]”. Pomyśl o zleceniach, które chcesz powtarzać. Jeśli wpisujesz dwie grupy, wybierz tę, z którą pracuje ci się najlepiej. Bez tej decyzji każdy kolejny tydzień będzie pisaniem dla wszystkich." },
+        { "t": "Sprawdź swój wybór na 10 ostatnich zleceniach", "d": "Przy każdym zleceniu zapisz: kto, co, za ile, jak się pracowało. Zaznacz trzy, które chcesz powtarzać. Jeśli nie pasują do zdania z poniedziałku, popraw zdanie teraz. Zajmie ci to około 30 minut." },
         { "t": "Sprawdź, skąd przyszły zapytania z ostatnich 6 miesięcy", "d": "Przejrzyj skrzynkę i wiadomości. Policz, ile zapytań przyszło z polecenia, ile ze strony, ile z mediów społecznościowych. Zapisz liczby, bo w tygodniu 11 do nich wrócisz." },
         { "t": "Zrób test 5 sekund obecnej strony", "d": "Pokaż stronę jednej osobie spoza branży na 5 sekund i zamknij. Zapytaj, czym się zajmujesz i dla kogo. Zapisz odpowiedź dosłownie. Jeśli nie masz strony, pokaż profil w mediach społecznościowych." },
-        { "t": "Zapisz jedno działanie, które ma wykonać odwiedzający", "d": "Wybierz jedno: formularz, telefon albo rezerwacja rozmowy. Strona usługi ma jeden cel. Jeśli zostawisz trzy drogi kontaktu o równej wadze, większość osób nie wybierze żadnej." }
+        { "t": "Umów 3 rozmowy z klientami i przygotuj 6 pytań", "d": "Napisz do trzech klientów z prośbą o 15 minut w przyszłym tygodniu. Pytania otwarte, na jednej kartce, na przykład: jak wyglądały wcześniejsze próby, co powstrzymywało przed kontaktem, co się zmieniło po współpracy." }
       ]
     },
     {
       "name": "Słowa klienta",
       "tasks": [
-        { "t": "Porozmawiaj z 3 klientami o tym, dlaczego wybrali ciebie", "star": true, "d": "Zadzwoń albo umów 15 minut. Pytaj, co się działo, zanim się zgłosili, czego się obawiali i co ich przekonało. Notuj dosłowne zdania. To z nich powstanie nagłówek, nie z twojej głowy." },
-        { "t": "Przygotuj 6 pytań do rozmów z klientami", "d": "Na przykład: Jak wyglądały wcześniejsze próby. Co powstrzymywało przed kontaktem. Co się zmieniło po współpracy. Pytania otwarte, bez podpowiadania odpowiedzi. Zmieść je na jednej kartce." },
+        { "t": "Porozmawiaj z 3 klientami o tym, dlaczego wybrali ciebie", "star": true, "d": "Zacznij od pierwszej umówionej rozmowy, kolejne odbądź w tym tygodniu. Pytaj, co się działo przed zgłoszeniem, jakie były obawy i co przekonało. Notuj dosłowne zdania. To z nich powstanie nagłówek, nie z twojej głowy." },
         { "t": "Załóż plik „Słowa klienta” i wpisz 20 cytatów", "d": "Zbierz zdania z rozmów, maili, opinii i wiadomości. Wpisuj bez poprawiania stylu. Podziel na trzy grupy: problem, obawa, efekt. Gotowe, gdy masz co najmniej 20 pozycji." },
         { "t": "Przejrzyj 5 stron z twojej branży", "d": "Zapisz, co wszyscy mówią tak samo, na przykład „indywidualne podejście”. Tych zdań u siebie nie użyjesz. Zanotuj też jedną rzecz, którą ktoś pokazał wyjątkowo jasno." },
-        { "t": "Spisz 5 pytań, które klienci zadają przed zakupem", "d": "Sięgnij do maili i rozmów. Zwykle chodzi o cenę, czas, zakres i to, co będzie potrzebne od klienta. Te pytania wrócą w tygodniu 5 jako sekcja pytań i odpowiedzi." }
+        { "t": "Spisz 5 pytań, które klienci zadają przed zakupem", "d": "Sięgnij do maili i rozmów. Zwykle chodzi o cenę, czas, zakres i to, co będzie potrzebne od klienta. Te pytania wrócą w tygodniu 5 jako sekcja pytań i odpowiedzi." },
+        { "t": "Napisz 10 wersji nagłówka strony", "d": "Każda wersja mówi, co klient dostaje i dla kogo to jest. Korzystaj z pliku „Słowa klienta”. Pisz szybko, 20 minut, bez oceniania. Potem skreśl siedem najsłabszych. Trzy pozostałe pokażesz ludziom w poniedziałek." }
       ]
     },
     {
       "name": "Nagłówek i obietnica",
       "tasks": [
-        { "t": "Pokaż nagłówek 5 osobom z grupy klientów i wybierz jeden", "star": true, "d": "Wyślij trzy najlepsze wersje do pięciu osób podobnych do twojego klienta. Zapytaj, co rozumieją, że dostaną. Wygrywa wersja, którą potrafią powtórzyć własnymi słowami, nie ta, która podoba się tobie." },
-        { "t": "Napisz 10 wersji nagłówka strony", "d": "Każda wersja mówi, co klient dostaje i dla kogo to jest. Korzystaj z pliku „Słowa klienta”. Pisz szybko, 20 minut, bez oceniania. Dopiero potem skreśl siedem najsłabszych." },
+        { "t": "Pokaż nagłówek 5 osobom z grupy klientów i wybierz jeden", "star": true, "d": "Wyślij trzy wersje z zeszłego tygodnia do pięciu osób podobnych do twojego klienta. Zapytaj, co rozumieją, że dostaną. Wygrywa wersja, którą potrafią powtórzyć własnymi słowami, nie ta, która podoba się tobie." },
         { "t": "Dopisz podtytuł: dla kogo, co i w jakim czasie", "d": "Jedno lub dwa zdania pod nagłówkiem. Konkret zamiast przymiotników: ile trwa, co powstaje, jak wygląda start. Sprawdź, czy na telefonie mieści się na pierwszym ekranie razem z przyciskiem." },
+        { "t": "Zapisz jedno działanie, które ma wykonać odwiedzający", "d": "Wybierz jedno: formularz, telefon albo rezerwacja rozmowy. Strona usługi ma jeden cel. Trzy drogi kontaktu o równej wadze utrudniają wybór i część osób nie wybierze żadnej." },
         { "t": "Ustal tekst przycisku i co się dzieje po kliknięciu", "d": "Przycisk nazywa działanie, na przykład „Umów bezpłatną rozmowę” albo „Zapytaj o termin”. Unikaj samego „Wyślij”. Zapisz też jedno zdanie pod przyciskiem: kiedy i jak odpowiesz." },
         { "t": "Napisz sekcję „Jak to działa” w 3 krokach", "d": "Od pierwszego kontaktu do oddania pracy. Każdy krok to jedno zdanie i orientacyjny czas. Klient ma zobaczyć, że współpraca jest prosta i wie, czego się spodziewać." }
       ]
@@ -93,11 +93,11 @@
     {
       "name": "Dowody",
       "tasks": [
-        { "t": "Poproś 5 klientów o opinię", "star": true, "d": "Napisz do każdego osobno, po imieniu, z trzema pytaniami pomocniczymi. Zapytaj o zgodę na imię, nazwisko i firmę. Celem są co najmniej 3 opinie na stronie. Wyślij wszystkie prośby jednego dnia." },
-        { "t": "Przygotuj 3 pytania, które ułatwiają napisanie opinii", "d": "Jaka była sytuacja przed współpracą. Co konkretnie się zmieniło. Komu warto polecić tę usługę. Odpowiedzi na te trzy pytania składają się na opinię, która coś mówi, a nie tylko chwali." },
+        { "t": "Poproś 5 klientów o opinię", "star": true, "d": "Napisz do każdego osobno, po imieniu. Dołącz trzy pytania: jaka była sytuacja przed współpracą, co konkretnie się zmieniło, komu warto polecić tę usługę. Zapytaj o zgodę na imię, nazwisko i firmę. Wyślij wszystkie prośby jednego dnia." },
         { "t": "Opisz jedno zlecenie: sytuacja, działanie, efekt", "d": "Pół strony tekstu. Zacznij od problemu klienta jego słowami, potem co zostało zrobione, na końcu co się zmieniło. Podawaj tylko prawdziwe liczby i poproś klienta o zgodę na publikację." },
         { "t": "Zbierz fakty o sobie, które da się sprawdzić", "d": "Lata praktyki, liczba zrealizowanych zleceń, uprawnienia, branże klientów. Tylko prawdziwe dane. Wybierz trzy najmocniejsze i zapisz każdy w jednej linijce. Trafią pod nagłówek." },
-        { "t": "Zrób zdjęcie siebie przy pracy", "d": "Światło dzienne, telefon, ty w miejscu, w którym pracujesz. Zdjęcie z banku zdjęć obniża zaufanie. Zrób 20 ujęć i wybierz jedno poziome oraz jedno pionowe." }
+        { "t": "Zrób zdjęcie siebie przy pracy", "d": "Światło dzienne, telefon, ty w miejscu, w którym pracujesz. Zdjęcie z banku zdjęć obniża zaufanie. Zrób 20 ujęć i wybierz jedno poziome oraz jedno pionowe." },
+        { "t": "Zadzwoń do klientów, którzy nie odpisali na prośbę o opinię", "d": "Pod koniec tygodnia zaproponuj 5 minut przez telefon zamiast pisania. Zadaj te same trzy pytania, spisz odpowiedź i wyślij ją do akceptacji. Celem są co najmniej 3 opinie ze zgodą na publikację." }
       ]
     },
     {
@@ -107,34 +107,34 @@
         { "t": "Opisz, co dokładnie klient dostaje", "d": "Lista 4-6 konkretnych elementów usługi: co powstaje, ile spotkań, ile poprawek, w jakim terminie. Pisz językiem efektu. Gotowe, gdy klient może to porównać z inną ofertą bez dopytywania." },
         { "t": "Opisz, co się dzieje po wysłaniu formularza", "d": "Trzy zdania: kiedy odpowiesz, jak wygląda pierwsza rozmowa, do czego klient się nie zobowiązuje. To obniża obawę przed kliknięciem bardziej niż kolejny akapit o tobie." },
         { "t": "Napisz odpowiedzi na 5 pytań przed zakupem", "d": "Weź pytania z tygodnia 2. Odpowiadaj krótko i uczciwie, także wtedy, gdy odpowiedź brzmi „to zależy”. Podaj wtedy, od czego zależy. Każda odpowiedź do czterech zdań." },
-        { "t": "Dopisz sekcję „Dla kogo to nie jest”", "d": "Dwa lub trzy zdania o tym, komu nie pomożesz albo z kim nie pracujesz. Odsiewa zapytania, które i tak nie skończą się zleceniem, i dodaje wiarygodności reszcie strony." }
+        { "t": "Złóż tekst w jednym dokumencie w kolejności sekcji", "d": "Nagłówek, dowody, problem, jak to działa, co dostajesz, opinie, cena, pytania, formularz. Na razie bez grafiki. Tekst ma się bronić w zwykłym dokumencie. W poniedziałek czytasz go komuś na głos." }
       ]
     },
     {
       "name": "Cały tekst strony",
       "tasks": [
-        { "t": "Przeczytaj cały tekst na głos osobie spoza branży", "star": true, "d": "Czytaj od nagłówka do formularza. Proś, żeby przerywała, gdy czegoś nie rozumie albo zaczyna się nudzić. Zaznacz te miejsca i popraw je tego samego dnia. To 30 minut, które oszczędzają tygodnie zgadywania." },
-        { "t": "Złóż tekst w jednym dokumencie w kolejności sekcji", "d": "Nagłówek, dowody, problem, jak to działa, co dostajesz, opinie, cena, pytania, formularz. Na razie bez grafiki. Tekst ma się bronić w zwykłym dokumencie." },
+        { "t": "Przeczytaj cały tekst na głos osobie spoza branży", "star": true, "d": "Weź dokument złożony w zeszłym tygodniu i czytaj od nagłówka do formularza. Proś, żeby słuchacz przerywał, gdy czegoś nie rozumie albo zaczyna się nudzić. Zaznacz te miejsca i popraw je tego samego dnia. To 30 minut zamiast tygodni zgadywania." },
         { "t": "Skróć tekst strony o jedną trzecią", "d": "Sprawdź liczbę słów przed i po. Wyrzuć zdania o tym, że jesteś profesjonalny i rzetelny. Zostaw fakty, przykłady i słowa klientów. Tu AI może pomóc, ale ostatnie czytanie należy do ciebie." },
         { "t": "Zamień żargon na słowa z pliku „Słowa klienta”", "d": "Przejdź tekst zdanie po zdaniu. Każde branżowe określenie zamień na takie, jakiego użył klient w rozmowie. Jeśli termin jest konieczny, wyjaśnij go w pół zdania." },
-        { "t": "Napisz tytuł i opis strony dla wyszukiwarki", "d": "Tytuł do 60 znaków: usługa, dla kogo, ewentualnie miasto. Opis do 155 znaków z jedną korzyścią i zaproszeniem. Te dwa teksty widzi osoba, która szuka cię w Google." }
+        { "t": "Dopisz sekcję „Dla kogo to nie jest”", "d": "Dwa lub trzy zdania o tym, komu nie pomożesz albo z kim nie pracujesz. Odsiewa zapytania, które i tak nie skończą się zleceniem, i dodaje wiarygodności reszcie strony." },
+        { "t": "Napisz tytuł i opis strony dla wyszukiwarki", "d": "Krótki tytuł: usługa, dla kogo, ewentualnie miasto. Opis w jednym lub dwóch zdaniach, z jedną korzyścią i zaproszeniem. Te dwa teksty widzi osoba, która szuka cię w Google." }
       ]
     },
     {
       "name": "Budowa strony",
       "tasks": [
-        { "t": "Postaw roboczą wersję całej strony", "star": true, "d": "Zdecyduj: przebudowa obecnej strony albo nowa podstrona w popularnym kreatorze. Wklej cały tekst i zdjęcia w jeden wieczór. Ma być brzydko, ale kompletnie. Dopieszczanie pierwszej sekcji przez tydzień to typowy błąd." },
-        { "t": "Narysuj układ strony na kartce", "d": "Prostokąty i podpisy, sekcja po sekcji, w wersji na telefon. Zaznacz, gdzie jest przycisk. Rysunek zajmuje 15 minut i chroni przed przestawianiem klocków w kreatorze przez trzy godziny." },
-        { "t": "Ustaw formularz z trzema polami", "d": "Imię, e-mail albo telefon, krótki opis potrzeby. Każde dodatkowe pole zmniejsza liczbę zgłoszeń. Sprawdź, na jaki adres przychodzą wiadomości i czy nie wpadają do spamu." },
+        { "t": "Postaw roboczą wersję całej strony", "star": true, "d": "Zdecyduj: przebudowa obecnej strony albo nowa podstrona w popularnym kreatorze. Naszkicuj na kartce kolejność sekcji w wersji na telefon i wklej cały tekst w jeden wieczór. Ma być brzydko, ale kompletnie. Dopieszczanie pierwszej sekcji przez tydzień to typowy błąd." },
+        { "t": "Ustaw formularz z trzema polami", "d": "Imię, e-mail albo telefon, krótki opis potrzeby. Każde dodatkowe pole to powód, żeby zrezygnować. Sprawdź, na jaki adres przychodzą wiadomości i czy nie wpadają do spamu." },
         { "t": "Dodaj przycisk w trzech miejscach strony", "d": "Na pierwszym ekranie, po opiniach i na końcu. Wszędzie ten sam tekst i ten sam cel. Na telefonie przycisk ma być widoczny bez przewijania i łatwy do trafienia kciukiem." },
-        { "t": "Przygotuj zdjęcia: przytnij i zmniejsz pliki", "d": "Każde zdjęcie poniżej 300 KB, w szerokości dopasowanej do strony. Użyj dowolnego darmowego narzędzia do kompresji. Ciężkie zdjęcia to najczęstszy powód wolnej strony na telefonie." }
+        { "t": "Wstaw zdjęcia: przytnij i zmniejsz pliki", "d": "Każde zdjęcie poniżej 300 KB, w szerokości dopasowanej do strony. Użyj dowolnego darmowego narzędzia do kompresji. Ciężkie zdjęcia to częsty powód wolnej strony na telefonie." },
+        { "t": "Ustaw jeden krój pisma, dwa kolory i odstępy", "d": "Ciemny tekst na jasnym tle, jeden krój pisma, jeden kolor na przyciski. Między sekcjami duży odstęp. Na to wystarczy pół godziny. Ozdobniki i animacje nie pomagają klientowi podjąć decyzji." }
       ]
     },
     {
       "name": "Test na telefonie",
       "tasks": [
         { "t": "Daj stronę 3 osobom do przejścia na telefonie", "star": true, "d": "Usiądź obok albo poproś o nagranie ekranu. Zadanie: „Dowiedz się, ile to kosztuje, i wyślij zapytanie”. Nie podpowiadaj. Zapisz każde miejsce, w którym ktoś się zawahał, i popraw trzy największe." },
-        { "t": "Sprawdź szybkość ładowania strony", "d": "Użyj bezpłatnego narzędzia PageSpeed Insights od Google. Patrz na wynik dla telefonu. Popraw to, co narzędzie wskazuje jako pierwsze, zwykle zdjęcia. Nie goń za wynikiem 100." },
+        { "t": "Sprawdź szybkość ładowania strony", "d": "Użyj bezpłatnego narzędzia Google do pomiaru szybkości stron. Patrz na wynik dla telefonu. Popraw to, co narzędzie wskazuje jako pierwsze, zwykle zdjęcia. Nie goń za wynikiem 100." },
         { "t": "Wyślij testowe zapytanie przez własny formularz", "d": "Z telefonu i z komputera. Sprawdź, czy wiadomość dochodzi, co widzi klient po wysłaniu i czy dostaje potwierdzenie. Ustaw stronę albo komunikat z podziękowaniem i terminem odpowiedzi." },
         { "t": "Dodaj politykę prywatności i informację przy formularzu", "d": "Strona zbiera dane osobowe, więc potrzebujesz polityki prywatności i informacji o przetwarzaniu przy formularzu. Treść skonsultuj z prawnikiem albo skorzystaj z płatnego wzoru od kancelarii." },
         { "t": "Podłącz statystyki i oznacz wysłanie formularza", "d": "Zainstaluj jedno narzędzie do statystyk i ustaw wysłanie formularza jako zdarzenie. Sprawdź własnym wejściem, czy dane się zapisują. Bez tego w tygodniu 11 nie będzie czego analizować." }
@@ -146,18 +146,18 @@
         { "t": "Opublikuj stronę i wyślij link 20 osobom", "star": true, "d": "Opublikuj, nawet jeśli widzisz jeszcze niedoróbki. Napisz osobno do 20 osób: byłych klientów, znajomych z branży, partnerów. Poproś o jedno: komu mogliby ją podesłać. Strona, której nikt nie widzi, niczego cię nie nauczy." },
         { "t": "Podmień link w profilach i w stopce maila", "d": "Media społecznościowe, podpis w poczcie, katalogi firm, oferty w PDF. Wszędzie ten sam adres strony usługi, nie strona główna. Zrób listę miejsc i odhacz każde." },
         { "t": "Zgłoś stronę w Google Search Console", "d": "Załóż bezpłatne konto, potwierdź własność strony i poproś o zindeksowanie adresu. Po kilku dniach sprawdź, czy strona pojawia się po wpisaniu twojego imienia i usługi." },
-        { "t": "Uzupełnij wizytówkę firmy w Google", "d": "Nazwa, kategoria, opis usługi, zdjęcia, link do nowej strony, godziny kontaktu. Jeśli działasz lokalnie, to często pierwsze miejsce, w którym klient cię znajduje." },
-        { "t": "Napisz post o tym, komu i w czym pomagasz", "d": "Nie ogłaszaj „mam nową stronę”. Opisz jeden problem klienta, jak go rozwiązujesz, i dodaj link. Opublikuj tam, gdzie masz najwięcej kontaktów z twojej grupy klientów." }
+        { "t": "Napisz post o tym, komu i w czym pomagasz", "d": "Nie ogłaszaj „mam nową stronę”. Opisz jeden problem klienta, jak go rozwiązujesz, i dodaj link. Opublikuj tam, gdzie masz najwięcej kontaktów z twojej grupy klientów." },
+        { "t": "Wypisz 30 potencjalnych klientów", "d": "Firmy lub osoby pasujące do zdania z tygodnia 1. Przy każdej zapisz, skąd ją znasz i jak się skontaktować. Zacznij od tych, z którymi masz jakikolwiek punkt styku. Do pierwszej dziesiątki piszesz w poniedziałek." }
       ]
     },
     {
       "name": "Pierwszy ruch",
       "tasks": [
-        { "t": "Wyślij stronę 10 potencjalnym klientom z osobistą wiadomością", "star": true, "d": "Trzy zdania: dlaczego piszesz właśnie do tej osoby, w czym możesz pomóc, link. Każda wiadomość pisana osobno, bez kopiowania. Celem jest 10 wysłanych wiadomości do piątku, nie idealna treść." },
-        { "t": "Wypisz 30 potencjalnych klientów", "d": "Firmy lub osoby pasujące do zdania z tygodnia 1. Przy każdej zapisz, skąd ją znasz i jak się skontaktować. Zacznij od tych, z którymi masz jakikolwiek punkt styku." },
+        { "t": "Wyślij stronę 10 potencjalnym klientom z osobistą wiadomością", "star": true, "d": "Pierwsza dziesiątka z listy z zeszłego tygodnia. Trzy zdania: dlaczego piszesz właśnie do tej osoby, w czym możesz pomóc, link. Każda wiadomość pisana osobno, bez kopiowania. Liczy się 10 wysłanych wiadomości, nie idealna treść." },
+        { "t": "Załóż arkusz zapytań i wpisuj każde zgłoszenie", "d": "Kolumny: data, kto, skąd przyszedł, czego chciał, co dalej. Pytaj każdą osobę, jak trafiła na stronę. Po miesiącu zobaczysz, które źródło przynosi zapytania." },
         { "t": "Napisz artykuł odpowiadający na jedno częste pytanie", "d": "Weź pytanie z tygodnia 2, które pada najczęściej. Odpowiedz na 400-600 słów, z przykładem z praktyki. Na końcu link do strony usługi. Opublikuj na stronie albo w mediach społecznościowych." },
-        { "t": "Poproś 2 partnerów o link do twojej strony", "d": "Osoby lub firmy, które obsługują tych samych klientów w innym zakresie. Zaproponuj wzajemne polecenie. Jedno zdanie o tobie i link na ich stronie to stały dopływ pasujących odwiedzin." },
-        { "t": "Załóż arkusz zapytań i wpisuj każde zgłoszenie", "d": "Kolumny: data, kto, skąd przyszedł, czego chciał, co dalej. Pytaj każdą osobę, jak trafiła na stronę. Po miesiącu zobaczysz, które źródło naprawdę działa." }
+        { "t": "Poproś 2 partnerów o link do twojej strony", "d": "Osoby lub firmy, które obsługują tych samych klientów w innym zakresie. Zaproponuj wzajemne polecenie. Jedno zdanie o tobie i link na ich stronie kieruje do ciebie osoby, które już szukają pomocy." },
+        { "t": "Uzupełnij wizytówkę firmy w Google", "d": "Nazwa, kategoria, opis usługi, zdjęcia, link do nowej strony, godziny kontaktu. Jeśli działasz lokalnie, to często pierwsze miejsce, w którym klient cię znajduje." }
       ]
     },
     {
@@ -173,9 +173,9 @@
     {
       "name": "Poprawka i stały przegląd",
       "tasks": [
-        { "t": "Wprowadź wybraną poprawkę i opublikuj nową wersję", "star": true, "d": "Zrób zmianę z tygodnia 11 i opublikuj ją w jednym posiedzeniu. Zapisz datę. Przez kolejne dwa tygodnie nie ruszaj tego miejsca, żeby móc porównać liczby sprzed i po." },
+        { "t": "Wprowadź wybraną poprawkę i opublikuj nową wersję", "star": true, "d": "Najpierw zanotuj wejścia i zapytania z ostatnich dwóch tygodni. Potem zrób zmianę z tygodnia 11 i opublikuj ją w jednym posiedzeniu. Zapisz datę. Przez kolejne dwa tygodnie nie ruszaj tego miejsca, żeby móc porównać liczby." },
         { "t": "Dodaj na stronę nowe opinie i drugi opis zlecenia", "d": "Uzupełnij opinie, które przyszły po tygodniu 4. Jeśli masz świeże zlecenie, opisz je według tego samego układu: sytuacja, działanie, efekt. Dowody starzeją się szybciej niż tekst." },
-        { "t": "Zapisz stan wyjściowy do porównania", "d": "Liczba wejść, zapytań i udział zapytań w wejściach z ostatnich dwóch tygodni. Jedna linijka w arkuszu z datą. Za dwa tygodnie dopiszesz drugą i zobaczysz różnicę." },
+        { "t": "Zaplanuj porównanie liczb dwa tygodnie po zmianie", "d": "Wpisz do kalendarza termin i to, co porównujesz: wejścia, zapytania i udział zapytań w wejściach przed zmianą i po niej. Jedna linijka w arkuszu z datą. Bez tego terminu poprawka zostaje zgadywaniem." },
         { "t": "Ustaw comiesięczny przegląd strony na 30 minut", "d": "Stały termin w kalendarzu, na przykład pierwszy poniedziałek miesiąca. Kolejność: liczby, arkusz zapytań, jedna decyzja o zmianie. Strona usługi nie jest projektem, który się kończy." },
         { "t": "Spisz listę trzech kolejnych testów", "d": "Dwie pozostałe poprawki z tygodnia 11 i jedna nowa. Przy każdej zapisz, co mierzysz i kiedy ją wprowadzisz. Masz gotowy plan pracy nad stroną na następny kwartał." }
       ]

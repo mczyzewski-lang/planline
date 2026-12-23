@@ -2,7 +2,7 @@
   "audience": "Osoby prowadzące jednoosobowe firmy usługowe dla biznesu: agencje jednoosobowe, konsultanci, programiści, projektanci. Zainteresowania: sprzedaż B2B, pozyskiwanie klientów, e-mail marketing.",
   "hooks": [
     { "angle": "Problem", "text": "30 maili z ofertą w załączniku. Zero odpowiedzi. Wniosek: „zimne maile nie działają”." },
-    { "angle": "Pytanie", "text": "Na jaki mail od nieznajomej firmy sam byś odpisał? Raczej nie na ten z plikiem PDF i słowem „synergia”." },
+    { "angle": "Pytanie", "text": "Na jaki mail od nieznajomej firmy odpisujesz? Raczej nie na ten z plikiem PDF i słowem „synergia”." },
     { "angle": "Liczba", "text": "90 słów. Tyle ma mail, na który zajęty właściciel firmy jest w stanie odpowiedzieć z telefonu." },
     { "angle": "Kontrariański", "text": "Lepiej napisać do 20 dobrze wybranych firm niż do 5000 z kupionej bazy." },
     { "angle": "AI nie zrobi tego za ciebie", "text": "AI wygładzi ci zdania. Nie wybierze firm, do których warto napisać, i nie odbierze telefonu, gdy ktoś oddzwoni." },
@@ -13,7 +13,7 @@
   "ads": [
     {
       "angle": "Problem",
-      "primary": "Większość zimnych maili przegrywa, zanim ktokolwiek je otworzy.\n\nIdą do przypadkowych firm, na adres biura. Mają pół strony o nadawcy i załącznik z ofertą. Po jednej próbie bez odpowiedzi autor uznaje, że ta metoda jest nie dla niego.\n\nGotowy plan „Zimne maile, które umawiają rozmowy” układa to inaczej. Najpierw jedna oferta i lista 100 firm z nazwiskami. Potem krótki mail, follow-upy, odpowiedzi i rozmowy. Po drodze zadanie: sprawdzić zasady wysyłki z prawnikiem.\n\n12 tygodni, zadania od razu w kalendarzu Planline. 19 zł jednorazowo.",
+      "primary": "Wiele zimnych maili przegrywa, zanim ktokolwiek je otworzy.\n\nIdą do przypadkowych firm, na adres biura. Mają pół strony o nadawcy i załącznik z ofertą. Po jednej próbie bez odpowiedzi autor uznaje, że ta metoda jest nie dla niego.\n\nGotowy plan „Zimne maile, które umawiają rozmowy” układa to inaczej. Najpierw jedna oferta i lista 100 firm z nazwiskami. Potem krótki mail, follow-upy, odpowiedzi i rozmowy. Po drodze zadanie: sprawdzić zasady wysyłki z prawnikiem.\n\n12 tygodni, zadania od razu w kalendarzu Planline. 19 zł jednorazowo.",
       "headline": "Zimne maile krok po kroku",
       "description": "Plan na 12 tygodni w twoim kalendarzu.",
       "cta": "Zobacz plan"
@@ -27,7 +27,7 @@
     },
     {
       "angle": "AI nie zrobi tego za ciebie",
-      "primary": "Treść maila można dziś wygenerować w kilka sekund. Dlatego skrzynki firm są pełne maili, które brzmią identycznie.\n\nRóżnicę robi to, czego automat nie zrobi: wybór właściwych firm, jedno zdanie, z którego widać, że zajrzałeś na ich stronę, i szybka odpowiedź, kiedy ktoś odpisze.\n\nW tym planie masz na to 12 tygodni i około 60 zadań z opisami: od listy firm i ustawienia skrzynki po rozmowy i analizę liczb. Co tydzień jedno zadanie North Star.\n\nKosztuje 19 zł jednorazowo. Po zakupie zadania czekają w twoim kalendarzu Planline.",
+      "primary": "Treść maila można dziś wygenerować w kilka sekund. Dlatego skrzynki firm są pełne maili, które brzmią identycznie.\n\nRóżnicę robi to, czego automat nie zrobi: wybór właściwych firm, jedno zdanie, z którego widać, że znasz ich stronę, i szybka odpowiedź, kiedy ktoś odpisze.\n\nW tym planie masz na to 12 tygodni i około 60 zadań z opisami: od listy firm i ustawienia skrzynki po rozmowy i analizę liczb. Co tydzień jedno zadanie North Star.\n\nKosztuje 19 zł jednorazowo. Po zakupie zadania czekają w twoim kalendarzu Planline.",
       "headline": "Mail, który nie brzmi jak automat",
       "description": "12 tygodni. Jedno ważne zadanie co tydzień.",
       "cta": "Kup teraz"

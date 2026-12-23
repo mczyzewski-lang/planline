@@ -75,7 +75,7 @@
   "start": "Od lat masz te same stawki i boisz się je ruszyć",
   "goal": "Nowy cennik wdrożony u obecnych klientów i podawany nowym",
   "weeks": 12,
-  "tasks": 52
+  "tasks": 58
  },
  {
   "id": "plan-abonament",
@@ -88,7 +88,7 @@
   "start": "Żyjesz od zlecenia do zlecenia i każdy miesiąc zaczynasz od zera",
   "goal": "Pakiet miesięczny zaproponowany klientom i pierwsze umowy o stałą współpracę",
   "weeks": 12,
-  "tasks": 54
+  "tasks": 57
  },
  {
   "id": "plan-konsultacje",
@@ -101,7 +101,7 @@
   "start": "Ludzie pytają cię o radę, a ty odpowiadasz za darmo",
   "goal": "Konsultacje w stałej ofercie: strona zapisu, cena i pierwsze płatne sesje",
   "weeks": 12,
-  "tasks": 56
+  "tasks": 57
  },
  {
   "id": "plan-linkedin",
@@ -127,7 +127,7 @@
   "start": "Chcesz pisać do firm, ale nie wiesz, do kogo ani co",
   "goal": "Stała wysyłka 40 maili tygodniowo i rozmowy z firmami, które odpisały",
   "weeks": 12,
-  "tasks": 61
+  "tasks": 60
  },
  {
   "id": "plan-polecenia",
@@ -166,7 +166,7 @@
   "start": "Robisz dobrą robotę, ale w Google widać konkurencję, a nie ciebie",
   "goal": "Pełna wizytówka Google, świeże opinie i strona, z której ludzie dzwonią",
   "weeks": 12,
-  "tasks": 56
+  "tasks": 57
  },
  {
   "id": "plan-zagranica",
@@ -179,7 +179,7 @@
   "start": "Pracujesz dla polskich firm i od dawna myślisz o klientach z zagranicy",
   "goal": "Oferta po angielsku, 40 kontaktów na jednym rynku i pierwsze rozmowy",
   "weeks": 12,
-  "tasks": 58
+  "tasks": 60
  },
  {
   "id": "plan-case-study",
@@ -192,7 +192,7 @@
   "start": "Masz zadowolonych klientów, ale na stronie i w ofercie tego nie widać",
   "goal": "Trzy case studies i opinie klientów w ofercie, na stronie i w rozmowach",
   "weeks": 12,
-  "tasks": 59
+  "tasks": 58
  },
  {
   "id": "plan-strona-www",
@@ -244,7 +244,7 @@
   "start": "Wiesz dużo, ale przed kamerą jeszcze cię nie było",
   "goal": "Kanał z 8 filmami, stałym rytmem i jasną drogą do kontaktu",
   "weeks": 12,
-  "tasks": 60
+  "tasks": 62
  },
  {
   "id": "plan-reklamy-meta",
@@ -257,7 +257,7 @@
   "start": "Chcesz spróbować reklam, ale boisz się przepalić budżet",
   "goal": "Pierwsza kampania przetestowana i decyzja, co dalej z reklamami",
   "weeks": 12,
-  "tasks": 57
+  "tasks": 58
  },
  {
   "id": "plan-webinar",
@@ -270,7 +270,7 @@
   "start": "Chcesz zrobić webinar, ale od miesięcy nie ma daty",
   "goal": "Pierwszy webinar poprowadzony na żywo, z ofertą na końcu i kontaktem po emisji",
   "weeks": 12,
-  "tasks": 51
+  "tasks": 52
  },
  {
   "id": "plan-kurs-online",
@@ -283,7 +283,7 @@
   "start": "Masz wiedzę na kurs, ale boisz się nagrać coś, czego nikt nie kupi",
   "goal": "Pierwszy kurs online sprawdzony przedsprzedażą, nagrany i przerobiony z kursantami",
   "weeks": 12,
-  "tasks": 51
+  "tasks": 54
  },
  {
   "id": "plan-produkt-cyfrowy",
@@ -296,7 +296,7 @@
   "start": "Sprzedajesz tylko swój czas i nie masz nic, co da się kupić bez ciebie",
   "goal": "Pierwszy produkt cyfrowy w sprzedaży i opinie od pierwszych kupujących",
   "weeks": 12,
-  "tasks": 53
+  "tasks": 54
  },
  {
   "id": "plan-delegowanie",
@@ -306,10 +306,10 @@
   "productName": "Gotowy plan: pierwsza osoba do pomocy (12 tygodni)",
   "head": "Pierwsza osoba",
   "em": "do pomocy w firmie",
-  "start": "Wszystko robisz sam i brakuje ci na to tygodnia",
+  "start": "Wszystko robisz w pojedynkę i brakuje ci na to tygodnia",
   "goal": "Sprawdzona osoba, która co tydzień przejmuje ode mnie stałe zadania",
   "weeks": 12,
-  "tasks": 56
+  "tasks": 55
  },
  {
   "id": "plan-procesy",
@@ -322,7 +322,7 @@
   "start": "Cała wiedza o firmie siedzi w twojej głowie",
   "goal": "Spisane procesy i tydzień, w którym firma pracuje bez mojego udziału",
   "weeks": 12,
-  "tasks": 51
+  "tasks": 53
  },
  {
   "id": "plan-finanse",
@@ -335,7 +335,7 @@
   "start": "Nie wiesz, ile naprawdę zostaje ci z firmy co miesiąc",
   "goal": "Osobne konto, poduszka, budżet i comiesięczny przegląd liczb firmy",
   "weeks": 12,
-  "tasks": 54
+  "tasks": 55
  },
  {
   "id": "plan-agencja",
@@ -348,7 +348,7 @@
   "start": "Masz więcej zleceń, niż dasz radę wykonać własnymi rękami",
   "goal": "Projekty klientów realizowane przez podwykonawców pod moim nadzorem",
   "weeks": 12,
-  "tasks": 52
+  "tasks": 54
  },
  {
   "id": "plan-90-dni",

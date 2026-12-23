@@ -156,14 +156,14 @@
         { "t": "Opisz jedno zlecenie jako studium przypadku", "d": "Pół strony: punkt wyjścia, co zostało zrobione, efekt w liczbach albo w słowach klienta. Poproś klienta o zgodę na publikację i nazwę firmy." },
         { "t": "Zaktualizuj sekcję wyróżnionych o nowy dowód", "d": "Dodaj studium przypadku i swój najlepszy post. Usuń pozycje, w które nikt nie klika. Odwiedzający profil ma w minutę zobaczyć przykład twojej pracy." },
         { "t": "Zaproś do rozmowy 5 kolejnych osób z arkusza", "d": "Tym razem możesz dołączyć link do studium przypadku. Podaj dwa terminy i jedno zdanie o tym, co rozmówca dostanie z rozmowy." },
-        { "t": "Wróć do rozmówców z otwartym kolejnym krokiem", "d": "Sprawdź w arkuszu, komu obiecałeś wycenę albo materiał i kto miał się odezwać. Napisz dziś do każdego z jedną konkretną propozycją terminu." }
+        { "t": "Wróć do rozmówców z otwartym kolejnym krokiem", "d": "Sprawdź w arkuszu, kto czeka na wycenę albo materiał od ciebie i kto miał się odezwać. Napisz dziś do każdego z jedną konkretną propozycją terminu." },
+        { "t": "Policz drogę od zaproszenia do rozmowy", "d": "Z arkusza: ile zaproszeń, ile przyjętych, ile wiadomości, ile odpowiedzi, ile rozmów. Pięć liczb w jednym wierszu pokaże, gdzie tracisz najwięcej osób. Na ich podstawie podejmiesz decyzję w poniedziałek." }
       ]
     },
     {
       "name": "Co zostaje, co wycinasz",
       "tasks": [
-        { "t": "Zdecyduj, które 2 działania zostają, a z czego rezygnujesz", "star": true, "d": "Na podstawie liczb, nie wrażenia. Jeśli rozmowy biorą się z komentarzy, a nie z postów, przesuń tam czas. Zapisz decyzję jednym zdaniem i trzymaj się jej przez kwartał." },
-        { "t": "Policz drogę od zaproszenia do rozmowy", "d": "Z arkusza: ile zaproszeń, ile przyjętych, ile wiadomości, ile odpowiedzi, ile rozmów. Pięć liczb w jednym wierszu pokaże, gdzie tracisz najwięcej osób." },
+        { "t": "Zdecyduj, które 2 działania zostają, a z czego rezygnujesz", "star": true, "d": "Na podstawie pięciu liczb z zeszłego tygodnia, nie wrażenia. Jeśli rozmowy biorą się z komentarzy, a nie z postów, przesuń tam czas. Zapisz decyzję jednym zdaniem i trzymaj się jej przez kwartał." },
         { "t": "Wybierz 3 najlepsze posty i znajdź, co je łączy", "d": "Patrz na komentarze od osób z grupy docelowej, nie na łączny zasięg. Zapisz wspólny temat i formę. Następne posty pisz w tym kierunku." },
         { "t": "Przerób najlepszy post na nową wersję", "d": "Ten sam temat, inny początek albo inny przykład. Większość twoich kontaktów nie widziała pierwszej wersji, a ty nie musisz wymyślać tematu od zera." },
         { "t": "Popraw nagłówek profilu słowami z rozmów", "d": "Po kilku rozmowach wiesz, jak klienci nazywają swój problem. Jeśli mówią inaczej niż ty w nagłówku, zmień nagłówek na ich słowa." }
@@ -175,7 +175,7 @@
         { "t": "Napisz do 5 osób, z którymi rozmowa ucichła", "star": true, "d": "Bez wyrzutów i bez „przypominam się”. Podaj nową informację, przykład albo pytanie o to, co się u nich zmieniło. Część rozmów wraca właśnie po takim drugim podejściu." },
         { "t": "Spisz swój tygodniowy rozkład pracy z LinkedIn", "d": "Jedna strona: w które dni posty, kiedy komentarze, kiedy wiadomości, kiedy przegląd arkusza. Razem do 3 godzin. Wpisz go do kalendarza jako powtarzające się bloki." },
         { "t": "Uzupełnij bank tematów na następne 12 tygodni", "d": "24 tematy, po 2 na tydzień. Źródła: pytania z rozmów, obiekcje, nowe zlecenia. Lista ma być gotowa, zanim skończy się ten plan." },
-        { "t": "Dodaj 50 nowych osób do listy", "d": "Tym samym sposobem co w trzecim tygodniu, ale już z poprawionym opisem grupy. Łącznie masz 100 osób i zapas zaproszeń na kolejne dwa miesiące." },
+        { "t": "Dodaj 50 nowych osób do listy", "d": "Tym samym sposobem co w drugim tygodniu, ale już z poprawionym opisem grupy. Łącznie masz 100 osób i zapas zaproszeń na kolejne dwa miesiące." },
         { "t": "Ustal jeden cel na kolejny kwartał", "d": "Liczba rozmów w miesiącu, którą jesteś w stanie obsłużyć obok bieżących zleceń. Wpisz ją jako główny cel w Planline i zaplanuj pierwszy tydzień." }
       ]
     }

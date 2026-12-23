@@ -2,11 +2,11 @@
   "audience": "Freelancerzy i jednoosobowe firmy usługowe ze stałymi klientami. Osoby zainteresowane wyceną usług, negocjacjami, finansami małej firmy i prowadzeniem działalności gospodarczej.",
   "hooks": [
     { "angle": "Problem", "text": "ZUS rośnie co roku. Stawka, którą podajesz klientom, pamięta jeszcze stare czasy." },
-    { "angle": "Pytanie", "text": "Kiedy ostatnio zmieniałeś cenę u klienta, z którym pracujesz od lat?" },
+    { "angle": "Pytanie", "text": "Kiedy ostatnio zmieniła się cena u klienta, z którym pracujesz od lat?" },
     { "angle": "Liczba", "text": "Podziel przychód z trzech miesięcy przez wszystkie przepracowane godziny. Ta liczba bywa niemiłą niespodzianką." },
     { "angle": "Kontrariański", "text": "Mail „od stycznia nowe ceny” wysłany do wszystkich naraz to najprostszy sposób, żeby podwyżka się nie udała." },
     { "angle": "AI nie zrobi tego za ciebie", "text": "AI ułoży ci wiadomość o podwyżce. Rozmowy z największym klientem za ciebie nie przeprowadzi." },
-    { "angle": "North Star", "text": "W tym tygodniu jedno zadanie: powiedzieć o nowej cenie dwóm klientom. Wszystko inne to przygotowanie." },
+    { "angle": "North Star", "text": "W tym tygodniu jedno zadanie: powiedzieć o nowej cenie dwóm klientom. Reszta zadań temu pomaga." },
     { "angle": "Koszt zwłoki", "text": "Każdy miesiąc na starej stawce to faktura, której różnicy już nie odzyskasz." },
     { "angle": "Historia", "text": "Trzy lata ta sama stawka. Potem jedna tabela, sześć tygodni przygotowań i pierwsza rozmowa o cenie." }
   ],
@@ -20,14 +20,14 @@
     },
     {
       "angle": "Obawa",
-      "primary": "Co, jeśli klient odejdzie po podwyżce?\n\nW tym planie liczysz to z góry. Dzielisz klientów na trzy grupy, sprawdzasz, co się stanie w najgorszym wariancie, i ustalasz granicę ustępstw, zanim powiesz pierwszą kwotę.\n\nNikt uczciwie nie obieca, że zostaną wszyscy. Możesz za to wejść w każdą rozmowę przygotowany, z kolejnością i gotowymi odpowiedziami.\n\n12 tygodni, jedno najważniejsze zadanie na tydzień. 19 zł jednorazowo, plan ląduje w twoim kalendarzu w Planline.",
+      "primary": "Co, jeśli klient odejdzie po podwyżce?\n\nW tym planie liczysz to z góry. Dzielisz klientów na trzy grupy, sprawdzasz, co się stanie w najgorszym wariancie, i ustalasz granicę ustępstw, zanim powiesz pierwszą kwotę.\n\nNikt uczciwie nie obieca, że zostaną wszyscy. Możesz za to wejść w każdą rozmowę z przygotowaniem: z kolejnością i gotowymi odpowiedziami.\n\n12 tygodni, jedno najważniejsze zadanie na tydzień. 19 zł jednorazowo, plan ląduje w twoim kalendarzu w Planline.",
       "headline": "Zanim podasz nową cenę, policz",
       "description": "Gotowy plan na 12 tygodni za 19 zł",
       "cta": "Dowiedz się więcej"
     },
     {
       "angle": "AI nie zrobi tego za ciebie",
-      "primary": "Wiadomość o zmianie cen napiszesz z pomocą AI w pięć minut.\n\nTrudniejsza część zaczyna się potem: zadzwonić, powiedzieć kwotę i datę, zamilknąć. Tego nie da się zlecić.\n\nDlatego w planie te zadania mają gwiazdkę. Jedno na tydzień. Pozostałe zadania je przygotowują: tabela klientów, stawka minimalna, odpowiedzi na „za drogo”, próba rozmowy na głos.\n\nPlan na 12 tygodni kosztuje 19 zł, płacisz raz. Po zakupie zadania są w kalendarzu Planline od najbliższego poniedziałku.",
+      "primary": "Wiadomość o zmianie cen napiszesz z pomocą AI w pięć minut.\n\nTrudniejsza część zaczyna się potem: zadzwonić, powiedzieć kwotę i datę, zamilknąć. Tego nie da się zlecić.\n\nDlatego w planie takie zadania mają gwiazdkę. Jedno na tydzień. Pozostałe zadania im pomagają: tabela klientów, stawka minimalna, odpowiedzi na „za drogo”, próba rozmowy na głos.\n\nPlan na 12 tygodni kosztuje 19 zł, płacisz raz. Po zakupie zadania są w kalendarzu Planline od najbliższego poniedziałku.",
       "headline": "Rozmowa o cenie, do której masz plan",
       "description": "Jedno ważne zadanie na tydzień",
       "cta": "Kup teraz"

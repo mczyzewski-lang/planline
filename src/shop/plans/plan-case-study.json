@@ -33,11 +33,11 @@
   "faq": [
     {
       "q": "Co dokładnie kupuję?",
-      "a": "Plan na 12 tygodni, który od razu po zakupie trafia do Planline jako zadania w kalendarzu. Co tydzień jedno zadanie North Star i 3-4 pomocnicze, każde z opisem, jak je zrobić. Cena to 19 zł, płacisz raz. Start w najbliższy poniedziałek."
+      "a": "Plan na 12 tygodni, który od razu po zakupie trafia do Planline jako zadania w kalendarzu. Co tydzień jedno zadanie North Star i 3-5 pomocniczych, każde z opisem, jak je zrobić. Cena to 19 zł, płacisz raz. Start w najbliższy poniedziałek."
     },
     {
       "q": "Krępuję się prosić klientów o opinie. Jak plan to rozwiązuje?",
-      "a": "Daje gotową kolejność: najpierw najbardziej zadowoleni klienci, krótka wiadomość i cztery pytania, na które łatwo odpowiedzieć. Prośba zajmuje klientowi kilka minut. Większość ludzi chętnie pomaga, gdy wie dokładnie, o co chodzi."
+      "a": "Daje gotową kolejność: najpierw najbardziej zadowoleni klienci, krótka wiadomość i cztery pytania, na które łatwo odpowiedzieć. Prośba zajmuje klientowi kilka minut. Zadowolonemu klientowi łatwiej pomóc, gdy wie dokładnie, o co chodzi."
     },
     {
       "q": "Moi klienci mają umowy o poufności. Czy to ma sens?",
@@ -67,17 +67,17 @@
         { "t": "Spisz 15 realizacji z ostatnich dwóch lat", "d": "Tabela: klient, zakres pracy, efekt, czy macie kontakt, czy jest umowa o poufności. Efekt wpisz nawet w przybliżeniu. Zaznacz dwóch rezerwowych do case studies i dziesięć osób, które w przyszłym tygodniu poprosisz o opinię." },
         { "t": "Zbierz pochwały, które już masz", "d": "Przeszukaj pocztę, komunikatory i media społecznościowe po słowach „dziękuję”, „super”, „polecam”. Zrób zrzuty i wrzuć do jednego folderu. To jeszcze nie opinie do publikacji, bo brakuje zgody." },
         { "t": "Sprawdź w umowach zapisy o poufności", "d": "Przejrzyj umowy z klientami z listy. Zanotuj, gdzie nie wolno podawać nazwy lub wyników. W razie wątpliwości zapytaj prawnika. Tych klientów opiszesz anonimowo albo wcale." },
-        { "t": "Wypisz 3 obawy, z którymi nowy klient najczęściej przychodzi", "d": "Cena, termin, czy zrozumiesz jego branżę, czy efekt się utrzyma. Dowody zbierasz pod te obawy. Opinia, która odpowiada na konkretną wątpliwość, działa lepiej niż dziesięć ogólnych." }
+        { "t": "Wypisz 3 obawy, z którymi nowy klient najczęściej przychodzi", "d": "Cena, termin, czy zrozumiesz jego branżę, czy efekt się utrzyma. Dowody zbierasz pod te obawy. Opinia, która odpowiada na konkretną wątpliwość, działa lepiej niż dziesięć ogólnych." },
+        { "t": "Napisz prośbę o opinię z 4 pytaniami i pytaniem o zgodę", "d": "Kilka zdań zwykłym tonem: po co ci opinia, ile to zajmie, że pokażesz tekst przed publikacją. Pytania: jak było przed współpracą, co budziło wątpliwość, co się zmieniło, komu warto to polecić. Na końcu pytanie o zgodę na imię, nazwisko i firmę." }
       ]
     },
     {
       "name": "Prośby o opinie",
       "tasks": [
-        { "t": "Wyślij prośbę o opinię do 10 klientów", "star": true, "d": "Każda wiadomość osobno, po imieniu, z jednym zdaniem o waszym projekcie. Dołącz cztery pytania i termin, np. do piątku. Wysyłka zajmuje godzinę. Odkładanie jej potrafi zająć rok." },
-        { "t": "Ułóż 4 pytania, na które łatwo odpowiedzieć", "d": "Jak było przed współpracą. Co budziło wątpliwość przed decyzją. Co się zmieniło. Komu byś to polecił. Odpowiedzi układają się same w krótką historię, a nie w puste „polecam”." },
-        { "t": "Napisz wzór prośby o opinię", "d": "Pięć zdań: po co ci opinia, ile to zajmie, pytania, gdzie ją wykorzystasz, że pokażesz tekst przed publikacją. Ton zwykły, jak w twoich codziennych mailach do klienta." },
-        { "t": "Dopisz do prośby pytanie o zgodę na publikację", "d": "Zapytaj wprost, czy możesz podać imię, nazwisko, firmę i zdjęcie, czy samo imię i branżę. Zgoda ma być na piśmie, choćby w mailu. Bez niej opinia zostaje w szufladzie." },
-        { "t": "Załóż tabelę dowodów", "d": "Kolumny: klient, treść opinii, data, zakres zgody, link do zgody, której obawy dotyczy, gdzie użyta. Jedno miejsce na wszystko. Za rok będziesz wiedzieć, co wolno pokazać i komu." }
+        { "t": "Wyślij prośbę o opinię do 10 klientów", "star": true, "d": "Użyj wzoru z zeszłego tygodnia. Każda wiadomość osobno, po imieniu, z jednym zdaniem o waszym projekcie i terminem, np. do piątku. Wysyłka zajmuje godzinę. Odkładanie jej potrafi zająć rok." },
+        { "t": "Załóż tabelę dowodów", "d": "Kolumny: klient, treść opinii, data, zakres zgody, link do zgody, której obawy dotyczy, gdzie użyta. Zgoda ma być na piśmie, choćby w mailu. Wpisuj odpowiedzi, gdy tylko przychodzą. Za rok będziesz wiedzieć, co wolno pokazać i komu." },
+        { "t": "Dopytaj o konkret w pierwszych odpowiedziach", "d": "Gdy opinia jest ogólna, odpisz jednym pytaniem: co dokładnie się zmieniło albo ile czasu to oszczędza. Jedna liczba lub przykład robi z uprzejmej pochwały dowód. Dopisaną odpowiedź wklej do tabeli." },
+        { "t": "Poproś 3 klientów o opinię w miejscu publicznym", "d": "Wizytówka Google, rekomendacja na LinkedIn albo profil branżowy. Wyślij bezpośredni link osobom, które już odpisały. Opinia na cudzej platformie jest bardziej wiarygodna niż ta sama treść na twojej stronie." }
       ]
     },
     {
@@ -85,46 +85,45 @@
       "tasks": [
         { "t": "Zadzwoń do klientów, którzy nie odpisali na prośbę", "star": true, "d": "Zaproponuj 10 minut przez telefon zamiast pisania. Zadaj cztery pytania, notuj ich słowami, potem wyślij spisaną opinię do akceptacji. Wielu klientom łatwiej jest powiedzieć, niż napisać." },
         { "t": "Zredaguj opinie i wyślij każdą do akceptacji", "d": "Skróć do 3-5 zdań, zostaw słowa klienta i konkret. Nie dopisuj niczego, czego nie powiedział. Wyślij z pytaniem, czy w tej formie może się ukazać, i zapisz odpowiedź w tabeli." },
-        { "t": "Poproś 3 klientów o opinię w miejscu publicznym", "d": "Wizytówka Google, rekomendacja na LinkedIn albo profil branżowy. Wyślij bezpośredni link. Opinia na cudzej platformie jest bardziej wiarygodna niż ta sama treść na twojej stronie." },
         { "t": "Poproś o zdjęcie do opinii", "d": "Zwykłe zdjęcie twarzy albo logo firmy. Opinia z twarzą, pełnym nazwiskiem i stanowiskiem wygląda na prawdziwą. Sam inicjał i „klient z Warszawy” budzą podejrzenia." },
-        { "t": "Podziękuj każdemu, kto wystawił opinię", "d": "Osobna, krótka wiadomość albo telefon. Napisz, gdzie opinia się pojawi. Bez prezentów i rabatów w zamian, bo opinia za nagrodę przestaje być uczciwa." }
+        { "t": "Podziękuj każdemu, kto wystawił opinię", "d": "Osobna, krótka wiadomość albo telefon. Napisz, gdzie opinia się pojawi. Bez prezentów i rabatów w zamian, bo opinia za nagrodę przestaje być uczciwa." },
+        { "t": "Umów pierwszą rozmowę do case study i przygotuj 8 pytań", "d": "Zaproponuj klientowi dwa terminy na początek przyszłego tygodnia. Pytania: co się działo wcześniej, co już próbowaliście, dlaczego ja, czego się obawialiście, jak wyglądała praca, co się zmieniło, co was zaskoczyło, komu byście to polecili." },
+        { "t": "Zbierz dane o stanie przed i po z własnych materiałów", "d": "Maile, raporty, zrzuty ekranu, pliki sprzed projektu i po nim. Dla każdego z trzech klientów wypisz trzy liczby lub fakty, które da się pokazać. Na rozmowie poprosisz o ich potwierdzenie." }
       ]
     },
     {
       "name": "Pierwsza rozmowa do case study",
       "tasks": [
-        { "t": "Przeprowadź rozmowę z pierwszym klientem", "star": true, "d": "30 minut, telefon lub wideo, nagranie za zgodą klienta. Pytaj o sytuację przed, moment decyzji, przebieg i efekt. Dopytuj o liczby i przykłady. Najlepsze cytaty padają po pytaniu „a co to dla was zmieniło”." },
-        { "t": "Przygotuj 8 pytań do rozmowy", "d": "Co się działo, zanim się odezwaliście. Co już próbowaliście. Dlaczego ja. Czego się obawialiście. Jak wyglądała praca. Co się zmieniło. Co was zaskoczyło. Komu byście to polecili." },
-        { "t": "Zbierz dane o stanie przed i po z własnych materiałów", "d": "Maile, raporty, zrzuty ekranu, pliki sprzed projektu i po nim. Wypisz trzy liczby lub fakty, które da się pokazać. Na rozmowie poprosisz klienta o ich potwierdzenie." },
-        { "t": "Umów terminy dwóch pozostałych rozmów", "d": "Zaproponuj po dwa terminy w tygodniu 5 i 6. Wyślij od razu zaproszenie do kalendarza. Jeśli któryś klient się wycofał, sięgnij po rezerwowego z tygodnia 1." },
-        { "t": "Przygotuj szablon case study", "d": "Stały układ: tytuł z efektem, klient w dwóch zdaniach, problem, co zrobiliście, efekt w liczbach lub faktach, cytat, co dalej. Jedna strona. Ten sam szablon dla wszystkich trzech." }
+        { "t": "Przeprowadź rozmowę z pierwszym klientem", "star": true, "d": "W terminie umówionym w zeszłym tygodniu: 30 minut, telefon lub wideo, nagranie za zgodą klienta. Pytaj o sytuację przed, moment decyzji, przebieg i efekt. Dopytuj o liczby i przykłady. Dobre cytaty padają często po pytaniu „a co to dla was zmieniło”." },
+        { "t": "Przygotuj szablon case study", "d": "Stały układ: tytuł z efektem, klient w dwóch zdaniach, problem, co zrobiliście, efekt w liczbach lub faktach, cytat, co dalej. Jedna strona. Ten sam szablon dla wszystkich trzech." },
+        { "t": "Napisz szkic pierwszego case study", "d": "400-600 słów według szablonu. Bohaterem jest klient i jego problem, ty jesteś w tle. Pisz z notatek i nagrania najpóźniej dwa dni po rozmowie, póki pamiętasz szczegóły." },
+        { "t": "Wybierz 2 cytaty z nagrania i przepisz je dosłownie", "d": "Jeden o problemie przed, drugi o zmianie po. Wygładź tylko potknięcia językowe. Cytat ma brzmieć jak człowiek, więc zostaw zwykłe słowa klienta." },
+        { "t": "Nadaj case study tytuł z konkretem", "d": "Wzór: kto, co osiągnął, w jakim czasie albo dzięki czemu. Używaj tylko liczb, które klient potwierdził. Jeśli liczb nie ma, nazwij zmianę, np. „z trzech arkuszy do jednego”." },
+        { "t": "Umów terminy dwóch pozostałych rozmów", "d": "Zaproponuj po dwa terminy w tygodniu 5 i 6. Wyślij od razu zaproszenie do kalendarza. Jeśli któryś klient się wycofał, sięgnij po rezerwowego z tygodnia 1." }
       ]
     },
     {
       "name": "Pierwsze case study",
       "tasks": [
-        { "t": "Wyślij klientowi pierwsze case study do akceptacji", "star": true, "d": "Wyślij cały tekst z prośbą o poprawki i zgodę na publikację w ciągu tygodnia. Zaznacz liczby i cytaty do potwierdzenia. Dopiero po odpowiedzi klienta tekst jest dowodem, wcześniej to twoja wersja wydarzeń." },
-        { "t": "Napisz szkic pierwszego case study", "d": "400-600 słów według szablonu. Bohaterem jest klient i jego problem, ty jesteś tym, kto pomógł. Pisz z notatek i nagrania tego samego dnia lub nazajutrz po rozmowie, póki pamiętasz szczegóły." },
-        { "t": "Wybierz 2 cytaty z nagrania i przepisz je dosłownie", "d": "Jeden o problemie przed, drugi o zmianie po. Wygładź tylko potknięcia językowe. Cytat ma brzmieć jak człowiek, więc zostaw zwykłe słowa klienta." },
-        { "t": "Nadaj case study tytuł z konkretem", "d": "Wzór: kto, co osiągnął, w jakim czasie albo dzięki czemu. Używaj tylko liczb, które klient potwierdził. Jeśli liczb nie ma, nazwij zmianę, np. „z trzech arkuszy do jednego”." },
-        { "t": "Przeprowadź rozmowę z drugim klientem", "d": "Te same pytania, 30 minut, nagranie za zgodą. Po pierwszej rozmowie wiesz już, gdzie warto dopytać. Notatki porządkuj od razu po rozłączeniu." }
+        { "t": "Wyślij klientowi pierwsze case study do akceptacji", "star": true, "d": "Wyślij szkic z zeszłego tygodnia z prośbą o poprawki i zgodę na publikację w ciągu tygodnia. Zaznacz liczby i cytaty do potwierdzenia. Dopiero po odpowiedzi klienta tekst jest dowodem, wcześniej to twoja wersja wydarzeń." },
+        { "t": "Przeprowadź rozmowę z drugim klientem", "d": "Te same pytania, 30 minut, nagranie za zgodą. Po pierwszej rozmowie wiesz już, gdzie warto dopytać. Notatki porządkuj od razu po rozłączeniu." },
+        { "t": "Napisz drugie case study", "d": "Według tego samego szablonu, z tytułem i dwoma cytatami. Wybierz inną obawę klienta niż w pierwszym tekście, np. tam termin, tutaj cena. Trzy historie mają odpowiadać na trzy różne wątpliwości." },
+        { "t": "Wprowadź poprawki klienta do pierwszego tekstu", "d": "Gdy tylko wrócą uwagi, nanieś je bez dyskusji o stylu. Jeśli klient skreślił liczbę, usuń ją. Zapisz w tabeli datę i treść zgody na ostateczną wersję." }
       ]
     },
     {
       "name": "Drugie i trzecie case study",
       "tasks": [
         { "t": "Przeprowadź trzecią rozmowę i wyślij drugi tekst do akceptacji", "star": true, "d": "Dwie rzeczy z ludźmi w jednym tygodniu: ostatnia rozmowa i drugi tekst u klienta. Po tym tygodniu wszystkie trzy historie są zebrane, a dwie czekają już tylko na zgodę." },
-        { "t": "Napisz drugie case study", "d": "Według tego samego szablonu. Wybierz inną obawę klienta niż w pierwszym tekście, np. tam termin, tutaj cena. Trzy historie mają odpowiadać na trzy różne wątpliwości." },
+        { "t": "Napisz trzecie case study i wyślij do akceptacji", "d": "Ostatni tekst, ten sam szablon. Wyślij go od razu po napisaniu, nie czekaj na idealną wersję. Klient i tak wprowadzi swoje uwagi." },
         { "t": "Przygotuj wersję anonimową, jeśli klient nie chce nazwy", "d": "Zamiast nazwy podaj branżę, wielkość i region. Liczby zamień na zakresy lub procenty. Usuń szczegóły, po których da się rozpoznać firmę. Tę wersję klient również akceptuje." },
-        { "t": "Dodaj do każdej historii jeden obraz", "d": "Zrzut przed i po, wykres, zdjęcie efektu albo zdjęcie klienta. Sprawdź, czy na obrazie nie ma cudzych danych. Obraz przyciąga wzrok i potwierdza, że historia się wydarzyła." },
-        { "t": "Wprowadź poprawki klienta do pierwszego tekstu", "d": "Nanieś uwagi bez dyskusji o stylu. Jeśli klient skreślił liczbę, usuń ją. Zapisz w tabeli datę i treść zgody na ostateczną wersję." }
+        { "t": "Dodaj do każdej historii jeden obraz", "d": "Zrzut przed i po, wykres, zdjęcie efektu albo zdjęcie klienta. Sprawdź, czy na obrazie nie ma cudzych danych. Obraz przyciąga wzrok i potwierdza, że historia się wydarzyła." }
       ]
     },
     {
       "name": "Publikacja trzech historii",
       "tasks": [
         { "t": "Opublikuj pierwsze zaakceptowane case study na swojej stronie", "star": true, "d": "Osobna podstrona z własnym adresem. Wyślij link klientowi z podziękowaniem. Pozostałe dwa teksty dodajesz, gdy tylko wrócą z akceptacji. Jedna opublikowana historia jest lepsza niż trzy w szkicach." },
-        { "t": "Napisz trzecie case study i wyślij do akceptacji", "d": "Ostatni tekst, ten sam szablon. Wyślij go od razu po napisaniu, nie czekaj na idealną wersję. Klient i tak wprowadzi swoje uwagi." },
         { "t": "Przygotuj krótką wersję każdej historii", "d": "Trzy zdania i jeden cytat: kto, jaki problem, jaki efekt. Zmieści się w ofercie, w mailu i na slajdzie. Długa wersja zostaje na stronie dla tych, którzy chcą szczegółów." },
         { "t": "Zrób z każdego case study plik PDF na jedną stronę", "d": "Czytelny układ, twoje dane kontaktowe na dole. Taki plik dołączysz do oferty albo wyślesz po rozmowie. Nazwij pliki tak, żeby klient wiedział, co otwiera." },
         { "t": "Przypomnij się klientom, którzy nie odesłali akceptacji", "d": "Krótko, po tygodniu ciszy: czy tekst jest w porządku, czy coś zmienić. Zaproponuj 5 minut przez telefon. Bez wyraźnej zgody tekst się nie ukazuje, nawet jeśli termin goni." }
@@ -133,8 +132,8 @@
     {
       "name": "Dowody na stronie",
       "tasks": [
-        { "t": "Wstaw opinie w miejsca, w których klient się waha", "star": true, "d": "Przy cenie opinia o tym, że było warto. Przy formularzu opinia o łatwym początku współpracy. Na górze strony jedno zdanie z efektem. Opublikuj zmiany w tym tygodniu, nawet jeśli układ nie jest idealny." },
-        { "t": "Przypisz każdą opinię do jednej obawy klienta", "d": "Wróć do trzech obaw z tygodnia 1 i do tabeli dowodów. Jeśli na którąś obawę nie masz żadnej opinii, wiesz, o co zapytać następnego klienta." },
+        { "t": "Wstaw opinie w miejsca, w których klient się waha", "star": true, "d": "Przy cenie opinia o tym, że było warto. Przy formularzu opinia o łatwym początku współpracy. Na górze strony jedno zdanie z efektem. Dobieraj według kolumny obaw w tabeli dowodów. Opublikuj od razu, nawet jeśli układ nie jest idealny." },
+        { "t": "Znajdź obawę klienta, na którą nie masz jeszcze opinii", "d": "Wróć do trzech obaw z tygodnia 1 i do tabeli dowodów. Jeśli na którąś nie ma żadnej opinii, zapisz, o co zapytać następnego klienta, i dopisz to pytanie do wzoru prośby." },
         { "t": "Załóż podstronę z realizacjami", "d": "Trzy case studies jako kafelki: tytuł z efektem, branża klienta, jedno zdanie, link. Dodaj ją do menu strony. Nazwa „Realizacje” lub „Efekty” jest jaśniejsza niż „Portfolio”." },
         { "t": "Usuń ze strony opinie bez treści i bez autora", "d": "„Polecam, profesjonalnie” podpisane inicjałem nie pomaga, a zajmuje miejsce. Zostaw mniej opinii, za to z nazwiskiem, firmą i konkretem. Trzy mocne wystarczą." },
         { "t": "Dodaj przy opiniach linki do źródła", "d": "Jeśli opinia jest też w Google lub na LinkedIn, podlinkuj ją. Czytelnik może sprawdzić, że autor istnieje. Opinię, którą da się zweryfikować, traktuje się poważniej." }
@@ -143,28 +142,28 @@
     {
       "name": "Dowody w ofercie",
       "tasks": [
-        { "t": "Wyślij case study 5 osobom, które dostały ofertę i zamilkły", "star": true, "d": "Wybierz historię najbliższą ich branży lub problemowi. Dwa zdania: pomyślałem o was, bo ten klient miał podobną sytuację. Bez nacisku na decyzję. To dobry powód, żeby odezwać się ponownie." },
+        { "t": "Wyślij case study 5 osobom, które dostały ofertę i zamilkły", "star": true, "d": "Wybierz historię najbliższą ich branży lub problemowi. Dwa zdania: przypomniała mi się wasza sytuacja, bo ten klient miał podobną. Bez nacisku na decyzję. To dobry powód, żeby odezwać się ponownie." },
         { "t": "Dodaj sekcję dowodów do wzoru oferty", "d": "Zaraz przed ceną: jedna krótka historia i jedna opinia dopasowana do klienta. Przygotuj trzy warianty do podmiany. Dowód przed ceną zmienia to, jak klient czyta kwotę." },
         { "t": "Dopisz cytat klienta do odpowiedzi na 3 częste obawy", "d": "Zapisz gotowe odpowiedzi na „za drogo”, „nie teraz” i „czy to u nas zadziała”. W każdej jedno zdanie klienta, który miał tę samą wątpliwość. Trzymaj je w notatkach pod ręką." },
-        { "t": "Dodaj link do realizacji w stopce maila", "d": "Jedno zdanie i link, np. „Zobacz, jak pomogłem firmie z branży X”. Każdy mail, który wysyłasz, zaczyna pracować jako cicha wizytówka." }
+        { "t": "Dodaj link do realizacji w stopce maila", "d": "Jedno zdanie i link, np. „Zobacz, jak wyglądała współpraca z firmą z branży X”. Każdy mail, który wysyłasz, zaczyna pracować jako cicha wizytówka." }
       ]
     },
     {
       "name": "Dowody w publikacjach",
       "tasks": [
         { "t": "Opublikuj wpis o jednej historii klienta i oznacz go za zgodą", "star": true, "d": "Na kanale, na którym są twoi klienci. Zacznij od problemu, nie od siebie. Zapytaj klienta wcześniej, czy możesz go oznaczyć. Publiczne mówienie o efektach bywa niewygodne i właśnie dlatego mało kto to robi." },
-        { "t": "Rozpisz jedno case study na 3 krótkie wpisy", "d": "Pierwszy o problemie, drugi o jednej decyzji w trakcie pracy, trzeci o efekcie z cytatem. Zaplanuj je na trzy kolejne tygodnie. Jedna rozmowa z klientem daje materiał na miesiąc." },
-        { "t": "Przygotuj 3 grafiki z cytatami klientów", "d": "Jedno zdanie, imię, nazwisko, firma, zdjęcie. Prosty szablon w darmowym edytorze grafiki. Użyj tylko cytatów, które mają zgodę na publikację w tabeli dowodów." },
         { "t": "Poproś klienta o udostępnienie wpisu", "d": "Wyślij mu link zaraz po publikacji i jedno zdanie prośby. Wpis udostępniony przez klienta trafia do ludzi z jego branży, czyli do firm podobnych do niego." },
-        { "t": "Wyślij jedną historię do swojej listy kontaktów", "d": "Newsletter albo osobne maile do 10-20 byłych i obecnych klientów. Krótka wersja i link do całości. Dawni klienci często wracają, gdy widzą, co robisz dla innych." }
+        { "t": "Rozpisz drugie case study na 3 krótkie wpisy", "d": "Pierwszy o problemie, drugi o jednej decyzji w trakcie pracy, trzeci o efekcie z cytatem. Zaplanuj je na trzy kolejne tygodnie. Jedna rozmowa z klientem daje materiał na miesiąc." },
+        { "t": "Przygotuj 3 grafiki z cytatami klientów", "d": "Jedno zdanie, imię, nazwisko, firma, zdjęcie. Prosty szablon w darmowym edytorze grafiki. Użyj tylko cytatów, które mają zgodę na publikację w tabeli dowodów." },
+        { "t": "Wyślij jedną historię do swojej listy kontaktów", "d": "Newsletter albo osobne maile do 10-20 byłych i obecnych klientów. Krótka wersja i link do całości. To też dobry powód, żeby przypomnieć się dawnym klientom." },
+        { "t": "Przygotuj każdą historię w wersji na 60 sekund", "d": "Cztery zdania: kto, z czym przyszedł, co zrobiliście, co się zmieniło. Zapisz hasłami i powiedz na głos z zegarkiem. Te wersje opowiesz w przyszłym tygodniu w rozmowach z klientami." }
       ]
     },
     {
       "name": "Dowody w rozmowie",
       "tasks": [
-        { "t": "Opowiedz historię klienta w dwóch rozmowach sprzedażowych", "star": true, "d": "Zamiast mówić, co umiesz, powiedz: mieliśmy klienta w podobnej sytuacji. Jeśli nie masz rozmów w tym tygodniu, umów dwie z osobami, które odpisały na case study. Zanotuj reakcję rozmówcy." },
-        { "t": "Przygotuj każdą historię w wersji na 60 sekund", "d": "Cztery zdania: kto, z czym przyszedł, co zrobiliście, co się zmieniło. Zapisz hasłami i powiedz na głos z zegarkiem. Dłuższa opowieść w rozmowie nuży." },
-        { "t": "Dopasuj historie do typów klientów", "d": "Prosta ściąga: komu opowiadasz którą historię i przy jakiej obawie. Trzymaj ją obok notatek do rozmów. Historia z innej branży działa słabiej niż z tej samej." },
+        { "t": "Opowiedz historię klienta w dwóch rozmowach sprzedażowych", "star": true, "d": "Zamiast mówić, co umiesz, powiedz: mieliśmy klienta w podobnej sytuacji, i opowiedz wersję na 60 sekund. Jeśli nie masz rozmów w tym tygodniu, umów dwie z osobami, które odpisały na case study. Zanotuj reakcję rozmówcy." },
+        { "t": "Dopasuj historie do typów klientów", "d": "Po pierwszej rozmowie zrób prostą ściągę: komu opowiadasz którą historię i przy jakiej obawie. Trzymaj ją obok notatek do rozmów. Historia z innej branży działa słabiej niż z tej samej." },
         { "t": "Zapytaj 2 klientów, czy mogą potwierdzić współpracę przez telefon", "d": "Niektórzy nowi klienci chcą porozmawiać z kimś, kto już z tobą pracował. Zapytaj o zgodę z góry i uprzedź, jak często może się to zdarzać. Numer podawaj dopiero na końcowym etapie rozmów." },
         { "t": "Przećwicz odpowiedź na pytanie o doświadczenie", "d": "Na „dla kogo pan to robił” odpowiadasz jedną historią z efektem, a nie listą nazw. Powiedz ją trzy razy na głos. Od teraz ta odpowiedź brzmi za każdym razem tak samo." }
       ]

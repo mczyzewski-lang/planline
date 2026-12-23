@@ -11,7 +11,7 @@
   "goal": "Pierwsza kampania przetestowana i decyzja, co dalej z reklamami",
   "lead": "Dla usługodawcy, który nigdy nie puszczał płatnych reklam. Przez 12 tygodni przygotowujesz jedną ofertę, stronę, piksel i 3 kreacje, robisz test za małe pieniądze i kończysz z policzonym wynikiem oraz decyzją, czy reklamy są dla ciebie.",
   "pains": [
-    "Kliknąłem kiedyś „Promuj post”, zeszło 200 zł i do dziś nie wiem, co z tego miałem.",
+    "Raz kliknięte „Promuj post”, zeszło 200 zł i do dziś nie wiem, co z tego wyszło.",
     "Otwieram Menedżera reklam, widzę sto ustawień i zamykam kartę.",
     "Nie wiem, ile trzeba wydać, żeby w ogóle dało się coś ocenić."
   ],
@@ -33,7 +33,7 @@
   "faq": [
     {
       "q": "Ile muszę wydać na same reklamy?",
-      "a": "Plan kosztuje 19 zł jednorazowo. Budżet reklamowy ustalasz sam w pierwszym tygodniu i płacisz go bezpośrednio Meta. W planie liczysz kwotę testu tak, żeby jej strata cię nie zabolała, i ustawiasz na koncie limit wydatków. Nie podajemy jednej kwoty dla wszystkich, bo koszty różnią się między branżami i miastami."
+      "a": "Plan kosztuje 19 zł jednorazowo. Budżet reklamowy ustalasz samodzielnie w pierwszym tygodniu i płacisz go bezpośrednio Meta. W planie liczysz kwotę testu tak, żeby jej strata cię nie zabolała, i ustawiasz na koncie limit wydatków. Nie podajemy jednej kwoty dla wszystkich, bo koszty różnią się między branżami i miastami."
     },
     {
       "q": "Czy po tym planie będę mieć klientów z reklam?",
@@ -73,9 +73,9 @@
     {
       "name": "Strona docelowa",
       "tasks": [
-        { "t": "Opublikuj stronę docelową z jedną ofertą", "star": true, "d": "Jedna strona, jedna usługa, jeden przycisk. Bez menu i linków w bok. Gotowe, gdy działa pod własnym adresem i da się z niej wysłać zapytanie." },
+        { "t": "Opublikuj stronę docelową z jedną ofertą", "star": true, "d": "Zbuduj na jednym posiedzeniu najprostszą wersję: roboczy nagłówek, trzy zdania o usłudze i jeden przycisk kontaktu. Bez menu i linków w bok. Gotowe, gdy działa pod własnym adresem. Nagłówek, formularz i dowody dopracujesz w kolejnych dniach." },
         { "t": "Napisz nagłówek strony słowami klienta", "d": "Weź najmocniejsze zdanie z listy z pierwszego tygodnia i dopisz, co klient dostaje. Napisz 5 wersji i wybierz tę, którą zrozumie ktoś spoza branży." },
-        { "t": "Dodaj formularz z najwyżej trzema polami", "d": "Imię, telefon albo e-mail i jedno pytanie o potrzebę. Każde dodatkowe pole zmniejsza liczbę zapytań. Wyślij formularz sam i sprawdź, gdzie trafia zgłoszenie." },
+        { "t": "Dodaj formularz z najwyżej trzema polami", "d": "Imię, telefon albo e-mail i jedno pytanie o potrzebę. Każde dodatkowe pole zwykle zmniejsza liczbę zapytań. Wyślij formularz testowo i sprawdź, gdzie trafia zgłoszenie." },
         { "t": "Dodaj dowód, że robisz to naprawdę", "d": "Dwa zdjęcia z pracy, krótki opis jednego zlecenia albo opinia klienta, który się na to zgodził. Tylko prawdziwe rzeczy, podpisane imieniem lub firmą." },
         { "t": "Sprawdź stronę na telefonie od góry do dołu", "d": "Większość osób z reklamy wejdzie z telefonu. Zmierz czas ładowania, przeczytaj nagłówek bez przewijania i kliknij przycisk kciukiem. Popraw to, co się rozjeżdża." }
       ]
@@ -87,14 +87,14 @@
         { "t": "Przygotuj stronę z podziękowaniem po wysłaniu formularza", "d": "Osobny adres z informacją, kiedy i jak się odezwiesz. Ten adres przyda się w przyszłym tygodniu do liczenia zapytań przez piksel." },
         { "t": "Ustal, jak szybko odpowiadasz na zapytania", "d": "Zapisz zasadę, na przykład telefon tego samego dnia do 18:00. Ustaw powiadomienie o nowym zgłoszeniu na telefonie. Zapytanie z reklamy stygnie w kilka godzin." },
         { "t": "Napisz wzór pierwszej odpowiedzi na zapytanie", "d": "Trzy zdania: podziękowanie, jedno pytanie doprecyzowujące i propozycja terminu rozmowy. Zapisz jako szablon w telefonie, żeby wysłać go w minutę." },
-        { "t": "Sprawdź zgody i politykę prywatności na stronie", "d": "Zbierasz dane osobowe, więc strona powinna mówić, kto i po co je przetwarza, oraz pytać o zgodę na pliki cookie. Jeśli nie masz pewności, zapytaj prawnika lub użyj sprawdzonego wzoru." }
+        { "t": "Sprawdź zgody i politykę prywatności na stronie", "d": "Formularz zbiera dane osobowe, a piksel korzysta z plików cookie. Sprawdź, czy strona informuje, kto i po co przetwarza dane. Jakie zgody i zapisy są potrzebne w twoim przypadku, ustal z prawnikiem." },
+        { "t": "Załóż konto firmowe Meta i konto reklamowe", "d": "Zrób to z własnego profilu, pod danymi swojej firmy, z walutą PLN i polską strefą czasową. Ustaw je uważnie, bo późniejsza zmiana bywa kłopotliwa. Konto ma być gotowe przed poniedziałkiem, kiedy instalujesz piksel." }
       ]
     },
     {
       "name": "Konto reklamowe i piksel",
       "tasks": [
-        { "t": "Zainstaluj piksel i potwierdź, że widzi zapytanie", "star": true, "d": "Dodaj kod piksela Meta do strony, wyślij formularz testowy i sprawdź w Menedżerze zdarzeń, czy pojawiło się zdarzenie kontaktu. Bez tego nie ocenisz kampanii." },
-        { "t": "Załóż konto firmowe Meta i konto reklamowe", "d": "Zrób to z własnego profilu, pod danymi swojej firmy, z walutą PLN i polską strefą czasową. Waluty nie da się potem zmienić." },
+        { "t": "Zainstaluj piksel i potwierdź, że widzi zapytanie", "star": true, "d": "Na koncie założonym w zeszłym tygodniu utwórz piksel Meta i dodaj jego kod do strony. Wyślij formularz testowy i sprawdź w narzędziach piksela, czy pojawiło się zdarzenie kontaktu. Bez tego nie ocenisz kampanii." },
         { "t": "Podłącz stronę na Facebooku i profil na Instagramie", "d": "Reklamy wyświetlają się w imieniu strony firmowej. Uzupełnij zdjęcie, opis i dane kontaktowe, bo część osób przed kliknięciem zajrzy na profil." },
         { "t": "Dodaj metodę płatności i limit wydatków konta", "d": "Podepnij kartę firmową i ustaw limit wydatków równy kwocie testu z pierwszego tygodnia. Limit zatrzyma reklamy, nawet jeśli pomylisz się w ustawieniach." },
         { "t": "Włącz dwuetapowe logowanie do konta", "d": "Ustaw potwierdzanie logowania aplikacją lub SMS-em na profilu, z którego zarządzasz reklamami. Przejęte konto reklamowe to częsty i kosztowny kłopot." }
@@ -111,20 +111,21 @@
       ]
     },
     {
-      "name": "Start kampanii",
+      "name": "Kampania gotowa do startu",
       "tasks": [
-        { "t": "Uruchom kampanię z budżetem dziennym", "star": true, "d": "Kliknij „Opublikuj” w Menedżerze reklam. Wcześniej sprawdź trzy rzeczy: budżet dzienny, adres strony docelowej i datę zakończenia po 28 dniach." },
-        { "t": "Utwórz kampanię z celem pozyskiwania kontaktów", "d": "Wybierz cel nastawiony na kontakty i wskaż zdarzenie z piksela jako wynik. Jedna kampania, jeden zestaw reklam. Im prostsza struktura, tym łatwiej przeczytać wynik." },
+        { "t": "Pokaż 3 kreacje trzem osobom, zanim wydasz złotówkę", "star": true, "d": "Wyślij wideo i obie grafiki z tekstami trzem osobom podobnym do twojego klienta. Zapytaj, co jest oferowane i co się stanie po kliknięciu. Niejasne zdania popraw od razu. Po starcie każda poprawka kosztuje budżet i czas." },
+        { "t": "Utwórz kampanię z celem pozyskiwania kontaktów", "d": "Wybierz cel nastawiony na kontakty i wskaż zdarzenie z piksela jako wynik. Jedna kampania, jeden zestaw reklam. Zapisz ją jako szkic i jeszcze nie publikuj. Im prostsza struktura, tym łatwiej przeczytać wynik." },
         { "t": "Ustaw odbiorców: miejsce, wiek i nic więcej", "d": "Wskaż obszar, w którym naprawdę obsługujesz klientów, i zakres wieku. Na start nie zawężaj zainteresowaniami. Przy małym budżecie wąska grupa szybko się wyczerpuje." },
-        { "t": "Dodaj 3 kreacje do jednego zestawu reklam", "d": "Wgraj wideo i obie grafiki z tekstami z zeszłego tygodnia. Obejrzyj podgląd w aktualnościach i w relacjach. Sprawdź, czy nic nie ucina tekstu." },
+        { "t": "Dodaj 3 kreacje do jednego zestawu reklam", "d": "Wgraj do szkicu wideo i obie grafiki z poprawionymi tekstami. Wpisz budżet dzienny z pierwszego tygodnia i datę zakończenia po 28 dniach. Obejrzyj podgląd w aktualnościach i w relacjach. Sprawdź, czy nic nie ucina tekstu." },
         { "t": "Załóż arkusz wyników na 4 tygodnie", "d": "Kolumny: data, wydatek, kliknięcia, zapytania, rozmowy, klienci. Jedna linia na dzień. Liczby z konta wpisujesz ręcznie, żeby je naprawdę zobaczyć." }
       ]
     },
     {
-      "name": "Pierwszy tydzień emisji",
+      "name": "Start i pierwszy tydzień emisji",
       "tasks": [
-        { "t": "Oddzwoń do każdej osoby z reklamy tego samego dnia", "star": true, "d": "Reklama kupuje tylko zapytanie. Klienta robi rozmowa. Dzwoń lub pisz w ciągu kilku godzin i po każdej rozmowie zanotuj w arkuszu, jak się skończyła." },
+        { "t": "Uruchom kampanię z budżetem dziennym", "star": true, "d": "Kampania czeka jako szkic. Sprawdź trzy rzeczy: budżet dzienny, adres strony docelowej i datę zakończenia po 28 dniach. Potem opublikuj ją w Menedżerze reklam. Od tej chwili test trwa i liczy się każdy dzień." },
         { "t": "Sprawdź, czy reklamy przeszły weryfikację", "d": "Dzień po starcie zajrzyj do statusów. Jeśli coś odrzucono, przeczytaj powód, popraw tekst lub grafikę i wyślij ponownie. Nie zakładaj nowego konta." },
+        { "t": "Oddzwoń do każdej osoby z reklamy tego samego dnia", "d": "Reklama kupuje tylko zapytanie. Klienta robi rozmowa. Dzwoń lub pisz w ciągu kilku godzin i po każdej rozmowie zanotuj w arkuszu, jak się skończyła. Ta zasada obowiązuje do końca testu." },
         { "t": "Zaglądaj do wyników raz dziennie przez 5 minut", "d": "Wpisz liczby do arkusza i zamknij kartę. Przez pierwsze 7 dni niczego nie zmieniaj. System uczy się, komu pokazywać reklamy, a każda zmiana cofa tę naukę." },
         { "t": "Odpowiedz na komentarze pod reklamami", "d": "Pytania pod reklamą widzą kolejni odbiorcy. Odpowiadaj rzeczowo w ciągu doby. Obraźliwe komentarze ukryj, a krytyczne zostaw i odpowiedz spokojnie." },
         { "t": "Zapisz, o co pytają osoby z reklamy", "d": "Po każdej rozmowie jedno zdanie: czego nie zrozumiały, co je zaskoczyło, o co dopytywały. Po tygodniu masz listę poprawek do strony i kreacji." }
@@ -143,7 +144,7 @@
       "name": "Druga runda",
       "tasks": [
         { "t": "Opublikuj nową kreację opartą na najlepszej", "star": true, "d": "Weź zwycięską kreację i zmień tylko pierwsze zdanie albo pierwszą sekundę wideo. Dodaj ją do tego samego zestawu. Zmieniasz jedną rzecz, żeby wiedzieć, co zadziałało." },
-        { "t": "Nagraj wideo z odpowiedzią na najczęstszą wątpliwość", "d": "Wybierz pytanie, które padało w rozmowach najczęściej, i odpowiedz na nie w 20 sekund. Mów tak, jak tłumaczysz to klientowi przez telefon." },
+        { "t": "Nagraj wideo z odpowiedzią na najczęstszą wątpliwość", "d": "Wybierz pytanie, które padało w rozmowach najczęściej, i odpowiedz na nie w 20 sekund. Mów tak, jak tłumaczysz to klientowi przez telefon. Dodaj nagranie do zestawu w miejsce wyłączonej kreacji." },
         { "t": "Zmień jeden element strony docelowej", "d": "Jeśli kłopot był po stronie strony, popraw nagłówek albo skróć formularz. Jedna zmiana naraz i data w arkuszu, żeby dało się porównać tydzień przed i po." },
         { "t": "Uzupełnij arkusz o rozmowy i klientów", "d": "Dla każdego zapytania wpisz: była rozmowa czy nie, kupił czy nie, a jeśli nie, to dlaczego. Bez tej kolumny reklamy oceniasz po kliknięciach, a nie po sprzedaży." }
       ]
@@ -151,7 +152,7 @@
     {
       "name": "Powracający odbiorcy",
       "tasks": [
-        { "t": "Zadzwoń do osób, które zostawiły kontakt i zamilkły", "star": true, "d": "Wypisz zapytania bez odpowiedzi z ostatnich 4 tygodni i odezwij się do każdego raz, krótko i bez nacisku. Zapisz, ile osób wróciło do rozmowy." },
+        { "t": "Zadzwoń do osób, które zostawiły kontakt i zamilkły", "star": true, "d": "Wypisz z arkusza zapytania, które od startu kampanii zostały bez odpowiedzi, i odezwij się do każdego raz, krótko i bez nacisku. Zapisz, ile osób wróciło do rozmowy." },
         { "t": "Utwórz grupę odbiorców z osób, które były na stronie", "d": "W koncie reklamowym zbuduj grupę z odwiedzających stronę w ostatnich 30 dniach. Jeśli jest za mała, by ruszyć z reklamą, zapisz jej wielkość i wróć do niej za miesiąc." },
         { "t": "Przygotuj reklamę przypominającą dla tej grupy", "d": "Jedna kreacja z dowodem: opis zlecenia albo opinia za zgodą klienta. Budżet to najwyżej jedna piąta całości. Uruchom tylko wtedy, gdy grupa jest wystarczająco duża." },
         { "t": "Sprawdź, jak często te same osoby widzą reklamy", "d": "Zajrzyj do częstotliwości w raportach. Gdy jedna osoba widzi reklamę wiele razy w tygodniu, kreacja się zużywa i warto ją podmienić." }
@@ -173,7 +174,7 @@
         { "t": "Zdecyduj: zwiększasz, utrzymujesz czy wyłączasz reklamy", "star": true, "d": "Napisz decyzję jednym zdaniem i uzasadnij liczbami z arkusza. Wyłączenie reklam po uczciwym teście to też dobry wynik. Zapisz datę, kiedy do tematu wrócisz." },
         { "t": "Ustal miesięczny budżet i zasadę zatrzymania", "d": "Jeśli kontynuujesz, zapisz kwotę na miesiąc i próg, przy którym wyłączasz kampanię, na przykład koszt zapytania wyższy niż ustalona liczba przez 2 tygodnie." },
         { "t": "Wpisz do kalendarza cotygodniowy przegląd reklam", "d": "Stały termin, 20 minut: liczby do arkusza, jedna decyzja, jedna zmiana. Poza tym terminem nie zaglądasz do panelu, żeby nie poprawiać kampanii pod wpływem jednego dnia." },
-        { "t": "Zapisz instrukcję uruchomienia kampanii na jednej stronie", "d": "Kroki, ustawienia i błędy, które popełniłeś. Za pół roku odtworzysz kampanię w godzinę albo przekażesz ją komuś bez tłumaczenia od zera." },
+        { "t": "Zapisz instrukcję uruchomienia kampanii na jednej stronie", "d": "Kroki, ustawienia i błędy, które zdarzyły się po drodze. Za pół roku odtworzysz kampanię w godzinę albo przekażesz ją komuś bez tłumaczenia od zera." },
         { "t": "Zaplanuj jeden następny test", "d": "Wybierz jedną rzecz do sprawdzenia w kolejnym miesiącu: nową kreację, inną usługę albo inny obszar. Jedną. Zapisz, po czym poznasz, że test się udał." }
       ]
     }

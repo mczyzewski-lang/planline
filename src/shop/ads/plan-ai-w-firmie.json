@@ -3,7 +3,7 @@
   "hooks": [
     { "angle": "Problem", "text": "Pytasz AI o coś raz na kilka dni, dostajesz ogólniki i wracasz do pisania wszystkiego ręcznie." },
     { "angle": "Pytanie", "text": "Wolno ci wkleić maila od klienta do AI? Jeśli nie masz pewności, zacznij od drugiego tygodnia tego planu." },
-    { "angle": "AI nie zrobi tego za ciebie", "text": "AI napisze szkic oferty w dwie minuty. Zadzwonić po trzech dniach i zapytać o decyzję musisz sam." },
+    { "angle": "AI nie zrobi tego za ciebie", "text": "AI napisze szkic oferty w dwie minuty. Telefon po trzech dniach z pytaniem, co jest niejasne, to już twoja część." },
     { "angle": "North Star", "text": "Co tydzień jedno zadanie z gwiazdką. Zawsze takie, którego AI za ciebie nie wykona." },
     { "angle": "Kontrariański", "text": "Lista 100 promptów niczego nie zmieni. Osiem własnych, sprawdzonych na twojej pracy, zmienia tydzień." },
     { "angle": "Lista", "text": "Do oddania: szkice maili, notatki, research, pierwsza wersja oferty. Zostaje: cena, rozmowa, decyzja." },

@@ -11,8 +11,8 @@
   "goal": "Każda rozmowa z klientem kończy się jasnym „tak”, „nie” albo terminem",
   "lead": "Plan dla usługodawców, którzy mają rozmowy z klientami, ale za dużo z nich rozpływa się w ciszy. W 12 tygodni budujesz scenariusz rozmowy, uczysz się mówić cenę, wysyłasz propozycję w 24 godziny i prosisz o decyzję.",
   "pains": [
-    "Rozmowa była miła, klient kiwał głową, wysłałem ofertę i od trzech tygodni cisza.",
-    "Kiedy pada pytanie o cenę, zaczynam się tłumaczyć i sam z siebie daję rabat.",
+    "Rozmowa była miła, klient kiwał głową, oferta poszła i od trzech tygodni cisza.",
+    "Kiedy pada pytanie o cenę, zaczynam się tłumaczyć i bez pytania daję rabat.",
     "Nie wiem, co mówię źle, bo nikt mi nie powiedział, dlaczego wybrał kogoś innego."
   ],
   "outcomes": [
@@ -22,7 +22,7 @@
     "Spisane powody przegranych, poznane w rozmowach z osobami, które nie kupiły."
   ],
   "forWho": [
-    "Sprzedajesz własne usługi i sam prowadzisz rozmowy z klientami.",
+    "Sprzedajesz własne usługi i osobiście prowadzisz rozmowy z klientami.",
     "Masz przynajmniej 2-3 rozmowy w miesiącu, ale za mało z nich kończy się zleceniem.",
     "Nie chcesz sztuczek ani nacisku. Chcesz prowadzić rozmowę spokojnie i wiedzieć, na czym stoisz."
   ],
@@ -64,7 +64,7 @@
       "name": "Gdzie znikają twoje rozmowy",
       "tasks": [
         { "t": "Zadzwoń do 2 osób, które nie kupiły, i zapytaj dlaczego", "star": true, "d": "Powiedz, że niczego nie sprzedajesz i chcesz poprawić sposób pracy. Zapytaj, co przeważyło i czego zabrakło. Słuchaj bez tłumaczenia się. Dziesięć minut takiej rozmowy daje więcej niż domysły." },
-        { "t": "Spisz 10 ostatnich rozmów z klientami i ich wynik", "d": "Arkusz: kto, skąd przyszedł, o czym rozmawialiście, czy wysłałeś ofertę, jak się skończyło. Wpisz też rozmowy bez odpowiedzi. Zajmie to około 40 minut." },
+        { "t": "Spisz 10 ostatnich rozmów z klientami i ich wynik", "d": "Arkusz: kto, skąd przyszedł, o czym rozmawialiście, czy poszła oferta, jak się skończyło. Wpisz też rozmowy bez odpowiedzi. Zajmie to około 40 minut." },
         { "t": "Zaznacz etap, na którym każda rozmowa się urwała", "d": "Przed rozmową, w trakcie, po podaniu ceny, po wysłaniu oferty, przy decyzji. Najczęstszy etap to miejsce, nad którym pracujesz najmocniej przez kolejne tygodnie." },
         { "t": "Policz, ile rozmów kończy się zleceniem", "d": "Rozmowy, wysłane propozycje, zlecenia. Trzy liczby z ostatnich miesięcy. Nie oceniaj ich. To punkt wyjścia, do którego wrócisz w ostatnim tygodniu." },
         { "t": "Zapisz, co mówisz, gdy klient pyta o cenę", "d": "Dosłownie, tak jak pamiętasz z ostatniej rozmowy, razem z „to zależy” i wszystkimi zastrzeżeniami. Zobaczysz na papierze, co słyszy klient." }
@@ -75,79 +75,79 @@
       "tasks": [
         { "t": "Zdecyduj, z kim nie umawiasz rozmowy", "star": true, "d": "Zapisz 3 sygnały, po których odmawiasz albo odsyłasz dalej: budżet poniżej progu, brak osoby decyzyjnej, problem spoza twojej usługi. Zastosuj tę zasadę przy najbliższym zapytaniu." },
         { "t": "Ułóż 4 pytania, które zadajesz przed rozmową", "d": "Czego dotyczy sprawa, na kiedy jest potrzebna, kto podejmuje decyzję, jaki jest przewidziany budżet. Krótko i uprzejmie. Odpowiedzi mówią, jak się przygotować." },
-        { "t": "Dodaj pytania do wiadomości z potwierdzeniem terminu", "d": "Wklej je do formularza kontaktowego albo do maila, którym potwierdzasz spotkanie. Klient odpowiada w dwie minuty, a ty wchodzisz w rozmowę przygotowany." },
-        { "t": "Ustal, jak mówisz o cenie jeszcze przed rozmową", "d": "Jedno zdanie z widełkami albo ceną „od”, które podajesz w odpowiedzi na zapytanie. Kto po nim rezygnuje, i tak by nie kupił. Oszczędzasz godzinę sobie i jemu." },
-        { "t": "Napisz uprzejmą odmowę dla zapytań, które nie pasują", "d": "Trzy zdania: dziękuję, to nie jest coś, w czym pomogę najlepiej, polecam spróbować tam. Gotowy wzór sprawia, że odmowa zajmuje minutę i nie zostawia niesmaku." }
+        { "t": "Dodaj pytania do wiadomości z potwierdzeniem terminu", "d": "Wklej je do formularza kontaktowego albo do maila, którym potwierdzasz spotkanie. Klient odpowiada w dwie minuty, a ty wiesz przed rozmową, o co zapytać." },
+        { "t": "Ustal, jak mówisz o cenie jeszcze przed rozmową", "d": "Jedno zdanie z widełkami albo ceną „od”, które podajesz w odpowiedzi na zapytanie. Kto po nim rezygnuje, raczej nie zdecydowałby się też po rozmowie. Oszczędzasz godzinę sobie i jemu." },
+        { "t": "Napisz uprzejmą odmowę dla zapytań, które nie pasują", "d": "Trzy zdania: dziękuję, to nie jest coś, w czym pomogę najlepiej, polecam spróbować tam. Gotowy wzór sprawia, że odmowa zajmuje minutę i nie zostawia niesmaku." },
+        { "t": "Rozpisz rozmowę na jednej stronie", "d": "Pięć części z czasem: otwarcie 2 minuty, pytania 15, podsumowanie 3, propozycja i cena 5, kolejny krok 5. Przy pytaniach wpisz te, które zadajesz zawsze. To mapa, nie tekst do czytania. W poniedziałek przećwiczysz ją na głos." }
       ]
     },
     {
       "name": "Scenariusz rozmowy",
       "tasks": [
-        { "t": "Przećwicz całą rozmowę na głos z drugą osobą", "star": true, "d": "Poproś znajomego, żeby zagrał klienta przez 20 minut, i nagraj próbę telefonem. Odsłuchaj raz. Usłyszysz, gdzie mówisz za długo i w którym miejscu tracisz wątek." },
-        { "t": "Rozpisz rozmowę na jednej stronie", "d": "Pięć części z czasem: otwarcie 2 minuty, pytania 15, podsumowanie 3, propozycja i cena 5, kolejny krok 5. To mapa, nie tekst do czytania." },
-        { "t": "Napisz otwarcie, które ustawia rozmowę", "d": "Trzy zdania: ile mamy czasu, co chcę zrozumieć, co ustalimy na końcu. Na przykład: na koniec powiemy sobie, czy to ma sens i co dalej. Klient wie, czego się spodziewać." },
-        { "t": "Ułóż 8 pytań o sytuację klienta", "d": "Co się dzieje teraz, od kiedy, co już próbowali, co się stanie, jeśli nic nie zmienią, jak poznają, że jest dobrze. Pytania otwarte, po jednym naraz." },
+        { "t": "Przećwicz całą rozmowę na głos z drugą osobą", "star": true, "d": "Weź stronę rozpisaną w zeszłym tygodniu. Poproś zaufaną osobę, żeby zagrała klienta przez 20 minut, i nagraj próbę telefonem. Odsłuchaj raz. Usłyszysz, gdzie mówisz za długo i w którym miejscu tracisz wątek." },
+        { "t": "Napisz otwarcie, które ustawia rozmowę", "d": "Trzy zdania: ile mamy czasu, co chcę zrozumieć, co ustalimy na końcu. Na przykład: na koniec powiemy sobie, czy to ma sens i co dalej. Popraw to, co w próbie zabrzmiało sztywno." },
+        { "t": "Ułóż 8 pytań o sytuację klienta", "d": "Co się dzieje teraz, od kiedy, co już próbowali, ile ich to kosztuje, co się stanie, jeśli nic nie zmienią, jak poznają, że jest dobrze. Pytania otwarte, po jednym naraz." },
+        { "t": "Przygotuj podsumowanie problemu słowami klienta", "d": "Dwa, trzy zdania zaczynające się od: jeśli dobrze rozumiem. W rozmowie czekasz po nich na potwierdzenie albo poprawkę. Dopiero po „tak, dokładnie” przechodzisz do rozwiązania. Wpisz ten moment do scenariusza." },
         { "t": "Przygotuj kartkę do notatek z rozmowy", "d": "Pola: problem słowami klienta, skutki, kto decyduje, budżet, termin, kolejny krok. Ta sama kartka na każdą rozmowę ułatwi potem pisanie propozycji." }
       ]
     },
     {
       "name": "Pytania zamiast prezentacji",
       "tasks": [
-        { "t": "Przeprowadź rozmowę, w której klient mówi przez większość czasu", "star": true, "d": "Trzymaj się scenariusza: przez pierwsze 15 minut tylko pytasz i notujesz. O sobie mówisz dopiero po podsumowaniu. Po rozmowie oceń uczciwie, kto mówił więcej." },
-        { "t": "Zapytaj, ile kosztuje klienta obecna sytuacja", "d": "W godzinach, pieniądzach, nerwach albo straconych zleceniach. Pozwól mu policzyć to na głos. Cena twojej usługi ma sens dopiero na tle tej liczby." },
-        { "t": "Podsumuj problem słowami klienta, zanim coś zaproponujesz", "d": "Dwa, trzy zdania zaczynające się od: jeśli dobrze rozumiem. Poczekaj na potwierdzenie albo poprawkę. Dopiero po „tak, dokładnie” przechodzisz do rozwiązania." },
-        { "t": "Poproś o zgodę na nagranie i nagraj jedną rozmowę", "d": "Powiedz, że to do twoich notatek, i uszanuj odmowę. Jeśli zgody nie ma, zaraz po rozmowie zapisz z pamięci jej przebieg minuta po minucie." },
-        { "t": "Zapisz 3 zdania klienta, które wykorzystasz w propozycji", "d": "Jego określenia problemu i efektu, dosłownie. Propozycja napisana jego językiem czyta się jak ciąg dalszy rozmowy, a nie jak cennik." }
+        { "t": "Przeprowadź rozmowę, w której klient mówi przez większość czasu", "star": true, "d": "Trzymaj się scenariusza: przez pierwsze 15 minut tylko pytasz i notujesz, także o to, ile kosztuje klienta obecna sytuacja. O sobie mówisz dopiero po podsumowaniu. Po rozmowie oceń uczciwie, kto mówił więcej." },
+        { "t": "Zapisz, ile kosztuje klienta obecna sytuacja", "d": "Zaraz po rozmowie: godziny, pieniądze, nerwy albo stracone zlecenia, tak jak klient policzył to na głos. Cena twojej usługi ma sens dopiero na tle tej liczby. Jeśli nie padła, dopytaj w wiadomości po rozmowie." },
+        { "t": "Zapisz 3 zdania klienta, które wykorzystasz w propozycji", "d": "Jego określenia problemu i efektu, dosłownie. Propozycja napisana jego językiem czyta się jak ciąg dalszy rozmowy, a nie jak cennik." },
+        { "t": "Napisz jedno zdanie, którym podajesz cenę", "d": "Wzór: za (zakres) to (kwota) netto, płatne (jak). Skreśl słowa „niestety”, „tylko” i „mogę jeszcze”. Zdanie ma brzmieć jak informacja, nie jak przeprosiny." },
+        { "t": "Ustal swoją dolną granicę i warunki ustępstwa", "d": "Kwota, poniżej której odmawiasz, i zasada: niższa cena oznacza mniejszy zakres. Zapisz to teraz, na spokojnie. W trakcie negocjacji trudno o chłodną głowę." },
+        { "t": "Powiedz cenę na głos 10 razy przed lustrem", "d": "Brzmi dziwnie, a pomaga. Przy dziesiątym razie głos przestaje się łamać. Powtórz to pięć minut przed rozmową, w której podajesz cenę." }
       ]
     },
     {
       "name": "Cena powiedziana na głos",
       "tasks": [
-        { "t": "Podaj cenę w rozmowie i poczekaj na reakcję", "star": true, "d": "Jedno zdanie z kwotą, bez „około” i bez uzasadnień po przecinku. Potem cisza, aż klient odpowie. Nie dopowiadaj rabatu. Te kilka sekund to najtrudniejszy moment całego planu." },
-        { "t": "Napisz jedno zdanie, którym podajesz cenę", "d": "Wzór: za (zakres) to (kwota) netto, płatne (jak). Skreśl słowa „niestety”, „tylko” i „mogę jeszcze”. Zdanie ma brzmieć jak informacja, nie jak przeprosiny." },
-        { "t": "Powiedz cenę na głos 10 razy przed lustrem", "d": "Brzmi dziwnie, a działa. Przy dziesiątym razie głos przestaje się łamać. Zrób to w dniu rozmowy, pięć minut przed jej początkiem." },
-        { "t": "Przygotuj dwa warianty zakresu", "d": "Podstawowy i pełny, z różnicą opisaną w jednym zdaniu. Klient porównuje wtedy twoje warianty między sobą, zamiast zastanawiać się, czy w ogóle kupić." },
-        { "t": "Ustal swoją dolną granicę i warunki ustępstwa", "d": "Kwota, poniżej której odmawiasz, i zasada: niższa cena oznacza mniejszy zakres. Zapisz to przed rozmową. W trakcie negocjacji nie ustala się granic na spokojnie." }
+        { "t": "Podaj cenę w rozmowie i poczekaj na reakcję", "star": true, "d": "Zdanie przygotowane w zeszłym tygodniu: kwota, bez „około” i bez uzasadnień po przecinku. Potem cisza, aż klient odpowie. Nie dopowiadaj rabatu. Te kilka sekund to najtrudniejszy moment całego planu." },
+        { "t": "Przygotuj dwa warianty zakresu", "d": "Podstawowy i pełny, z różnicą opisaną w jednym zdaniu. Klient porównuje wtedy twoje warianty między sobą, zamiast zastanawiać się, czy w ogóle kupić. Wpisz oba do następnej propozycji." },
+        { "t": "Spisz 6 zastrzeżeń, które słyszysz najczęściej", "d": "Za drogo, muszę się zastanowić, muszę zapytać wspólnika, nie teraz, mamy kogoś, zrobimy sami. Przy każdym dopisz, co klient zwykle naprawdę ma na myśli." },
+        { "t": "Przygotuj odpowiedź na „muszę się zastanowić”", "d": "Zamiast „jasne, proszę dać znać” zapytaj: nad czym konkretnie, i umów termin kolejnej rozmowy. Zapisz to własnymi słowami i przećwicz na głos." },
+        { "t": "Poproś o zgodę na nagranie i nagraj jedną rozmowę", "d": "Przy najbliższej rozmowie powiedz, że to do twoich notatek, i uszanuj odmowę. Jeśli zgody nie ma, zaraz po rozmowie zapisz z pamięci jej przebieg minuta po minucie." }
       ]
     },
     {
       "name": "Wątpliwości klienta",
       "tasks": [
-        { "t": "Zapytaj wprost, co powstrzymuje klienta przed decyzją", "star": true, "d": "W każdej rozmowie w tym tygodniu, po podaniu ceny: co musiałoby być jasne, żebyś mógł zdecydować? Wysłuchaj do końca. Wątpliwość wypowiedziana na głos da się rozwiać, przemilczana nie." },
-        { "t": "Spisz 6 zastrzeżeń, które słyszysz najczęściej", "d": "Za drogo, muszę się zastanowić, muszę zapytać wspólnika, nie teraz, mamy kogoś, zrobimy sami. Przy każdym dopisz, co klient zwykle naprawdę ma na myśli." },
-        { "t": "Przygotuj odpowiedź na „muszę się zastanowić”", "d": "Zamiast „jasne, proszę dać znać” zapytaj: nad czym konkretnie, i umów termin kolejnej rozmowy. Zapisz to własnymi słowami i przećwicz na głos." },
+        { "t": "Zapytaj wprost, co powstrzymuje klienta przed decyzją", "star": true, "d": "W każdej rozmowie w tym tygodniu, po podaniu ceny: co musiałoby być jasne, żeby dało się podjąć decyzję? Wysłuchaj do końca. Wątpliwość wypowiedziana na głos da się rozwiać, przemilczana nie." },
         { "t": "Napisz spokojne odpowiedzi na pozostałe zastrzeżenia", "d": "Każda zaczyna się od pytania doprecyzowującego, potem przykład, potem propozycja. Do 3 zdań. Nie przekonujesz, pomagasz klientowi zobaczyć, czego mu brakuje do decyzji." },
-        { "t": "Dopisz do scenariusza pytanie o wcześniejsze doświadczenia", "d": "Czy korzystałeś już z podobnej usługi i jak to wyszło? Złe doświadczenie z poprzednim wykonawcą to częsta ukryta obawa. Lepiej, żeby padła na początku." }
+        { "t": "Dopisz do scenariusza pytanie o wcześniejsze doświadczenia", "d": "Czy była już u was podobna usługa i jak to wyszło? Złe doświadczenie z poprzednim wykonawcą to częsta ukryta obawa. Lepiej, żeby padła na początku." },
+        { "t": "Dopisz do scenariusza 3 pytania o podejmowanie decyzji", "d": "Kto jeszcze musi się zgodzić, do kiedy chcą zdecydować, z kim cię porównują. Zadajesz je przed ceną. Od odpowiedzi zależy, co wyślesz po rozmowie." },
+        { "t": "Napisz zdanie, którym zamykasz rozmowę", "d": "Podsumowanie i propozycja: wyślę propozycję jutro do południa, porozmawiajmy o niej w czwartek o 10. Jedno zdanie, które mówisz zawsze, żeby nie improwizować na końcu. Użyjesz go od poniedziałku." }
       ]
     },
     {
       "name": "Kolejny krok w kalendarzu",
       "tasks": [
-        { "t": "Zakończ każdą rozmowę terminem wpisanym do kalendarza", "star": true, "d": "Zanim się rozłączycie, ustal dzień i godzinę kolejnego kontaktu i wyślij zaproszenie od razu. „Odezwę się w przyszłym tygodniu” to jeszcze nie termin. Dotyczy każdej rozmowy w tym tygodniu." },
-        { "t": "Zapytaj, jak u klienta wygląda podejmowanie decyzji", "d": "Kto jeszcze musi się zgodzić, do kiedy chcą zdecydować, z kim cię porównują. Trzy pytania, które zadajesz przed ceną. Od odpowiedzi zależy, co wyślesz po rozmowie." },
-        { "t": "Zaproś drugą osobę decyzyjną na krótkie spotkanie", "d": "Jeśli decyduje wspólnik albo przełożony, zaproponuj 15 minut we trójkę. Rozmówca nie musi wtedy sam bronić twojej oferty przed kimś, kto cię nie słyszał." },
-        { "t": "Napisz zdanie, którym zamykasz rozmowę", "d": "Podsumowanie i propozycja: wyślę propozycję jutro do południa, porozmawiajmy o niej w czwartek o 10. Jedno zdanie, które mówisz zawsze, żeby nie improwizować na końcu." },
-        { "t": "Dopisz kolumnę „kolejny krok i data” do arkusza rozmów", "d": "Każda otwarta rozmowa ma mieć wpisany krok i dzień. Puste pole oznacza, że sprawa wisi i trzeba do niej wrócić jeszcze w tym tygodniu." }
+        { "t": "Zakończ każdą rozmowę terminem wpisanym do kalendarza", "star": true, "d": "Powiedz zdanie zamykające z zeszłego tygodnia. Zanim się rozłączycie, ustal dzień i godzinę kolejnego kontaktu i wyślij zaproszenie od razu. „Odezwę się w przyszłym tygodniu” to jeszcze nie termin." },
+        { "t": "Zaproś drugą osobę decyzyjną na krótkie spotkanie", "d": "Jeśli decyduje wspólnik albo przełożony, zaproponuj 15 minut we trójkę. Rozmówca nie musi wtedy w pojedynkę bronić twojej oferty przed kimś, kto cię nie słyszał." },
+        { "t": "Dopisz kolumnę „kolejny krok i data” do arkusza rozmów", "d": "Każda otwarta rozmowa ma mieć wpisany krok i dzień. Puste pole oznacza, że sprawa wisi i trzeba do niej wrócić jeszcze w tym tygodniu." },
+        { "t": "Zrób szablon propozycji na jedną stronę", "d": "Sytuacja klienta, cel, co zrobisz, co dostanie, cena, termin, pierwszy krok. Bez historii firmy i bez listy wszystkich usług. Reszta może być załącznikiem." },
+        { "t": "Dopisz do propozycji, co się dzieje po „tak”", "d": "Trzy kroki z datami: potwierdzenie mailem, umowa i faktura, start prac. Klient widzi, że decyzja uruchamia prosty proces, a nie kolejne ustalenia. Szablon jest gotowy na przyszły tydzień." }
       ]
     },
     {
       "name": "Propozycja na jednej stronie",
       "tasks": [
-        { "t": "Wyślij propozycję w ciągu 24 godzin od rozmowy", "star": true, "d": "Póki klient pamięta rozmowę i emocje, które jej towarzyszyły. Korzystasz z szablonu i notatek z kartki, więc pisanie zajmuje pół godziny. Po tygodniu ta sama propozycja trafia w próżnię." },
-        { "t": "Zrób szablon propozycji na jedną stronę", "d": "Sytuacja klienta, cel, co zrobisz, co dostanie, cena, termin, pierwszy krok. Bez historii firmy i bez listy wszystkich usług. Reszta może być załącznikiem." },
-        { "t": "Zacznij propozycję od słów klienta", "d": "Pierwszy akapit to jego problem i oczekiwany efekt, zapisane zdaniami z rozmowy. Jeśli klient czyta i myśli „tak, o to mi chodziło”, resztę czyta życzliwie." },
+        { "t": "Wyślij propozycję w ciągu 24 godzin od rozmowy", "star": true, "d": "Póki klient pamięta rozmowę. Bierzesz szablon z zeszłego tygodnia i notatki z kartki, więc pisanie zajmuje pół godziny. Pierwszy akapit to problem klienta jego własnymi słowami." },
         { "t": "Omów propozycję na żywo, zamiast wysyłać w ciemno", "d": "Wykorzystaj termin ustalony na końcu rozmowy: 15 minut, w których przechodzicie przez stronę razem. Pytania padają od razu, a nie w głowie klienta po tygodniu." },
-        { "t": "Dopisz do propozycji, co się dzieje po „tak”", "d": "Trzy kroki z datami: potwierdzenie mailem, umowa i faktura, start prac. Klient widzi, że decyzja uruchamia prosty proces, a nie kolejne ustalenia." }
+        { "t": "Zacznij propozycję od słów klienta", "d": "Otwórz wysłaną propozycję i sprawdź pierwszy akapit: czy to jego problem i oczekiwany efekt, zdaniami z rozmowy. Popraw szablon tak, żeby zawsze zaczynał się od tego miejsca." },
+        { "t": "Zrób listę wszystkich propozycji bez odpowiedzi", "d": "Z ostatnich 3 miesięcy: klient, data wysłania, kwota, ostatni kontakt. Bywa ich więcej, niż się pamięta. To lista na zadanie z gwiazdką w przyszłym tygodniu." }
       ]
     },
     {
       "name": "Follow-up bez „przypominam się”",
       "tasks": [
-        { "t": "Odezwij się w sprawie każdej otwartej propozycji", "star": true, "d": "Do wszystkich, którzy dostali propozycję i milczą. Telefonem, jeśli macie taki kontakt, w ostateczności mailem. Jedno pytanie: co jest potrzebne, żeby podjąć decyzję?" },
+        { "t": "Odezwij się w sprawie każdej otwartej propozycji", "star": true, "d": "Do wszystkich z listy zrobionej w zeszłym tygodniu. Telefonem, jeśli macie taki kontakt, w ostateczności mailem. Jedno pytanie: co jest potrzebne, żeby podjąć decyzję?" },
         { "t": "Ustal rytm trzech kontaktów po propozycji", "d": "Na przykład po 2 dniach, po tygodniu i po dwóch tygodniach. Wpisuj je do kalendarza w chwili wysłania propozycji. Follow-up przestaje zależeć od odwagi danego dnia." },
         { "t": "Przygotuj 3 wiadomości, z których każda coś wnosi", "d": "Odpowiedź na pytanie z rozmowy, przykład podobnego zlecenia, propozycja mniejszego pierwszego kroku. Żadna nie zaczyna się od „czy udało się zapoznać”." },
-        { "t": "Zrób listę wszystkich propozycji bez odpowiedzi", "d": "Z ostatnich 3 miesięcy: klient, data wysłania, kwota, ostatni kontakt. Zdziwisz się, ile ich jest. To lista na zadanie z gwiazdką w tym tygodniu." },
-        { "t": "Napisz wiadomość zamykającą sprawę", "d": "Ostatni kontakt: rozumiem, że temat przestał być aktualny, zamykam go u siebie, wracam, gdy dasz znać. Bez pretensji. Zaskakująco często właśnie po niej przychodzi odpowiedź." }
+        { "t": "Napisz wiadomość zamykającą sprawę", "d": "Ostatni kontakt: rozumiem, że temat przestał być aktualny, zamykam go u siebie, wracam, gdy dasz znać. Bez pretensji. Zdarza się, że właśnie po niej przychodzi odpowiedź." }
       ]
     },
     {
@@ -163,18 +163,18 @@
     {
       "name": "Czego uczą przegrane",
       "tasks": [
-        { "t": "Porozmawiaj z 3 osobami, które wybrały kogoś innego", "star": true, "d": "Poproś o 10 minut i zapytaj: co zdecydowało, co w mojej propozycji było niejasne, co bym zrobił inaczej na twoim miejscu. Nie broń się. Notuj i dziękuj." },
+        { "t": "Porozmawiaj z 3 osobami, które wybrały kogoś innego", "star": true, "d": "Poproś o 10 minut i zapytaj: co zdecydowało, co w mojej propozycji było niejasne, co warto zrobić inaczej następnym razem. Nie broń się. Notuj i dziękuj." },
         { "t": "Znajdź wspólny powód w przegranych rozmowach", "d": "Zbierz odpowiedzi z pierwszego, dziesiątego i tego tygodnia. Jeśli ten sam powód pada trzy razy, to już wzór. Zapisz go jednym zdaniem." },
-        { "t": "Odsłuchaj jedną nagraną rozmowę z kartką w ręku", "d": "Zaznacz, w której minucie zaczynasz mówić o sobie, ile pytań zadałeś i jak zabrzmiała cena. Jeśli nie masz nagrania, przejdź tak przez notatki z rozmowy." },
+        { "t": "Odsłuchaj jedną nagraną rozmowę z kartką w ręku", "d": "Zaznacz, w której minucie zaczynasz mówić o sobie, ile pytań padło z twojej strony i jak zabrzmiała cena. Jeśli nie masz nagrania, przejdź tak przez notatki z rozmowy." },
         { "t": "Popraw jedną rzecz w scenariuszu", "d": "Tę, na którą wskazują przegrane: pytanie, moment podania ceny, zakończenie. Jedną, żeby w następnych rozmowach było widać, czy zmiana pomogła." },
-        { "t": "Spisz 3 cechy rozmów, które skończyły się zleceniem", "d": "Kto przyszedł, z jakim problemem, co padło w rozmowie. Wygrane mówią, kogo szukać i co powtarzać. Dopisz wnioski do zasad z drugiego tygodnia." }
+        { "t": "Spisz 3 cechy rozmów, które skończyły się zleceniem", "d": "Kto przyszedł, z jakim problemem, co padło w rozmowie. Wygrane mówią, kogo szukać i co powtarzać. Dopisz wnioski do zasad z drugiego tygodnia." },
+        { "t": "Zrób listę kontrolną przed rozmową", "d": "Pięć punktów: odpowiedzi na pytania wstępne przeczytane, kartka gotowa, cena przećwiczona, dwa terminy na kolejny krok, szablon propozycji otwarty. Przejdziesz ją przed rozmową w przyszłym tygodniu." }
       ]
     },
     {
       "name": "Stały rytm rozmów",
       "tasks": [
-        { "t": "Przeprowadź rozmowę według poprawionego scenariusza i oceń ją", "star": true, "d": "Od pytań wstępnych po termin kolejnego kroku. Po rozmowie oceń pięć części w skali 1-5 i zapisz jedną rzecz do poprawy. Ten sam przegląd rób po każdej rozmowie." },
-        { "t": "Zrób listę kontrolną przed rozmową", "d": "Pięć punktów: odpowiedzi na pytania wstępne przeczytane, kartka gotowa, cena przećwiczona, dwa terminy na kolejny krok, szablon propozycji otwarty." },
+        { "t": "Przeprowadź rozmowę według poprawionego scenariusza i oceń ją", "star": true, "d": "Zacznij od listy kontrolnej z zeszłego tygodnia. Potem cała droga: od pytań wstępnych po termin kolejnego kroku. Po rozmowie oceń pięć części w skali 1-5 i zapisz jedną rzecz do poprawy. Ten sam przegląd rób po każdej rozmowie." },
         { "t": "Policz ponownie trzy liczby z pierwszego tygodnia", "d": "Rozmowy, propozycje, zlecenia z ostatnich 12 tygodni. Dopisz czwartą: ile rozmów skończyło się jasną decyzją w ciągu miesiąca. Porównaj z punktem wyjścia." },
         { "t": "Ustaw piątkowy przegląd otwartych rozmów", "d": "20 minut co tydzień: arkusz, kolumna z kolejnym krokiem, zaległe follow-upy. Wpisz to do kalendarza jako powtarzające się zadanie." },
         { "t": "Zbierz scenariusz, pytania i wzory w jednym miejscu", "d": "Jeden dokument: pytania wstępne, scenariusz, zdanie o cenie, odpowiedzi na zastrzeżenia, szablon propozycji, wiadomości po rozmowie. Otwierasz go przed każdym spotkaniem." }

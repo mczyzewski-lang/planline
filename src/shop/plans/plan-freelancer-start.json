@@ -63,75 +63,75 @@
     {
       "name": "Jedna usługa",
       "tasks": [
-        { "t": "Wybierz jedną usługę, którą będziesz sprzedawać", "star": true, "d": "Zapisz ją jednym zdaniem: co robisz i dla kogo, np. „opisy produktów dla małych sklepów internetowych”. Jedna usługa na 12 tygodni. Zmienić możesz później, teraz liczy się decyzja." },
-        { "t": "Spisz 15 rzeczy, za które ktoś mógłby ci zapłacić", "d": "Pisz bez oceniania przez 20 minut: praca, studia, hobby, przysługi dla znajomych. Przy każdej zaznacz, czy robiłeś to już dla kogoś choćby raz." },
-        { "t": "Przejrzyj 10 ogłoszeń ze zleceniami w twojej dziedzinie", "d": "Zajrzyj na portale ze zleceniami i do grup branżowych. Zanotuj, o co ludzie proszą najczęściej i jakimi słowami. To podpowie, którą usługę wybrać." },
-        { "t": "Zapytaj 3 osoby, z czym przyszłyby właśnie do ciebie", "d": "Napisz do trzech osób, które widziały twoją pracę. Jedno pytanie: w czym mi ufasz na tyle, że poleciłbyś mnie komuś. Odpowiedzi często różnią się od twoich przypuszczeń." },
-        { "t": "Zarezerwuj dwa stałe okna w tygodniu na ten plan", "d": "Wpisz do kalendarza dwa bloki po 90 minut, np. wtorek wieczór i sobota rano. Powiedz o nich domownikom. Bez stałych godzin plan przegra z pierwszym gorszym tygodniem." }
+        { "t": "Wybierz jedną usługę, którą będziesz sprzedawać", "star": true, "d": "Wypisz przez 15 minut wszystko, za co ktoś mógłby ci zapłacić: praca, studia, hobby, przysługi dla znajomych. Wybierz jedno i zapisz zdaniem: co robisz i dla kogo, np. „opisy produktów dla małych sklepów internetowych”. Reszta tygodnia sprawdzi ten wybór." },
+        { "t": "Zarezerwuj dwa stałe okna w tygodniu na ten plan", "d": "Wpisz do kalendarza dwa bloki po 90 minut, np. wtorek wieczór i sobota rano. Powiedz o nich domownikom. Bez stałych godzin plan przegra z pierwszym gorszym tygodniem." },
+        { "t": "Sprawdź wybór w 10 ogłoszeniach ze zleceniami", "d": "Zajrzyj na portale ze zleceniami i do grup branżowych. Zanotuj, o co ludzie proszą najczęściej i jakimi słowami. Jeśli o twoją usługę nikt nie pyta, zawęź ją albo zmień." },
+        { "t": "Zapytaj 3 osoby, z czym przyszłyby właśnie do ciebie", "d": "Napisz do trzech osób, które widziały twoją pracę. Jedno pytanie: w czym mi ufasz na tyle, żeby mnie komuś polecić. Po odpowiedziach zostaw usługę albo zmień ją teraz. Potem trzymasz się jej przez 12 tygodni." },
+        { "t": "Sprawdź stawki 5 osób, które robią to samo", "d": "Poszukaj cenników na stronach i w profilach. Zapisz najniższą, najwyższą i typową cenę za taki zakres jak twój. Te trzy liczby przydadzą się w poniedziałek, gdy ustalisz własną cenę." }
       ]
     },
     {
       "name": "Klient, zakres i cena",
       "tasks": [
-        { "t": "Ustal cenę startową i zapisz ją jedną liczbą", "star": true, "d": "Podaj cenę za całość usługi, nie za godzinę. Ma być taka, którą wypowiesz na głos bez wahania. Powiedz ją jednej osobie jeszcze dziś. Podniesiesz ją po pierwszych zleceniach." },
+        { "t": "Ustal cenę startową i zapisz ją jedną liczbą", "star": true, "d": "Podaj cenę za całość usługi, nie za godzinę. Oprzyj się na stawkach spisanych w zeszłym tygodniu i celuj w okolice typowej. Nie trzeba być najtańszą ofertą na rynku. Powiedz cenę jednej osobie na głos jeszcze dziś." },
+        { "t": "Rozpisz zakres usługi: co wchodzi w cenę, a co nie", "d": "Wypisz, co klient dostaje, w jakim terminie, ile jest tur poprawek i czego usługa nie obejmuje. Zmieść to na pół strony. Ten opis wkleisz potem do każdej oferty." },
         { "t": "Opisz jednego klienta, dla którego chcesz pracować", "d": "Pięć zdań: kim jest, czym się zajmuje, z czym ma kłopot, gdzie szuka pomocy, co go powstrzymuje. Najlepiej opisz prawdziwą osobę lub firmę, którą znasz." },
-        { "t": "Sprawdź stawki 5 osób, które robią to samo", "d": "Poszukaj cenników na stronach i w profilach. Zapisz najniższą, najwyższą i typową cenę. Na start celuj w okolice typowej. Najtańszy nie musisz być." },
-        { "t": "Rozpisz zakres usługi: co wchodzi, a co nie", "d": "Wypisz, co klient dostaje, w jakim terminie, ile jest tur poprawek i czego usługa nie obejmuje. Zmieść to na pół strony. Ten opis wkleisz potem do każdej oferty." },
-        { "t": "Sprawdź, jak możesz rozliczyć pierwsze zlecenie", "d": "Przeczytaj na biznes.gov.pl o działalności nierejestrowanej i jej aktualnym limicie, o umowie o dzieło i o własnej firmie. Zapisz pytania do księgowej. Wybierz formę, zanim przyjdzie pierwszy klient." }
+        { "t": "Wybierz 3 firmy, dla których zrobisz próbki", "d": "Szukaj firm podobnych do opisanego klienta. Najlepiej małe i lokalne albo takie, do których masz dojście przez znajomych. Zapisz nazwę, stronę i jedną rzecz, którą warto u nich poprawić." },
+        { "t": "Sprawdź, jak możesz rozliczyć pierwsze zlecenie", "d": "Przeczytaj na biznes.gov.pl o działalności nierejestrowanej i jej aktualnym limicie, o umowie o dzieło i o własnej firmie. Zapisz pytania i zadaj je księgowej, zanim przyjdzie pierwszy klient." }
       ]
     },
     {
       "name": "Pierwsza próbka",
       "tasks": [
-        { "t": "Wykonaj pierwszą próbkę dla prawdziwej firmy", "star": true, "d": "Wybierz istniejącą firmę i zrób dla niej to, co chcesz sprzedawać, tak jakby zleciła to naprawdę. Pełny zakres, pełna jakość. Gotowe, gdy możesz to pokazać bez dopisku „to tylko szkic”." },
-        { "t": "Wybierz 3 firmy, dla których zrobisz próbki", "d": "Szukaj takich, jakich opisałeś jako klienta. Najlepiej małe i lokalne albo takie, do których masz dojście przez znajomych. Zapisz nazwę, stronę i co byś u nich poprawił." },
-        { "t": "Zapisz punkt wyjścia: jak było przed twoją pracą", "d": "Zrób zrzut ekranu albo skopiuj stary tekst czy grafikę. Bez stanu „przed” próbka pokazuje tylko, że umiesz. Ze stanem „przed” pokazuje, co zmieniasz." },
-        { "t": "Zmierz, ile godzin zajęła próbka", "d": "Włącz stoper na czas pracy i zapisz wynik. Podziel cenę startową przez godziny. Jeśli stawka wychodzi poniżej tego, co cię urządza, zmniejsz zakres albo podnieś cenę." },
+        { "t": "Wykonaj pierwszą próbkę dla prawdziwej firmy", "star": true, "d": "Weź pierwszą firmę z listy i zrób dla niej to, co chcesz sprzedawać, tak jakby zleciła to naprawdę. Zanim zaczniesz, zapisz stan „przed” (zrzut ekranu, stary tekst lub grafikę) i włącz stoper. Gotowe, gdy możesz to pokazać bez dopisku „to tylko szkic”." },
+        { "t": "Zestaw obok siebie stan przed i po", "d": "Ułóż w jednym pliku to, co było przed twoją pracą, i gotową próbkę. Bez stanu „przed” próbka pokazuje tylko, że umiesz. Ze stanem „przed” pokazuje, co zmieniasz." },
+        { "t": "Policz stawkę godzinową z pierwszej próbki", "d": "Weź czas ze stopera i podziel cenę startową przez liczbę godzin. Jeśli stawka wychodzi poniżej tego, co cię urządza, zmniejsz zakres albo podnieś cenę." },
         { "t": "Pokaż próbkę jednej osobie z branży klienta", "d": "Zapytaj tylko o dwie rzeczy: co jest niejasne i czy zapłaciłaby za coś takiego. Popraw jedną rzecz, którą wskaże, i zamknij temat." }
       ]
     },
     {
       "name": "Druga i trzecia próbka",
       "tasks": [
-        { "t": "Dokończ trzy próbki i wyślij jedną firmie, której dotyczy", "star": true, "d": "Wyślij próbkę właścicielowi z krótką wiadomością: zrobiłem to dla was na próbę, możecie użyć, chętnie usłyszę opinię. Bez oferty w pierwszej wiadomości. To twoja pierwsza rozmowa z rynkiem." },
+        { "t": "Wyślij pierwszą próbkę firmie, której dotyczy", "star": true, "d": "Wyślij próbkę z zeszłego tygodnia właścicielowi z krótką wiadomością: to próbka przygotowana dla was, możecie jej użyć, chętnie usłyszę opinię. Bez oferty w pierwszej wiadomości. To twoja pierwsza rozmowa z rynkiem." },
         { "t": "Wykonaj drugą próbkę w innym stylu lub branży", "d": "Druga próbka ma pokazać, że umiesz dopasować się do innego klienta. Trzymaj ten sam zakres co w pierwszej, żeby czas pracy dało się porównać." },
         { "t": "Wykonaj trzecią próbkę o połowę szybciej", "d": "Ustaw limit czasu na połowę tego, co zajęła pierwsza. Zobaczysz, które kroki są zbędne. Tak rodzi się twój sposób pracy, z którego potem liczysz terminy." },
-        { "t": "Spisz swój proces w 5 krokach", "d": "Od pierwszego pytania do klienta po oddanie pracy. Jedno zdanie na krok. Klient, który widzi kolejność, mniej się boi zlecić coś osobie bez historii zleceń." }
+        { "t": "Spisz swój proces w 5 krokach", "d": "Od pierwszego pytania do klienta po oddanie pracy. Jedno zdanie na krok. Klient, który widzi kolejność, mniej się boi zlecić coś osobie bez historii zleceń." },
+        { "t": "Wyślij drugą i trzecią próbkę ich firmom", "d": "Ta sama krótka wiadomość co w poniedziałek, z jednym zdaniem napisanym tylko dla tej firmy. Zapisz, kto odpisał i co powiedział. Każda odpowiedź to materiał do poprawienia próbek przed publikacją portfolio." }
       ]
     },
     {
       "name": "Portfolio pod jednym linkiem",
       "tasks": [
-        { "t": "Opublikuj portfolio pod jednym linkiem", "star": true, "d": "Wystarczy jedna strona w darmowym kreatorze, dokument z linkiem publicznym albo profil na portalu branżowym. Otwórz link na telefonie w trybie prywatnym. Jeśli działa, wyślij go jednej osobie." },
-        { "t": "Opisz każdą próbkę w trzech akapitach", "d": "Problem, co zrobiłeś, co się zmieniło. Po 2-3 zdania. Zaznacz uczciwie, że to projekt własny, a nie zlecenie. Klienci to szanują, a kłamstwo wychodzi w pierwszej rozmowie." },
-        { "t": "Napisz sekcję o sobie w 4 zdaniach", "d": "Komu pomagasz, w czym, jak wygląda współpraca, jak się z tobą skontaktować. Bez życiorysu. Dodaj zwykłe zdjęcie twarzy, bo ludzie zlecają pracę ludziom." },
+        { "t": "Opublikuj portfolio pod jednym linkiem", "star": true, "d": "Wrzuć trzy próbki i adres e-mail na jedną stronę w darmowym kreatorze, do dokumentu z linkiem publicznym albo na profil branżowy. Surowa wersja wystarczy, opisy dopracujesz w kolejnych dniach. Otwórz link na telefonie w trybie prywatnym i wyślij go jednej osobie." },
+        { "t": "Opisz każdą próbkę w trzech akapitach", "d": "Dopisz w portfolio przy każdej próbce: problem, twoja praca, co się zmieniło. Po 2-3 zdania. Zaznacz uczciwie, że to projekt własny, a nie zlecenie. Klienci to szanują, a nieprawda wychodzi w pierwszej rozmowie." },
+        { "t": "Napisz sekcję o sobie i sprawdź kontakt", "d": "Cztery zdania: komu pomagasz, w czym, jak wygląda współpraca, jak się odezwać. Bez życiorysu, ze zwykłym zdjęciem twarzy. Wyślij do siebie wiadomość testową z innego konta i sprawdź, czy nie wpada do spamu." },
         { "t": "Dodaj cenę i zakres usługi do portfolio", "d": "Wklej opis zakresu z drugiego tygodnia i cenę „od”. Jawna cena odsiewa osoby, których nie stać, i oszczędza ci rozmów bez szans." },
-        { "t": "Ustaw jeden sposób kontaktu i sprawdź, czy działa", "d": "Adres e-mail z imieniem i nazwiskiem albo prosty formularz. Wyślij do siebie wiadomość testową z innego konta. Sprawdź też, czy nie wpada do spamu." }
+        { "t": "Zbuduj listę 30 firm pasujących do twojego klienta", "d": "Mapy, katalogi branżowe, grupy, lokalne ogłoszenia. Zapisz nazwę, osobę, kontakt i jedną rzecz, którą warto u nich poprawić. Bez tej jednej rzeczy firma nie wchodzi na listę. Lista przyda się za dwa tygodnie." }
       ]
     },
     {
       "name": "Ludzie, którzy cię znają",
       "tasks": [
-        { "t": "Napisz do 10 znajomych, że przyjmujesz zlecenia", "star": true, "d": "Każda wiadomość osobno, po imieniu: co robisz, dla kogo, link do portfolio i prośba, żeby dali znać, jeśli ktoś takiej pomocy szuka. Nie proś o zlecenie, proś o pamięć." },
-        { "t": "Spisz 30 osób, które znają cię z pracy lub nauki", "d": "Byli współpracownicy, wykładowcy, znajomi z branży, rodzina prowadząca firmy. Przy każdej zaznacz, czy zna kogoś z twojej grupy klientów. Pierwsze zlecenia najczęściej przychodzą stąd." },
-        { "t": "Napisz wzór wiadomości do znajomych", "d": "Cztery zdania, ton jak w zwykłej rozmowie. Przeczytaj na głos. Jeśli brzmi jak ulotka, skróć. Każdą wysyłkę zaczynaj od jednego zdania napisanego tylko dla tej osoby." },
-        { "t": "Ogłoś usługę na jednym swoim profilu", "d": "Jeden wpis tam, gdzie masz najwięcej znajomych: co robisz, dla kogo, przykład próbki i jak się odezwać. Publikacja pod własnym nazwiskiem kosztuje trochę odwagi i właśnie dlatego działa." },
-        { "t": "Załóż tabelę ofert", "d": "Arkusz z kolumnami: kto, kiedy, kanał, co wysłałeś, odpowiedź, następny krok. Wpisz dziesięć dzisiejszych wiadomości. Od teraz każda oferta trafia tutaj tego samego dnia." }
+        { "t": "Napisz do 10 znajomych, że przyjmujesz zlecenia", "star": true, "d": "Wybierz 10 osób, które znają cię z pracy lub nauki. Każda wiadomość osobno, po imieniu, cztery zdania: co robisz, dla kogo, link do portfolio i prośba o sygnał, jeśli ktoś takiej pomocy szuka. Nie proś o zlecenie, proś o pamięć." },
+        { "t": "Załóż tabelę ofert", "d": "Arkusz z kolumnami: kto, kiedy, kanał, treść wiadomości, odpowiedź, następny krok. Wpisz dziesięć poniedziałkowych wiadomości. Od teraz każda oferta trafia tutaj tego samego dnia." },
+        { "t": "Spisz 30 osób, które znają cię z pracy lub nauki", "d": "Byli współpracownicy, wykładowcy, znajomi z branży, rodzina prowadząca firmy. Przy każdej zaznacz, czy zna kogoś z twojej grupy klientów. Pierwsze zlecenia często przychodzą właśnie stąd." },
+        { "t": "Napisz do kolejnych 10 osób z listy", "d": "Weź poniedziałkową wiadomość jako wzór i przeczytaj ją na głos. Jeśli brzmi jak ulotka, skróć. Każdą wysyłkę zacznij od jednego zdania napisanego tylko dla tej osoby i wpisz do tabeli." },
+        { "t": "Ogłoś usługę na jednym swoim profilu", "d": "Jeden wpis tam, gdzie masz najwięcej znajomych: co robisz, dla kogo, przykład próbki i jak się odezwać. Publikacja pod własnym nazwiskiem kosztuje trochę odwagi i właśnie dlatego działa." }
       ]
     },
     {
       "name": "Oferty do nieznajomych",
       "tasks": [
-        { "t": "Wyślij 10 ofert do firm, które cię nie znają", "star": true, "d": "Pisz do właściciela lub osoby od marketingu. Zacznij od jednej konkretnej obserwacji o ich firmie, potem jedno zdanie o usłudze i link do próbki. Najwyżej 6 zdań. Wszystkie wpisz do tabeli." },
-        { "t": "Zbuduj listę 30 firm pasujących do twojego klienta", "d": "Mapy, katalogi branżowe, grupy, lokalne ogłoszenia. Zapisz nazwę, osobę, kontakt i jedną rzecz, którą byś u nich poprawił. Bez tej jednej rzeczy firma nie wchodzi na listę." },
-        { "t": "Napisz wiadomość ofertową w dwóch wersjach", "d": "Jedna zaczyna od obserwacji, druga od próbki, którą dla nich przygotowałeś. Wyślij po pięć z każdej. Za dwa tygodnie sprawdzisz w tabeli, która dostała więcej odpowiedzi." },
-        { "t": "Przygotuj krótką odpowiedź na pytanie o cenę", "d": "Dwa zdania: cena i co w niej jest. Bez przepraszania i bez rabatu na dzień dobry. Zapisz ją w notatkach w telefonie, żeby odpisać w kilka minut, gdy ktoś zapyta." }
+        { "t": "Wyślij 10 ofert do firm, które cię nie znają", "star": true, "d": "Weź 10 pierwszych firm z listy. Pisz do właściciela lub osoby od marketingu: jedna konkretna obserwacja o ich firmie, jedno zdanie o usłudze i link do próbki. Najwyżej 6 zdań. Wszystkie wpisz do tabeli." },
+        { "t": "Przygotuj krótką odpowiedź na pytanie o cenę", "d": "Dwa zdania: cena i co w niej jest. Bez przepraszania i bez rabatu na dzień dobry. Zapisz ją w notatkach w telefonie, żeby odpisać w kilka minut, gdy ktoś zapyta." },
+        { "t": "Wyślij drugą wersję oferty do 5 kolejnych firm", "d": "Pierwsza wersja zaczynała od obserwacji. Drugą zacznij od jednego pomysłu dla tej firmy albo od pasującej próbki. Oznacz wersję w tabeli. Za dwa tygodnie sprawdzisz, która dostała więcej odpowiedzi." },
+        { "t": "Odpisz tego samego dnia każdemu, kto odpowie", "d": "Sprawdzaj skrzynkę o dwóch stałych porach dnia. Na każdą odpowiedź odpisz przed wieczorem, krótko i na temat, i wpisz wynik do tabeli. Szybka odpowiedź to na starcie twoja przewaga nad większymi wykonawcami." }
       ]
     },
     {
       "name": "Ogłoszenia i portale",
       "tasks": [
-        { "t": "Odpowiedz na 5 ogłoszeń ze zleceniami", "star": true, "d": "Wybieraj świeże ogłoszenia, najlepiej z ostatniej doby. W odpowiedzi odnieś się do ich treści, pokaż jedną pasującą próbkę i podaj termin. Kopiowana formułka przegrywa z trzema zdaniami na temat." },
+        { "t": "Odpowiedz na 5 ogłoszeń ze zleceniami", "star": true, "d": "Wróć do portali i grup z ogłoszeniami z pierwszego tygodnia. Wybieraj świeże ogłoszenia, najlepiej z ostatniej doby. Odnieś się do ich treści, pokaż jedną pasującą próbkę i podaj termin. Kopiowana formułka przegrywa z trzema zdaniami na temat." },
         { "t": "Załóż profil na jednym portalu ze zleceniami", "d": "Jeden portal, wypełniony do końca: zdjęcie, opis z portfolio, próbki, cena. Pusty profil na trzech portalach daje mniej niż pełny na jednym." },
         { "t": "Dołącz do 3 grup, w których twoi klienci szukają wykonawców", "d": "Przeczytaj regulamin każdej grupy. Włącz powiadomienia dla słów związanych z twoją usługą. Liczy się szybkość: pierwsze odpowiedzi pod ogłoszeniem czyta każdy, trzydziestą nikt." },
         { "t": "Wyślij kolejne 10 ofert do firm z listy", "d": "Użyj tej wersji wiadomości, która wypada lepiej, albo popraw pierwsze zdanie. Sprawdzaj nazwę firmy i imię przed wysłaniem. Pomyłka w imieniu kończy rozmowę, zanim się zacznie." },
@@ -141,40 +141,40 @@
     {
       "name": "Przypomnienia i rozmowy",
       "tasks": [
-        { "t": "Przypomnij się wszystkim, którzy nie odpisali", "star": true, "d": "Jedna krótka wiadomość do każdej osoby z tabeli bez odpowiedzi po 5 dniach. Dodaj coś nowego: drugą próbkę albo jeden pomysł dla ich firmy. Spora część odpowiedzi przychodzi dopiero po przypomnieniu." },
+        { "t": "Przypomnij się wszystkim, którzy nie odpisali", "star": true, "d": "Jedna krótka wiadomość do każdej osoby z tabeli bez odpowiedzi po 5 dniach. Dodaj coś nowego: drugą próbkę albo jeden pomysł dla ich firmy. Odpowiedź często przychodzi dopiero po przypomnieniu." },
         { "t": "Zaproponuj rozmowę każdemu, kto odpisał", "d": "Podaj dwa konkretne terminy i czas trwania: 20 minut przez telefon lub wideo. Rozmowa głosowa buduje więcej zaufania niż dziesięć wiadomości." },
         { "t": "Przygotuj 6 pytań na pierwszą rozmowę z klientem", "d": "Co chce osiągnąć, co już próbował, na kiedy potrzebuje, kto decyduje, jaki ma budżet, po czym pozna dobrą robotę. Na rozmowie więcej słuchaj, niż mów." },
         { "t": "Przećwicz rozmowę na głos z kimś zaufanym", "d": "15 minut: druga osoba gra klienta i pyta o cenę oraz doświadczenie. Powiedz cenę na głos trzy razy. Pierwszy raz zawsze brzmi niepewnie, więc niech nie będzie przy kliencie." },
-        { "t": "Podsumuj tabelę ofert po trzech tygodniach", "d": "Policz wysłane, odpowiedzi i rozmowy dla każdego kanału. Zaznacz jeden kanał, który działa najlepiej, i jeden, który odpuszczasz. Decyzja na podstawie liczb, nie nastroju." }
+        { "t": "Podsumuj tabelę ofert po czterech tygodniach", "d": "Policz wysłane, odpowiedzi i rozmowy dla każdego kanału. Zaznacz jeden kanał, który działa najlepiej, i jeden, który odpuszczasz. Decyzja na podstawie liczb, nie nastroju." }
       ]
     },
     {
       "name": "Wycena i ustalenia",
       "tasks": [
-        { "t": "Wyślij wycenę osobie, która wykazała zainteresowanie", "star": true, "d": "Jedna strona: cel klienta, zakres, termin, cena, jak zacząć. Wyślij w ciągu doby od rozmowy. Jeśli nikt jeszcze nie pyta, wyślij 10 ofert więcej i zaproponuj trzem firmom małe płatne zlecenie próbne." },
-        { "t": "Przygotuj wzór wyceny na jedną stronę", "d": "Dokument, w którym zmieniasz tylko nazwę klienta, cel, zakres i kwotę. Gotowy wzór skraca wysłanie wyceny z wieczoru do 20 minut." },
-        { "t": "Spisz ustalenia na piśmie przed startem", "d": "Zakres, termin, cena, liczba poprawek, sposób płatności. Może to być umowa albo e-mail, na który klient odpisze „potwierdzam”. Wzór umowy daj do przejrzenia prawnikowi lub księgowej." },
-        { "t": "Ustal zaliczkę lub termin płatności", "d": "Zdecyduj, czy prosisz o część z góry, i podaj termin zapłaty reszty. Powiedz to przed startem pracy. Rozmowa o pieniądzach po oddaniu zlecenia jest dużo trudniejsza." },
-        { "t": "Zadzwoń po 3 dniach, jeśli wycena zostaje bez odpowiedzi", "d": "Krótko: czy wycena dotarła i czy coś wymaga wyjaśnienia. Nie obniżaj ceny w tej rozmowie. Jeśli budżet jest mniejszy, zmniejsz zakres." }
+        { "t": "Wyślij wycenę osobie, która wykazała zainteresowanie", "star": true, "d": "Jedna strona: cel klienta, zakres, termin, cena, jak zacząć. Wyślij ją dziś osobie z rozmów z zeszłego tygodnia. Jeśli nikt jeszcze nie pyta, wyślij 10 ofert więcej i zaproponuj trzem firmom małe płatne zlecenie próbne." },
+        { "t": "Zrób z wysłanej wyceny wzór na jedną stronę", "d": "Skopiuj dokument i zostaw puste pola na nazwę klienta, cel, zakres i kwotę. Gotowy wzór skraca wysłanie kolejnej wyceny z całego wieczoru do 20 minut." },
+        { "t": "Ustal zaliczkę lub termin płatności", "d": "Zdecyduj, czy prosisz o część z góry, i podaj termin zapłaty reszty. Powiedz to klientowi przed startem pracy. Rozmowa o pieniądzach po oddaniu zlecenia jest dużo trudniejsza." },
+        { "t": "Zadzwoń po 3 dniach, jeśli wycena zostaje bez odpowiedzi", "d": "Krótko: czy wycena dotarła i czy coś wymaga wyjaśnienia. Nie obniżaj ceny w tej rozmowie. Jeśli budżet jest mniejszy, zmniejsz zakres." },
+        { "t": "Spisz ustalenia na piśmie przed startem", "d": "Zakres, termin, cena, liczba poprawek, sposób płatności. Może to być umowa albo e-mail, na który klient odpisze „potwierdzam”. Wzór umowy daj do przejrzenia prawnikowi lub księgowej." }
       ]
     },
     {
       "name": "Realizacja",
       "tasks": [
-        { "t": "Oddaj zlecenie dzień przed terminem", "star": true, "d": "Wyślij pracę z krótkim opisem, co zrobiłeś i jak z tego korzystać. Dzień zapasu robi większe wrażenie niż dodatkowe ozdobniki. Nie masz jeszcze zlecenia: ten tydzień to 15 nowych ofert i jedna rozmowa." },
-        { "t": "Zadaj klientowi wszystkie pytania na początku", "d": "Jedna wiadomość z listą: materiały, dostępy, przykłady tego, co mu się podoba, osoba do kontaktu. Pytania dosyłane po kawałku wyglądają na brak planu." },
+        { "t": "Zacznij zlecenie: wyślij klientowi pytania i dzień oddania", "star": true, "d": "Jedna wiadomość: lista pytań (materiały, dostępy, przykłady tego, co mu się podoba, osoba do kontaktu) i dzień, w którym oddasz pracę. Wyznacz go o dzień przed umówionym terminem. Nie masz jeszcze zlecenia: ten tydzień to 15 nowych ofert i jedna rozmowa." },
         { "t": "Wyślij klientowi stan prac w połowie terminu", "d": "Trzy zdania: co gotowe, co zostało, czy termin aktualny. Klient, który wie, co się dzieje, nie dopytuje i nie denerwuje się ciszą." },
         { "t": "Sprawdź pracę z listą kontrolną przed wysłaniem", "d": "Spisz 8 punktów, na których najłatwiej się potknąć w twojej usłudze: literówki, nazwy plików, formaty, linki. Przejdź listę następnego dnia rano, ze świeżą głową." },
+        { "t": "Oddaj zlecenie dzień przed terminem", "d": "Wyślij pracę z krótkim opisem: co jest w środku i jak z tego korzystać. Dzień zapasu robi większe wrażenie niż dodatkowe ozdobniki. Poproś o potwierdzenie, że wszystko dotarło." },
         { "t": "Wystaw rachunek lub fakturę zgodnie z wybraną formą", "d": "Zrób to w dniu oddania pracy, z terminem płatności z ustaleń. Zapisz kwotę i datę w tabeli. Jeśli masz wątpliwość co do dokumentu, zapytaj księgową przed wysłaniem." }
       ]
     },
     {
       "name": "Opinia i następne zlecenia",
       "tasks": [
-        { "t": "Poproś klienta o opinię i jedno polecenie", "star": true, "d": "Napisz w ciągu 3 dni od oddania pracy. Zadaj dwa pytania: co się zmieniło i co było dobre we współpracy. Zapytaj o zgodę na publikację z imieniem. Na koniec: czy zna kogoś, komu też mógłbyś pomóc." },
+        { "t": "Poproś klienta o opinię i jedno polecenie", "star": true, "d": "Napisz w ciągu 3 dni od oddania pracy. Zadaj dwa pytania: co się zmieniło i co było dobre we współpracy. Zapytaj o zgodę na publikację z imieniem. Na koniec: czy zna kogoś, komu też możesz pomóc." },
         { "t": "Dodaj zlecenie i opinię do portfolio", "d": "Opisz je jak próbki: problem, praca, efekt, a pod spodem cytat klienta. Postaw je na samej górze. Prawdziwe zlecenie waży więcej niż trzy projekty własne." },
         { "t": "Zaproponuj klientowi kolejny krok", "d": "Jedno zdanie o tym, co warto zrobić dalej, i ile to kosztuje. Druga praca dla tego samego klienta przychodzi łatwiej niż pierwsza dla nowego." },
-        { "t": "Zdecyduj o nowej cenie dla kolejnych klientów", "d": "Porównaj czas pracy z kwotą. Jeśli zlecenie zajęło więcej, niż zakładałeś, podnieś cenę albo zawęź zakres. Zmień liczbę w portfolio i we wzorze wyceny jeszcze dziś." },
+        { "t": "Zdecyduj o nowej cenie dla kolejnych klientów", "d": "Porównaj czas pracy z kwotą. Jeśli zlecenie zajęło więcej, niż było w planie, podnieś cenę albo zawęź zakres. Zmień liczbę w portfolio i we wzorze wyceny jeszcze dziś." },
         { "t": "Ustaw stały tygodniowy rytm ofert na kolejne 3 miesiące", "d": "Wybierz liczbę, którą utrzymasz obok pracy, np. 10 ofert w tygodniu w jednym stałym oknie. Wpisz powtarzające się zadanie do kalendarza. Zlecenia biorą się z regularności." }
       ]
     }

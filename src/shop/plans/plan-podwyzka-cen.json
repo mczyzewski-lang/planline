@@ -12,13 +12,13 @@
   "lead": "Plan dla freelancerów i jednoosobowych firm, które od dawna pracują na starych stawkach. Przez 12 tygodni liczysz swoją realną stawkę, układasz nowy cennik i przeprowadzasz rozmowy z klientami w ustalonej kolejności. Bez zgadywania, od czego zacząć.",
   "pains": [
     "Koszty rosną co roku, a moja stawka stoi w miejscu od trzech lat.",
-    "Wiem, że powinienem podnieść ceny, ale nie wiem, jak to powiedzieć stałym klientom.",
+    "Wiem, że pora podnieść ceny, ale nie wiem, jak to powiedzieć stałym klientom.",
     "Nowym klientom podaję starą cenę, bo głupio mi, że stali płacą mniej."
   ],
   "outcomes": [
     "Policzona realna stawka za godzinę i stawka minimalna, poniżej której nie pracujesz.",
     "Nowy cennik z datą wejścia w życie i osobną decyzją dla każdego klienta.",
-    "Odbyte rozmowy o nowej cenie ze wszystkimi obecnymi klientami, potwierdzone na piśmie.",
+    "Wszyscy obecni klienci poinformowani o nowej cenie, z ustaleniami potwierdzonymi na piśmie.",
     "Nowe ceny w szablonach wycen, na stronie i na pierwszych fakturach."
   ],
   "forWho": [
@@ -33,7 +33,7 @@
   "faq": [
     {
       "q": "Co dokładnie dostaję?",
-      "a": "Plan na 12 tygodni rozpisany na konkretne zadania z opisami. Po zakupie od razu pojawia się w twoim kalendarzu w Planline. W każdym tygodniu jedno zadanie ma gwiazdkę North Star. Reszta to przygotowanie do niego. Cena to 19 zł, płacisz raz."
+      "a": "Plan na 12 tygodni rozpisany na konkretne zadania z opisami. Po zakupie od razu pojawia się w twoim kalendarzu w Planline. W każdym tygodniu jedno zadanie ma gwiazdkę North Star. Reszta zadań mu pomaga. Cena to 19 zł, płacisz raz."
     },
     {
       "q": "Czy naprawdę nie stracę żadnego klienta?",
@@ -41,7 +41,7 @@
     },
     {
       "q": "Dlaczego to trwa aż 12 tygodni? Podwyżkę można ogłosić jednym mailem.",
-      "a": "Można, i zwykle wtedy zaczynają się kłopoty. Pierwsze sześć tygodni to liczby i przygotowanie, żebyś znał swoją podłogę i granicę ustępstw. Rozmowy z klientami są rozłożone na cztery tygodnie, od najłatwiejszych do najtrudniejszych."
+      "a": "Można, i zwykle wtedy zaczynają się kłopoty. Pierwsze sześć tygodni to liczby i przygotowanie, żeby znać swoją podłogę i granicę ustępstw. Rozmowy z klientami są rozłożone na trzy tygodnie i zaczynają się od najłatwiejszych."
     },
     {
       "q": "Ile czasu potrzebuję w tygodniu?",
@@ -56,118 +56,124 @@
   "phases": [
     { "name": "Liczby", "weeks": 3 },
     { "name": "Nowy cennik", "weeks": 3 },
-    { "name": "Rozmowy z klientami", "weeks": 4 },
-    { "name": "Nowi klienci i rytm", "weeks": 2 }
+    { "name": "Rozmowy z klientami", "weeks": 3 },
+    { "name": "Wdrożenie i rytm", "weeks": 3 }
   ],
   "weeks": [
     {
       "name": "Ile naprawdę zarabiasz",
       "tasks": [
-        { "t": "Policz realną stawkę za godzinę z ostatnich 3 miesięcy", "star": true, "d": "Przychód netto z trzech miesięcy podziel przez wszystkie przepracowane godziny, także te na maile, wyceny i poprawki. Zapisz wynik na kartce i połóż przy biurku. Od tej liczby zaczyna się cały plan." },
+        { "t": "Policz realną stawkę za godzinę z ostatnich 3 miesięcy", "star": true, "d": "Zsumuj przychód netto z faktur z trzech miesięcy i podziel przez wszystkie przepracowane godziny, także te na maile, wyceny i poprawki. Godziny oszacuj z kalendarza. Zapisz wynik na kartce i połóż przy biurku. Od tej liczby zaczyna się cały plan." },
+        { "t": "Zacznij tygodniową notatkę godzin, za które nikt nie płaci", "d": "Od dziś przez 7 dni zapisuj czas na wyceny, spotkania, dojazdy, poprawki ponad umowę i papiery. Wystarczy notatka w telefonie. Podsumujesz ją w przyszłym tygodniu. Zwykle wychodzi więcej, niż się wydaje." },
         { "t": "Zbierz faktury z 12 miesięcy w jednej tabeli", "d": "Wyeksportuj listę z programu do faktur albo przepisz ręcznie: klient, kwota netto, miesiąc, za co. Posortuj po kliencie. Zajmie to około godziny." },
         { "t": "Spisz stałe koszty miesięczne", "d": "ZUS, księgowość, programy, sprzęt, telefon, biuro, paliwo. Dodaj zaliczki na podatek według tego, co faktycznie płacisz. Suma pokaże, ile musisz zarobić, zanim cokolwiek zostanie dla ciebie." },
-        { "t": "Policz godziny, za które nikt nie płaci", "d": "Przez tydzień zapisuj czas na wyceny, spotkania, dojazdy, poprawki ponad umowę i papiery. Wystarczy notatka w telefonie. Zwykle wychodzi od jednej czwartej do połowy tygodnia." }
+        { "t": "Policz, ile dni w roku naprawdę sprzedajesz", "d": "Od liczby dni roboczych w roku odejmij urlop, choroby oraz dni na sprzedaż i administrację. Zapisz wynik. Płatnych dni bywa dużo mniej, niż podpowiada kalendarz." },
+        { "t": "Zapisz, ile chcesz mieć na rękę co miesiąc", "d": "Kwota na życie, oszczędności i zapas na słabszy miesiąc. Dodaj koszty stałe i podatki, a potem podziel przez płatne dni. Wynik to stawka dzienna, której potrzebujesz. Przyda się w poniedziałek." }
       ]
     },
     {
       "name": "Stawka minimalna",
       "tasks": [
-        { "t": "Ustal stawkę, poniżej której nie przyjmujesz zleceń", "star": true, "d": "Na podstawie wyliczeń z tego tygodnia zapisz jedną kwotę za godzinę albo za dzień. To twoja podłoga dla nowych i obecnych klientów. Decyzja jest gotowa, gdy umiesz ją uzasadnić trzema liczbami." },
-        { "t": "Policz, ile dni w roku naprawdę sprzedajesz", "d": "Od 250 dni roboczych odejmij urlop, choroby, święta oraz dni na sprzedaż i administrację. U większości osób pracujących w pojedynkę zostaje 140-180 dni." },
-        { "t": "Zapisz, ile chcesz mieć na rękę co miesiąc", "d": "Kwota na życie, oszczędności i zapas na słabszy miesiąc. Dodaj koszty stałe i podatki, a potem podziel przez płatne dni. Wynik to stawka dzienna, której potrzebujesz." },
-        { "t": "Porównaj stawkę potrzebną z obecną", "d": "Zestaw trzy liczby obok siebie: realną z pierwszego tygodnia, potrzebną i tę, którą podajesz klientom. Różnica w procentach pokaże skalę zmiany. Nie zaokrąglaj w dół." }
+        { "t": "Ustal stawkę, poniżej której nie przyjmujesz zleceń", "star": true, "d": "Weź stawkę potrzebną policzoną w zeszłym tygodniu i zapisz jedną kwotę za godzinę albo za dzień. To twoja podłoga dla nowych i obecnych klientów. Decyzja jest gotowa, gdy umiesz ją uzasadnić trzema liczbami." },
+        { "t": "Porównaj stawkę minimalną z obecną", "d": "Zestaw trzy liczby obok siebie: realną z pierwszego tygodnia, minimalną i tę, którą podajesz klientom. Różnica w procentach pokaże skalę zmiany. Nie zaokrąglaj w dół." },
+        { "t": "Podsumuj notatkę godzin bez zapłaty", "d": "Zsumuj tydzień zapisków: wyceny, spotkania, dojazdy, poprawki, papiery. Jeśli wyszło więcej, niż było w poniedziałkowym szacunku sprzed tygodnia, policz realną stawkę jeszcze raz i popraw kartkę przy biurku." },
+        { "t": "Zrób tabelę klientów z przychodem i godzinami", "d": "Na podstawie faktur z 12 miesięcy wpisz dla każdego klienta: roczny przychód, szacowane godziny, stawkę wynikową i udział w całym przychodzie. Od razu widać, kto płaci najsłabiej w przeliczeniu na godzinę." }
       ]
     },
     {
       "name": "Klienci pod lupą",
       "tasks": [
-        { "t": "Podziel klientów na trzy grupy", "star": true, "d": "Pierwsza: klienci, na których ci zależy najbardziej. Druga: stabilni, ze stawką do wyrównania. Trzecia: ci, których odejście przyjmiesz spokojnie. Każdy klient trafia do jednej grupy. Żadnych „zobaczymy”." },
-        { "t": "Zrób tabelę klientów z przychodem i godzinami", "d": "Dla każdego klienta: roczny przychód, szacowane godziny, stawka wynikowa i udział w całym przychodzie. Od razu widać, kto płaci najsłabiej w przeliczeniu na godzinę." },
+        { "t": "Podziel klientów na trzy grupy", "star": true, "d": "Weź tabelę klientów z zeszłego tygodnia. Pierwsza grupa: klienci, na których ci zależy najbardziej. Druga: stabilni, ze stawką do wyrównania. Trzecia: ci, których odejście przyjmiesz spokojnie. Każdy klient trafia do jednej grupy. Żadnych „zobaczymy”." },
         { "t": "Sprawdź, co umowy mówią o zmianie cen", "d": "Przeczytaj umowy i ustalenia mailowe: okres obowiązywania, wypowiedzenie, zapisy o waloryzacji. Zanotuj daty. Jeśli coś jest niejasne, zapytaj prawnika, zanim napiszesz do klienta." },
-        { "t": "Zapisz datę ostatniej zmiany ceny u każdego klienta", "d": "Dopisz kolumnę w tabeli. Przy części klientów wyjdzie „nigdy”. To oni zwykle płacą najmniej i od nich zależy największa część różnicy." },
+        { "t": "Zapisz datę ostatniej zmiany ceny u każdego klienta", "d": "Dopisz kolumnę w tabeli. Przy części klientów wyjdzie „nigdy”. To oni często płacą najmniej w przeliczeniu na godzinę, więc u nich zmiana jest najbardziej potrzebna." },
         { "t": "Policz, co się stanie, gdy odejdzie trzecia grupa", "d": "Odejmij ich przychód i godziny. Sprawdź, ile zyskujesz czasu i ile brakuje pieniędzy. Ta liczba uspokaja przed rozmowami, bo znasz najgorszy scenariusz." }
       ]
     },
     {
-      "name": "Rynek i twoja wartość",
+      "name": "Rynek, wartość i skala podwyżki",
       "tasks": [
         { "t": "Zapytaj 3 osoby z branży o ich stawki", "star": true, "d": "Napisz albo zadzwoń do znajomych, którzy robią podobne rzeczy. Podaj najpierw swoją stawkę, wtedy łatwiej o szczerą odpowiedź. Zapisz kwoty i to, co obejmują." },
         { "t": "Sprawdź 5 publicznych cenników i raportów stawek", "d": "Strony innych wykonawców, ogłoszenia, branżowe zestawienia stawek. Notuj widełki i zakres. Porównuj się z osobami o podobnym doświadczeniu." },
         { "t": "Spisz, co zmieniło się od ostatniej ceny", "d": "Lata doświadczenia, nowe umiejętności, szybsza realizacja, szerszy zakres, lepsze narzędzia. Minimum 5 punktów. To materiał do rozmów, a nie do tłumaczenia się." },
-        { "t": "Zbierz 3 efekty pracy u obecnych klientów", "d": "Dla trzech największych klientów zapisz po jednym konkretnym rezultacie z ostatniego roku, najlepiej z liczbą albo datą. Przyda się w ósmym tygodniu." }
+        { "t": "Zbierz 3 efekty pracy u obecnych klientów", "d": "Dla trzech największych klientów zapisz po jednym konkretnym rezultacie z ostatniego roku, najlepiej z liczbą albo datą. Przyda się w ósmym tygodniu." },
+        { "t": "Zdecyduj: stawka za godzinę czy cena za efekt", "d": "Przejrzyj usługi i zaznacz te, które da się wycenić ryczałtem za rezultat. Przy cenie za całość klient rzadziej liczy godziny, a ty zarabiasz na swojej sprawności." },
+        { "t": "Ustal wysokość podwyżki dla każdej grupy klientów", "d": "Przy każdej z trzech grup wpisz konkretny procent albo kwotę. Kluczowi klienci mogą dostać mniejszy krok lub dłuższy okres przejściowy. Nikt nie zostaje poniżej stawki minimalnej. Z tych liczb w poniedziałek powstanie cennik." }
       ]
     },
     {
       "name": "Nowy cennik",
       "tasks": [
-        { "t": "Zapisz nowy cennik i datę, od której obowiązuje", "star": true, "d": "Jedna strona: usługi, nowe ceny, data wejścia w życie. Wybierz datę za 6-8 tygodni, najlepiej pierwszy dzień miesiąca. Gdy dokument ma datę, przestaje być zamiarem." },
-        { "t": "Ustal wysokość podwyżki dla każdej grupy klientów", "d": "Przy każdej z trzech grup wpisz konkretny procent albo kwotę. Kluczowi klienci mogą dostać mniejszy krok lub dłuższy okres przejściowy. Nikt nie zostaje poniżej stawki minimalnej." },
-        { "t": "Zdecyduj: stawka za godzinę czy cena za efekt", "d": "Przejrzyj usługi i zaznacz te, które da się wycenić ryczałtem za rezultat. Przy cenie za całość klient rzadziej liczy godziny, a ty zarabiasz na swojej sprawności." },
+        { "t": "Zapisz nowy cennik i datę, od której obowiązuje", "star": true, "d": "Jedna strona: usługi, nowe ceny według decyzji z zeszłego tygodnia, data wejścia w życie. Wybierz datę za 6-8 tygodni, najlepiej pierwszy dzień miesiąca. Gdy dokument ma datę, przestaje być zamiarem." },
+        { "t": "Wpisz nową cenę przy każdym kliencie w tabeli", "d": "Dopisz kolumny: nowa cena, data zmiany, okres przejściowy. Porównaj datę z notatkami o umowach z trzeciego tygodnia. Jeśli umowa na nią nie pozwala, wpisz inną i zapytaj prawnika, jak to przeprowadzić." },
         { "t": "Ustal minimalną wartość zlecenia", "d": "Zapisz kwotę, poniżej której nie otwierasz nowego tematu. Drobne zlecenia zjadają czas na ustalenia i fakturowanie. Dopisz tę zasadę do cennika." },
-        { "t": "Policz przychód w trzech scenariuszach", "d": "Wszyscy zostają, odchodzi trzecia grupa, odchodzi jeden kluczowy klient. Dla każdego wariantu policz miesięczny przychód po nowych cenach. Sprawdź, czy najgorszy wariant jest do udźwignięcia." }
+        { "t": "Policz przychód w trzech scenariuszach", "d": "Wszyscy zostają, odchodzi trzecia grupa, odchodzi jeden kluczowy klient. Dla każdego wariantu policz miesięczny przychód po nowych cenach. Sprawdź, czy najgorszy wariant jest do udźwignięcia." },
+        { "t": "Ustal, co oferujesz zamiast rabatu", "d": "Mniejszy zakres w starej cenie, dłuższy termin, płatność z góry za kwartał. Zapisz dwie opcje i granicę, poniżej której nie schodzisz. Ustępstwo zawsze idzie w parze ze zmianą zakresu." },
+        { "t": "Przygotuj odpowiedzi na 4 typowe reakcje", "d": "Za drogo. Muszę zapytać szefa. Inni są tańsi. A jeśli zostaniemy przy starej cenie. Na każdą napisz dwa spokojne zdania. Przydadzą się w poniedziałek, na próbie rozmowy." }
       ]
     },
     {
       "name": "Przygotowanie rozmów",
       "tasks": [
-        { "t": "Przećwicz rozmowę o podwyżce na głos z drugą osobą", "star": true, "d": "Poproś kogoś, żeby zagrał klienta i reagował niechętnie. Powiedz nową cenę i datę w dwóch zdaniach, bez przepraszania. Powtórz trzy razy. Nagraj ostatnią próbę i odsłuchaj." },
+        { "t": "Przećwicz rozmowę o podwyżce na głos z drugą osobą", "star": true, "d": "Poproś kogoś, żeby zagrał klienta i reagował niechętnie. Powiedz nową cenę i datę w dwóch zdaniach, bez przepraszania, i użyj odpowiedzi przygotowanych w zeszłym tygodniu. Powtórz trzy razy. Nagraj ostatnią próbę i odsłuchaj." },
         { "t": "Napisz wiadomość o zmianie cen w 5 zdaniach", "d": "Podziękowanie za współpracę, nowa cena, data, co pozostaje bez zmian, zaproszenie do rozmowy. Bez długich uzasadnień i bez słowa „niestety”." },
-        { "t": "Przygotuj odpowiedzi na 4 typowe reakcje", "d": "Za drogo. Muszę zapytać szefa. Inni są tańsi. A jeśli zostaniemy przy starej cenie. Na każdą napisz dwa spokojne zdania i przeczytaj je na głos." },
-        { "t": "Ustal, co oferujesz zamiast rabatu", "d": "Mniejszy zakres w starej cenie, dłuższy termin, płatność z góry za kwartał. Zapisz dwie opcje i granicę, poniżej której nie schodzisz. Ustępstwo zawsze idzie w parze ze zmianą zakresu." },
-        { "t": "Ułóż kolejność rozmów", "d": "Zacznij od klientów z trzeciej grupy, potem druga, na końcu pierwsza. Przy każdym nazwisku wpisz tydzień i formę: telefon, spotkanie albo mail. Najtrudniejszą rozmowę prowadzisz już z wprawą." }
+        { "t": "Ułóż kolejność rozmów", "d": "Najpierw dwóch klientów z trzeciej grupy. Tydzień później największy klient i druga grupa, na końcu wszyscy pozostali. Przy każdym nazwisku wpisz tydzień i formę: telefon, spotkanie albo mail." },
+        { "t": "Umów dwie pierwsze rozmowy na przyszły tydzień", "d": "Napisz do dwóch klientów z początku listy: prosisz o 15 minut w sprawie warunków współpracy, dwa terminy do wyboru. Bez podawania ceny w tej wiadomości. Gotowe, gdy oba terminy są w kalendarzu." }
       ]
     },
     {
       "name": "Pierwsze rozmowy",
       "tasks": [
-        { "t": "Powiedz o nowej cenie dwóm pierwszym klientom", "star": true, "d": "Zadzwoń albo powiedz to na spotkaniu, a nie między innymi tematami w mailu. Podaj cenę, datę i zamilknij. Dwie rozmowy w tym tygodniu to pełny wynik, niezależnie od odpowiedzi." },
+        { "t": "Powiedz o nowej cenie dwóm pierwszym klientom", "star": true, "d": "W rozmowach umówionych w zeszłym tygodniu powiedz to wprost, przez telefon albo na spotkaniu, a nie między innymi tematami w mailu. Podaj cenę, datę i zamilknij. Dwie rozmowy w tym tygodniu to pełny wynik, niezależnie od odpowiedzi." },
         { "t": "Wyślij potwierdzenie na piśmie tego samego dnia", "d": "Po każdej rozmowie mail z nową ceną, datą i ustaleniami. Poproś o krótkie „potwierdzam”. Bez tego za dwa miesiące nikt nie będzie pamiętał szczegółów." },
         { "t": "Zapisz reakcje klientów słowo w słowo", "d": "Zaraz po rozmowie zanotuj, co klient powiedział, o co dopytał i na czym stanęło. Kolejne rozmowy przygotujesz na podstawie faktów, a nie obaw." },
-        { "t": "Popraw wiadomość i odpowiedzi po pierwszych rozmowach", "d": "Sprawdź, które zdanie wywołało pytania i gdzie zacząłeś się tłumaczyć. Skróć te fragmenty. Zapisz poprawioną wersję przed kolejnym tygodniem." }
+        { "t": "Popraw wiadomość i odpowiedzi po pierwszych rozmowach", "d": "Sprawdź, które zdanie wywołało pytania i w którym miejscu zaczyna się tłumaczenie. Skróć te fragmenty. Zapisz poprawioną wersję przed kolejnym tygodniem." },
+        { "t": "Umów rozmowę z największym klientem i wyślij podsumowanie", "d": "Poproś o osobną rozmowę na początku przyszłego tygodnia. Dołącz pół strony o tym, co klient zyskał przez ostatni rok, z liczbami i efektami z czwartego tygodnia. O cenie powiesz dopiero w rozmowie." },
+        { "t": "Ustal swoją granicę przed rozmową z największym klientem", "d": "Zapisz na kartce cenę docelową, najniższą akceptowalną i to, co wtedy zdejmujesz z zakresu. Ta kartka będzie leżeć przed tobą w trakcie rozmowy." }
       ]
     },
     {
       "name": "Rozmowa z największym klientem",
       "tasks": [
-        { "t": "Porozmawiaj o cenie z największym klientem", "star": true, "d": "Umów osobną rozmowę tylko na ten temat. Zacznij od efektów ostatniego roku, potem podaj nową cenę i datę. Nie obniżaj kwoty w trakcie rozmowy. Jeśli klient potrzebuje czasu, ustal dzień odpowiedzi." },
-        { "t": "Przygotuj podsumowanie współpracy na pół strony", "d": "Co zrobiłeś dla tego klienta przez ostatni rok, z liczbami i efektami z czwartego tygodnia. Wyślij dzień przed rozmową albo pokaż na początku." },
-        { "t": "Ustal swoją granicę przed rozmową", "d": "Zapisz na kartce cenę docelową, najniższą akceptowalną i to, co wtedy zdejmujesz z zakresu. Kartka leży przed tobą w trakcie rozmowy." },
-        { "t": "Poinformuj klientów z drugiej grupy", "d": "Wyślij poprawioną wiadomość do stabilnych klientów i zaproponuj krótką rozmowę, jeśli mają pytania. Każda wiadomość osobno, z imieniem i jednym zdaniem o waszej współpracy." }
+        { "t": "Porozmawiaj o cenie z największym klientem", "star": true, "d": "Rozmowa umówiona w zeszłym tygodniu, tylko na ten temat. Zacznij od efektów ostatniego roku, potem podaj nową cenę i datę. Nie obniżaj kwoty w trakcie rozmowy. Jeśli klient potrzebuje czasu, ustal dzień odpowiedzi." },
+        { "t": "Potwierdź ustalenia z największym klientem na piśmie", "d": "Tego samego dnia wyślij mail: nowa cena, data, ewentualne zmiany zakresu i dzień, w którym klient da odpowiedź, jeśli prosił o czas. Wpisz ten dzień do kalendarza i odezwij się wtedy bez czekania." },
+        { "t": "Poinformuj klientów z drugiej grupy", "d": "Wyślij poprawioną wiadomość do stabilnych klientów i zaproponuj krótką rozmowę, jeśli mają pytania. Każda wiadomość osobno, z imieniem i jednym zdaniem o waszej współpracy." },
+        { "t": "Zadzwoń do klientów z drugiej grupy, którzy milczą", "d": "Po trzech dniach roboczych krótki telefon: czy wiadomość dotarła i czy są pytania. Nie otwieraj negocjacji z własnej inicjatywy. Zanotuj w tabeli odpowiedź każdego klienta." }
       ]
     },
     {
       "name": "Domknięcie rozmów",
       "tasks": [
         { "t": "Poinformuj wszystkich pozostałych klientów", "star": true, "d": "Do końca tygodnia każdy klient z tabeli zna nową cenę i datę. Odhaczaj nazwiska po kolei. Nie zostawiaj nikogo „na później”, bo później oznacza fakturę w starej stawce." },
-        { "t": "Odpowiedz na prośby o negocjacje", "d": "Na każdą odpowiedz w ciągu dwóch dni roboczych. Trzymaj się opcji z szóstego tygodnia: inna cena tylko przy innym zakresie. Zapisz ustalenia w mailu." },
+        { "t": "Odpowiedz na prośby o negocjacje", "d": "Na każdą odpowiedz w ciągu dwóch dni roboczych. Trzymaj się opcji z piątego tygodnia: inna cena tylko przy innym zakresie. Zapisz ustalenia w mailu." },
         { "t": "Zbierz potwierdzenia albo aneksy", "d": "Sprawdź, od kogo masz zgodę na piśmie. Tam, gdzie umowa tego wymaga, przygotuj aneks. Wzór aneksu daj do przejrzenia prawnikowi, jeśli robisz to pierwszy raz." },
         { "t": "Pożegnaj się dobrze z klientem, który rezygnuje", "d": "Podziękuj, ustal ostatni dzień współpracy, przekaż materiały i poleć kogoś, kto pracuje w jego budżecie. Dobrze zakończona współpraca często wraca poleceniem." }
       ]
     },
     {
-      "name": "Nowe ceny na fakturach",
+      "name": "Nowi klienci",
       "tasks": [
-        { "t": "Wystaw pierwszą fakturę w nowej cenie", "star": true, "d": "Gdy przyjdzie data z cennika, wystaw fakturę zgodnie z nowymi ustaleniami i wyślij bez dodatkowego komentarza. To moment, w którym podwyżka staje się faktem." },
-        { "t": "Zmień ceny w programie do faktur", "d": "Zaktualizuj pozycje, stawki i faktury cykliczne u każdego klienta. Sprawdź dwa razy klientów z indywidualnymi ustaleniami. Pomyłka na fakturze podważa całą rozmowę." },
+        { "t": "Podaj nową cenę w 3 rozmowach z nowymi klientami", "star": true, "d": "Nowych klientów cennik obowiązuje od razu. Przy najbliższych zapytaniach podaj kwotę z nowego cennika bez dopisku o negocjacji. Jeśli nie masz zapytań, napisz dziś do 5 dawnych kontaktów z informacją, że masz wolny termin." },
+        { "t": "Przygotuj odpowiedź na „za drogo” od nowej osoby", "d": "Dwa zdania: co obejmuje cena i jaki mniejszy zakres mieści się w niższym budżecie. Bez obniżania stawki. Zapisz jako szablon." },
+        { "t": "Zaktualizuj ceny na stronie i w profilach", "d": "Podmień kwoty wszędzie, gdzie są widoczne: strona, oferty w serwisach, opisy usług. Jeśli nie podajesz cen publicznie, dopisz „od” z kwotą minimalnego zlecenia." },
         { "t": "Zaktualizuj szablony wycen i ofert", "d": "Przejrzyj wszystkie pliki, z których kopiujesz ceny: wzory ofert, wiadomości, prezentacje. Stare wersje przenieś do archiwum, żeby nie wysłać ich przez pomyłkę." },
-        { "t": "Sprawdź, czy wszyscy klienci mają nową stawkę", "d": "Porównaj tabelę klientów z wystawionymi fakturami. Jeśli ktoś został przy starej cenie, zanotuj powód i datę, kiedy to się zmieni." }
+        { "t": "Zapisz wynik każdej nowej wyceny", "d": "W prostej tabeli: data, klient, kwota, odpowiedź. Po 10 wycenach zobaczysz, jaka część nowych klientów akceptuje nową cenę. Wtedy możesz o niej spokojnie decydować." }
       ]
     },
     {
-      "name": "Nowi klienci",
+      "name": "Nowe ceny na fakturach",
       "tasks": [
-        { "t": "Podaj nową cenę w 3 rozmowach z nowymi klientami", "star": true, "d": "Przy najbliższych zapytaniach podaj kwotę z nowego cennika bez dopisku o negocjacji. Jeśli nie masz zapytań, napisz do 5 dawnych kontaktów z informacją, że masz wolny termin." },
-        { "t": "Zaktualizuj ceny na stronie i w profilach", "d": "Podmień kwoty wszędzie, gdzie są widoczne: strona, oferty w serwisach, opisy usług. Jeśli nie podajesz cen publicznie, dopisz „od” z kwotą minimalnego zlecenia." },
-        { "t": "Przygotuj odpowiedź na „za drogo” od nowej osoby", "d": "Dwa zdania: co obejmuje cena i jaki mniejszy zakres mieści się w niższym budżecie. Bez obniżania stawki. Zapisz jako szablon." },
-        { "t": "Zapisz wynik każdej nowej wyceny", "d": "W prostej tabeli: data, klient, kwota, odpowiedź. Po 10 wycenach zobaczysz, jaka część nowych klientów akceptuje nową cenę. Wtedy możesz o niej spokojnie decydować." }
+        { "t": "Wystaw pierwszą fakturę w nowej cenie", "star": true, "d": "Jeśli data z cennika już minęła, wystaw fakturę zgodnie z nowymi ustaleniami i wyślij bez dodatkowego komentarza. Jeśli wypada później, przygotuj dziś wersję roboczą z nową kwotą i wpisz dzień wysyłki do kalendarza. Wtedy podwyżka staje się faktem." },
+        { "t": "Zmień ceny w programie do faktur u pozostałych klientów", "d": "Zaktualizuj pozycje, stawki i faktury cykliczne u każdego klienta. Sprawdź dwa razy klientów z indywidualnymi ustaleniami. Pomyłka na fakturze podważa całą rozmowę." },
+        { "t": "Sprawdź, czy wszyscy klienci mają nową stawkę", "d": "Porównaj tabelę klientów z fakturami wystawionymi i przygotowanymi. Jeśli ktoś został przy starej cenie, zanotuj powód i datę, kiedy to się zmieni." },
+        { "t": "Dopytaj klientów, którzy nie potwierdzili na piśmie", "d": "Przejrzyj tabelę i napisz do każdego, od kogo nie masz jeszcze „potwierdzam”. Dwa zdania z ceną i datą. Lepiej wyjaśnić wątpliwości teraz niż po wysłaniu faktury." }
       ]
     },
     {
       "name": "Coroczny przegląd cen",
       "tasks": [
         { "t": "Ustal stałą datę corocznej zmiany cen", "star": true, "d": "Wybierz miesiąc, na przykład styczeń, i wpisz do kalendarza przegląd cen z przypomnieniem 8 tygodni wcześniej. Dopisz zdanie o corocznej aktualizacji do wzoru oferty." },
-        { "t": "Policz realną stawkę jeszcze raz", "d": "Ten sam rachunek co w pierwszym tygodniu, dla ostatnich 4 tygodni. Porównaj obie liczby. Zapisz różnicę w złotych za godzinę." },
-        { "t": "Podsumuj, kto został, a kto odszedł", "d": "Dla każdej z trzech grup zapisz wynik rozmów. Sprawdź, czy sprawdziły się twoje obawy z trzeciego tygodnia. Ta notatka przyda się przy następnej zmianie." },
+        { "t": "Policz realną stawkę jeszcze raz", "d": "Ten sam rachunek co w pierwszym tygodniu: godziny z ostatnich 4 tygodni i przychód liczony po nowych cenach. Porównaj obie liczby. Zapisz różnicę w złotych za godzinę." },
+        { "t": "Podsumuj, kto został, a kto odszedł", "d": "Dla każdej z trzech grup zapisz wynik rozmów. Sprawdź, czy potwierdziły się twoje obawy z trzeciego tygodnia. Ta notatka przyda się przy następnej zmianie." },
         { "t": "Spisz swoje zasady cenowe na jednej stronie", "d": "Stawka minimalna, minimalne zlecenie, zasada rabatu tylko przy zmianie zakresu, data przeglądu. Powieś nad biurkiem. Wracaj do tej kartki przed każdą wyceną." },
         { "t": "Zaplanuj, na co przeznaczysz odzyskany czas", "d": "Jeśli odeszli najsłabiej płacący klienci, masz wolne godziny. Zdecyduj, ile z nich idzie na szukanie lepszych zleceń, a ile na odpoczynek. Wpisz to do kalendarza." }
       ]

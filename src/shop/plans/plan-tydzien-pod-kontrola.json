@@ -9,7 +9,7 @@
   "em": "pod kontrolą",
   "start": "Pracujesz od rana do wieczora, a najważniejsze sprawy stoją",
   "goal": "Stały rytm tygodnia z chronionym czasem na najważniejszą pracę",
-  "lead": "Dla solo przedsiębiorcy, któremu tydzień układają klienci, maile i telefony. Przez 12 tygodni porządkujesz zadania, wprowadzasz niedzielny plan tygodnia i bloki pracy w skupieniu. Kończysz z rytmem, który sam ustawiłeś.",
+  "lead": "Dla solo przedsiębiorcy, któremu tydzień układają klienci, maile i telefony. Przez 12 tygodni porządkujesz zadania, wprowadzasz niedzielny plan tygodnia i bloki pracy w skupieniu. Kończysz z własnym, stałym rytmem tygodnia.",
   "pains": [
     "Mam zadania w trzech aplikacjach, w mailach i na karteczkach. Nie wiem, od czego zacząć poniedziałek.",
     "Odpisuję klientom cały dzień, a do pracy, za którą mi płacą, siadam o dwudziestej.",
@@ -17,12 +17,12 @@
   ],
   "outcomes": [
     "Jedna lista zadań zamiast pięciu miejsc i niedzielny plan tygodnia, który zajmuje 30 minut.",
-    "Cztery bloki pracy w skupieniu po 90 minut wpisane w kalendarz na stałe.",
+    "Stałe bloki pracy w skupieniu po 90 minut w kalendarzu i dwa dni w tygodniu bez spotkań.",
     "Zasady kontaktu wysłane klientom: godziny pracy, czas odpowiedzi, sposób umawiania spotkań.",
     "Wzór tygodnia na jednej stronie oraz wersja awaryjna na tygodnie, w których wszystko się sypie."
   ],
   "forWho": [
-    "Prowadzisz jednoosobową firmę usługową i sam odpowiadasz za klientów, sprzedaż i papiery.",
+    "Prowadzisz jednoosobową firmę usługową i w pojedynkę odpowiadasz za klientów, sprzedaż i papiery.",
     "Pracujesz dużo, ale pod koniec tygodnia trudno ci wskazać, co naprawdę ruszyło firmę do przodu.",
     "Chcesz zmieniać jedną rzecz na tydzień, bez przebudowy całego życia w jeden weekend."
   ],
@@ -63,38 +63,38 @@
     {
       "name": "Wszystko w jednym miejscu",
       "tasks": [
-        { "t": "Skreśl z listy zadania, których i tak nie zrobisz", "star": true, "d": "Gdy lista jest już w jednym miejscu, przejdź ją od góry do dołu i usuń wszystko, co leży dłużej niż trzy miesiące i nikomu tego nie obiecałeś. Celuj w jedną trzecią listy. To decyzja, nie sprzątanie." },
-        { "t": "Zbierz zadania ze wszystkich miejsc w jedną listę", "d": "Karteczki, notatki w telefonie, oflagowane maile, wiadomości do siebie, zeszyt. Przepisz wszystko do Planline albo na jedną kartkę. Zajmuje to około godziny i zwykle wychodzi od 60 do 120 pozycji." },
+        { "t": "Zbierz zadania w jedną listę i skreśl te, których nie zrobisz", "star": true, "d": "Karteczki, notatki, oflagowane maile, zeszyt: przepisz wszystko do Planline albo na jedną kartkę. Potem usuń to, co leży dłużej niż trzy miesiące i nie jest nikomu obiecane. Celuj w jedną trzecią listy. Licz 90 minut. Skreślanie to decyzja, nie sprzątanie." },
         { "t": "Oznacz zadania obiecane komuś z terminem", "d": "Przejdź listę i zaznacz to, na co czeka klient, urząd albo księgowa. Dopisz datę. To jedyne zadania, które naprawdę są pilne. Reszta może poczekać na niedzielny plan." },
         { "t": "Wybierz jedno miejsce na nowe zadania", "d": "Od dziś każda nowa sprawa trafia w jedno miejsce, najlepiej w telefonie, bo masz go zawsze przy sobie. Zamknij albo zarchiwizuj stare listy, żeby nie kusiły." },
+        { "t": "Podziel pozostałe zadania na trzy grupy", "d": "Ten tydzień, ten miesiąc, kiedyś. Bez dokładnych dat, sama grupa. Zajmuje to 20 minut. Przy pierwszym planie tygodnia sięgasz tylko po pierwszą grupę." },
         { "t": "Załatw pięć zadań, które zajmują mniej niż 5 minut", "d": "Krótkie odpowiedzi, przelew, potwierdzenie terminu. Zrób je jednym ciągiem w 30 minut. Lista skraca się od razu i widzisz, że część ciężaru to były drobiazgi." }
       ]
     },
     {
       "name": "Plan tygodnia w niedzielę",
       "tasks": [
-        { "t": "Zaplanuj tydzień w niedzielę wieczorem po raz pierwszy", "star": true, "d": "Usiądź na 30 minut z kalendarzem i listą. Wybierz jedno zadanie North Star na tydzień i najwyżej trzy inne ważne rzeczy. Wpisz je w konkretne dni. Poniedziałek zaczynasz wtedy od pracy, a nie od zastanawiania się." },
-        { "t": "Ustaw stałe przypomnienie o niedzielnym planie", "d": "Wybierz godzinę, która naprawdę jest wolna, na przykład 20:00 po kolacji. Jeśli niedziela odpada, weź piątek po pracy. Ważne, żeby pora była ta sama co tydzień." },
+        { "t": "Zaplanuj tydzień po raz pierwszy, zanim otworzysz pocztę", "star": true, "d": "Dziś wyjątkowo w poniedziałek rano, kolejne plany robisz w niedzielę wieczorem. Usiądź na 30 minut z kalendarzem i listą. Wybierz jedno zadanie North Star na tydzień i najwyżej trzy inne ważne rzeczy. Wpisz je w konkretne dni." },
+        { "t": "Ustaw stałe przypomnienie o niedzielnym planie", "d": "Wybierz godzinę, która naprawdę jest wolna, na przykład 20:00 po kolacji. Jeśli niedziela odpada, weź piątek po pracy. Ważne, żeby pora była ta sama co tydzień. Pierwszy plan o tej porze robisz już w ten weekend." },
         { "t": "Spisz swoją kolejność planowania na kartce", "d": "Pięć kroków: sprawdź kalendarz, przejrzyj listę, wybierz North Star, rozłóż resztę na dni, zostaw wolne miejsce. Kartka sprawia, że planowanie trwa 30 minut, a nie półtorej godziny." },
         { "t": "Zostaw w każdym dniu godzinę bez planu", "d": "Zawsze coś wypadnie: telefon, poprawka, awaria. Jeśli kalendarz jest pełny po brzegi, pierwszy pilny telefon rozsypuje cały dzień. Jedna wolna godzina dziennie przyjmuje te niespodzianki." },
-        { "t": "Sprawdź w piątek, co z planu się udało", "d": "10 minut. Policz, ile z zaplanowanych rzeczy zrobiłeś, i zapisz jeden powód, dla którego reszta nie wyszła. Na początku zwykle udaje się około połowy i to wystarczy na start." }
+        { "t": "Sprawdź w piątek, co z planu się udało", "d": "10 minut. Policz, ile zaplanowanych rzeczy jest zrobionych, i zapisz jeden powód, dla którego reszta nie wyszła. Połowa to na start dobry wynik." }
       ]
     },
     {
       "name": "Gdzie ucieka czas",
       "tasks": [
-        { "t": "Zapisuj przez 5 dni, na co naprawdę idzie twój czas", "star": true, "d": "Co godzinę jedna linijka: co robiłem. Bez poprawiania się i bez oceniania. Wystarczy notatka w telefonie. W piątek masz pierwszy prawdziwy obraz swojego tygodnia, zwykle inny, niż ci się wydawało." },
-        { "t": "Policz godziny w czterech grupach", "d": "Praca dla klientów, kontakt (maile, telefony, spotkania), sprawy firmy, reszta. Zsumuj każdą grupę. Jeśli kontakt zabiera więcej niż praca dla klientów, wiesz już, od czego zacząć zmiany." },
-        { "t": "Znajdź trzech największych złodziei czasu", "d": "Szukaj rzeczy, które się powtarzają: poczta otwarta cały dzień, spotkania bez celu, poprawki bez końca, telefon pod ręką. Zapisz przy każdej, ile godzin zabrała w tym tygodniu." },
-        { "t": "Zaznacz godziny, w których pracuje ci się najlepiej", "d": "Przejrzyj zapis i zakreśl pory, w których szło ci szybko i bez wysiłku. U większości osób to dwie albo trzy godziny rano. Te pory dostaną bloki skupienia w kolejnym tygodniu." },
-        { "t": "Zrób drugi niedzielny plan tygodnia", "d": "Tym razem z liczbami w ręku. Zadanie North Star wpisz w swoją najlepszą porę dnia, a maile i telefony w słabszą. Sprawdź, czy planowanie zmieściło się w 30 minutach." }
+        { "t": "Zapisuj przez 5 dni, na co naprawdę idzie twój czas", "star": true, "d": "Zacznij dziś. Co godzinę jedna linijka: czym zajęła się ta godzina. Bez poprawiania się i bez oceniania. Wystarczy notatka w telefonie. W piątek masz pierwszy prawdziwy obraz swojego tygodnia, często inny od wyobrażeń." },
+        { "t": "Zaznacz godziny, w których pracuje ci się najlepiej", "d": "Od dziś przy każdym wpisie stawiaj znak, gdy praca szła szybko i bez wysiłku. Po kilku dniach widać powtarzające się pory, często dwie albo trzy godziny rano. Te pory dostaną bloki skupienia." },
+        { "t": "Znajdź trzech największych złodziei czasu", "d": "Po dwóch dniach zapisu widać już powtórki: poczta otwarta cały dzień, spotkania bez celu, poprawki bez końca, telefon pod ręką. Zapisz przy każdej, ile godzin zabrała do tej pory." },
+        { "t": "Policz godziny w czterech grupach", "d": "Praca dla klientów, kontakt (maile, telefony, spotkania), sprawy firmy, reszta. Zsumuj dni, które masz zapisane, i uzupełnij w piątek. Jeśli kontakt zabiera więcej niż praca dla klientów, wiesz już, od czego zacząć zmiany." },
+        { "t": "Wpisz bloki w kalendarz jak spotkania z klientem", "d": "Dwa bloki po 90 minut na przyszły tydzień, w twoich najlepszych porach, z nazwą zadania. Jeśli ktoś proponuje termin w tym czasie, odpowiadasz, że ten czas masz zajęty, i podajesz inny. Nie tłumaczysz się, czym." },
+        { "t": "Zrób niedzielny plan tygodnia z zapisem czasu w ręku", "d": "Tym razem z liczbami w ręku. Zadanie North Star wpisz w swoją najlepszą porę dnia, a maile i telefony w słabszą. Sprawdź, czy planowanie zmieściło się w 30 minutach." }
       ]
     },
     {
       "name": "Bloki pracy w skupieniu",
       "tasks": [
-        { "t": "Odbądź dwa bloki po 90 minut bez telefonu i poczty", "star": true, "d": "Telefon w innym pokoju, poczta zamknięta, jedno zadanie na ekranie. Dwa razy w tym tygodniu, w twoich najlepszych godzinach. Po każdym bloku zapisz, co skończyłeś. To zwykle więcej niż w całe popołudnie z przerwami." },
-        { "t": "Wpisz bloki w kalendarz jak spotkania z klientem", "d": "Z nazwą zadania, godziną początku i końca. Jeśli ktoś proponuje termin w tym czasie, odpowiadasz, że jesteś zajęty, i podajesz inny. Nie tłumaczysz się, czym." },
+        { "t": "Odbądź dwa bloki po 90 minut bez telefonu i poczty", "star": true, "d": "Bloki masz w kalendarzu od zeszłego tygodnia, pierwszy najlepiej dziś. Telefon w innym pokoju, poczta zamknięta, jedno zadanie na ekranie. Po każdym bloku zapisz, co jest skończone, i porównaj to ze zwykłym popołudniem z przerwami." },
         { "t": "Wyłącz powiadomienia na komputerze i w telefonie", "d": "Zostaw tylko połączenia od najbliższych. Poczta, komunikatory i media społecznościowe bez dźwięku i bez plakietek z liczbą. Ustawienie zajmuje 15 minut i działa od razu." },
         { "t": "Przygotuj zadanie na blok dzień wcześniej", "d": "Wieczorem zapisz jednym zdaniem, co robisz jutro w bloku i jaki plik otwierasz jako pierwszy. Rano siadasz i zaczynasz, zamiast przez 20 minut wybierać, czym się zająć." },
         { "t": "Ustal, co robisz, gdy ktoś przerwie ci blok", "d": "Jedno zdanie na telefon i jedno na wiadomość: „Oddzwonię po jedenastej”. Zapisz je i miej pod ręką. Gotowa odpowiedź chroni blok lepiej niż silna wola." }
@@ -113,8 +113,8 @@
     {
       "name": "Mniej spotkań",
       "tasks": [
-        { "t": "Odwołaj albo skróć o połowę jedno stałe spotkanie", "star": true, "d": "Wybierz spotkanie, po którym najrzadziej coś się zmienia. Napisz do drugiej strony z propozycją: krótsze, rzadsze albo zastąpione mailem z podsumowaniem. Większość osób przyjmuje to z ulgą." },
-        { "t": "Policz godziny spotkań z ostatnich czterech tygodni", "d": "Otwórz kalendarz i zsumuj spotkania razem z dojazdami i rozmowami telefonicznymi dłuższymi niż 15 minut. Zapisz wynik. Często wychodzi jeden pełny dzień pracy w tygodniu." },
+        { "t": "Odwołaj albo skróć o połowę jedno stałe spotkanie", "star": true, "d": "Wybierz spotkanie, po którym najrzadziej coś się zmienia. Napisz do drugiej strony z propozycją: krótsze, rzadsze albo zastąpione mailem z podsumowaniem. Wyślij wiadomość dziś, zanim zaczniesz szukać lepszego momentu." },
+        { "t": "Policz godziny spotkań z ostatnich czterech tygodni", "d": "Otwórz kalendarz i zsumuj spotkania razem z dojazdami i rozmowami telefonicznymi dłuższymi niż 15 minut. Zapisz wynik w godzinach na tydzień. Ta liczba pokaże, ile jeszcze spotkań warto skrócić." },
         { "t": "Ustaw domyślną długość spotkania na 25 minut", "d": "Zmień ustawienie w kalendarzu i w narzędziu do umawiania terminów. Spotkanie zajmuje tyle czasu, ile mu dasz. Na godzinę umawiaj się tylko wtedy, gdy wiesz, po co." },
         { "t": "Wyznacz dwa dni w tygodniu bez spotkań", "d": "Zablokuj je w kalendarzu na osiem tygodni do przodu. Nowe terminy proponujesz wyłącznie w pozostałe dni. Dwa dni bez przerywania to miejsce na twoje bloki skupienia." },
         { "t": "Proś o cel spotkania, zanim je potwierdzisz", "d": "Jedno zdanie w odpowiedzi: „Co chcemy ustalić na tym spotkaniu?”. Jeśli odpowiedź mieści się w mailu, załatw sprawę mailem. Przygotuj to pytanie jako szablon." }
@@ -123,41 +123,41 @@
     {
       "name": "Układ tygodnia",
       "tasks": [
-        { "t": "Ułóż stały wzór tygodnia i przepracuj według niego 5 dni", "star": true, "d": "Przypisz dniom role: dni na pracę dla klientów, pół dnia na sprzedaż, pół dnia na papiery i faktury. Wpisz wzór w kalendarz jako powtarzające się bloki i trzymaj się go przez cały tydzień, także gdy kusi wyjątek." },
+        { "t": "Ułóż stały wzór tygodnia i przepracuj według niego 5 dni", "star": true, "d": "Przypisz dniom role: dni na pracę dla klientów, pół dnia na sprzedaż, pół dnia na papiery i faktury. Wpisz wzór w kalendarz jako powtarzające się bloki i trzymaj się go przez cały tydzień, także gdy kusi wyjątek. Szczegóły dopracujesz w kolejnych dniach." },
         { "t": "Zbierz drobne sprawy firmowe w jeden blok", "d": "Faktury, przelewy, dokumenty dla księgowej, zamówienia. Jeden blok 90 minut w tygodniu, zawsze tego samego dnia. Przestajesz o nich myśleć we wtorek, bo wiesz, że jest na nie czwartek." },
         { "t": "Zarezerwuj dwie godziny tygodniowo na zdobywanie klientów", "d": "Kontakt z dawnymi klientami, oferty, rozmowy. To praca, która wypada pierwsza, gdy jest dużo zleceń, i której brakuje trzy miesiące później. Wpisz ją na stałe, najlepiej przed południem." },
         { "t": "Ustal godzinę końca pracy i wpisz ją w kalendarz", "d": "Konkretna godzina, na przykład 17:30, z przypomnieniem kwadrans wcześniej. Praca bez końca rozlewa się na cały wieczór. Gdy koniec jest ustalony, w ciągu dnia pracujesz inaczej." },
+        { "t": "Napisz trzy zdania odmowy na różne sytuacje", "d": "Jedno dla klienta, jedno dla znajomego, jedno na zlecenie z nierealnym terminem. Na przykład: „Nie wezmę tego w tym miesiącu. Mogę zacząć od 12 maja”. Gotowe zdanie łatwiej wysłać. Przyda się w przyszłym tygodniu." },
         { "t": "Zapisz w piątek, które dni wzoru nie zadziałały", "d": "Przy każdym dniu jedno słowo: trzymał się albo nie, i dlaczego. Popraw wzór w niedzielę. Dobry układ tygodnia powstaje zwykle za trzecim podejściem." }
       ]
     },
     {
       "name": "Mówienie nie",
       "tasks": [
-        { "t": "Odmów jednej prośbie, która nie mieści się w twoim tygodniu", "star": true, "d": "Dodatkowa poprawka gratis, zlecenie na wczoraj, przysługa po znajomości. Wybierz jedną taką prośbę z tego tygodnia i odmów uprzejmie, krótko, bez przepraszania trzy razy. Potem zapisz, co się stało." },
-        { "t": "Napisz trzy zdania odmowy na różne sytuacje", "d": "Jedno dla klienta, jedno dla znajomego, jedno na zlecenie z nierealnym terminem. Na przykład: „Nie wezmę tego w tym miesiącu. Mogę zacząć od 12 maja”. Gotowe zdanie łatwiej wysłać." },
-        { "t": "Wypisz, na co zgodziłeś się wbrew sobie w ostatnim miesiącu", "d": "Przejrzyj kalendarz i pocztę z czterech tygodni. Przy każdej pozycji zapisz, ile godzin kosztowała. Suma pokazuje cenę odpowiedzi „jasne, zrobię”." },
+        { "t": "Odmów jednej prośbie, która nie mieści się w twoim tygodniu", "star": true, "d": "Dodatkowa poprawka gratis, zlecenie na wczoraj, przysługa po znajomości. Weź prośbę, która czeka na odpowiedź, albo pierwszą, która przyjdzie. Odmów jednym z gotowych zdań: uprzejmie, krótko, bez przepraszania trzy razy. Potem zapisz, co się stało." },
+        { "t": "Wypisz zgody wbrew sobie z ostatniego miesiąca", "d": "Przejrzyj kalendarz i pocztę z czterech tygodni. Przy każdej pozycji zapisz, ile godzin kosztowała. Suma pokazuje cenę odpowiedzi „jasne, zrobię”." },
         { "t": "Wprowadź zasadę odpowiedzi następnego dnia", "d": "Na każdą nową prośbę o czas odpowiadasz: „Sprawdzę kalendarz i dam znać jutro”. Doba wystarcza, żeby ocenić sprawę na spokojnie i sprawdzić, czy mieści się w twoim wzorze tygodnia." },
-        { "t": "Ustal, ile zleceń naraz to twoje maksimum", "d": "Policz, ile projektów mieści się w dniach dla klientów bez pracy wieczorami. Zapisz tę liczbę. Gdy jest pełno, nowy klient dostaje termin rozpoczęcia, a nie twój weekend." }
+        { "t": "Ustal, ile zleceń naraz to twoje maksimum", "d": "Policz, ile projektów mieści się w dniach dla klientów bez pracy wieczorami. Zapisz tę liczbę. Gdy jest pełno, nowy klient dostaje termin rozpoczęcia, a nie twój weekend." },
+        { "t": "Spisz zasady współpracy na pół strony", "d": "Godziny pracy, czas odpowiedzi (na przykład do końca następnego dnia roboczego), jeden kanał kontaktu, sposób umawiania rozmów, co uznajesz za pilne. Pięć punktów, prostym językiem. W poniedziałek wysyłasz je klientom." }
       ]
     },
     {
       "name": "Zasady dla klientów",
       "tasks": [
-        { "t": "Wyślij klientom swoje zasady kontaktu", "star": true, "d": "Krótka wiadomość do obecnych klientów: w jakich godzinach pracujesz, w jakim czasie odpisujesz i jak zgłaszać sprawy pilne. Bez tłumaczenia się. Większość odpowie „jasne”, a ty przestajesz zgadywać, czego oczekują." },
-        { "t": "Spisz zasady współpracy na pół strony", "d": "Godziny pracy, czas odpowiedzi (na przykład do końca następnego dnia roboczego), jeden kanał kontaktu, sposób umawiania rozmów, co uznajesz za pilne. Pięć punktów, prostym językiem." },
+        { "t": "Wyślij klientom swoje zasady kontaktu", "star": true, "d": "Zasady masz spisane od zeszłego tygodnia. Wyślij obecnym klientom krótką wiadomość: w jakich godzinach pracujesz, w jakim czasie odpisujesz i jak zgłaszać sprawy pilne. Bez tłumaczenia się. Od tej chwili obie strony wiedzą, czego się spodziewać." },
         { "t": "Dodaj godziny pracy do stopki maila i autoodpowiedzi", "d": "Jedna linijka w podpisie i krótka automatyczna odpowiedź po godzinach z informacją, kiedy odpiszesz. Klient dostaje jasny sygnał i nie czeka w niepewności." },
-        { "t": "Przenieś klientów na jeden kanał kontaktu", "d": "Jeśli piszą mailem, na komunikatorze i SMS-em naraz, wybierz jeden kanał i poproś o trzymanie się go. Odpowiadaj tylko tam. Po dwóch tygodniach prawie wszyscy się przestawiają." },
-        { "t": "Wycisz służbowe powiadomienia po godzinach pracy", "d": "Ustaw w telefonie tryb skupienia od ustalonej godziny końca pracy do rana. Zasady wysłane klientom działają tylko wtedy, gdy sam ich przestrzegasz przez pierwsze tygodnie." }
+        { "t": "Przenieś klientów na jeden kanał kontaktu", "d": "Jeśli piszą mailem, na komunikatorze i SMS-em naraz, wybierz jeden kanał i poproś o trzymanie się go. Odpowiadaj tylko tam, także gdy ktoś napisze starym kanałem. Przestawienie wymaga kilku tygodni konsekwencji." },
+        { "t": "Wycisz służbowe powiadomienia po godzinach pracy", "d": "Ustaw w telefonie tryb skupienia od ustalonej godziny końca pracy do rana. Zasady wysłane klientom działają tylko wtedy, gdy ty też ich przestrzegasz przez pierwsze tygodnie." },
+        { "t": "Wybierz powtarzalne zadanie do oddania i nagraj instrukcję", "d": "Wypisz czynności, które wracają co tydzień lub co miesiąc, i wskaż jedną, która nie wymaga ciebie. Wykonaj ją jak zwykle i nagraj ekran z komentarzem albo spisz kroki. Instrukcja przyda się w poniedziałek przy przekazaniu." }
       ]
     },
     {
       "name": "Oddaj albo uprość",
       "tasks": [
-        { "t": "Oddaj komuś jedno zadanie, które robisz co tydzień", "star": true, "d": "Wybierz powtarzalną czynność, która nie wymaga ciebie: wprowadzanie dokumentów, umawianie terminów, sprzątanie plików. Przekaż ją księgowej, wirtualnej asystentce, podwykonawcy albo automatowi. Liczy się pierwsze faktyczne przekazanie." },
-        { "t": "Wypisz zadania, które wracają co tydzień lub co miesiąc", "d": "Faktury, raporty dla klientów, publikacje, przypomnienia o płatnościach. Przy każdym zapisz, ile trwa i czy musisz je robić osobiście. Zwykle wychodzi od 10 do 15 pozycji." },
-        { "t": "Nagraj instrukcję do jednego zadania", "d": "Zrób zadanie jak zwykle i nagraj ekran z komentarzem albo spisz kroki w punktach. 15 minut pracy. Bez instrukcji przekazywanie trwa dłużej niż samodzielne wykonanie i szybko się zniechęcasz." },
+        { "t": "Oddaj komuś jedno zadanie, które robisz co tydzień", "star": true, "d": "Zadanie i instrukcję masz wybrane od zeszłego tygodnia: wprowadzanie dokumentów, umawianie terminów, porządek w plikach. Przekaż je księgowej, wirtualnej asystentce, podwykonawcy albo automatowi. Liczy się pierwsze faktyczne przekazanie." },
+        { "t": "Sprawdź po trzech dniach, jak idzie oddane zadanie", "d": "Jedno pytanie do osoby, która je przejęła: czego zabrakło w instrukcji. Dopisz brakujące kroki. Nie odbieraj zadania z powrotem po pierwszym potknięciu, popraw instrukcję." },
         { "t": "Zautomatyzuj jedno przypomnienie albo fakturę cykliczną", "d": "Faktura cykliczna w programie do faktur, automatyczne przypomnienie o płatności, link do umawiania rozmów zamiast pięciu maili. Wybierz jedną rzecz i ustaw ją do końca." },
-        { "t": "Usuń jedną czynność, której nikt nie potrzebuje", "d": "Raport, którego klient nie otwiera, cotygodniowe podsumowanie, które sam sobie narzuciłeś, trzecia runda poprawek gratis. Zapytaj odbiorcę, czy tego potrzebuje, i jeśli nie, przestań to robić." }
+        { "t": "Usuń jedną czynność, której nikt nie potrzebuje", "d": "Raport, którego klient nie otwiera, cotygodniowe podsumowanie, o które nikt nie prosił, trzecia runda poprawek gratis. Zapytaj odbiorcę, czy tego potrzebuje, i jeśli nie, przestań to robić." }
       ]
     },
     {

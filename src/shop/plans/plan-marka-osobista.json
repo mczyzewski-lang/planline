@@ -18,7 +18,7 @@
   "outcomes": [
     "Jeden temat przewodni i zdanie, którym inni mogą cię przedstawić.",
     "Uporządkowany profil na jednym kanale i co najmniej 20 opublikowanych treści.",
-    "Co najmniej 10 wysłanych propozycji wystąpień i jedno wystąpienie gościnne za tobą.",
+    "Co najmniej 10 wysłanych propozycji wystąpień gościnnych i własne spotkanie online za tobą.",
     "Własna instrukcja tygodnia i rozpisany plan tematów na kolejny kwartał."
   ],
   "forWho": [
@@ -63,48 +63,48 @@
     {
       "name": "Temat przewodni",
       "tasks": [
-        { "t": "Wybierz jeden temat, z którym mają cię kojarzyć", "star": true, "d": "Zapisz go w formie: „Pomagam [komu] w [czym]”. Temat ma być na tyle wąski, żeby dało się go powtórzyć po jednym usłyszeniu. Wybór nie jest na zawsze, ale na 12 tygodni trzymasz się jednego." },
-        { "t": "Wypisz 20 pytań, które zadają ci klienci", "d": "Przejrzyj maile, wiadomości i notatki z rozmów. Pisz pytania dosłownie, tak jak padły. Pogrupuj je i zobacz, która grupa jest największa. To mocna wskazówka co do tematu." },
+        { "t": "Wybierz jeden temat, z którym mają cię kojarzyć", "star": true, "d": "Zapisz go w formie: „Pomagam [komu] w [czym]”. Temat ma być na tyle wąski, żeby dało się go powtórzyć po jednym usłyszeniu. Zapisz go dziś. Pozostałe zadania tygodnia go sprawdzą, a w piątek zatwierdzasz jedną wersję na 12 tygodni." },
+        { "t": "Wypisz 20 pytań, które zadają ci klienci", "d": "Przejrzyj maile, wiadomości i notatki z rozmów. Pisz pytania dosłownie, tak jak padły. Pogrupuj je i zobacz, która grupa jest największa. Jeśli nie pasuje do zdania z poniedziałku, popraw zdanie." },
         { "t": "Sprawdź, za co klienci płacili ci w ostatnim roku", "d": "Wypisz zlecenia i podlicz, jaki rodzaj pracy dał najwięcej przychodu i satysfakcji. Marka zbudowana wokół czegoś, czego nie chcesz sprzedawać, przyciągnie nie te zapytania." },
         { "t": "Zapytaj 5 osób, z czym cię kojarzą zawodowo", "d": "Napisz do klientów i znajomych z branży jedno pytanie: „Komu i do czego można mnie polecić”. Porównaj odpowiedzi z tym, co chcesz usłyszeć. Różnica pokazuje, ile jest do zrobienia." },
-        { "t": "Sprawdź, kto już mówi na ten temat", "d": "Znajdź 5 osób, które publikują o twoim temacie po polsku. Zapisz, do kogo mówią i czego u nich brakuje. Nie szukasz pustego pola, tylko własnego kąta w istniejącej rozmowie." }
+        { "t": "Sprawdź, kto już mówi na ten temat", "d": "Znajdź 5 osób, które publikują o twoim temacie po polsku. Zapisz, do kogo mówią i czego u nich brakuje. Szukasz własnego kąta w istniejącej rozmowie, pustego pola nie potrzebujesz. Na koniec zatwierdź swoje zdanie o temacie." }
       ]
     },
     {
       "name": "Własny punkt widzenia",
       "tasks": [
-        { "t": "Opublikuj pierwszy tekst z własną opinią", "star": true, "d": "Weź jedno przekonanie z listy i rozwiń je w 150-250 słowach, z przykładem z pracy. Opublikuj tam, gdzie już masz konto. Chodzi o przełamanie ciszy, a nie o idealny wpis." },
-        { "t": "Spisz 5 opinii, z którymi nie zgadzasz się w swojej branży", "d": "Rady, które słyszysz często, a które w twojej praktyce się nie sprawdzają. Przy każdej dopisz jedno zdanie: co robisz zamiast. To zalążek twojego punktu widzenia." },
+        { "t": "Opublikuj pierwszy tekst z własną opinią", "star": true, "d": "Weź jedną radę, którą często słyszysz w branży, a która w twojej praktyce się nie sprawdza. Napisz w 150-250 słowach, co robisz zamiast, z przykładem z pracy. Opublikuj tam, gdzie już masz konto. Chodzi o przełamanie ciszy, a nie o idealny wpis." },
+        { "t": "Spisz 4 kolejne opinie, z którymi się nie zgadzasz", "d": "Rady, które słyszysz często, a które w twojej praktyce się nie sprawdzają. Przy każdej dopisz jedno zdanie: co robisz zamiast. Razem z poniedziałkowym tekstem to zalążek twojego punktu widzenia." },
         { "t": "Opisz 3 historie z pracy z klientami", "d": "Każda w pięciu zdaniach: kto przyszedł, z czym, co było zaskoczeniem, co zadziałało, jaki z tego wniosek. Bez nazwisk i danych pozwalających rozpoznać klienta." },
-        { "t": "Wybierz 3 stałe wątki w ramach tematu", "d": "Na przykład: typowe błędy, opisy przypadków, kulisy pracy. Każda przyszła treść ma pasować do jednego z nich. Trzy wątki dają różnorodność bez rozmywania tematu." },
-        { "t": "Załóż notatkę z 30 pomysłami na treści", "d": "Zacznij od 20 pytań klientów z tygodnia 1, dopisz opinie i historie. Jedna linijka na pomysł. Od teraz każdy nowy pomysł trafia tutaj, nie do głowy." }
+        { "t": "Załóż notatkę z 30 pomysłami na treści", "d": "Zacznij od 20 pytań klientów z tygodnia 1, dopisz opinie i historie. Jedna linijka na pomysł. Od teraz każdy nowy pomysł trafia tutaj, nie do głowy." },
+        { "t": "Sprawdź, gdzie twoi klienci szukają wiedzy", "d": "Zapytaj trzech klientów, co czytają, kogo słuchają i gdzie zaglądają zawodowo. W poniedziałek wybierasz kanał, na którym oni są, nie ten, który najbardziej lubisz." }
       ]
     },
     {
       "name": "Jeden kanał",
       "tasks": [
-        { "t": "Wybierz jeden kanał i ogłoś na nim, o czym będziesz mówić", "star": true, "d": "Opublikuj krótką zapowiedź: dla kogo, o czym i jak często. Publiczna deklaracja utrudnia wycofanie się po dwóch tygodniach. Pozostałe kanały zostaw w spokoju do końca planu." },
-        { "t": "Sprawdź, gdzie twoi klienci szukają wiedzy", "d": "Zapytaj trzech klientów, co czytają, kogo słuchają i gdzie zaglądają zawodowo. Wybierasz kanał, na którym oni są, nie ten, który najbardziej lubisz." },
+        { "t": "Wybierz jeden kanał i ogłoś na nim, o czym będziesz mówić", "star": true, "d": "Wybierz kanał według odpowiedzi klientów z zeszłego tygodnia. Opublikuj krótką zapowiedź: dla kogo, o czym i w które dwa dni tygodnia. Publiczna deklaracja utrudnia wycofanie się po dwóch tygodniach. Pozostałe kanały zostaw do końca planu." },
         { "t": "Uporządkuj profil: zdjęcie, opis i jeden link", "d": "Zdjęcie twarzy w dobrym świetle. Opis zaczyna się od zdania „Pomagam [komu] w [czym]”. Jeden link do miejsca, w którym można się z tobą skontaktować. Sprawdź wygląd na telefonie." },
         { "t": "Dobierz format, który przychodzi ci najłatwiej", "d": "Tekst, krótkie wideo albo nagranie głosowe. Zrób próbę każdego przez 15 minut i wybierz ten, po którym nie masz dość. Regularność wygrywa z formatem, który akurat jest modny." },
+        { "t": "Wybierz 3 stałe wątki w ramach tematu", "d": "Na przykład: typowe błędy, opisy przypadków, kulisy pracy. Każda przyszła treść ma pasować do jednego z nich. Trzy wątki dają różnorodność bez rozmywania tematu." },
         { "t": "Zacznij obserwować 10 osób ze swojego tematu", "d": "Praktyków, dziennikarzy branżowych, organizatorów wydarzeń. Przez najbliższe tygodnie będziesz komentować ich wpisy. To najprostsza droga, żeby zauważyli cię ludzie spoza twoich kontaktów." }
       ]
     },
     {
       "name": "Stały rytm",
       "tasks": [
-        { "t": "Opublikuj 2 treści w wyznaczonych dniach", "star": true, "d": "Dwie publikacje, dokładnie w dniach, które ustalisz. Jeśli tekst wydaje się niegotowy, skróć go i opublikuj mimo to. W tym tygodniu ćwiczysz dotrzymywanie terminu wobec siebie." },
-        { "t": "Ustal dwa dni i godzinę publikacji", "d": "Na przykład wtorek i czwartek o 8:00. Wpisz do kalendarza jako powtarzające się zadanie. Stałe dni zdejmują z ciebie codzienne pytanie, czy dziś coś wrzucić." },
-        { "t": "Zarezerwuj 90 minut w tygodniu na tworzenie", "d": "Jeden blok, zawsze o tej samej porze, z wyłączonym telefonem. W tym czasie powstają obie treści na dany tydzień. Pisanie w dniu publikacji to najczęstszy powód wypadania z rytmu." },
-        { "t": "Przygotuj własny szablon treści", "d": "Prosty układ: mocne pierwsze zdanie, sytuacja, wniosek, pytanie do odbiorcy. Zapisz go w notatce. Szablon skraca pisanie o połowę i nie widać go, gdy treść jest konkretna." },
-        { "t": "Zostaw 10 rzeczowych komentarzy u innych", "d": "Pod wpisami osób z listy z tygodnia 3. Każdy komentarz dodaje przykład albo inny punkt widzenia, minimum dwa zdania. Zajmuje to 30 minut i często daje więcej odsłon profilu niż własny post." }
+        { "t": "Opublikuj 2 treści w wyznaczonych dniach", "star": true, "d": "W poniedziałek napisz obie treści z notatki z pomysłami. Opublikuj je dokładnie w dniach z zapowiedzi. Jeśli tekst wydaje się niegotowy, skróć go i opublikuj mimo to. W tym tygodniu ćwiczysz dotrzymywanie terminu wobec siebie." },
+        { "t": "Wpisz do kalendarza dni publikacji i 90 minut na pisanie", "d": "Dwa dni z zapowiedzi i stała godzina jako powtarzające się zadania. Do tego jeden blok 90 minut z wyłączonym telefonem, w którym powstają obie treści. Pisanie w dniu publikacji to częsty powód wypadania z rytmu." },
+        { "t": "Przygotuj własny szablon treści", "d": "Prosty układ: mocne pierwsze zdanie, sytuacja, wniosek, pytanie do odbiorcy. Zapisz go w notatce. Szablon skraca pisanie i nie widać go, gdy treść jest konkretna." },
+        { "t": "Zostaw 10 rzeczowych komentarzy u innych", "d": "Pod wpisami osób z listy z tygodnia 3. Każdy komentarz dodaje przykład albo inny punkt widzenia, minimum dwa zdania. Zajmuje to 30 minut i potrafi dać więcej odsłon profilu niż własny post." },
+        { "t": "Napisz opis przypadku i poproś klienta o zgodę", "d": "Sytuacja klienta, co zostało zrobione, co się zmieniło, jeden wniosek dla czytelnika. Wyślij klientowi gotowy tekst do akceptacji i zaproponuj wersję bez nazwy firmy, jeśli woli. Publikujesz w przyszłym tygodniu." }
       ]
     },
     {
       "name": "Treści z praktyki",
       "tasks": [
-        { "t": "Opublikuj opis przypadku z własnej pracy", "star": true, "d": "Sytuacja klienta, co zostało zrobione, co się zmieniło i jeden wniosek dla czytelnika. Bez upiększania. Opis prawdziwej pracy pokazuje, że się znasz, lepiej niż dziesięć porad." },
-        { "t": "Poproś klienta o zgodę na opisanie współpracy", "d": "Wyślij mu gotowy tekst do akceptacji. Zaproponuj wersję bez nazwy firmy, jeśli woli. Jeśli obowiązuje cię tajemnica zawodowa, opisz przypadek tak, żeby nie dało się go rozpoznać." },
+        { "t": "Opublikuj opis przypadku z własnej pracy", "star": true, "d": "Tekst wysłany klientowi w zeszłym tygodniu. Jeśli zgody jeszcze nie ma, opublikuj wersję, w której klienta nie da się rozpoznać. Bez upiększania. Opis prawdziwej pracy pokazuje, że się znasz, lepiej niż dziesięć porad." },
+        { "t": "Poproś 2 kolejnych klientów o zgodę na opisanie współpracy", "d": "Wyślij krótki zarys i obietnicę, że gotowy tekst dostaną do akceptacji. Zaproponuj wersję bez nazwy firmy. Jeśli obowiązuje cię tajemnica zawodowa, opisuj przypadki tak, żeby nie dało się ich rozpoznać." },
         { "t": "Napisz treść „Błąd, który widzę najczęściej”", "d": "Jeden błąd, dlaczego ludzie go popełniają, co zrobić zamiast. To druga publikacja tego tygodnia. Pisz o błędzie z życzliwością, bez wyśmiewania tych, którzy go robią." },
         { "t": "Odpowiedz na każdy komentarz w ciągu doby", "d": "Także na krótkie. Dopytaj, podziękuj, rozwiń myśl. Na tym etapie każda rozmowa pod wpisem jest warta więcej niż liczba polubień. Zaplanuj na to 10 minut dziennie." },
         { "t": "Zacznij zapisywać, które treści wywołują rozmowy", "d": "Prosta tabela: data, temat, wątek, liczba komentarzy i wiadomości prywatnych. Uzupełniaj raz w tygodniu. W tygodniu 7 na tej podstawie zdecydujesz, co zostaje." }
@@ -113,8 +113,8 @@
     {
       "name": "Rozmowy z odbiorcami",
       "tasks": [
-        { "t": "Napisz do 10 osób, które reagują na twoje treści", "star": true, "d": "Krótka prywatna wiadomość: podziękowanie i jedno pytanie o to, z czym się teraz mierzą w twoim temacie. Bez oferty. Z tych rozmów bierzesz tematy na kolejne tygodnie i pierwsze relacje." },
-        { "t": "Zrób listę osób, które komentują i udostępniają", "d": "Przejrzyj publikacje z trzech tygodni i wypisz powtarzające się nazwiska. Przy każdym zaznacz, czy to potencjalny klient, osoba z branży czy ktoś, kto może cię polecić." },
+        { "t": "Napisz do 10 osób, które reagują na twoje treści", "star": true, "d": "Przejrzyj reakcje pod publikacjami i wybierz dziesięć osób. Krótka prywatna wiadomość: podziękowanie i jedno pytanie o to, z czym się teraz mierzą w twoim temacie. Bez oferty. Z tych rozmów bierzesz tematy na kolejne tygodnie." },
+        { "t": "Zrób listę osób, które komentują i udostępniają", "d": "Zacznij od dziesięciu osób, do których poszła wiadomość, i dopisz pozostałe powtarzające się nazwiska. Przy każdym zaznacz, czy to potencjalny klient, osoba z branży czy ktoś, kto może cię polecić." },
         { "t": "Opublikuj dwie treści z szóstego tygodnia", "d": "Trzymaj dni i godziny z tygodnia 4. Jedna treść z wątku, który dotąd wywołał najwięcej rozmów, druga z notatki z pomysłami. Odhacz dopiero po drugiej publikacji." },
         { "t": "Przygotuj przedstawienie się w trzech zdaniach", "d": "Kim jesteś, komu pomagasz, z jakim tematem można do ciebie przyjść. Przeczytaj na głos i skróć, aż zabrzmi naturalnie. Przyda się w wiadomościach, na spotkaniach i w notce gościnnej." },
         { "t": "Dopisz w profilu, jak można z tobą pracować", "d": "Jedno lub dwa zdania i sposób kontaktu. Ludzie, którzy cenią twoje treści, często nie wiedzą, że można cię wynająć. Sprawdź, czy link z profilu prowadzi tam, gdzie powinien." }
@@ -123,21 +123,21 @@
     {
       "name": "Przegląd na półmetku",
       "tasks": [
-        { "t": "Zdecyduj, co ucinasz, a czego robisz więcej", "star": true, "d": "Na podstawie tabeli z sześciu tygodni wybierz jeden wątek do wzmocnienia i jedną rzecz do odpuszczenia. Zapisz decyzję jednym zdaniem. Kontynuowanie wszystkiego po równo to brak decyzji." },
+        { "t": "Zdecyduj, co ucinasz, a czego robisz więcej", "star": true, "d": "Na podstawie tabeli prowadzonej od tygodnia 5 i rozmów z odbiorcami wybierz jeden wątek do wzmocnienia i jedną rzecz do odpuszczenia. Zapisz decyzję jednym zdaniem. Kontynuowanie wszystkiego po równo to brak decyzji." },
         { "t": "Policz publikacje, rozmowy i zapytania z 6 tygodni", "d": "Trzy liczby: ile treści wyszło, ile było rozmów w komentarzach i wiadomościach, ile osób zapytało o współpracę. Zapisz bez oceniania. To punkt odniesienia na koniec planu." },
         { "t": "Rozwiń 3 najlepsze treści w nowe publikacje", "d": "Weź trzy wpisy z największą liczbą rozmów. Każdy pogłęb: dodaj przykład, odpowiedz na pytanie z komentarzy albo pokaż drugą stronę. Dobry temat warto powtarzać." },
-        { "t": "Przygotuj zapas 4 gotowych treści", "d": "Napisz je w jednym dłuższym posiedzeniu i odłóż. To poduszka na tydzień z chorobą, wyjazdem albo dużym zleceniem. Po użyciu którejś uzupełnij zapas w kolejnym spokojnym tygodniu." },
-        { "t": "Popraw opis profilu słowami odbiorców", "d": "Sięgnij po sformułowania z rozmów z tygodnia 6. Jeśli ludzie opisują swój problem inaczej niż ty, użyj ich słów. Zmień też zdjęcie w tle albo przypięty wpis na najlepszą treść." }
+        { "t": "Wypisz 20 miejsc, w których bywają twoi klienci", "d": "Podcasty, newslettery, grupy, lokalne izby i stowarzyszenia, konferencje, szkolenia w firmach. Przy każdym kontakt do osoby decyzyjnej. Zaznacz pięć mniejszych, tam łatwiej o odpowiedź. Do nich piszesz w poniedziałek." },
+        { "t": "Przygotuj 3 tematy wystąpień z tytułami", "d": "Każdy temat to tytuł i trzy punkty, które odbiorca wyniesie. Bazuj na treściach, które wywołały najwięcej rozmów. Gospodarz ma od razu widzieć, co zyska jego publiczność." }
       ]
     },
     {
       "name": "Propozycje wystąpień",
       "tasks": [
-        { "t": "Wyślij 5 propozycji wystąpień gościnnych", "star": true, "d": "Pięć osobnych wiadomości do prowadzących podcasty, newslettery, grupy albo spotkania branżowe. Każda z konkretnym tematem dla ich odbiorców. Większość nie odpowie i to jest normalne. Liczy się wysłanie." },
-        { "t": "Wypisz 20 miejsc, w których bywają twoi klienci", "d": "Podcasty, newslettery, grupy, lokalne izby i stowarzyszenia, konferencje, szkolenia w firmach. Przy każdym kontakt do osoby decyzyjnej. Zacznij od mniejszych, tam łatwiej o odpowiedź." },
-        { "t": "Przygotuj 3 tematy wystąpień z tytułami", "d": "Każdy temat to tytuł i trzy punkty, które odbiorca wyniesie. Bazuj na treściach, które wywołały najwięcej rozmów. Gospodarz ma od razu widzieć, co zyska jego publiczność." },
-        { "t": "Napisz wzór wiadomości z propozycją", "d": "Pięć zdań: skąd znasz to miejsce, kim jesteś, jaki temat proponujesz, dlaczego pasuje do ich odbiorców, link do dwóch twoich treści. Pierwsze zdanie zawsze pisz od nowa dla danej osoby." },
-        { "t": "Przygotuj notkę o sobie i zdjęcie do wysyłki", "d": "Notka w dwóch wersjach: 30 i 80 słów, w trzeciej osobie. Zdjęcie w dobrej jakości, poziome i pionowe. Trzymaj wszystko w jednym folderze, żeby wysłać w minutę, gdy ktoś poprosi." }
+        { "t": "Wyślij 5 propozycji wystąpień gościnnych", "star": true, "d": "Pięć osobnych wiadomości do miejsc zaznaczonych w zeszłym tygodniu. W każdej: skąd znasz to miejsce, kim jesteś, jeden z trzech tematów, dlaczego pasuje do ich odbiorców, link do dwóch twoich treści. Większość nie odpowie i to jest normalne. Liczy się wysłanie." },
+        { "t": "Zapisz wzór wiadomości z propozycją na kolejne wysyłki", "d": "Z pięciu wysłanych wiadomości zrób jeden wzór na pięć zdań. Zostaw puste pierwsze zdanie, bo zawsze piszesz je od nowa dla danej osoby. Wzór przyda się za tydzień i w tygodniu 12." },
+        { "t": "Przygotuj notkę o sobie i zdjęcie do wysyłki", "d": "Notka w dwóch wersjach: 30 i 80 słów, w trzeciej osobie. Zdjęcie w dobrej jakości, poziome i pionowe. Trzymaj wszystko w jednym folderze, żeby wysłać w minutę, gdy ktoś poprosi." },
+        { "t": "Popraw opis profilu słowami odbiorców", "d": "Gospodarze zajrzą na twój profil, zanim odpiszą. Sięgnij po sformułowania z rozmów z tygodnia 6. Jeśli ludzie opisują swój problem inaczej niż ty, użyj ich słów. Przypnij na górze najlepszą treść." },
+        { "t": "Przygotuj zapas 4 gotowych treści", "d": "Napisz je w jednym dłuższym posiedzeniu i odłóż. To poduszka na tydzień z chorobą, wyjazdem albo dużym zleceniem. Po użyciu którejś uzupełnij zapas w kolejnym spokojnym tygodniu." }
       ]
     },
     {
@@ -147,27 +147,27 @@
         { "t": "Przypomnij się osobom, które nie odpisały", "d": "Po tygodniu wyślij jedną krótką wiadomość z nowym argumentem albo linkiem do świeżej treści. Jedno przypomnienie jest w porządku. Kolejne już nie. Zaznacz na liście, kto jak zareagował." },
         { "t": "Zaproponuj gościnny tekst 2 autorom newsletterów", "d": "Wybierz newslettery czytane przez twoich klientów. Zaproponuj konkretny tytuł i długość. Gościnny tekst łatwiej umówić niż rozmowę na żywo, a trafia do ludzi, którzy naprawdę czytają." },
         { "t": "Napisz konspekt wystąpienia na jednej stronie", "d": "Początek z historią, trzy punkty z przykładami, zakończenie z jedną rzeczą do zrobienia. Bez pełnego tekstu, same hasła. Z kartką haseł mówisz naturalniej niż z wyuczonym skryptem." },
-        { "t": "Opublikuj dwie treści z dziewiątego tygodnia", "d": "Rytm własnego kanału nie może ucierpieć przez wystąpienia. Jeśli brakuje czasu, sięgnij po zapas z tygodnia 7. Jedna z treści może zapowiadać, gdzie wkrótce wystąpisz." }
+        { "t": "Przećwicz wystąpienie na głos z zegarkiem", "d": "Dwa razy, na stojąco, z nagrywaniem w telefonie. Odsłuchaj i zaznacz, gdzie się gubisz i gdzie mówisz za długo. Skróć o jedną piątą. Prawie każdy przygotowuje za dużo materiału." },
+        { "t": "Przygotuj jedno miejsce, do którego odsyłasz słuchaczy", "d": "Profil albo prosta strona z kontaktem. Podaj jeden adres, łatwy do zapamiętania ze słuchu. Trzy różne linki na końcu wystąpienia rozpraszają i mało kto zapamięta choć jeden." }
       ]
     },
     {
       "name": "Pierwsze wystąpienie",
       "tasks": [
         { "t": "Wystąp gościnnie: rozmowa, spotkanie albo tekst", "star": true, "d": "Nagraj rozmowę, poprowadź spotkanie albo oddaj gościnny tekst. Jeśli termin wypada później, zrób w tym tygodniu próbę generalną z jedną osobą i wyślij 5 kolejnych propozycji." },
-        { "t": "Przećwicz wystąpienie na głos z zegarkiem", "d": "Dwa razy, na stojąco, z nagrywaniem w telefonie. Odsłuchaj i zaznacz, gdzie się gubisz i gdzie mówisz za długo. Skróć o jedną piątą. Prawie każdy przygotowuje za dużo materiału." },
-        { "t": "Przygotuj jedno miejsce, do którego odsyłasz słuchaczy", "d": "Profil albo prosta strona z kontaktem. Podaj jeden adres, łatwy do zapamiętania ze słuchu. Trzy różne linki na końcu wystąpienia oznaczają, że nikt nie kliknie w żaden." },
+        { "t": "Ogłoś termin własnego spotkania i zaproś osobiście 15 osób", "d": "30 minut online w przyszłym tygodniu. Na kanale: tytuł, dla kogo i co uczestnik wyniesie. Potem indywidualne wiadomości do osób z listy z tygodnia 6 i do klientów, z jednym zdaniem, dlaczego myślisz właśnie o tej osobie." },
         { "t": "Podziękuj gospodarzowi i zapytaj, kogo jeszcze warto poznać", "d": "Wiadomość w ciągu doby po wystąpieniu. Zapytaj wprost, czy zna kogoś, komu twój temat też by się przydał. Polecenie od gospodarza otwiera drzwi szybciej niż wiadomość od obcej osoby." },
-        { "t": "Zrób 3 treści z materiału z wystąpienia", "d": "Najlepsze pytanie od prowadzącego, jedna myśl rozwinięta w osobny wpis, krótki fragment nagrania albo cytat. Oznacz gospodarza. Jedno wystąpienie zasila twój kanał na dwa tygodnie." }
+        { "t": "Zrób 3 treści z materiału z wystąpienia", "d": "Najlepsze pytanie od prowadzącego, jedna myśl rozwinięta w osobny wpis, krótki fragment nagrania albo cytat. Oznacz gospodarza. Publikuj w stałych dniach. Jeśli wystąpienie dopiero przed tobą, sięgnij po zapas z tygodnia 8." }
       ]
     },
     {
       "name": "Własne spotkanie",
       "tasks": [
-        { "t": "Poprowadź 30-minutowe spotkanie online na swój temat", "star": true, "d": "Jedna teza, trzy przykłady, 10 minut na pytania. Wystarczy darmowe narzędzie do wideorozmów. Poprowadź je także wtedy, gdy przyjdzie pięć osób. Rozmowa na żywo buduje zaufanie szybciej niż miesiąc wpisów." },
-        { "t": "Ogłoś termin spotkania na swoim kanale", "d": "Tydzień wcześniej, z jasnym tytułem i informacją, dla kogo to jest i co uczestnik wyniesie. Przypomnij dwa dni przed i w dniu spotkania. Zapisy zbieraj prostym formularzem albo wiadomością." },
-        { "t": "Zaproś osobiście 15 osób", "d": "Osoby z listy z tygodnia 6 i klienci, którym temat się przyda. Indywidualna wiadomość z jednym zdaniem, dlaczego myślisz właśnie o tej osobie. Publiczne ogłoszenie samo rzadko zapełnia spotkanie." },
-        { "t": "Przygotuj plan spotkania i 3 pytania na rozruch", "d": "Jedna kartka: minuty i punkty. Trzy pytania zadasz uczestnikom, gdy na początku zapadnie cisza. Przetestuj kamerę, dźwięk i udostępnianie ekranu dzień wcześniej." },
-        { "t": "Nagraj spotkanie i wytnij z niego 2 fragmenty", "d": "Uprzedź uczestników o nagrywaniu. Wybierz dwa fragmenty po 1-2 minuty z najlepszymi odpowiedziami i opublikuj je w kolejnym tygodniu. Zapisz też pytania, które padły, jako nowe tematy." }
+        { "t": "Poprowadź 30-minutowe spotkanie online na swój temat", "star": true, "d": "W terminie ogłoszonym w zeszłym tygodniu. Jedna teza, trzy przykłady, 10 minut na pytania, plan na jednej kartce. Przypomnij o spotkaniu rano i sprawdź kamerę oraz dźwięk. Uprzedź o nagrywaniu. Poprowadź je także wtedy, gdy przyjdzie pięć osób." },
+        { "t": "Podziękuj uczestnikom i zadaj im jedno pytanie", "d": "W ciągu doby: podziękowanie, link do nagrania i pytanie, co było najbardziej przydatne. Odpowiedzi zapisz w notatce z pomysłami. To gotowe tematy i słowa odbiorców do kolejnych treści." },
+        { "t": "Wytnij z nagrania spotkania 2 fragmenty", "d": "Wybierz dwa fragmenty po 1-2 minuty z najlepszymi odpowiedziami i opublikuj je w dniach publikacji. Zapisz też pytania, które padły, jako nowe tematy." },
+        { "t": "Zaproponuj rozmowę 3 uczestnikom, którzy zadawali pytania", "d": "Krótka wiadomość: nawiązanie do pytania i propozycja 20 minut rozmowy o ich sytuacji. Bez cennika w pierwszej wiadomości. Jeśli ktoś zapyta o współpracę, odeślij do opisu w profilu z tygodnia 6." },
+        { "t": "Zapisz, co zmienisz w następnym spotkaniu", "d": "Trzy punkty zaraz po obejrzeniu nagrania: co skrócić, o co pytano najczęściej, gdzie uczestnicy się ożywili. Wpisz do kalendarza termin kolejnego spotkania, żeby pierwsze nie zostało jedynym." }
       ]
     },
     {
@@ -176,7 +176,7 @@
         { "t": "Ogłoś stały cykl publikacji na kolejny kwartał", "star": true, "d": "Zdecyduj, co utrzymujesz: dni publikacji, jeden stały format i jedno wystąpienie w miesiącu. Napisz o tym publicznie. Od tej chwili marka przestaje być projektem, a staje się częścią twojej pracy." },
         { "t": "Podsumuj 12 tygodni w liczbach", "d": "Publikacje, rozmowy, wysłane propozycje, wystąpienia, zapytania o współpracę. Porównaj z półmetkiem. Zapisz trzy rzeczy, które zadziałały, i jedną, której więcej nie robisz." },
         { "t": "Spisz swoją instrukcję tygodnia", "d": "Pół strony: kiedy piszesz, kiedy publikujesz, kiedy komentujesz, kiedy wysyłasz propozycje. Ma być na tyle prosta, żeby dało się ją wykonać w tygodniu z dużym zleceniem." },
-        { "t": "Wyślij 5 kolejnych propozycji wystąpień", "d": "Tym razem z dowodem: linkiem do pierwszego wystąpienia albo nagrania ze spotkania. Sięgnij po większe miejsca z listy z tygodnia 8. Ustaw sobie stałe 5 propozycji na miesiąc." },
+        { "t": "Wyślij 5 kolejnych propozycji wystąpień", "d": "Tym razem z dowodem: linkiem do pierwszego wystąpienia albo nagrania ze spotkania. Sięgnij po większe miejsca z listy z tygodnia 7. Ustaw sobie stałe 5 propozycji na miesiąc." },
         { "t": "Rozpisz tematy na następne 12 tygodni", "d": "24 pozycje, po dwie na tydzień, przypisane do trzech wątków. Wykorzystaj pytania ze spotkania i z rozmów. Przenieś je do kalendarza, żeby w poniedziałek nie zaczynać od pustej kartki." }
       ]
     }

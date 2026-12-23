@@ -12,13 +12,13 @@
   "lead": "Plan dla usługodawców, których najlepsi klienci przyszli z polecenia, ale nikt o te polecenia nie prosił. W 12 tygodni uczysz się prosić, zbierasz opinie, umawiasz partnerów i wpisujesz to w zwykły tydzień pracy.",
   "pains": [
     "Najlepsi klienci przyszli z polecenia, ale nie umiem powiedzieć, kiedy przyjdzie następny.",
-    "Głupio mi prosić. Mam wrażenie, że to wygląda, jakbym nie miał zleceń.",
+    "Głupio mi prosić. Mam wrażenie, że to wygląda, jakby brakowało mi zleceń.",
     "Znajomi polecają mnie do wszystkiego, więc trafiają do mnie ludzie, którym nie umiem pomóc."
   ],
   "outcomes": [
     "Jedno zdanie „kogo mi polecać”, które twoi klienci i znajomi potrafią powtórzyć.",
-    "Co najmniej 15 wypowiedzianych próśb o polecenie i 5 zebranych opinii z nazwiskiem.",
-    "5 odbytych rozmów z partnerami, którzy obsługują tego samego klienta co ty.",
+    "Co najmniej 15 wypowiedzianych próśb o polecenie i opinie z nazwiskiem od klientów, którzy się zgodzili.",
+    "5 rozmów z partnerami, którzy obsługują tego samego klienta co ty: odbytych albo umówionych.",
     "Prośba o polecenie wpisana w zakończenie każdego zlecenia i lista 30 osób do stałego kontaktu."
   ],
   "forWho": [
@@ -27,7 +27,7 @@
     "Wolisz rozmowę z kimś, kto już o tobie słyszał, niż reklamę do nieznajomych."
   ],
   "notFor": [
-    "Dopiero zaczynasz i nie masz jeszcze klientów, których mógłbyś poprosić o polecenie.",
+    "Dopiero zaczynasz i nie masz jeszcze klientów, których można poprosić o polecenie.",
     "Liczysz na program prowizyjny, który zrobi robotę sam. Tu podstawą są rozmowy z ludźmi."
   ],
   "faq": [
@@ -65,116 +65,116 @@
       "tasks": [
         { "t": "Zadzwoń do 3 klientów z polecenia i zapytaj, co o tobie usłyszeli", "star": true, "d": "Chcesz poznać dokładne słowa, którymi ktoś cię polecił, i co przeważyło, że zadzwonili. Zapisz je dosłownie. Tak brzmi twoja oferta w ustach innych ludzi." },
         { "t": "Spisz klientów z ostatnich 2 lat i źródło każdego", "d": "Arkusz: klient, skąd przyszedł, kto polecił, wartość zlecenia. Jeśli nie pamiętasz źródła, wpisz znak zapytania. Godzina pracy, która pokaże, ile naprawdę zawdzięczasz poleceniom." },
-        { "t": "Wypisz osoby, które już cię komuś poleciły", "d": "Z arkusza i z pamięci. Przy każdej zapisz, ile razy poleciła i czy jej podziękowałeś. Zwykle okazuje się, że większość poleceń pochodzi od kilku osób." },
+        { "t": "Wypisz osoby, które już cię komuś poleciły", "d": "Z arkusza i z pamięci. Przy każdej zapisz, ile razy poleciła i czy dostała podziękowanie. Zwykle okazuje się, że większość poleceń pochodzi od kilku osób." },
         { "t": "Wskaż 10 klientów, jakich chcesz mieć więcej", "d": "Wybierz po tym, jak się z nimi pracowało i ile zapłacili, nie po sympatii. Zapisz, co ich łączy: branża, etap firmy, rodzaj problemu." },
-        { "t": "Zanotuj 3 polecenia, które nie pasowały", "d": "Kto przyszedł, czego chciał i dlaczego to nie było dla ciebie. Te przykłady pokażą, co ludzie mylnie o tobie myślą i co trzeba mówić wyraźniej." }
+        { "t": "Zanotuj 3 polecenia, które nie pasowały", "d": "Kto przyszedł, czego chciał i dlaczego to nie było dla ciebie. Te przykłady pokażą, co ludzie mylnie o tobie myślą i co trzeba mówić wyraźniej." },
+        { "t": "Napisz zdanie „kogo mi polecać”", "d": "Wzór: najlepiej pomagam (komu), kiedy (jaka sytuacja). Na przykład: właścicielom sklepów internetowych, kiedy pierwszy raz zatrudniają. Sytuację łatwiej rozpoznać niż branżę. W poniedziałek powiesz je pierwszemu klientowi." }
       ]
     },
     {
       "name": "Łatwo cię polecić",
       "tasks": [
-        { "t": "Poproś jednego życzliwego klienta o polecenie, na próbę", "star": true, "d": "Powiedz wprost, kogo szukasz, i zapytaj, czy ktoś taki przychodzi mu do głowy. Po rozmowie zapisz, co poszło gładko, a gdzie się zaciąłeś. Pierwsza prośba jest najtrudniejsza." },
-        { "t": "Napisz zdanie „kogo mi polecać”", "d": "Wzór: najlepiej pomagam (komu), kiedy (jaka sytuacja). Na przykład: właścicielom sklepów internetowych, kiedy pierwszy raz zatrudniają. Sytuację łatwiej rozpoznać niż branżę." },
+        { "t": "Poproś jednego życzliwego klienta o polecenie, na próbę", "star": true, "d": "Powiedz zdanie „kogo mi polecać” z zeszłego tygodnia i zapytaj, czy ktoś taki przychodzi mu do głowy. Po rozmowie zapisz, co poszło gładko, a w którym miejscu pojawiło się zacięcie. Pierwsza prośba jest najtrudniejsza." },
         { "t": "Przygotuj krótką wiadomość, którą można przesłać dalej", "d": "Cztery zdania o tym, czym się zajmujesz, komu pomagasz i jak się z tobą skontaktować. Polecający wkleja ją znajomemu bez pisania czegokolwiek od siebie." },
         { "t": "Sprawdź, co widzi osoba, która dostała twój kontakt", "d": "Wpisz swoje imię i nazwisko w wyszukiwarkę. Strona, profil i wizytówka mają mówić to samo co zdanie „kogo mi polecać” i mieć aktualny telefon." },
-        { "t": "Zrób listę 20 osób zadowolonych ze współpracy", "d": "Klienci obecni i dawni, od których słyszałeś pochwałę albo którzy wracali. Przy każdym wpisz ostatni kontakt. Z tej listy będziesz korzystać przez kolejne tygodnie." }
+        { "t": "Zrób listę 20 osób zadowolonych ze współpracy", "d": "Klienci obecni i dawni, którzy cię chwalili albo wracali. Przy każdym wpisz ostatni kontakt. Z tej listy będziesz korzystać przez kolejne tygodnie." },
+        { "t": "Przygotuj 3 pytania pomocnicze do opinii", "d": "Jaki był problem na początku, co się zmieniło po współpracy, komu warto mnie polecić. Odpowiedzi na te trzy pytania układają się w opinię, która coś mówi. Przydadzą się od poniedziałku." }
       ]
     },
     {
       "name": "Opinie z nazwiskiem",
       "tasks": [
-        { "t": "Poproś 5 klientów o opinię", "star": true, "d": "Zadzwoń albo napisz osobiście, nie wysyłaj masowej prośby. Powiedz, gdzie opinia się pojawi i że zajmie to pięć minut. Kto się zgodzi, dostaje pytania pomocnicze tego samego dnia." },
-        { "t": "Przygotuj 3 pytania pomocnicze do opinii", "d": "Z czym do mnie przyszedłeś, co się zmieniło po współpracy, komu byś mnie polecił. Odpowiedzi na te trzy pytania układają się w opinię, która coś mówi." },
+        { "t": "Poproś 5 klientów o opinię", "star": true, "d": "Wybierz pięć osób z listy zadowolonych klientów. Zadzwoń albo napisz osobiście, nie wysyłaj masowej prośby. Powiedz, gdzie opinia się pojawi i że zajmie to pięć minut. Kto się zgodzi, dostaje pytania pomocnicze tego samego dnia." },
         { "t": "Zapytaj każdego o zgodę na podpis i miejsce publikacji", "d": "Imię, nazwisko, firma, strona, profil, wizytówka w mapach. Poproś o zgodę na piśmie, choćby w mailu, i zachowaj ją. Bez zgody opinia zostaje w szufladzie." },
+        { "t": "Podziękuj za każdą opinię osobiście", "d": "Krótka wiadomość albo telefon w dniu, w którym opinia przyszła. Napisz, co konkretnie było w niej dla ciebie ważne. To dobry moment, żeby zapytać, co u klienta słychać." },
         { "t": "Opublikuj zebrane opinie w dwóch miejscach", "d": "Na stronie przy opisie usługi i tam, gdzie klienci cię sprawdzają, na przykład w wizytówce w mapach albo na profilu zawodowym. Opinia w pliku na dysku nikomu nie pomaga." },
-        { "t": "Podziękuj za każdą opinię osobiście", "d": "Krótka wiadomość albo telefon w dniu, w którym ją dostałeś. Napisz, co konkretnie było w niej dla ciebie ważne. To dobry moment, żeby zapytać, co u klienta słychać." }
+        { "t": "Napisz własnymi słowami, jak prosisz o polecenie", "d": "Trzy zdania, które powiesz na głos bez czytania. Popraw je po próbie z drugiego tygodnia i przećwicz dwa razy. Mają brzmieć jak ty, nie jak formułka z podręcznika sprzedaży. Użyjesz ich w poniedziałek." }
       ]
     },
     {
       "name": "Prośby do obecnych klientów",
       "tasks": [
-        { "t": "Poproś 5 zadowolonych klientów o polecenie", "star": true, "d": "W rozmowie, nie w mailu zbiorczym. Zapytaj o konkret: czy znasz kogoś, kto właśnie (sytuacja z twojego zdania)? Daj chwilę ciszy na zastanowienie. Zapisz każde nazwisko, które padnie." },
+        { "t": "Poproś 5 zadowolonych klientów o polecenie", "star": true, "d": "W rozmowie, nie w mailu zbiorczym, zdaniami przećwiczonymi w zeszłym tygodniu. Zapytaj o konkret: czy znasz kogoś, kto właśnie (sytuacja z twojego zdania)? Daj chwilę ciszy na zastanowienie. Zapisz każde nazwisko, które padnie." },
+        { "t": "Poproś o przedstawienie, nie o numer telefonu", "d": "Do każdego, kto podał nazwisko, napisz z pytaniem, czy może was połączyć mailem albo wiadomością. Podeślij gotowy tekst z drugiego tygodnia. Przedstawiony kontakt odbiera inaczej niż obcy." },
+        { "t": "Załóż tabelę poleceń", "d": "Kolumny: kto polecił, kogo, data, pierwszy kontakt, wynik, podziękowanie. Uzupełniasz po każdej rozmowie. Od teraz żadne polecenie nie ginie w telefonie." },
         { "t": "Ustal moment, w którym prosisz", "d": "Najlepiej tuż po efekcie: oddany projekt, zamknięty miesiąc, pochwała od klienta. Wpisz ten moment do swojego procesu. Prośba w dobrym momencie brzmi naturalnie." },
-        { "t": "Napisz własnymi słowami, jak prosisz", "d": "Trzy zdania, które powiesz na głos bez czytania. Przećwicz je dwa razy przed pierwszą rozmową. Mają brzmieć jak ty, nie jak formułka z podręcznika sprzedaży." },
-        { "t": "Poproś o przedstawienie, nie o numer telefonu", "d": "Gdy pada nazwisko, zapytaj, czy klient może was połączyć mailem albo wiadomością. Podeślij mu gotowy tekst z drugiego tygodnia. Przedstawiony kontakt odbiera inaczej niż obcy." },
-        { "t": "Załóż tabelę poleceń", "d": "Kolumny: kto polecił, kogo, data, pierwszy kontakt, wynik, podziękowanie. Uzupełniasz po każdej rozmowie. Od teraz żadne polecenie nie ginie w telefonie." }
+        { "t": "Wybierz 10 dawnych klientów do odnowienia kontaktu", "d": "Z arkusza z pierwszego tygodnia: ci, z którymi dobrze się pracowało, a kontakt urwał się ponad pół roku temu. Przy każdym dopisz, co dla niego powstało." },
+        { "t": "Przygotuj dla każdego jedną przydatną rzecz", "d": "Zmiana w przepisach, która go dotyczy, pomysł na usprawnienie, kontakt do kogoś pomocnego. W przyszłym tygodniu odzywasz się z czymś dla niego, a nie tylko z prośbą." }
       ]
     },
     {
       "name": "Dawni klienci",
       "tasks": [
-        { "t": "Odezwij się do 10 dawnych klientów", "star": true, "d": "Po 2 dziennie, telefonem albo osobistą wiadomością. Zapytaj, jak działa to, co dla nich zrobiłeś. Dopiero na końcu powiedz, kogo teraz szukasz. Bez wysyłki do wszystkich naraz." },
-        { "t": "Wybierz dawnych klientów, z którymi warto odnowić kontakt", "d": "Z arkusza z pierwszego tygodnia: ci, z którymi dobrze się pracowało, a kontakt urwał się ponad pół roku temu. Przy każdym dopisz, co dla niego zrobiłeś." },
-        { "t": "Przygotuj dla każdego jedną przydatną rzecz", "d": "Zmiana w przepisach, która go dotyczy, pomysł na usprawnienie, kontakt do kogoś pomocnego. Odzywasz się z czymś dla niego, a nie tylko z prośbą." },
-        { "t": "Zadzwoń do osób wskazanych w zeszłym tygodniu", "d": "W ciągu 24 godzin od przedstawienia. Powołaj się na polecającego i zaproponuj krótką rozmowę. Zwlekanie stawia w złym świetle osobę, która cię poleciła." },
-        { "t": "Zapisz, co dawni klienci mówią o efektach po czasie", "d": "Ich zdania o tym, co zostało po twojej pracy, to najlepszy materiał na opinie i przykłady. Zapytaj, czy możesz zacytować jedno z nich." }
+        { "t": "Odezwij się do 10 dawnych klientów", "star": true, "d": "Lista i przydatne rzeczy czekają od zeszłego tygodnia. Zacznij dziś, po 2 dziennie, telefonem albo osobistą wiadomością. Zapytaj, jak działa to, co dla nich powstało. Dopiero na końcu powiedz, kogo teraz szukasz." },
+        { "t": "Zadzwoń do osób wskazanych w zeszłym tygodniu", "d": "Jak najszybciej po przedstawieniu. Powołaj się na polecającego i zaproponuj krótką rozmowę. Zwlekanie stawia w złym świetle osobę, która cię poleciła." },
+        { "t": "Wprowadź zasadę 24 godzin na pierwszy kontakt", "d": "Każda polecona osoba dostaje od ciebie telefon albo wiadomość w ciągu doby. Ustaw przypomnienie w telefonie i zapisz zasadę w tabeli poleceń." },
+        { "t": "Zapisz, co dawni klienci mówią o efektach po czasie", "d": "Ich zdania o tym, co zostało po twojej pracy, to dobry materiał na opinie i przykłady. Zapytaj, czy możesz zacytować jedno z nich." }
       ]
     },
     {
       "name": "Podziękowania",
       "tasks": [
-        { "t": "Podziękuj każdemu, kto polecił cię w ostatnim roku", "star": true, "d": "Telefon albo odręczna kartka, do każdej osoby z listy polecających. Powiedz, jak skończyła się sprawa osoby, którą polecili. Ludzie polecają chętniej, gdy wiedzą, że to miało sens." },
+        { "t": "Podziękuj każdemu, kto polecił cię w ostatnim roku", "star": true, "d": "Telefon albo odręczna kartka, do każdej osoby z listy polecających z pierwszego tygodnia. Powiedz, jak skończyła się sprawa osoby, którą polecili. Polecający chce wiedzieć, że jego gest miał sens." },
         { "t": "Ustal swoją zasadę dziękowania", "d": "Co robisz zawsze: telefon w dniu polecenia, wiadomość po zamknięciu zlecenia, drobny upominek raz w roku. Zapisz to w trzech punktach i stosuj wobec każdego tak samo." },
         { "t": "Omów z księgową prezenty i prowizje za polecenia", "d": "Jeśli chcesz dawać upominki albo płacić za polecenia, zapytaj księgową, jak to rozliczyć w twojej formie działalności. Zrób to, zanim komukolwiek coś obiecasz." },
         { "t": "Daj znać polecającym, co dzieje się z ich poleceniem", "d": "Jedno zdanie: rozmawialiśmy, zaczynamy współpracę albo tym razem nie pasowało. Bez szczegółów zlecenia. Polecający nie powinien dowiadywać się tego od znajomego." },
-        { "t": "Wprowadź zasadę 24 godzin na pierwszy kontakt", "d": "Każda polecona osoba dostaje od ciebie telefon albo wiadomość w ciągu doby. Ustaw przypomnienie w telefonie i zapisz zasadę w tabeli poleceń." }
+        { "t": "Wypisz 10 zawodów, które obsługują tego samego klienta", "d": "Kto jest u klienta przed tobą, po tobie i obok ciebie? Dla grafika to drukarnia i programista, dla księgowej prawnik i doradca kredytowy. Nie konkurenci, tylko sąsiedzi." },
+        { "t": "Wybierz 10 konkretnych osób z tych zawodów", "d": "Zacznij od ludzi, których znasz albo których polecają twoi klienci. Wpisz do arkusza imię, firmę, skąd się znacie. Jakość pracy tych osób będzie świadczyć też o tobie. Pięć pierwszych zaprosisz w poniedziałek." }
       ]
     },
     {
       "name": "Partnerzy: kto ma twoich klientów",
       "tasks": [
-        { "t": "Zaproś 5 potencjalnych partnerów na krótką rozmowę", "star": true, "d": "Napisz albo zadzwoń z propozycją 30 minut przy kawie lub przez wideo. Powiedz, że obsługujecie podobnych klientów i chcesz poznać ich pracę. Celem są 3 umówione terminy." },
-        { "t": "Wypisz 10 zawodów, które obsługują tego samego klienta", "d": "Kto jest u klienta przed tobą, po tobie i obok ciebie? Dla grafika to drukarnia i programista, dla księgowej prawnik i doradca kredytowy. Nie konkurenci, tylko sąsiedzi." },
-        { "t": "Wybierz 10 konkretnych osób z tych zawodów", "d": "Zacznij od ludzi, których znasz albo których polecają twoi klienci. Wpisz do arkusza imię, firmę, skąd się znacie. Jakość pracy tych osób będzie świadczyć też o tobie." },
-        { "t": "Zapytaj 3 klientów, z czyich usług jeszcze korzystają", "d": "Krótkie pytanie przy okazji: kto wam robi stronę, księgowość, obsługę prawną i czy jesteście zadowoleni. Tak powstaje lista partnerów sprawdzonych przez twoich klientów." },
-        { "t": "Napisz zaproszenie do partnera w 4 zdaniach", "d": "Kim jesteś, co was łączy, czego chcesz się dowiedzieć, propozycja terminu. Bez słowa o prowizjach w pierwszej wiadomości. Najpierw sprawdzacie, czy do siebie pasujecie." }
+        { "t": "Zaproś 5 potencjalnych partnerów na krótką rozmowę", "star": true, "d": "Pięć pierwszych osób z listy z zeszłego tygodnia. Cztery zdania: kim jesteś, co was łączy, czego chcesz się dowiedzieć, propozycja 30 minut przy kawie lub przez wideo. Bez słowa o prowizjach. Celem są 3 umówione terminy." },
+        { "t": "Zapytaj 3 klientów, z czyich usług jeszcze korzystają", "d": "Krótkie pytanie przy okazji: kto wam robi stronę, księgowość, obsługę prawną i czy jesteście zadowoleni. Tak lista partnerów rośnie o osoby sprawdzone przez twoich klientów." },
+        { "t": "Przygotuj 6 pytań do partnera", "d": "Kto jest twoim najlepszym klientem, z czym przychodzi, o co pyta, czego nie robisz, kogo już polecasz, po czym poznam, że ktoś jest dla ciebie. Weź je na rozmowy w przyszłym tygodniu." },
+        { "t": "Zrób kartkę „kiedy mnie polecić”", "d": "Jedna strona: 3 sytuacje, w których warto o tobie wspomnieć, 3 zdania, które klient wtedy mówi, i twój kontakt. Zostawiasz ją partnerowi po rozmowie." }
       ]
     },
     {
       "name": "Rozmowy z partnerami",
       "tasks": [
         { "t": "Odbądź 3 rozmowy z potencjalnymi partnerami", "star": true, "d": "Przez pierwszą połowę pytaj o ich klientów i o to, jakiego klienta chcą dostawać. Potem opowiedz o sobie. Zakończ ustaleniem jednej rzeczy, którą każde z was zrobi w ciągu miesiąca." },
-        { "t": "Przygotuj 6 pytań do partnera", "d": "Kto jest twoim najlepszym klientem, z czym przychodzi, o co pyta, czego nie robisz, kogo już polecasz, po czym poznam, że ktoś jest dla ciebie. Notuj odpowiedzi." },
-        { "t": "Zrób kartkę „kiedy mnie polecić”", "d": "Jedna strona: 3 sytuacje, w których warto o tobie wspomnieć, 3 zdania, które klient wtedy mówi, i twój kontakt. Zostawiasz ją partnerowi po rozmowie." },
+        { "t": "Wyślij krótkie podsumowanie po każdym spotkaniu", "d": "W ciągu doby: dziękuję, tak rozumiem twojego klienta, to biorę na siebie, to jest po twojej stronie. Dołącz kartkę „kiedy mnie polecić”. Bez tego ustalenia z kawy znikają w tydzień." },
         { "t": "Ustal z partnerem sposób przekazywania kontaktów", "d": "Mail z przedstawieniem obu stron, wiadomość w komunikatorze, telefon. Jeden sposób na parę. Umówcie się też, że dajecie sobie znać, jak sprawa się skończyła." },
-        { "t": "Wyślij krótkie podsumowanie po każdym spotkaniu", "d": "W ciągu doby: dziękuję, tak rozumiem twojego klienta, to obiecałem, to obiecałeś ty. Dołącz kartkę „kiedy mnie polecić”. Bez tego ustalenia z kawy znikają w tydzień." }
+        { "t": "Zrób listę sprawdzonych wykonawców do polecania", "d": "Po jednej, dwóch osobach na każdy zawód z listy sąsiadów. Tylko ci, za których możesz ręczyć. Gdy klient zapyta „znasz kogoś od”, masz odpowiedź od ręki." }
       ]
     },
     {
       "name": "Daj pierwszy",
       "tasks": [
-        { "t": "Poleć 3 osoby ze swojej sieci komuś, kto ich potrzebuje", "star": true, "d": "Przejrzyj bieżących klientów i ich problemy spoza twojej usługi. Połącz ich z partnerem albo sprawdzonym wykonawcą. Kto dostał od ciebie klienta, pamięta o tobie przy najbliższej okazji." },
-        { "t": "Zrób listę sprawdzonych wykonawców do polecania", "d": "Po jednej, dwóch osobach na każdy zawód z listy sąsiadów. Tylko ci, za których możesz ręczyć. Gdy klient zapyta „znasz kogoś od”, masz odpowiedź od ręki." },
-        { "t": "Napisz wzór maila z przedstawieniem dwóch osób", "d": "Trzy zdania: kim jest jedna osoba, kim druga i dlaczego warto, żeby porozmawiały. Obie w adresatach. Ten sam wzór podeślij swoim partnerom." },
+        { "t": "Poleć 3 osoby ze swojej sieci komuś, kto ich potrzebuje", "star": true, "d": "Przejrzyj bieżących klientów i ich problemy spoza twojej usługi. Połącz ich z partnerem albo wykonawcą z listy z zeszłego tygodnia. Trzy zdania do obu stron naraz: kim jest jedna osoba, kim druga, dlaczego warto porozmawiać." },
+        { "t": "Napisz wzór maila z przedstawieniem dwóch osób", "d": "Z trzech wysłanych przedstawień zrób jeden wzór na przyszłość. Obie osoby w adresatach, trzy zdania. Ten sam wzór podeślij swoim partnerom." },
         { "t": "Umów 2 rozmowy z kolejnymi partnerami z listy", "d": "Z osobami, które nie odpowiedziały za pierwszym razem, albo z następnymi w kolejce. Po tym tygodniu masz umówionych albo odbytych 5 rozmów z partnerami." },
-        { "t": "Zapytaj jednego partnera, jak poszło z poleconą osobą", "d": "Tydzień po przedstawieniu. Dowiesz się, czy dobrze dobrałeś ludzi, i pokażesz, że ci zależy na wyniku, a nie tylko na samym geście." }
+        { "t": "Zaplanuj pytanie do partnera, jak poszło z poleconą osobą", "d": "Wpisz do kalendarza termin tydzień po przedstawieniu. Dowiesz się, czy dobór był trafny, i pokażesz, że zależy ci na wyniku, a nie tylko na samym geście." },
+        { "t": "Spisz listę zamknięcia zlecenia w 6 punktach", "d": "Przekazanie efektu, krótka rozmowa podsumowująca, pytanie o opinię, prośba o polecenie, podziękowanie, data kolejnego kontaktu. Jedna kartka, używana przy każdym kliencie. Pierwszy raz w przyszłym tygodniu." }
       ]
     },
     {
       "name": "Prośba wpisana w proces",
       "tasks": [
-        { "t": "Poproś o polecenie klienta, z którym właśnie kończysz pracę", "star": true, "d": "Użyj nowej listy zamknięcia zlecenia po raz pierwszy, od początku do końca. Zanotuj, w którym momencie prośba wypadła naturalnie, a co trzeba przestawić." },
-        { "t": "Spisz listę zamknięcia zlecenia w 6 punktach", "d": "Przekazanie efektu, krótka rozmowa podsumowująca, pytanie o opinię, prośba o polecenie, podziękowanie, data kolejnego kontaktu. Jedna kartka, używana przy każdym kliencie." },
-        { "t": "Dodaj dwa pytania do rozmowy podsumowującej", "d": "Co było dla ciebie najcenniejsze i co mógłbym zrobić lepiej. Odpowiedź na pierwsze prowadzi prosto do prośby o polecenie. Druga chroni przed prośbą w złym momencie." },
+        { "t": "Poproś o polecenie klienta, z którym właśnie kończysz pracę", "star": true, "d": "Przejdź listę zamknięcia zlecenia z zeszłego tygodnia od początku do końca. Jeśli nic się teraz nie kończy, weź klienta, który odebrał pracę w ostatnim miesiącu. Zanotuj, kiedy prośba wypadła naturalnie, a co trzeba przestawić." },
+        { "t": "Dodaj dwa pytania do rozmowy podsumowującej", "d": "Co było dla ciebie najcenniejsze i co można było zrobić lepiej. Odpowiedź na pierwsze prowadzi prosto do prośby o polecenie. Druga chroni przed prośbą w złym momencie." },
         { "t": "Dopisz zdanie o poleceniach do stopki maila", "d": "Jedno zdanie, na przykład: najwięcej klientów trafia do mnie z polecenia, jeśli znasz kogoś, kto (sytuacja), chętnie porozmawiam. Bez grafik i wielkich liter." },
-        { "t": "Wpisz przypomnienie o prośbie do każdego trwającego zlecenia", "d": "Przejdź po bieżących klientach i ustaw w kalendarzu datę rozmowy podsumowującej. Prośba przestaje zależeć od tego, czy akurat o niej pamiętasz." }
+        { "t": "Wpisz przypomnienie o prośbie do każdego trwającego zlecenia", "d": "Przejdź po bieżących klientach i ustaw w kalendarzu datę rozmowy podsumowującej. Prośba przestaje zależeć od tego, czy akurat o niej pamiętasz." },
+        { "t": "Zbuduj listę 30 osób do stałego kontaktu", "d": "Polecający, najlepsi klienci i partnerzy. Tylko ludzie, do których naprawdę chcesz się odzywać. Lista dłuższa niż 30 osób przestaje być osobista." },
+        { "t": "Przygotuj 3 pomysły na przydatną wiadomość", "d": "Zmiana ważna dla ich branży, krótka wskazówka z twojej pracy, zaproszenie na wydarzenie. Jedno zdanie wstępu i konkret. Nie biuletyn firmowy. Wiadomości wysyłasz od poniedziałku." }
       ]
     },
     {
       "name": "Stały kontakt z polecającymi",
       "tasks": [
-        { "t": "Wyślij pierwszą osobistą wiadomość do 30 osób z listy", "star": true, "d": "Po 6 dziennie, każda z jednym zdaniem tylko dla tej osoby i jedną przydatną rzeczą. Bez prośby o cokolwiek. Chodzi o to, żeby pamiętali, czym się zajmujesz." },
-        { "t": "Zbuduj listę 30 osób do stałego kontaktu", "d": "Polecający, najlepsi klienci i partnerzy. Tylko ludzie, do których naprawdę chcesz się odzywać. Lista dłuższa niż 30 osób przestaje być osobista." },
+        { "t": "Wyślij pierwszą osobistą wiadomość do 30 osób z listy", "star": true, "d": "Lista i pomysły są gotowe od zeszłego tygodnia. Zacznij dziś, po 6 dziennie, każda z jednym zdaniem tylko dla tej osoby i jedną przydatną rzeczą. Bez prośby o cokolwiek. Mają pamiętać, czym się zajmujesz." },
+        { "t": "Odpisz każdemu, kto odpowiedział", "d": "Tego samego dnia, krótko. W arkuszu przy nazwisku zapisz, co u tej osoby słychać i czy padło coś, do czego warto wrócić za kwartał." },
+        { "t": "Zadzwoń do 3 osób, które polecają cię najczęściej", "d": "Bez okazji. Zapytaj, co u nich i czy możesz w czymś pomóc. Trzy osoby, które odpowiadają za większość poleceń, zasługują na więcej niż wiadomość." },
         { "t": "Wpisz do kalendarza kontakt raz na kwartał", "d": "Cztery terminy w roku, w każdym tydzień na wiadomości do całej listy. Ustaw je jako powtarzające się zadania, żeby nie zależały od wolnej chwili." },
-        { "t": "Przygotuj 3 pomysły na przydatną wiadomość", "d": "Zmiana ważna dla ich branży, krótka wskazówka z twojej pracy, zaproszenie na wydarzenie. Jedno zdanie wstępu i konkret. Nie biuletyn firmowy." },
-        { "t": "Zadzwoń do 3 osób, które polecają cię najczęściej", "d": "Bez okazji. Zapytaj, co u nich i czy możesz w czymś pomóc. Trzy osoby, które odpowiadają za większość poleceń, zasługują na więcej niż wiadomość." }
+        { "t": "Policz polecenia od początku planu", "d": "Ile próśb, ile wskazanych osób, ile rozmów, ile zleceń, od kogo. Porównaj z arkuszem z pierwszego tygodnia. Zobaczysz, które źródło poleceń jest u ciebie najmocniejsze. Z tym podejmiesz decyzję w poniedziałek." }
       ]
     },
     {
       "name": "Liczby i stały rytm",
       "tasks": [
-        { "t": "Zdecyduj, które 3 działania zostają na stałe", "star": true, "d": "Na podstawie tabeli poleceń: co dało rozmowy, a co tylko zajęło czas. Zapisz trzy działania z dniem tygodnia i z czego rezygnujesz. Mniej, ale regularnie." },
-        { "t": "Policz polecenia z ostatnich 12 tygodni", "d": "Ile próśb, ile wskazanych osób, ile rozmów, ile zleceń, od kogo. Porównaj z arkuszem z pierwszego tygodnia. Zobaczysz, które źródło poleceń jest u ciebie najmocniejsze." },
+        { "t": "Zdecyduj, które 3 działania zostają na stałe", "star": true, "d": "Na podstawie liczb z zeszłego tygodnia: co dało rozmowy, a co tylko zajęło czas. Zapisz trzy działania z dniem tygodnia i z czego rezygnujesz. Mniej, ale regularnie." },
         { "t": "Wyznacz godzinę tygodniowo na polecenia", "d": "Stały blok w kalendarzu: tabela, podziękowania, jeden telefon do partnera, jedna prośba. Godzina wystarczy, jeśli jest co tydzień." },
         { "t": "Umów kolejne spotkanie z 2 najlepszymi partnerami", "d": "Za 6-8 tygodni, z datą w kalendarzu. Na spotkaniu wymieniacie się tym, jakich klientów szukacie teraz. Partnerstwo bez kolejnego terminu wygasa samo." },
         { "t": "Ustal cel poleceń na kolejny kwartał", "d": "Liczba próśb i rozmów z partnerami, na którą masz wpływ, a nie liczba zleceń. Wpisz ją jako główny cel w Planline i rozpisz pierwszy tydzień." }

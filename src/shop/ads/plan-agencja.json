@@ -7,7 +7,7 @@
     },
     {
       "angle": "Pytanie",
-      "text": "Ile zleceń odrzuciłeś w tym roku, bo zabrakło ci rąk?"
+      "text": "Ile zleceń przeszło ci w tym roku koło nosa, bo zabrakło rąk?"
     },
     {
       "angle": "Liczba",
@@ -19,7 +19,7 @@
     },
     {
       "angle": "AI nie zrobi tego za ciebie",
-      "text": "AI napisze brief. Oddać projekt klienta w cudze ręce i nie poprawiać po nocach musisz sam."
+      "text": "AI napisze brief. Oddać projekt klienta w cudze ręce i nie poprawiać po nocach możesz tylko ty."
     },
     {
       "angle": "North Star",
@@ -27,7 +27,7 @@
     },
     {
       "angle": "Historia",
-      "text": "Zlecił projekt znajomemu bez briefu i bez checklisty. W niedzielę wieczorem robił wszystko od nowa."
+      "text": "Projekt oddany znajomemu bez briefu i bez checklisty wraca w niedzielę wieczorem. Do zrobienia od nowa."
     },
     {
       "angle": "Prosto z mostu",
@@ -44,7 +44,7 @@
     },
     {
       "angle": "Kontrariański",
-      "primary": "Większość freelancerów zaczyna budowanie zespołu od pytania „kogo znaleźć”.\n\nLepsze pierwsze pytanie brzmi: ile zostaje z projektu, gdy zapłacę wykonawcy i policzę swój czas na prowadzenie?\n\nW tym planie liczysz to w tygodniu 3, zanim napiszesz do kogokolwiek. Jeśli cena nie pokrywa zespołu, zmieniasz cenę albo zakres. Dopiero potem szukasz ludzi i sprawdzasz ich na płatnym zadaniu próbnym.\n\n12 tygodni, w każdym jedno zadanie North Star i kilka zadań pomocniczych. Wszystko w kalendarzu Planline od najbliższego poniedziałku.\n\nCena planu: 19 zł, jednorazowo. Plan nie obiecuje przychodu, tylko porządkuje kolejność kroków.",
+      "primary": "Budowanie zespołu często zaczyna się od pytania „kogo znaleźć”.\n\nLepsze pierwsze pytanie brzmi: ile zostaje z projektu, gdy zapłacę wykonawcy i policzę swój czas na prowadzenie?\n\nW tym planie liczysz to w tygodniu 3, zanim zaproponujesz komukolwiek współpracę. Jeśli cena nie pokrywa zespołu, zmieniasz cenę albo zakres. Dopiero potem szukasz ludzi i sprawdzasz ich na płatnym zadaniu próbnym.\n\n12 tygodni, w każdym jedno zadanie North Star i kilka zadań pomocniczych. Wszystko w kalendarzu Planline od najbliższego poniedziałku.\n\nCena planu: 19 zł, jednorazowo. Plan nie obiecuje przychodu, tylko porządkuje kolejność kroków.",
       "headline": "Najpierw marża, potem ludzie",
       "description": "Plan dla freelancera z pełnym kalendarzem",
       "cta": "Dowiedz się więcej"
