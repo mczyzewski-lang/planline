@@ -3,23 +3,23 @@
   "path": "/plan-linkedin",
   "order": 20,
   "category": "Klienci",
-  "title": "Klienci z LinkedIn",
-  "productName": "Gotowy plan: klienci z LinkedIn (12 tygodni)",
+  "title": "Rozmowy z klientami z LinkedIn",
+  "productName": "Gotowy plan: rozmowy z klientami z LinkedIn (12 tygodni)",
   "head": "Rozmowy z klientami",
   "em": "prosto z LinkedIn",
   "start": "Masz profil na LinkedIn, ale nikt się nie odzywa",
-  "goal": "Co tydzień rozmowy z właściwymi osobami z LinkedIn",
-  "lead": "Plan dla freelancerów i ekspertów, którzy sprzedają usługi firmom. Przez 12 tygodni ustawiasz profil, publikujesz, komentujesz i piszesz do właściwych osób. Kończysz ze stałym tygodniowym rytmem i odbytymi rozmowami.",
+  "goal": "Profil pod klienta, lista 100 osób i zaproszenia do rozmów w stałym rytmie",
+  "lead": "Profil jest, post czasem też, a w skrzynce cisza. W 12 tygodni ustawiasz profil pod jednego klienta, budujesz listę 100 osób, publikujesz, piszesz do 20 z nich i zapraszasz na rozmowy. Po pierwszym tygodniu masz jedno zdanie: komu pomagasz i w czym.",
   "pains": [
-    "Wrzucam post raz na miesiąc, zbieram trzy polubienia od znajomych i na tym się kończy.",
-    "Nie wiem, co napisać w wiadomości, żeby nie wyjść na natręta, więc nie piszę nic.",
-    "Mój profil wygląda jak CV, a ja nie szukam etatu, tylko klientów."
+    "Post raz na miesiąc, trzy polubienia od znajomych z dawnej pracy i na tym się kończy.",
+    "Nie wiadomo, co napisać w wiadomości, żeby nie wyjść na natręta. Więc nie idzie żadna.",
+    "Profil wygląda jak CV, a przecież chodzi o klientów, nie o etat."
   ],
   "outcomes": [
     "Profil, z którego w 5 sekund wiadomo, komu pomagasz i jak się z tobą umówić.",
-    "Lista 100 osób, które mogą u ciebie kupić, i zaproszenia wysłane do pierwszych czterdziestu.",
-    "Ponad 15 opublikowanych postów i bank tematów na kolejny kwartał.",
-    "Wysłane wiadomości, odbyte rozmowy i spisany rozkład tygodnia, który mieści się w 3 godzinach."
+    "Lista 100 osób, które mogą u ciebie kupić, i 40 zaproszeń wysłanych do pierwszych z nich.",
+    "Posty publikowane 2 razy w tygodniu w stałe dni i bank 24 tematów na kolejny kwartał.",
+    "20 osobistych wiadomości, 10 zaproszeń do rozmowy i rozkład tygodnia, który mieści się w 3 godzinach."
   ],
   "forWho": [
     "Sprzedajesz usługi firmom: doradztwo, marketing, IT, szkolenia, finanse, projektowanie.",
@@ -27,7 +27,7 @@
     "Możesz dać na to 20-30 minut dziennie przez 12 tygodni."
   ],
   "notFor": [
-    "Twoi klienci to osoby prywatne, których na LinkedIn po prostu nie ma.",
+    "Twoi klienci to osoby prywatne, których na LinkedIn po prostu nie ma. Ten plan zakłada sprzedaż firmom.",
     "Szukasz automatu do masowych zaproszeń. Tu każdą wiadomość piszesz ręcznie, do konkretnej osoby."
   ],
   "faq": [
@@ -41,7 +41,7 @@
     },
     {
       "q": "Czym to się różni od darmowej checklisty albo rozmowy z ChatGPT?",
-      "a": "Checklista mówi, co zrobić. Plan mówi, co zrobić w tym tygodniu, i wstawia to do twojego kalendarza w Planline. Każdy tydzień ma jedno zadanie North Star, zwykle takie, którego AI za ciebie nie wykona: wysłać, opublikować, porozmawiać."
+      "a": "Checklista mówi, co zrobić. AI napisze post, komentarz i wiadomość. Nie zdecyduje za ciebie, do jakiej grupy klientów piszesz, po co publikujesz i które działania zostają po 10 tygodniach. Plan ustawia te decyzje w kolejności, wstawia zadania do kalendarza w Planline i daje jedno zadanie North Star na tydzień, żeby kierunek nie zginął między postami."
     },
     {
       "q": "Co, jeśli wypadnę z rytmu na tydzień?",
@@ -49,7 +49,7 @@
     },
     {
       "q": "Co dokładnie dostaję za 19 zł?",
-      "a": "Plan na 12 tygodni: ponad 50 zadań z opisami, rozłożonych tydzień po tygodniu w kalendarzu Planline. Płacisz raz, 19 zł. Jeśli nie masz jeszcze konta, Planline ma 14 dni okresu próbnego bez podawania karty."
+      "a": "Plan na 12 tygodni: 59 zadań z opisami, rozłożonych tydzień po tygodniu w kalendarzu Planline. Każdy tydzień zaczyna się w poniedziałek od zadania North Star z gwiazdką. Płacisz raz, 19 zł. Jeśli nie masz jeszcze konta, Planline ma 14 dni okresu próbnego bez podawania karty."
     }
   ],
   "note": "Plan to lista kroków, a nie gwarancja wyniku. Liczba rozmów i zleceń zależy od twojej oferty, branży i regularności. LinkedIn zmienia swoje zasady i limity, więc sprawdzaj je na bieżąco w serwisie.",

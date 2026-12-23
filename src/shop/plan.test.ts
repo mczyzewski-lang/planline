@@ -2,9 +2,9 @@ import { describe, expect, it } from 'vitest'
 import { CATALOG, fetchAds, fetchPlan, planAt, planStart, planTasks } from './plan'
 
 describe('gotowe plany', () => {
-  it('startuje w tym tygodniu do środy, potem od następnego poniedziałku', () => {
+  it('startuje dziś tylko w poniedziałek, w pozostałe dni od następnego poniedziałku', () => {
     expect(planStart('2026-12-07')).toBe('2026-12-07')
-    expect(planStart('2026-12-09')).toBe('2026-12-07')
+    expect(planStart('2026-12-08')).toBe('2026-12-14')
     expect(planStart('2026-12-10')).toBe('2026-12-14')
     expect(planStart('2026-12-13')).toBe('2026-12-14')
   })

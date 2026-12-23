@@ -11,19 +11,19 @@
     },
     {
       "angle": "Liczba",
-      "text": "Dwóch sprawdzonych podwykonawców i jedna usługa w pakiecie. Tak zaczyna się mała agencja."
+      "text": "Dwóch podwykonawców po płatnej próbie i jedna usługa w pakiecie. Tak zaczyna się mała agencja."
     },
     {
       "angle": "Kontrariański",
       "text": "Agencja nie zaczyna się od szukania ludzi. Zaczyna się od policzenia marży na jednym projekcie."
     },
     {
-      "angle": "AI nie zrobi tego za ciebie",
-      "text": "AI napisze brief. Oddać projekt klienta w cudze ręce i nie poprawiać po nocach możesz tylko ty."
+      "angle": "AI wykona, ty decydujesz",
+      "text": "AI napisze brief i ofertę pakietu. Którą usługę oddać i komu zaufać, decydujesz ty."
     },
     {
       "angle": "North Star",
-      "text": "Tydzień 7, jedno zadanie z gwiazdką: oddaj podwykonawcy pierwszy prawdziwy projekt klienta."
+      "text": "Jedno zadanie z gwiazdką na tydzień. W siódmym: oddaj podwykonawcy pierwszy prawdziwy projekt klienta."
     },
     {
       "angle": "Historia",
@@ -31,13 +31,17 @@
     },
     {
       "angle": "Prosto z mostu",
-      "text": "12 tygodni: pakiet, marża, podwykonawcy, dwa projekty zrobione przez zespół. Plan za 19 zł."
+      "text": "12 tygodni: pakiet, marża, podwykonawcy, trzy projekty zrobione przez zespół. Plan za 19 zł."
+    },
+    {
+      "angle": "Koszt zwłoki",
+      "text": "Każde „najbliższy termin za dwa miesiące” to zlecenie, które robi ktoś inny. Mógłby je robić twój zespół."
     }
   ],
   "ads": [
     {
       "angle": "Problem",
-      "primary": "Kalendarz pełny na dwa miesiące do przodu. Nowe zapytania przychodzą, a ty odmawiasz albo dokładasz sobie weekend.\n\nKolejnym krokiem jest podwykonawca. Tylko że oddanie projektu klienta komuś innemu wymaga przygotowania: opisanej usługi, briefu, checklisty jakości i ceny, przy której coś zostaje po opłaceniu wykonawcy.\n\nGotowy plan „Od freelancera do małej agencji” rozkłada to na 12 tygodni. Od wyboru jednej usługi, przez płatne próby z podwykonawcami, do dwóch projektów prowadzonych przez zespół.\n\nPlan trafia do kalendarza Planline jako zadania tydzień po tygodniu. 19 zł, jednorazowo.",
+      "primary": "Kalendarz pełny na dwa miesiące do przodu. Nowe zapytania przychodzą, a ty odmawiasz albo dokładasz sobie weekend.\n\nKolejnym krokiem jest podwykonawca. Tylko że oddanie projektu klienta komuś innemu wymaga przygotowania: opisanej usługi, briefu, checklisty jakości i ceny, przy której coś zostaje po opłaceniu wykonawcy.\n\nGotowy plan „Od freelancera do małej agencji” rozkłada to na 12 tygodni. Od wyboru jednej usługi, przez płatne próby z podwykonawcami, do trzech projektów wykonanych przez zespół.\n\nPlan trafia do kalendarza Planline jako zadania tydzień po tygodniu. 19 zł, jednorazowo.",
       "headline": "Od freelancera do małej agencji",
       "description": "Gotowy plan na 12 tygodni",
       "cta": "Zobacz plan"
@@ -50,9 +54,9 @@
       "cta": "Dowiedz się więcej"
     },
     {
-      "angle": "AI nie zrobi tego za ciebie",
-      "primary": "Brief dla podwykonawcy, oferta pakietu, checklista jakości. W tym AI pomoże ci dziś w godzinę.\n\nZostaje część, której nie da się oddać maszynie. Zadzwonić do wykonawcy i uzgodnić warunki. Przekazać mu prawdziwy projekt klienta. Odesłać uwagi, zamiast poprawiać samodzielnie o północy. Zdecydować, czego przestajesz robić własnoręcznie.\n\nTo są zadania North Star w planie „Od freelancera do małej agencji”. Jedno na tydzień, przez 12 tygodni, z przygotowaniem rozpisanym krok po kroku.\n\nPo zakupie plan od razu pojawia się w kalendarzu Planline. 19 zł, płatne raz.",
-      "headline": "Oddaj projekt. Nie poprawiaj po nocach.",
+      "angle": "AI wykona, ty decydujesz",
+      "primary": "Brief dla podwykonawcy, oferta pakietu, checklista jakości, wiadomość do kandydatów. To AI przygotuje ci dziś w godzinę.\n\nZostają decyzje, które należą do ciebie. Którą usługę oddajesz zespołowi. Poniżej jakiej marży odmawiasz. Komu powierzasz projekt klienta. Czego przestajesz robić własnoręcznie.\n\nTo są zadania North Star w planie „Od freelancera do małej agencji”. Jedno na tydzień, przez 12 tygodni, żeby kierunek nie zginął w bieżących zleceniach. Przygotowanie do każdego jest rozpisane krok po kroku.\n\nPo zakupie plan od razu pojawia się w kalendarzu Planline. 19 zł, płatne raz.",
+      "headline": "Projekt robi zespół. Ty go prowadzisz.",
       "description": "12 tygodni zadań w kalendarzu Planline",
       "cta": "Zobacz plan"
     }
@@ -76,7 +80,7 @@
     },
     {
       "shot": "Pracownia, duży stół. Trzy osoby nad wydrukami, projektantka wskazuje coś na kartce i oddaje ją koledze.",
-      "line": "AI napisze brief. Zaufać musisz ty."
+      "line": "AI napisze brief. Komu oddać projekt, decydujesz ty."
     },
     {
       "shot": "Projektantka zamyka laptopa o 17:00, za oknem jeszcze jasno. Na ekranie telefonu plan w Planline i logo.",

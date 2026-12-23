@@ -7,7 +7,7 @@
     },
     {
       "angle": "Pytanie",
-      "text": "Co musi być prawdą, żeby złożyć wypowiedzenie bez strachu?"
+      "text": "Co musi być prawdą, żeby złożyć wypowiedzenie? Zapisz to liczbami, nie nastrojem."
     },
     {
       "angle": "Liczba",
@@ -18,8 +18,12 @@
       "text": "Nie zaczynaj od logo i rejestracji firmy. Zacznij od 10 rozmów."
     },
     {
-      "angle": "AI nie zrobi tego za ciebie",
-      "text": "AI napisze ci ofertę w minutę. Rozmowy z szefem i z pierwszym klientem nie odbędzie."
+      "angle": "AI pomoże, kierunek twój",
+      "text": "AI napisze ofertę i maila do klienta. Nie zdecyduje za ciebie, czy i kiedy odejść z etatu."
+    },
+    {
+      "angle": "Lista",
+      "text": "Usługa, 10 rozmów, pierwsze zlecenie, poduszka, próg. Wypowiedzenie dopiero na końcu."
     },
     {
       "angle": "North Star",
@@ -31,29 +35,29 @@
     },
     {
       "angle": "Prosto z mostu",
-      "text": "Plan odejścia z etatu rozpisany na 20 tygodni. 19 zł, od razu w kalendarzu."
+      "text": "Plan odejścia z etatu: 20 tygodni, 82 zadania. 19 zł jednorazowo, od razu w kalendarzu."
     }
   ],
   "ads": [
     {
       "angle": "Problem",
       "primary": "Po pracy siadasz do pomysłu na własną firmę i nie wiesz, od czego zacząć. Strona? Rejestracja? ZUS?\n\nTen plan układa to w kolejności. Najpierw jedna usługa i 10 rozmów. Potem pierwsze płatne zlecenie po godzinach. Potem poduszka i policzony próg odejścia. Wypowiedzenie dopiero na końcu.\n\n20 tygodni, tydzień po tygodniu. Każde zadanie z opisem, jak je zrobić.\n\nKosztuje 19 zł, jednorazowo. Po zakupie plan ląduje w kalendarzu Planline jako gotowe zadania i startuje w najbliższy poniedziałek.",
-      "headline": "Z etatu na własną firmę: plan",
+      "headline": "Z etatu na swoje: plan na 20 tygodni",
       "description": "20 tygodni zadań w kalendarzu. 19 zł.",
       "cta": "Zobacz plan"
     },
     {
       "angle": "North Star",
       "primary": "Kiedy budujesz firmę po godzinach, masz może 4 godziny w tygodniu. Nie możesz ich wydać na poprawianie logo.\n\nDlatego każdy tydzień tego planu ma jedno zadanie North Star. W drugim tygodniu to 10 rozmów z możliwymi klientami. W szóstym pierwsze płatne zlecenie. W dwunastym policzony próg odejścia.\n\nReszta zadań tygodnia tylko mu pomaga. Jeśli zrobisz jedno, i tak idziesz do przodu.\n\nPlan na 20 tygodni, 19 zł jednorazowo. Od razu w kalendarzu Planline.",
-      "headline": "Jedno ważne zadanie na tydzień",
-      "description": "Plan odejścia z etatu na 20 tygodni.",
+      "headline": "Z etatu na swoje, tydzień po tygodniu",
+      "description": "Jedno zadanie North Star w każdym tygodniu.",
       "cta": "Dowiedz się więcej"
     },
     {
-      "angle": "AI nie zrobi tego za ciebie",
-      "primary": "AI pomoże ci nazwać usługę, napisać ofertę i policzyć stawkę. To dobra pomoc.\n\nAle nie odbędzie za ciebie 10 rozmów z możliwymi klientami. Nie poprosi klienta o zaliczkę. Nie usiądzie z tobą do rozmowy o pieniądzach w domu i nie powie szefowi, że odchodzisz.\n\nTen plan pokazuje, które z tych rzeczy zrobić w którym tygodniu, żeby przejście z etatu na swoje oprzeć na liczbach.\n\n20 tygodni zadań z opisami. 19 zł, płacisz raz. Plan wczytuje się do kalendarza Planline i startuje w poniedziałek.",
-      "headline": "Tych kroków AI za ciebie nie zrobi",
-      "description": "Gotowy plan: z etatu na własną firmę.",
+      "angle": "AI pomoże, kierunek twój",
+      "primary": "AI napisze za ciebie ofertę, maila do klienta i policzy stawkę. Coraz więcej zadań da się oddać.\n\nJednej rzeczy nie oddasz: decyzji, do czego zmierzasz i co w tym tygodniu jest najważniejsze. Po ośmiu godzinach etatu ta decyzja najłatwiej ginie w natłoku spraw.\n\nTen plan jej pilnuje. Każdy tydzień ma jedno zadanie North Star, które przybliża odejście na swoje: 10 rozmów, propozycja pierwszego płatnego zlecenia, policzony próg odejścia.\n\n20 tygodni, 82 zadania z opisami. 19 zł, płacisz raz. Plan wczytuje się do kalendarza Planline i startuje w poniedziałek.",
+      "headline": "Kiedy odejść z etatu? Decydujesz ty",
+      "description": "Plan z etatu na swoje. 20 tygodni, 19 zł.",
       "cta": "Zobacz plan"
     }
   ],
@@ -72,7 +76,7 @@
     },
     {
       "shot": "Kawiarnia, rozmowa dwóch osób przy kawie, ona notuje w zeszycie.",
-      "line": "Tego AI nie zrobi za ciebie."
+      "line": "AI pomoże w zadaniach. Kierunek wybierasz ty."
     },
     {
       "shot": "Biurko w domu, kciuk odhacza zadanie w telefonie, obok kubek i wydrukowana oferta.",

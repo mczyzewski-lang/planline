@@ -3,13 +3,13 @@
   "path": "/plan-webinar",
   "order": 35,
   "category": "Marketing",
-  "title": "Pierwszy webinar, który sprzedaje",
-  "productName": "Gotowy plan: pierwszy webinar, który sprzedaje (12 tygodni)",
-  "head": "Pierwszy webinar,",
-  "em": "który sprzedaje",
+  "title": "Pierwszy webinar z ofertą na końcu",
+  "productName": "Gotowy plan: pierwszy webinar z ofertą na końcu (12 tygodni)",
+  "head": "Pierwszy webinar na żywo",
+  "em": "z ofertą na końcu",
   "start": "Chcesz zrobić webinar, ale od miesięcy nie ma daty",
-  "goal": "Pierwszy webinar poprowadzony na żywo, z ofertą na końcu i kontaktem po emisji",
-  "lead": "Dla eksperta i usługodawcy, który jeszcze nie prowadził webinaru. Przez 12 tygodni wybierasz temat, zbierasz zapisy, piszesz scenariusz, robisz próbę, prowadzisz spotkanie na żywo z ofertą i domykasz rozmowy po nim.",
+  "goal": "Pierwszy webinar poprowadzony na żywo, z ofertą na końcu i rozmowami po emisji",
+  "lead": "Temat masz od miesięcy, brakuje daty. W 12 tygodni ogłaszasz termin, zbierasz zapisy, robisz próbę i prowadzisz webinar na żywo z ofertą na końcu. Po pierwszym tygodniu masz temat wybrany po 5 rozmowach z klientami. Zwykle 2-5 godzin w tygodniu.",
   "pains": [
     "Mam temat w głowie od pół roku, ale bez ogłoszonej daty nic się nie dzieje.",
     "Boję się, że zapisze się pięć osób, a przyjdą dwie.",
@@ -17,9 +17,9 @@
   ],
   "outcomes": [
     "Temat wybrany na podstawie 5 rozmów z klientami, a nie własnego przeczucia.",
-    "Stronę zapisu, potwierdzenie i przypomnienia, które działają bez twojego udziału.",
-    "Scenariusz na 60 minut z częścią ofertową przećwiczoną na głos i na próbie.",
-    "Odbyty webinar, nagranie, wysłane wiadomości po emisji i liczby z całej akcji."
+    "Stronę zapisu, potwierdzenie i 3 przypomnienia, które wychodzą bez twojego udziału.",
+    "Scenariusz na 60 minut z częścią ofertową nagraną na próbę i przećwiczoną przed 2 osobami.",
+    "Odbyty webinar z nagraniem, 3 wiadomości po emisji, policzone wyniki i datę drugiego terminu."
   ],
   "forWho": [
     "Masz usługę, kurs albo konsultacje, które już ktoś kupił, i chcesz pokazać je większej grupie naraz.",
@@ -41,15 +41,15 @@
     },
     {
       "q": "Czym to się różni od listy kroków z ChatGPT?",
-      "a": "AI pomoże ci napisać tytuł i szkic slajdów, i plan do tego zachęca. Nie zapyta za ciebie klientów o temat, nie ogłosi daty i nie poprowadzi spotkania. Te rzeczy są w planie oznaczone gwiazdką, po jednej na tydzień, i czekają w kalendarzu."
+      "a": "AI napisze tytuł, szkic slajdów i maile z przypomnieniem, i plan do tego zachęca. Nie zdecyduje za ciebie, który temat prowadzi do twojej oferty, co sprzedajesz na końcu i kiedy jest emisja. Plan daje kolejność i jedno zadanie North Star na tydzień, na przykład ogłoszenie daty. Czeka ono w kalendarzu, więc webinar nie ginie między zleceniami."
     },
     {
-      "q": "Ile czasu potrzebuję w tygodniu?",
-      "a": "Zwykle 2 do 5 godzin. Więcej w tygodniu próby i emisji. Zadania są rozłożone tak, żeby dało się je robić obok pracy z klientami, i można je przesuwać w kalendarzu, jeśli coś wypadnie."
+      "q": "Ile czasu potrzebuję i co, jeśli wypadnie mi tydzień?",
+      "a": "Zwykle 2 do 5 godzin w tygodniu, jedno zadanie dziennie. Więcej w tygodniu próby i emisji. Gdy coś wypadnie przed ogłoszeniem daty, przesuwasz zadania w kalendarzu. Po ogłoszeniu trzymasz termin emisji i robisz przede wszystkim zadania z gwiazdką."
     },
     {
       "q": "Co dostaję i kiedy zaczynam?",
-      "a": "Za 19 zł jednorazowo dostajesz 12 tygodni zadań z opisami. Plan od razu pojawia się w Planline jako zadania w kalendarzu, ze startem w najbliższy poniedziałek. Planline ma 14 dni okresu próbnego bez karty."
+      "a": "Za 19 zł jednorazowo dostajesz plan na 12 tygodni: 52 zadania z opisami, w każdym tygodniu jedno zadanie North Star. Plan od razu pojawia się w Planline jako zadania w kalendarzu, ze startem w najbliższy poniedziałek. Planline ma 14 dni okresu próbnego bez karty."
     }
   ],
   "note": "Plan to lista kroków, a nie gwarancja liczby zapisów ani sprzedaży. Nie jest poradą prawną. Zasady zbierania adresów e-mail, zgód marketingowych i sprzedaży na odległość sprawdź samodzielnie albo z prawnikiem.",

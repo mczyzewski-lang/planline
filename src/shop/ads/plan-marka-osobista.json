@@ -4,24 +4,26 @@
     { "angle": "Problem", "text": "Trzy posty w tydzień, potem dwa miesiące ciszy. I tak od roku." },
     { "angle": "Pytanie", "text": "Gdyby ktoś miał cię dziś polecić, to jako specjalistę od czego?" },
     { "angle": "Kontrariański", "text": "Nie musisz być wszędzie. Wystarczy jeden temat i jeden kanał przez 12 tygodni." },
-    { "angle": "AI nie zrobi tego za ciebie", "text": "AI zredaguje ci post. Nie ma twoich historii z klientami i nie napisze do prowadzącego podcast w twoim imieniu." },
+    { "angle": "AI pomoże, kierunek twój", "text": "AI zredaguje post i podpowie tytuł. Nie zdecyduje za ciebie, z jakim jednym tematem mają cię kojarzyć." },
     { "angle": "North Star", "text": "W każdym tygodniu jedno zadanie z gwiazdką. Jeśli zrobisz tylko je, marka i tak idzie do przodu." },
     { "angle": "Historia", "text": "Dobra praca, zadowoleni klienci i kalendarz zależny od tego, czy ktoś akurat o tobie wspomni." },
     { "angle": "Liczba", "text": "20 treści, 10 propozycji wystąpień, 1 własne spotkanie. Rozpisane na 12 tygodni." },
-    { "angle": "Koszt zwłoki", "text": "Zaproszenia dostają ci, których widać. Czekanie, aż ktoś cię zauważy, to też decyzja." }
+    { "angle": "Koszt zwłoki", "text": "Zaproszenia dostają ci, których widać. Czekanie, aż ktoś cię zauważy, to też decyzja." },
+    { "angle": "Pierwszy tydzień", "text": "Tydzień 1 to jedno zdanie: komu pomagasz i w czym. Zapisane w poniedziałek, zatwierdzone w piątek." },
+    { "angle": "Prosto z mostu", "text": "Gotowy plan na 12 tygodni: jeden temat, jeden kanał, dwie publikacje w tygodniu. 19 zł jednorazowo." }
   ],
   "ads": [
     {
       "angle": "Problem",
-      "primary": "Znasz się na swojej pracy. Klienci są zadowoleni. A mimo to mało kto spoza kręgu poleceń wie, czym się zajmujesz.\n\nZwykle nie brakuje wiedzy, tylko kolejności: najpierw temat, potem kanał, potem rytm, a dopiero potem wystąpienia u innych.\n\nGotowy plan „Marka osobista eksperta” rozkłada to na 12 tygodni. 60 zadań z opisami, w każdym tygodniu jedno najważniejsze.\n\n19 zł jednorazowo. Plan od razu trafia do kalendarza Planline, start w najbliższy poniedziałek.",
+      "primary": "Znasz się na swojej pracy. Klienci są zadowoleni. A mimo to mało kto spoza kręgu poleceń wie, czym się zajmujesz.\n\nZwykle nie brakuje wiedzy, tylko kolejności: najpierw temat, potem kanał, potem rytm, a dopiero potem propozycje wystąpień u innych.\n\nGotowy plan „Marka eksperta: jeden temat i stały rytm” rozkłada to na 12 tygodni. 60 zadań z opisami, w każdym tygodniu jedno najważniejsze.\n\n19 zł jednorazowo. Plan od razu trafia do kalendarza Planline, start w najbliższy poniedziałek.",
       "headline": "Jeden temat, z którym cię kojarzą",
       "description": "Plan na 12 tygodni w twoim kalendarzu",
       "cta": "Zobacz plan"
     },
     {
-      "angle": "AI nie zrobi tego za ciebie",
-      "primary": "Posty da się dziś generować hurtowo. Dlatego tak wiele z nich brzmi identycznie.\n\nMarkę eksperta budują rzeczy, których narzędzie nie zrobi: wybór jednego tematu, własna opinia poparta przykładem z pracy, wiadomość do prowadzącego podcast, 30 minut spotkania na żywo.\n\nTen plan układa je tydzień po tygodniu przez 12 tygodni. Jedno zadanie North Star w tygodniu, reszta mu pomaga.\n\nKosztuje 19 zł, płatne jednorazowo. Zadania pojawiają się w twoim kalendarzu Planline.",
-      "headline": "AI zredaguje. Wystąpić musisz ty",
+      "angle": "AI pomoże, kierunek twój",
+      "primary": "Posty AI napisze dziś hurtowo. Zredaguje tekst, podpowie tytuł, przygotuje szkic propozycji wystąpienia.\n\nNie zdecyduje za ciebie, z jakim jednym tematem mają cię kojarzyć i co w tym tygodniu jest najważniejsze. Bez tej decyzji powstaje dużo treści o wszystkim po trochu.\n\nTen plan ustawia kolejność na 12 tygodni: temat, kanał, stały rytm, propozycje wystąpień, własne spotkanie online. Jedno zadanie North Star w tygodniu, reszta mu pomaga.\n\nKosztuje 19 zł, płatne jednorazowo. Zadania pojawiają się w twoim kalendarzu Planline.",
+      "headline": "AI napisze post. Temat wybierasz ty",
       "description": "12 tygodni, 60 zadań, 19 zł jednorazowo",
       "cta": "Dowiedz się więcej"
     },
@@ -29,7 +31,7 @@
       "angle": "North Star",
       "primary": "Publikowanie zrywami ma prostą przyczynę: w poniedziałek nie wiadomo, co w tym tygodniu jest najważniejsze.\n\nW tym planie zawsze wiadomo. Tydzień 1: wybierz temat. Tydzień 4: opublikuj dwie treści w stałych dniach. Tydzień 8: wyślij pięć propozycji wystąpień.\n\n12 tygodni, 60 zadań, każde z opisem, jak je wykonać. Zadania można przesuwać, gdy wypadnie gorszy tydzień.\n\nJednorazowo 19 zł. Plan ląduje w kalendarzu Planline od razu po zakupie.",
       "headline": "Jedno ważne zadanie w tygodniu",
-      "description": "Marka osobista eksperta: gotowy plan",
+      "description": "Marka eksperta: gotowy plan na 12 tygodni",
       "cta": "Kup teraz"
     }
   ],
@@ -38,7 +40,7 @@
     { "shot": "Biurko wieczorem. Na kartce kilka skreślonych haseł i jedno zakreślone w kółko.", "line": "Tydzień pierwszy: jeden temat." },
     { "shot": "Mężczyzna przy oknie pisze na laptopie, obok kubek. Zegar pokazuje wczesny ranek.", "line": "Dwie publikacje. Te same dni. Co tydzień." },
     { "shot": "Zbliżenie na telefon z kalendarzem Planline. Zadanie z gwiazdką: „Wyślij 5 propozycji wystąpień gościnnych”.", "line": "Jedno zadanie, które przesuwa cel." },
-    { "shot": "Ten sam mężczyzna ze słuchawkami i mikrofonem, rozmawia i gestykuluje. W tle regał z książkami.", "line": "Tego kroku nikt nie zrobi za ciebie." },
-    { "shot": "Ciemne tło, logo Planline i nazwa planu.", "line": "Marka osobista eksperta. Gotowy plan na 12 tygodni, 19 zł." }
+    { "shot": "Ten sam mężczyzna prowadzi spotkanie online przy laptopie, mówi do kamery i gestykuluje. W tle regał z książkami.", "line": "AI napisze post. Z jakim tematem cię kojarzą, wybierasz ty." },
+    { "shot": "Ciemne tło, logo Planline i nazwa planu.", "line": "Marka eksperta: jeden temat i stały rytm. Plan na 12 tygodni, 19 zł jednorazowo." }
   ]
 }

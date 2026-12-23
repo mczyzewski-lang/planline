@@ -18,8 +18,12 @@
       "text": "W pierwszej wiadomości do firmy nie wysyłaj oferty ani cennika. Zadaj jedno pytanie."
     },
     {
-      "angle": "AI nie zrobi tego za ciebie",
-      "text": "AI wygładzi ci wiadomość. Nie zadzwoni do osoby, która właśnie odpisała."
+      "angle": "AI pomoże, kierunek twój",
+      "text": "AI napisze wiadomość do firmy w minutę. Do których 100 firm ją wysłać, decydujesz ty."
+    },
+    {
+      "angle": "Koszt zwłoki",
+      "text": "Tydzień bez wysłanej wiadomości to tydzień, w którym żadna firma nie miała na co odpisać."
     },
     {
       "angle": "North Star",
@@ -31,28 +35,28 @@
     },
     {
       "angle": "Prosto z mostu",
-      "text": "Plan zdobycia pierwszych klientów B2B rozpisany na 12 tygodni. 19 zł, od razu w kalendarzu."
+      "text": "Plan sprzedaży do firm: 12 tygodni, 52 zadania. 19 zł jednorazowo, od razu w kalendarzu."
     }
   ],
   "ads": [
     {
       "angle": "Problem",
       "primary": "Czekanie na polecenia to nie plan sprzedaży. Wiadomość do przypadkowych firm raz na miesiąc też nie.\n\nTen plan rozpisuje sprzedaż do firm na 12 tygodni. Najpierw jedno zdanie o idealnym kliencie i oferta na jednym ekranie. Potem lista 100 firm z nazwiskami. Potem 10 wiadomości dziennie, przypomnienia, rozmowy i płatny pilotaż.\n\nKażde zadanie ma opis, jak je zrobić i po czym poznać, że jest gotowe.\n\n19 zł, jednorazowo. Po zakupie plan jest w kalendarzu Planline jako zadania na kolejne tygodnie.",
-      "headline": "Pierwsi klienci B2B: gotowy plan",
+      "headline": "Do pierwszych klientów B2B: plan",
       "description": "12 tygodni zadań w kalendarzu. 19 zł.",
       "cta": "Zobacz plan"
     },
     {
-      "angle": "AI nie zrobi tego za ciebie",
-      "primary": "Napisać wiadomość do firmy potrafi dziś każde narzędzie AI. Dlatego skrzynki są pełne wiadomości, które brzmią tak samo.\n\nRóżnicę robi to, czego AI nie zrobi: sprawdzenie firmy przed wysyłką, telefon po odpowiedzi, rozmowa, w której więcej pytasz niż mówisz, prośba o polecenie po dobrym raporcie.\n\nTen plan układa te kroki w 12 tygodni i mówi, co jest najważniejsze w każdym z nich.\n\nKosztuje 19 zł, płacisz raz. Zadania od razu lądują w kalendarzu Planline.",
-      "headline": "Sprzedaż do firm krok po kroku",
+      "angle": "AI pomoże, kierunek twój",
+      "primary": "Wiadomość do firmy napisze dziś każde narzędzie AI. Wyśle też przypomnienie, a nawet zadzwoni.\n\nPo twojej stronie zostaje decyzja: do jakich firm chcesz trafić i co w tym tygodniu jest najważniejsze. Bez niej narzędzia pracują szybko, tylko nie wiadomo w którą stronę.\n\nTen plan pilnuje kierunku przez 12 tygodni. Każdy tydzień ma jedno zadanie North Star: opis idealnego klienta, lista 100 firm, 10 wiadomości dziennie, 8 rozmów, propozycja płatnego pilotażu.\n\n52 zadania z opisami. Kosztuje 19 zł, płacisz raz. Zadania od razu lądują w kalendarzu Planline.",
+      "headline": "Do których firm pisać? Wybierasz ty",
       "description": "Gotowy plan na 12 tygodni w Planline.",
       "cta": "Dowiedz się więcej"
     },
     {
       "angle": "Liczba",
       "primary": "100 firm na liście. 10 wiadomości dziennie. Przypomnienie po 3 i 7 dniach. 8 rozmów w tygodniu. Oferta w 24 godziny. Płatny pilotaż dla 3 firm.\n\nTo są zadania North Star z kolejnych tygodni tego planu. Jedno na tydzień. Pozostałe zadania przygotowują do niego grunt.\n\nNie obiecujemy, ilu klientów zdobędziesz. Obiecujemy, że co tydzień wiesz, co masz zrobić.\n\nPlan na 12 tygodni za 19 zł, jednorazowo. Wczytuje się do kalendarza Planline i startuje w najbliższy poniedziałek.",
-      "headline": "Jedno zadanie sprzedażowe na tydzień",
+      "headline": "100 firm, rozmowy, płatny pilotaż",
       "description": "Plan: pierwsi klienci B2B. 19 zł.",
       "cta": "Zobacz plan"
     }
@@ -72,7 +76,7 @@
     },
     {
       "shot": "Kawiarnia, rozmowa dwóch osób nad laptopem, jedna słucha i notuje.",
-      "line": "Rozmowy AI za ciebie nie poprowadzi."
+      "line": "AI napisze wiadomość. Do kogo, wybierasz ty."
     },
     {
       "shot": "Uścisk dłoni w małej sali konferencyjnej, na stole wydrukowany raport z wykresem.",

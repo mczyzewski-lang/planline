@@ -5,16 +5,17 @@
     { "angle": "Pytanie", "text": "Skąd wiadomo, że ktoś kupi kurs, zanim powstanie pierwsza lekcja?" },
     { "angle": "Liczba", "text": "4 tygodnie na sprawdzenie pomysłu. Dopiero potem włączasz kamerę." },
     { "angle": "Kontrariański", "text": "Nie nagrywaj kursu. Najpierw go sprzedaj pięciu osobom." },
-    { "angle": "AI nie zrobi tego za ciebie", "text": "Konspekt lekcji AI przygotuje ci w minutę. O pierwszą wpłatę musisz poprosić własnym głosem." },
+    { "angle": "AI pomoże, decyzja twoja", "text": "Program i konspekty lekcji AI rozpisze w minutę. Nie zdecyduje za ciebie, dla kogo jest kurs i czy warto go nagrać." },
     { "angle": "North Star", "text": "Zadanie z gwiazdką na ten tydzień: porozmawiać z 5 osobami, które mogłyby kupić kurs." },
     { "angle": "Koszt zwłoki", "text": "Trzy miesiące nagrań dla dwóch kupujących. Tego da się uniknąć jedną stroną przedsprzedaży." },
-    { "angle": "Lista", "text": "Kamera, platforma, montaż, program. Żadna z tych rzeczy nie jest pierwszym krokiem do kursu." }
+    { "angle": "Lista", "text": "Kamera, platforma, montaż, program. Żadna z tych rzeczy nie jest pierwszym krokiem do kursu." },
+    { "angle": "Prosto z mostu", "text": "Plan pierwszego kursu online: najpierw przedsprzedaż, potem nagrania. 12 tygodni, 54 zadania, 19 zł jednorazowo." }
   ],
   "ads": [
     {
       "angle": "Kontrariański",
       "primary": "Najdroższy błąd przy pierwszym kursie: nagrać całość, zanim ktokolwiek zapłaci.\n\nTen plan odwraca kolejność. Przez pierwsze 4 tygodnie rozmawiasz z osobami, które mogłyby kupić, pokazujesz zarys, stawiasz stronę przedsprzedaży i prosisz o wpłaty. Z góry ustalasz próg i co robisz, gdy go nie osiągniesz.\n\nDopiero potem program, nagrania minimalnej wersji i pierwsza grupa, z którą poprawiasz kurs.\n\n12 tygodni zadań z opisami, od razu w kalendarzu Planline. 19 zł, jednorazowo. Plan nie obiecuje sprzedaży. Pilnuje, żeby nagrania nie powstawały w ciemno.",
-      "headline": "Najpierw sprzedaj, potem nagraj",
+      "headline": "Najpierw przedsprzedaż, potem kamera",
       "description": "Plan pierwszego kursu, 12 tygodni",
       "cta": "Zobacz plan"
     },
@@ -26,19 +27,19 @@
       "cta": "Dowiedz się więcej"
     },
     {
-      "angle": "AI nie zrobi tego za ciebie",
-      "primary": "AI rozpisze ci program kursu, konspekty i maile. To dziś najłatwiejsza część.\n\nTrudna zostaje ta sama co zawsze: zapytać ludzi, czy za to zapłacą. Napisać do 30 osób z ofertą. Nagrać lekcję i pokazać ją komuś, zanim będzie idealna. Zadzwonić do kursanta, który utknął.\n\nPlan „Pierwszy kurs online” ustawia te kroki w 12 tygodni i oznacza je gwiazdką, po jednym na tydzień. Pozostałe zadania są przygotowaniem i w wielu z nich AI ci pomoże.\n\n19 zł, jednorazowo. Plan trafia do kalendarza Planline ze startem w najbliższy poniedziałek.",
-      "headline": "Program napisze AI. Sprzedasz ty",
+      "angle": "AI pomoże, decyzja twoja",
+      "primary": "AI rozpisze ci program kursu, konspekty i maile. Zmontuje nawet nagranie.\n\nJedno zostaje po twojej stronie: decyzja, dla kogo jest ten kurs, jaką jedną przemianę obiecuje i przy ilu wpłatach warto go nagrać. Bez niej łatwo spędzić kwartał na kursie, na który nikt nie czeka.\n\nPlan ustawia te decyzje w 12 tygodni. W każdym tygodniu jedno zadanie North Star z gwiazdką, które przesuwa twój cel. Pozostałe zadania są przygotowaniem i w wielu z nich AI cię wyręczy.\n\n19 zł, jednorazowo. Plan trafia do kalendarza Planline ze startem w najbliższy poniedziałek.",
+      "headline": "Kurs sprawdzony, zanim go nagrasz",
       "description": "Gotowy plan na 12 tygodni, 19 zł",
       "cta": "Zobacz plan"
     }
   ],
   "video": [
-    { "shot": "Notatnik na biurku, strona zapisana modułami i strzałkami. Dłoń dopisuje kolejny punkt.", "line": "Program jest gotowy od dawna." },
+    { "shot": "Notatnik na biurku, strona zapisana modułami i strzałkami. Dłoń dopisuje kolejny punkt.", "line": "Program rozpisze nawet AI. Czy ktoś na ten kurs czeka?" },
     { "shot": "Statyw z telefonem w rogu pokoju, przykryty swetrem. Kobieta przechodzi obok, nie patrząc.", "line": "Kamera czeka." },
     { "shot": "Zbliżenie na telefon: Planline, tydzień pierwszy, zadanie z gwiazdką „Porozmawiaj z 5 osobami”.", "line": "Zacznij od rozmów, nie od nagrań." },
-    { "shot": "Kawiarnia przy oknie. Kobieta słucha rozmówczyni i notuje jedno zdanie, kiwając głową.", "line": "Sprawdź, czy ktoś na ten kurs czeka." },
+    { "shot": "Kawiarnia przy oknie. Kobieta słucha rozmówczyni i notuje jedno zdanie, kiwając głową.", "line": "Dla kogo jest kurs, decydujesz ty." },
     { "shot": "Wieczór. Kobieta zdejmuje sweter ze statywu, ustawia telefon i siada przed nim z konspektem w dłoni.", "line": "Potem nagrywasz dla konkretnych ludzi." },
-    { "shot": "Ekran telefonu z planem w Planline, kciuk odhacza zadanie z gwiazdką.", "line": "Pierwszy kurs online. Plan na 12 tygodni, 19 zł." }
+    { "shot": "Ekran telefonu z planem w Planline, kciuk odhacza zadanie z gwiazdką.", "line": "Pierwszy kurs online. 12 tygodni, 19 zł jednorazowo." }
   ]
 }

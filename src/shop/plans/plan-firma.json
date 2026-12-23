@@ -5,21 +5,21 @@
   "category": "Start",
   "title": "Firma usługowa, która zarabia",
   "productName": "Gotowy plan: firma usługowa, która zarabia (24 tygodnie)",
-  "head": "Firma usługowa,",
-  "em": "która zarabia",
-  "start": "Umiesz coś, za co ludzie płacą",
-  "goal": "Stali klienci i przewidywalny przychód",
-  "lead": "Dla osób, które umieją coś, za co ludzie płacą, ale zlecenia przychodzą nieregularnie. Przez 24 tygodnie układasz jedną ofertę, zdobywasz klientów, opisujesz realizacje i kończysz z pakietem miesięcznym oraz odkładaną rezerwą.",
+  "head": "Od przypadkowych zleceń",
+  "em": "do oferty, procesu i pakietu",
+  "start": "Zlecenia przychodzą nieregularnie, a każde wyceniasz od zera",
+  "goal": "Firma usługowa z jedną ofertą, spisanym procesem i pakietem miesięcznym",
+  "lead": "Raz trzy zlecenia naraz, potem miesiąc ciszy. Ten plan układa firmę usługową po kolei: oferta, klienci, dowody, proces, stały dopływ, rezerwa. Po pierwszym tygodniu masz jedną usługę zapisaną jednym zdaniem. Jedno zadanie dziennie, 3-5 godzin w tygodniu.",
   "pains": [
-    "Raz mam trzy zlecenia naraz, a potem przez miesiąc nic i nie wiem, skąd wziąć następne.",
-    "Robię wszystko dla wszystkich, każdą wycenę liczę od zera i wciąż rozliczam się za godziny.",
-    "Wiem, że potrzebuję oferty, procesu i stałych klientów, ale ciągle gaszę bieżące sprawy."
+    "Raz trzy zlecenia naraz, potem miesiąc ciszy i nie wiadomo, skąd wziąć następne.",
+    "Wszystko dla wszystkich, każda wycena liczona od zera i wciąż rozliczanie za godziny.",
+    "Oferta, proces i stali klienci są na liście od roku, ale dzień w dzień wygrywa gaszenie bieżących spraw."
   ],
   "outcomes": [
     "Jedna usługa dla jednego typu klienta, z ceną za efekt i ofertą na jednej stronie",
-    "Lista 50 firm, odbyte rozmowy i pierwsze realizacje z zaliczką i umową",
-    "Trzy opisane realizacje z opiniami na stronie oraz spisany proces z szablonami",
-    "Pakiet miesięczny zaproponowany klientom, wyższa cena dla nowych i konto z odkładaną rezerwą na 3 miesiące"
+    "Lista 50 firm, 50 wysłanych wiadomości i 10 rozmów z ludźmi z własnej sieci",
+    "Opisy realizacji z opiniami na stronie oraz spisany proces z szablonem oferty i umowy",
+    "Pakiet miesięczny przedstawiony 5 klientom, wyższa cena dla nowych i osobne konto na rezerwę"
   ],
   "forWho": [
     "Świadczysz usługi w pojedynkę albo z jednym pomocnikiem i masz za sobą choć kilka zleceń.",
@@ -41,18 +41,18 @@
     },
     {
       "q": "Co dokładnie kupuję za 19 zł?",
-      "a": "Plan na 24 tygodnie wczytany do Planline jako zadania w kalendarzu, każde z krótkim opisem wykonania. Płacisz raz, 19 zł. Plan startuje w najbliższy poniedziałek. Z Planline korzystasz przez 14 dni okresu próbnego bez podawania karty."
+      "a": "Plan na 24 tygodnie wczytany do Planline jako 98 zadań w kalendarzu, jedno na dzień, każde z krótkim opisem wykonania. Płacisz raz, 19 zł. Plan startuje w najbliższy poniedziałek. Z Planline korzystasz przez 14 dni okresu próbnego bez podawania karty."
     },
     {
       "q": "Po co mi plan, skoro ChatGPT rozpisze mi to za darmo?",
-      "a": "Rozpisze listę, którą przeczytasz i zamkniesz. Tutaj zadania są w kalendarzu, na konkretne dni, w kolejności, która ma sens w usługach: oferta, klienci, dowody, proces, stały dopływ. AI pomoże przy tekstach, ale do byłego klienta nie zadzwoni i zaliczki nie weźmie."
+      "a": "Rozpisze listę, i to niezłą. Tu dostajesz kolejność, która ma sens w usługach: oferta, klienci, dowody, proces, stały dopływ. Do tego jedno zadanie North Star na tydzień, już w kalendarzu. AI napisze za ciebie ofertę, maila i opis realizacji. Którą usługę sprzedawać i co w tym tygodniu jest najważniejsze, decydujesz ty, a plan pilnuje, żeby ten cel nie zginął między zleceniami."
     },
     {
       "q": "Co jeśli w połowie zrobię przerwę?",
       "a": "Zadania można przesuwać. Po przerwie wracasz do zadania North Star z tygodnia, na którym stoisz. To, co masz już zrobione, czyli oferta, lista firm i szablony, dalej pracuje."
     }
   ],
-  "note": "Plan to lista kroków, nie porada prawna ani podatkowa. Umowy, ceny i podatki sprawdź z prawnikiem lub księgowym.",
+  "note": "Plan to lista kroków, nie porada prawna ani podatkowa i nie gwarancja zleceń ani przychodu. Umowy, ceny i podatki sprawdź z prawnikiem lub księgowym.",
   "phases": [
     {
       "name": "Oferta",

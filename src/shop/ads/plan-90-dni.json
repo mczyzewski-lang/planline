@@ -5,10 +5,11 @@
     { "angle": "Pytanie", "text": "Który z twoich celów byłby dziś gotowy, gdyby 12 tygodni temu na liście został tylko on?" },
     { "angle": "Liczba", "text": "12 tygodni, 12 kamieni milowych, jedno zadanie z gwiazdką na tydzień." },
     { "angle": "Kontrariański", "text": "Nie potrzebujesz więcej motywacji. Potrzebujesz mniej celów." },
-    { "angle": "AI nie zrobi tego za ciebie", "text": "AI rozpisze ci plan w minutę. Trudnej rozmowy i wysłania gotowej rzeczy nie zrobi za ciebie." },
-    { "angle": "North Star", "text": "W każdym tygodniu jest jedno zadanie, które naprawdę przesuwa cel. Reszta to przygotowanie." },
+    { "angle": "AI wykona, ty decydujesz", "text": "AI rozpisze plan w minutę i wykona sporo zadań. Który cel jest wart 12 tygodni, wybierasz ty." },
+    { "angle": "North Star", "text": "W każdym tygodniu jedno zadanie z gwiazdką przesuwa twój cel. Dzięki niemu cel nie ginie w natłoku spraw." },
     { "angle": "Koszt zwłoki", "text": "Cel odkładany od wiosny za trzy miesiące będzie odkładany od wiosny i jeszcze o kwartał dłużej." },
-    { "angle": "Wypadnięcie z rytmu", "text": "Wiele planów kończy się w trzecim tygodniu. Ten ma osobny tydzień o tym, jak wrócić po przerwie." }
+    { "angle": "Wypadnięcie z rytmu", "text": "Wiele planów kończy się w trzecim tygodniu. Ten ma osobny tydzień o tym, jak wrócić po przerwie." },
+    { "angle": "Prosto z mostu", "text": "Gotowy plan za 19 zł: wybierasz jeden cel, a 60 zadań prowadzi cię do dnia, w którym ogłaszasz wynik." }
   ],
   "ads": [
     {
@@ -19,16 +20,16 @@
       "cta": "Zobacz plan"
     },
     {
-      "angle": "AI nie zrobi tego za ciebie",
-      "primary": "AI rozpisze ci plan na kwartał szybciej, niż zaparzysz kawę. Tylko że plan nigdy nie był najtrudniejszą częścią.\n\nNajtrudniejsze jest wybranie jednego celu i odłożenie pozostałych. Potem trudna rozmowa, wysłanie niedoskonałej wersji, powrót po tygodniu przerwy. Tego nikt nie zrobi za ciebie.\n\nPlan „90 dni na jeden duży cel” jest ułożony właśnie wokół tych momentów. Co tydzień jedno zadanie North Star, a obok kilka zadań, które je przygotowują. W przygotowaniu AI może pomóc.\n\n12 tygodni, 60 zadań z opisami, od razu w kalendarzu Planline. Kosztuje 19 zł, jednorazowo.",
-      "headline": "AI pomoże. Reszta należy do ciebie",
+      "angle": "AI wykona, ty decydujesz",
+      "primary": "AI rozpisze ci plan na kwartał szybciej, niż zaparzysz kawę. Napisze też maila, ofertę i szkic prezentacji.\n\nJednego za ciebie nie rozstrzygnie: który z pięciu celów jest wart następnych 12 tygodni i co w tym tygodniu jest naprawdę ważne. Kierunek i priorytet należą do ciebie.\n\nPlan „90 dni na jeden duży cel” zaczyna się od tej decyzji. Potem co tydzień jedno zadanie North Star pilnuje, żeby cel nie zginął w natłoku spraw. Zadania obok je przygotowują i sporą część z nich możesz oddać AI.\n\n12 tygodni, 60 zadań z opisami, od razu w kalendarzu Planline. Kosztuje 19 zł, jednorazowo.",
+      "headline": "AI rozpisze kroki. Cel wybierasz ty.",
       "description": "12 tygodni, jedno zadanie North Star co tydzień",
       "cta": "Dowiedz się więcej"
     },
     {
       "angle": "Wypadnięcie z rytmu",
       "primary": "Pierwszy tydzień nowego planu idzie świetnie. Drugi też. W trzecim wypada wyjazd albo pilny klient i plan zostaje w notatniku na dobre.\n\nDlatego w tym planie przerwa jest przewidziana z góry. Siódmy tydzień jest o powrocie: najmniejsza wersja zadania, która nadal się liczy, i jedna kartka z tym, co robisz pierwszego dnia po przerwie.\n\nZadania leżą w kalendarzu Planline, więc możesz je przesuwać. Nic nie przepada.\n\n„90 dni na jeden duży cel”: 12 tygodni, 60 zadań, jedno zadanie North Star w każdym tygodniu. 19 zł, jednorazowo. Start w najbliższy poniedziałek.",
-      "headline": "Plan, do którego da się wrócić",
+      "headline": "Jeden cel do mety, także po przerwie",
       "description": "12 tygodni zadań w Planline za 19 zł",
       "cta": "Zobacz plan"
     }
@@ -37,7 +38,7 @@
     { "shot": "Wieczór, biurko przy oknie. Kobieta patrzy na kartkę z długą listą celów, część jest przekreślona i dopisana od nowa.", "line": "Pięć celów. Żaden w połowie." },
     { "shot": "Zbliżenie na dłoń, która zakreśla jeden cel i odkłada kartkę z resztą do szuflady.", "line": "Wybierz jeden." },
     { "shot": "Telefon z Planline na biurku: widok tygodnia, na górze zadanie z gwiazdką North Star.", "line": "Co tydzień jedno zadanie, które przesuwa cel." },
-    { "shot": "Kawiarnia, rano. Ta sama osoba zamyka laptop, bierze telefon i wybiera numer. Widać, że to nie jest łatwa rozmowa.", "line": "AI pomoże się przygotować. Dzwonisz ty." },
+    { "shot": "Kawiarnia, rano. Ta sama osoba przegląda na laptopie plan rozpisany przez AI, po czym zakreśla w notesie jedno zdanie.", "line": "AI rozpisze kroki. Kierunek wybierasz ty." },
     { "shot": "Szybki montaż: odhaczane zadania w telefonie, kolejne tygodnie przesuwają się na ekranie.", "line": "12 tygodni. 12 kamieni milowych." },
     { "shot": "Ta sama osoba przy biurku w świetle dnia, wysyła gotową rzecz i odkłada telefon. Na ekranie logo Planline.", "line": "90 dni na jeden duży cel. Gotowy plan za 19 zł." }
   ]

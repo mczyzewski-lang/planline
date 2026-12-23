@@ -4,11 +4,12 @@
     { "angle": "Problem", "text": "Kiedy na pytanie „czym się zajmujesz” za każdym razem odpowiadasz inaczej, klient nie wie, co ma kupić." },
     { "angle": "Pytanie", "text": "Ile wycen pisanych od zera poszło od ciebie w tym roku i ile z nich wróciło z odpowiedzią?" },
     { "angle": "Kontrariański", "text": "Szeroka oferta nie daje więcej zleceń. Daje więcej pytań o wycenę, po których zapada cisza." },
-    { "angle": "AI nie zrobi tego za ciebie", "text": "AI napisze ci ofertę w minutę. Nie zadzwoni do klienta i nie powie ceny na głos." },
+    { "angle": "AI pomoże, kierunek twój", "text": "AI napisze ci ofertę w minutę. Którą jedną usługę stawiasz na pierwszym miejscu, decydujesz ty." },
+    { "angle": "Liczba", "text": "3 rozmowy z klientami, 1 strona oferty, 25 wysyłek. Rozpisane na 12 tygodni." },
     { "angle": "North Star", "text": "Jedno zadanie w tygodniu, które naprawdę przesuwa ofertę do przodu. Reszta zadań mu pomaga." },
     { "angle": "Lista", "text": "Dla kogo, co, za ile, na kiedy i jaki masz dowód. Pięć rzeczy, które mieszczą się na jednej stronie." },
     { "angle": "Koszt zwłoki", "text": "Każda wycena pisana od nowa to wieczór, którego nikt ci nie zapłaci." },
-    { "angle": "Prosto z mostu", "text": "12 tygodni, jedna usługa, jedna cena, minimum pięć rozmów z klientami. Plan za 19 zł." }
+    { "angle": "Prosto z mostu", "text": "12 tygodni, 56 zadań: jedna usługa, jedna cena, oferta na jednej stronie. Plan za 19 zł jednorazowo." }
   ],
   "ads": [
     {
@@ -19,9 +20,9 @@
       "cta": "Zobacz plan"
     },
     {
-      "angle": "AI nie zrobi tego za ciebie",
-      "primary": "Tekst oferty da się dziś wygenerować w minutę.\n\nTrudniejsze jest to, czego nie zrobi żadne narzędzie: telefon do byłego klienta z pytaniem, po co cię wynajął. Cena powiedziana na głos bez „ale możemy porozmawiać”. Prośba o decyzję.\n\nW tym planie właśnie takie zadania są oznaczone gwiazdką. Jedno na tydzień, przez 12 tygodni. Pozostałe zadania tygodnia mu pomagają.\n\nGotowy plan kosztuje 19 zł jednorazowo i od razu trafia do kalendarza w Planline.",
-      "headline": "AI napisze ofertę. Ty ją sprawdzisz.",
+      "angle": "AI pomoże, kierunek twój",
+      "primary": "Tekst oferty AI napisze dziś w minutę. Zredaguje go, skróci i wyśle też.\n\nPo twojej stronie zostaje decyzja: którą jedną usługę stawiasz na pierwszym miejscu, dla kogo i za ile. Dopóki jej nie ma, każda wygenerowana oferta jest o wszystkim naraz.\n\nTen plan prowadzi do tej decyzji i pilnuje jej przez 12 tygodni. Każdy tydzień ma jedno zadanie North Star z gwiazdką: 3 zlecenia do powtarzania, jedna usługa, zakres, jedna cena, wysyłka do 10 osób. Pozostałe zadania tygodnia mu pomagają.\n\n56 zadań z opisami. 19 zł jednorazowo. Plan od razu trafia do kalendarza w Planline.",
+      "headline": "Oferta, którą łatwo kupić: plan",
       "description": "12 tygodni, jedno ważne zadanie na tydzień",
       "cta": "Dowiedz się więcej"
     },
@@ -36,7 +37,7 @@
   "video": [
     { "shot": "Wieczór, biurko, laptop. Kobieta kasuje kolejną wersję wyceny i zaczyna pisać od nowa.", "line": "Kolejna wycena od zera." },
     { "shot": "Zbliżenie na ekran: długa lista usług na stronie, kursor przewija bez końca.", "line": "Robisz wszystko. Dla wszystkich." },
-    { "shot": "Poranek, kawiarnia. Ta sama osoba otwiera Planline w telefonie, widać tydzień z jednym zadaniem z gwiazdką.", "line": "W tym tygodniu jedno zadanie jest najważniejsze." },
+    { "shot": "Poranek, kawiarnia. Ta sama osoba otwiera Planline w telefonie, widać tydzień z jednym zadaniem z gwiazdką.", "line": "AI napisze tekst. Co sprzedajesz, decydujesz ty. Jedno zadanie w tygodniu tego pilnuje." },
     { "shot": "Stoi przy oknie z telefonem przy uchu, mówi spokojnie, kiwa głową i coś notuje.", "line": "Zadzwoń do klienta. Zapytaj, po co cię wynajął." },
     { "shot": "Na stole leży jedna wydrukowana kartka. Dłoń przesuwa ją w stronę rozmówcy.", "line": "Jedna strona. Jedna cena." },
     { "shot": "Telefon z Planline, kciuk odhacza zadanie z gwiazdką. Pojawia się logo.", "line": "Oferta, którą łatwo kupić. Gotowy plan na 12 tygodni, 19 zł." }

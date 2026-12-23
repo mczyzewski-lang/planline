@@ -4,11 +4,13 @@
     { "angle": "Problem", "text": "Narzędzie wybrane, nazwa wymyślona, szablon gotowy. Wysłanych wydań: zero." },
     { "angle": "Pytanie", "text": "Do ilu osób możesz dziś napisać bez pytania algorytmu o zgodę?" },
     { "angle": "Kontrariański", "text": "Pierwsze wydanie newslettera wyślij ze zwykłej poczty. Do dziesięciu osób. W tym tygodniu." },
-    { "angle": "AI nie zrobi tego za ciebie", "text": "AI poprawi ci temat maila. Nie zaprosi osobiście 30 osób i nie zadzwoni do czytelnika z pytaniem, po co czyta." },
+    { "angle": "AI pomoże, kierunek twój", "text": "AI napisze szkic wydania i poprawi temat maila. Nie zdecyduje za ciebie, dla kogo piszesz i co pokażesz liście." },
     { "angle": "North Star", "text": "Jedno zadanie w tygodniu, które naprawdę buduje listę. Pozostałe mu pomagają." },
     { "angle": "Liczba", "text": "12 tygodni. 12 wydań. Jedna oferta wysłana do własnej listy." },
     { "angle": "Obawa", "text": "Obawa, że po trzech wydaniach skończą się tematy, znika w dniu, w którym spiszesz pytania klientów." },
-    { "angle": "Prosto z mostu", "text": "Plan newslettera na 12 tygodni za 19 zł. Zadania od razu w twoim kalendarzu." }
+    { "angle": "Prosto z mostu", "text": "Plan newslettera na 12 tygodni za 19 zł jednorazowo. Zadania od razu w twoim kalendarzu." },
+    { "angle": "Koszt zwłoki", "text": "Każdy miesiąc wybierania narzędzia to cztery wydania, których nikt nie dostał." },
+    { "angle": "Lista", "text": "Wydanie nr 1. Strona zapisu. Magnes. Rozmowy z czytelnikami. Oferta. W tej kolejności, przez 12 tygodni." }
   ],
   "ads": [
     {
@@ -19,16 +21,16 @@
       "cta": "Zobacz plan"
     },
     {
-      "angle": "AI nie zrobi tego za ciebie",
-      "primary": "Napisać maila pomoże dziś każde narzędzie. Listy czytelników nie zbuduje żadne.\n\nListę budują kroki, które wymagają ciebie: zaproszenie 30 osób osobną wiadomością, telefon do trzech czytelników, decyzja, jaką jedną ofertę im pokażesz, i wysłanie jej.\n\nGotowy plan „Newsletter, który przyciąga klientów” rozkłada te kroki na 12 tygodni. 60 zadań z opisami, w każdym tygodniu jedno oznaczone jako North Star.\n\nJednorazowo 19 zł. Zadania lądują w kalendarzu Planline ze startem w najbliższy poniedziałek.",
-      "headline": "Maila napisze AI. Listę budujesz ty",
+      "angle": "AI pomoże, kierunek twój",
+      "primary": "Szkic wydania AI napisze dziś w kilka minut. Poprawi temat maila, skróci tekst, podpowie tytuły.\n\nNie zdecyduje za ciebie, dla kogo piszesz, jaką jedną ofertę pokażesz liście i co w tym tygodniu jest najważniejsze. Bez tych decyzji newsletter kończy się na wyborze narzędzia.\n\nGotowy plan „Newsletter: 12 wydań i pierwsza oferta” ustawia je w kolejności na 12 tygodni. 60 zadań z opisami, w każdym tygodniu jedno zadanie North Star, które przesuwa twój cel.\n\nJednorazowo 19 zł. Zadania lądują w kalendarzu Planline ze startem w najbliższy poniedziałek.",
+      "headline": "AI napisze maila. Kierunek dajesz ty",
       "description": "12 tygodni, 60 zadań, 19 zł jednorazowo",
       "cta": "Dowiedz się więcej"
     },
     {
       "angle": "Własny kanał",
       "primary": "Obserwujący w mediach społecznościowych są na cudzym terenie. Lista mailowa jest twoja.\n\nŻeby ją mieć, trzeba pisać co tydzień i wiedzieć, co poza pisaniem robić: skąd brać zapisy, jak rozmawiać z czytelnikami, kiedy i jak pokazać ofertę.\n\nPlan na 12 tygodni prowadzi przez to krok po kroku. Wskazuje też momenty, w których zgody i RODO warto omówić z prawnikiem.\n\nPłacisz 19 zł, jednorazowo. Plan trafia do Planline jako zadania w kalendarzu, które możesz przesuwać. Planline ma 14 dni okresu próbnego bez karty.",
-      "headline": "Zbuduj listę, która jest twoja",
+      "headline": "Własna lista: 12 wydań i oferta",
       "description": "Newsletter: gotowy plan na 12 tygodni",
       "cta": "Kup teraz"
     }
@@ -38,7 +40,7 @@
     { "shot": "Zbliżenie na ekran: w polu odbiorców dziesięć adresów, palec nad klawiszem.", "line": "Zacznij od dziesięciu osób." },
     { "shot": "Kobieta naciska „Wyślij”, wypuszcza powietrze, uśmiecha się lekko.", "line": "Wydanie numer jeden. W pierwszym tygodniu." },
     { "shot": "Telefon z kalendarzem Planline. Zadanie z gwiazdką: „Zaproś osobiście 30 osób do zapisu”.", "line": "Co tydzień jedno zadanie, które buduje listę." },
-    { "shot": "Kawiarnia. Kobieta rozmawia przez telefon i zapisuje coś w notesie, na ekranie laptopa otwarte wydanie.", "line": "Tych rozmów nikt nie odbędzie za ciebie." },
-    { "shot": "Ciemne tło, logo Planline i nazwa planu.", "line": "12 tygodni. 12 wydań. Gotowy plan za 19 zł." }
+    { "shot": "Kawiarnia. Kobieta rozmawia przez telefon i zapisuje coś w notesie, na ekranie laptopa otwarte wydanie.", "line": "AI napisze szkic. Dla kogo piszesz, decydujesz ty." },
+    { "shot": "Ciemne tło, logo Planline i nazwa planu.", "line": "12 tygodni. 12 wydań. Gotowy plan za 19 zł jednorazowo." }
   ]
 }

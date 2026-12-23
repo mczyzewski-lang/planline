@@ -3,13 +3,13 @@
   "path": "/plan-strona-ktora-sprzedaje",
   "order": 30,
   "category": "Marketing",
-  "title": "Strona, która sprzedaje twoje usługi",
-  "productName": "Gotowy plan: strona, która sprzedaje twoje usługi (12 tygodni)",
-  "head": "Strona, która sprzedaje",
-  "em": "twoje usługi",
+  "title": "Strona, która jasno mówi, co sprzedajesz",
+  "productName": "Gotowy plan: strona, która jasno mówi, co sprzedajesz (12 tygodni)",
+  "head": "Strona, która jasno mówi,",
+  "em": "co sprzedajesz",
   "start": "Masz stronę wizytówkę, z której nikt nie pisze",
-  "goal": "Opublikowana strona jednej usługi, która zbiera zapytania",
-  "lead": "Dla osób, które sprzedają usługi w pojedynkę. Przez 12 tygodni piszesz, budujesz i publikujesz jedną stronę jednej usługi, a potem poprawiasz ją po pierwszych danych. Co tydzień wiesz, który krok jest najważniejszy.",
+  "goal": "Opublikowana strona jednej usługi z opiniami, ceną i formularzem",
+  "lead": "Strona wisi od lat, a zapytań z niej nie ma. Przez 12 tygodni piszesz, budujesz i publikujesz stronę jednej usługi, a potem poprawiasz ją po pierwszych danych. Po pierwszym tygodniu wiesz, dla kogo jest ta strona i którą usługę pokazuje.",
   "pains": [
     "Strona wisi od lat, a klienci i tak przychodzą tylko z polecenia.",
     "Zaczynam poprawiać stronę od kolorów i czcionek, a tekst dalej jest o wszystkim i dla każdego.",
@@ -17,8 +17,8 @@
   ],
   "outcomes": [
     "Opublikowana strona jednej usługi z nagłówkiem sprawdzonym na 5 osobach z twojej grupy klientów.",
-    "Co najmniej 3 opinie klientów i jeden opis zlecenia: sytuacja, działanie, efekt.",
-    "Działający formularz, podłączone statystyki i zapis, skąd przyszło każde zapytanie.",
+    "Prośby o opinię wysłane do 5 klientów i jeden opis zlecenia: sytuacja, działanie, efekt.",
+    "Działający formularz, podłączone statystyki i link wysłany osobiście do 30 osób.",
     "Jedna poprawka wprowadzona po danych i lista trzech kolejnych testów."
   ],
   "forWho": [
@@ -33,15 +33,15 @@
   "faq": [
     {
       "q": "Nie umiem programować. Dam radę?",
-      "a": "Tak. Plan zakłada popularny kreator stron albo motyw, który już masz. Najwięcej czasu idzie na tekst, opinie i rozmowy z klientami, a tego żadne narzędzie nie zrobi za ciebie. Budowa to dwa tygodnie z dwunastu."
+      "a": "Tak. Plan zakłada popularny kreator stron albo motyw, który już masz. Najwięcej czasu idzie na tekst, opinie i rozmowy z klientami, a nie na technikę. Budowa to dwa tygodnie z dwunastu."
     },
     {
       "q": "Ile czasu to zajmuje w tygodniu?",
-      "a": "Od 2 do 5 godzin. Każdy tydzień ma 5 zadań, z czego jedno jest oznaczone gwiazdką jako North Star. Jeśli tydzień się posypie, zrób tylko to jedno, a resztę przesuń w kalendarzu."
+      "a": "Od 2 do 5 godzin. Każdy tydzień ma 5 zadań, po jednym na dzień roboczy. Poniedziałkowe ma gwiazdkę: to North Star. Jeśli tydzień się posypie, zrób tylko to jedno, a resztę przesuń w kalendarzu."
     },
     {
       "q": "Czym to się różni od darmowej checklisty albo pytania do ChatGPT?",
-      "a": "Checklista mówi, co powinno być na stronie. Plan mówi, co robisz w tym tygodniu i w jakiej kolejności, a zadania leżą w twoim kalendarzu. AI pomoże ci skrócić tekst, ale nie zadzwoni do twoich klientów i nie zdecyduje, do kogo jest ta strona."
+      "a": "Checklista mówi, co powinno być na stronie. AI napisze tekst, skróci go i podpowie nagłówki, i warto z tego korzystać. Nie zdecyduje za ciebie, dla kogo jest ta strona i co w tym tygodniu jest najważniejsze. Plan daje kolejność i jedno zadanie North Star na tydzień, a zadania leżą w twoim kalendarzu."
     },
     {
       "q": "Co dokładnie dostaję za 19 zł?",

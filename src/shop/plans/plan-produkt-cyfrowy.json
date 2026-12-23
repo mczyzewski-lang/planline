@@ -3,13 +3,13 @@
   "path": "/plan-produkt-cyfrowy",
   "order": 41,
   "category": "Produkty",
-  "title": "Pierwszy produkt cyfrowy",
-  "productName": "Gotowy plan: pierwszy produkt cyfrowy (12 tygodni)",
+  "title": "Pierwszy produkt cyfrowy w sprzedaży",
+  "productName": "Gotowy plan: pierwszy produkt cyfrowy w sprzedaży (12 tygodni)",
   "head": "Pierwszy produkt cyfrowy:",
   "em": "gotowy i wystawiony na sprzedaż",
   "start": "Sprzedajesz tylko swój czas i nie masz nic, co da się kupić bez ciebie",
-  "goal": "Pierwszy produkt cyfrowy w sprzedaży i opinie od pierwszych kupujących",
-  "lead": "Dla usługodawcy, który chce mieć w ofercie coś poza własnymi godzinami. Przez 12 tygodni wybierasz jeden problem, robisz e-book, szablon albo checklistę w 2 tygodnie, stawiasz stronę sprzedaży, pokazujesz produkt ludziom i zbierasz opinie.",
+  "goal": "Pierwszy produkt cyfrowy w sprzedaży i decyzja, co z nim dalej",
+  "lead": "E-book zaczęty dawno temu dalej leży w folderze. Tu wybierasz jeden problem, robisz mały produkt w 2 tygodnie, stawiasz stronę sprzedaży i w tygodniu 7 ogłaszasz premierę. Po pierwszym tygodniu masz wybrany problem i formę. Około 2-5 godzin tygodniowo.",
   "pains": [
     "E-book zaczęty dwa lata temu ma 40 stron i żadnego zakończenia.",
     "Mam w komputerze szablony, z których klienci korzystają, ale żadnego nie ma w sprzedaży.",
@@ -19,7 +19,7 @@
     "Jeden mały produkt skończony w 2 tygodnie i sprawdzony przez 3 osoby przed premierą.",
     "Stronę sprzedaży z płatnością i automatyczną wysyłką pliku, przetestowaną własnym zakupem.",
     "Ogłoszoną premierę i 20 osobistych wiadomości do osób, którym produkt może się przydać.",
-    "Opinie kupujących, poprawioną wersję i policzony wynik, na którym oprzesz decyzję o kolejnym kroku."
+    "Wersję 1.1 po uwagach, policzony wynik i decyzję: rozwijasz produkt, robisz drugi czy wracasz do usług."
   ],
   "forWho": [
     "Świadczysz usługi i masz wiedzę albo narzędzia, które klienci chętnie wzięliby na własność.",
@@ -41,15 +41,15 @@
     },
     {
       "q": "Czym to się różni od darmowej checklisty albo podpowiedzi z ChatGPT?",
-      "a": "AI pomoże ci zredagować tekst i wymyślić nazwę. Nie zdecyduje za ciebie, który problem wybrać, nie da produktu trzem osobom do sprawdzenia i nie ogłosi premiery. Te kroki są w planie zadaniami z gwiazdką, po jednym na tydzień, ułożonymi w kalendarzu."
+      "a": "AI zredaguje tekst, wymyśli nazwę i napisze opis strony. Korzystaj z tego. Nie zdecyduje za ciebie, który problem wybrać, co z produktu wyciąć i kiedy uznać go za skończony. Plan daje kolejność i jedno zadanie North Star na tydzień, ułożone w kalendarzu. Dzięki temu produkt wychodzi, zamiast rosnąć w folderze."
     },
     {
       "q": "Ile czasu to zajmuje i co, jeśli wypadnę z rytmu?",
-      "a": "Około 2 do 5 godzin tygodniowo, najwięcej w dwóch tygodniach tworzenia. Zadania są w kalendarzu Planline i można je przesuwać. Jeśli stracisz tydzień, przesuwasz resztę i wracasz do zadania z gwiazdką."
+      "a": "Około 2 do 5 godzin tygodniowo, zwykle jedno zadanie dziennie, najwięcej w dwóch tygodniach tworzenia. Zadania są w kalendarzu Planline i można je przesuwać. Jeśli stracisz tydzień, przesuwasz resztę i wracasz do zadania z gwiazdką."
     },
     {
       "q": "Co dokładnie kupuję?",
-      "a": "12 tygodni zadań z opisami za 19 zł jednorazowo. Plan od razu pojawia się w Planline jako zadania w kalendarzu, ze startem w najbliższy poniedziałek. Planline ma 14 dni okresu próbnego bez karty."
+      "a": "Plan na 12 tygodni za 19 zł jednorazowo: 54 zadania z opisami, w każdym tygodniu jedno zadanie North Star. Plan od razu pojawia się w Planline jako zadania w kalendarzu, ze startem w najbliższy poniedziałek. Planline ma 14 dni okresu próbnego bez karty."
     }
   ],
   "note": "Plan to lista kroków, a nie gwarancja sprzedaży. Nie jest poradą prawną ani podatkową. Regulamin sprzedaży treści cyfrowych, faktury, VAT i ewidencję sprzedaży ustal z księgową lub prawnikiem.",

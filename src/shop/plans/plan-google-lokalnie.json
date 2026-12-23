@@ -8,15 +8,15 @@
   "head": "Niech okolica",
   "em": "znajdzie cię w Google",
   "start": "Robisz dobrą robotę, ale w Google widać konkurencję, a nie ciebie",
-  "goal": "Pełna wizytówka Google, świeże opinie i strona, z której ludzie dzwonią",
-  "lead": "Dla lokalnych usługodawców: od hydraulika po gabinet. Przez 12 tygodni porządkujesz wizytówkę Google, zbierasz opinie od prawdziwych klientów, wgrywasz zdjęcia, stawiasz prostą stronę i ustawiasz ją pod lokalne frazy.",
+  "goal": "Pełna wizytówka Google, 20 próśb o opinię i strona z telefonem na samej górze",
+  "lead": "Klient wpisuje twoją usługę i miejscowość, a na mapie widzi trzy inne firmy. Przez 12 tygodni porządkujesz wizytówkę Google, prosisz klientów o opinie, wgrywasz zdjęcia i stawiasz prostą stronę. Po pierwszym tygodniu wizytówka jest w twoich rękach.",
   "pains": [
     "Klienci mówią, że ledwo mnie znaleźli. Firma dwie ulice dalej wyskakuje pierwsza.",
     "Mam wizytówkę w Google, ale założoną lata temu i nie pamiętam hasła.",
     "Zadowoleni klienci nic nie piszą. Jedyna świeża opinia to ta jedna zła."
   ],
   "outcomes": [
-    "Zweryfikowana wizytówka Google wypełniona do końca: kategorie, usługi, godziny, obszar, opis.",
+    "Wizytówka Google pod twoją kontrolą, wypełniona do końca: kategoria, usługi, godziny, obszar, opis.",
     "Co najmniej 20 próśb o opinię wysłanych do klientów i stały moment, w którym o nią prosisz.",
     "30 własnych zdjęć z pracy w wizytówce i prosta strona z numerem telefonu na samej górze.",
     "Zapisane liczby z pierwszego i ostatniego tygodnia: telefony, prośby o trasę, pozycje na 5 fraz."
@@ -37,11 +37,11 @@
     },
     {
       "q": "Pracuję od rana do wieczora. Kiedy mam to robić?",
-      "a": "Plan zakłada 2-3 godziny w tygodniu. Większość zadań zrobisz telefonem: w aucie między zleceniami albo wieczorem. Gdy tydzień jest pełny, robisz tylko zadanie z gwiazdką. Resztę przesuwasz w kalendarzu jednym ruchem."
+      "a": "Plan zakłada 2-3 godziny w tygodniu, jedno zadanie dziennie. Większość zrobisz telefonem: w aucie między zleceniami albo wieczorem. Gdy tydzień jest pełny, robisz tylko zadanie z gwiazdką, a resztę przesuwasz w kalendarzu. Gdy wypadnie cały tydzień, wracasz do gwiazdki i idziesz dalej od niej."
     },
     {
-      "q": "Po co mi plan, skoro poradniki o wizytówce Google są za darmo?",
-      "a": "Poradnik czyta się raz i odkłada. Tutaj każdy krok ma swój tydzień w kalendarzu i wiesz, który jest najważniejszy. AI napisze ci opis firmy. Nie poprosi klienta o opinię i nie zrobi zdjęcia skończonej łazienki."
+      "q": "Po co mi plan, skoro poradniki są za darmo, a teksty napisze AI?",
+      "a": "Poradnik czyta się raz i odkłada. AI napisze opis firmy, wzór prośby o opinię i treść strony, i warto z tego korzystać. Nie zdecyduje za ciebie, co w tym tygodniu jest najważniejsze dla twojej firmy. Plan daje kolejność: każdy krok ma swój tydzień w kalendarzu, a jedno zadanie North Star pilnuje, żeby cel nie zginął między zleceniami."
     },
     {
       "q": "Czy to zadziała w mojej branży i w małej miejscowości?",

@@ -3,23 +3,23 @@
   "path": "/plan-kurs-online",
   "order": 40,
   "category": "Produkty",
-  "title": "Pierwszy kurs online: od pomysłu do sprzedaży",
-  "productName": "Gotowy plan: pierwszy kurs online od pomysłu do sprzedaży (12 tygodni)",
-  "head": "Pierwszy kurs online:",
-  "em": "od pomysłu do sprzedaży",
+  "title": "Pierwszy kurs online sprawdzony przedsprzedażą",
+  "productName": "Gotowy plan: pierwszy kurs online sprawdzony przedsprzedażą (12 tygodni)",
+  "head": "Pierwszy kurs online,",
+  "em": "sprawdzony, zanim go nagrasz",
   "start": "Masz wiedzę na kurs, ale boisz się nagrać coś, czego nikt nie kupi",
   "goal": "Pierwszy kurs online sprawdzony przedsprzedażą, nagrany i przerobiony z kursantami",
-  "lead": "Dla eksperta, który chce zamienić swoją wiedzę w kurs. Przez 12 tygodni najpierw sprawdzasz przedsprzedażą, czy ktoś za niego zapłaci, potem nagrywasz minimalną wersję, prowadzisz pierwszą grupę i poprawiasz kurs na podstawie ich uwag.",
+  "lead": "Kosztowny błąd przy pierwszym kursie to nagrać całość, zanim ktokolwiek zapłaci. Tu przez 4 tygodnie sprawdzasz pomysł przedsprzedażą, potem nagrywasz minimalną wersję i prowadzisz pierwszą grupę. Po pierwszym tygodniu masz 5 rozmów i zarys modułów.",
   "pains": [
     "Mam rozpisane moduły w notatniku od roku i ani jednej nagranej lekcji.",
     "Boję się, że spędzę trzy miesiące na nagraniach, a potem kupią to dwie osoby.",
     "Nie wiem, czy zacząć od platformy, kamery czy programu."
   ],
   "outcomes": [
-    "Odpowiedź z rynku przed nagraniem pierwszej lekcji: stronę przedsprzedaży i policzone wpłaty.",
+    "Stronę przedsprzedaży, 30 osobiście wysłanych ofert i policzone wpłaty przed nagraniem pierwszej lekcji.",
     "Program kursu ułożony z kupującymi: jedna przemiana, kilka modułów, ćwiczenie w każdym.",
     "Nagraną minimalną wersję kursu na platformie, przetestowaną z konta kursanta.",
-    "Pierwszą grupę przeprowadzoną przez kurs, ich uwagi i poprawione najsłabsze lekcje."
+    "Pierwszą grupę przeprowadzoną przez kurs, jej uwagi z ankiety i rozmów oraz 3 poprawione lekcje."
   ],
   "forWho": [
     "Uczysz klientów w kółko tego samego i chcesz to nagrać raz, porządnie.",
@@ -41,15 +41,15 @@
     },
     {
       "q": "Czym to się różni od planu, który wygeneruje mi ChatGPT?",
-      "a": "AI dobrze pomoże przy konspektach lekcji i mailach. Nie porozmawia z pięcioma osobami, które mogłyby kupić, nie poprosi nikogo o wpłatę i nie stanie przed kamerą. W planie te zadania mają gwiazdkę, jedno na tydzień, i leżą w kalendarzu z opisem, jak się do nich zabrać."
+      "a": "AI rozpisze program, konspekty lekcji i maile, a plan do tego zachęca. Nie zdecyduje za ciebie, dla kogo jest kurs, jaką jedną przemianę obiecuje i przy ilu wpłatach warto go nagrać. Plan daje kolejność i jedno zadanie North Star na tydzień, z opisem, jak się do niego zabrać. Dzięki temu kurs nie ginie między zleceniami."
     },
     {
-      "q": "Ile godzin w tygodniu to zajmuje?",
-      "a": "Zwykle 3 do 5 godzin. Tygodnie nagrań są cięższe, dlatego kurs w tej wersji ma kilka krótkich modułów. Zadania są w kalendarzu Planline i można je przesuwać, gdy tydzień się posypie."
+      "q": "Ile godzin w tygodniu to zajmuje i co, jeśli wypadnie mi tydzień?",
+      "a": "Zwykle 3 do 5 godzin, jedno zadanie dziennie. Tygodnie nagrań są cięższe, dlatego kurs w tej wersji ma kilka krótkich modułów. Gdy tydzień się posypie, przesuwasz zadania w kalendarzu Planline. Pilnuj tylko dat, które ogłosisz kupującym: końca przedsprzedaży i startu kursu."
     },
     {
       "q": "Co dostaję po zakupie?",
-      "a": "12 tygodni zadań z opisami za 19 zł jednorazowo. Plan od razu ląduje w Planline jako zadania w kalendarzu, od najbliższego poniedziałku. Planline ma 14 dni okresu próbnego bez podawania karty."
+      "a": "Plan na 12 tygodni za 19 zł jednorazowo: 54 zadania z opisami, w każdym tygodniu jedno zadanie North Star. Plan od razu ląduje w Planline jako zadania w kalendarzu, od najbliższego poniedziałku. Planline ma 14 dni okresu próbnego bez podawania karty."
     }
   ],
   "note": "Plan to lista kroków, a nie gwarancja sprzedaży kursu. Nie jest poradą prawną ani podatkową. Regulamin sprzedaży treści cyfrowych, zasady przyjmowania wpłat i sposób ich rozliczania ustal z prawnikiem i księgową.",

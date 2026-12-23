@@ -3,26 +3,26 @@
   "path": "/plan-youtube",
   "order": 33,
   "category": "Marketing",
-  "title": "Kanał YouTube eksperta",
-  "productName": "Gotowy plan: kanał YouTube eksperta (12 tygodni)",
+  "title": "8 filmów na YouTube nagranych telefonem",
+  "productName": "Gotowy plan: 8 filmów na YouTube nagranych telefonem (12 tygodni)",
   "head": "8 filmów na YouTube,",
   "em": "nagranych telefonem",
-  "start": "Wiesz dużo, ale przed kamerą jeszcze cię nie było",
-  "goal": "Kanał z 8 filmami, stałym rytmem i jasną drogą do kontaktu",
-  "lead": "Dla ekspertów i usługodawców, którzy chcą odpowiadać na pytania klientów na wideo. Przez 12 tygodni nagrywasz telefonem i publikujesz 8 filmów, uczysz się tytułów i miniatur, a z każdego filmu prowadzi jasna droga do kontaktu z tobą.",
+  "start": "Wiesz dużo, a na YouTube nie ma ani jednego twojego filmu",
+  "goal": "Kanał z 8 filmami, stałym dniem publikacji i linkiem do kontaktu",
+  "lead": "Klienci pytają cię w kółko o to samo, a na twoim kanale nie ma ani jednego filmu. W 12 tygodni nagrywasz telefonem i publikujesz 8 odpowiedzi. Po pierwszym tygodniu masz próbne nagranie, 20 tematów i wybrany format. Tydzień to 3-5 godzin pracy.",
   "pains": [
     "Od roku mówię, że założę kanał, i wciąż czekam na lepszy sprzęt i więcej czasu.",
     "Nie znoszę swojego głosu na nagraniu i kasuję każde podejście po minucie.",
-    "Nie wiem, o czym miałby być pierwszy film ani kto miałby go obejrzeć."
+    "Piąty raz w tym miesiącu tłumaczę klientowi to samo, a filmu o tym wciąż nie ma."
   ],
   "outcomes": [
-    "Kanał z opisem, 8 opublikowanymi filmami i playlistą dla nowego widza.",
-    "Miejsce do nagrań i sposób pracy, w którym film powstaje w 2-3 godziny.",
-    "Własny szablon miniatury i nawyk pisania 10 tytułów przed każdą publikacją.",
-    "Link i zaproszenie do kontaktu w każdym filmie oraz lista tematów na kolejny kwartał."
+    "8 opublikowanych filmów, kanał z opisem i playlista „Zacznij tutaj” dla nowego widza.",
+    "Stałe miejsce do nagrań i procedura filmu na jednej stronie, od tematu do publikacji.",
+    "Szablon miniatury, link do kontaktu pod każdym filmem i film o współpracy jako zwiastun kanału.",
+    "Filmy wysłane do 20 osób z twojej listy, 12 tematów na kolejny kwartał i 2 filmy na zapas."
   ],
   "forWho": [
-    "Sprzedajesz usługi lub wiedzę i ciągle odpowiadasz klientom na te same pytania.",
+    "Sprzedajesz usługi lub wiedzę w dowolnej branży i ciągle odpowiadasz klientom na te same pytania.",
     "Masz telefon z dobrym aparatem i 3-5 godzin w tygodniu.",
     "Chcesz kanału, który pokazuje, jak myślisz i pracujesz, a nie kanału rozrywkowego."
   ],
@@ -41,11 +41,11 @@
     },
     {
       "q": "Ile czasu zajmuje jeden film?",
-      "a": "W planie 2-3 godziny: konspekt, nagranie w najwyżej trzech podejściach, prosty montaż w telefonie, tytuł i miniatura. Cały tydzień to 3-5 godzin. Gdy czasu brakuje, robisz zadanie North Star, a resztę przesuwasz w kalendarzu."
+      "a": "W planie 2-3 godziny: konspekt, nagranie w najwyżej trzech podejściach, prosty montaż w telefonie, tytuł i miniatura. Cały tydzień to 3-5 godzin, zwykle jedno zadanie dziennie. Gdy czasu brakuje, robisz zadanie North Star, a resztę przesuwasz w kalendarzu. Gdy wypadnie cały tydzień, przesuwasz zadania i publikujesz tydzień później."
     },
     {
-      "q": "AI potrafi dziś generować filmy. Po co mam nagrywać siebie?",
-      "a": "AI pomoże ci z konspektem, tytułami i napisami. Klient wybiera jednak człowieka, którego widział i słyszał. Twojej twarzy, głosu i przykładów z praktyki nie da się wygenerować. Plan pilnuje, żeby co tydzień powstał film i żeby został opublikowany."
+      "q": "Listę kroków do kanału ułoży mi AI. Po co ten plan?",
+      "a": "AI napisze konspekt, tytuły i napisy, a nawet zmontuje nagranie. Korzystaj z tego. Nie zdecyduje za ciebie, po co ci kanał, do kogo mówisz i który film jest w tym tygodniu najważniejszy. Plan daje kolejność i jedno zadanie North Star na tydzień, najczęściej publikację. Dzięki temu kanał nie przegrywa z bieżącymi zleceniami."
     },
     {
       "q": "Co dokładnie dostaję za 19 zł?",

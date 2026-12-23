@@ -5,24 +5,24 @@
   "category": "Start",
   "title": "Z etatu na własną firmę",
   "productName": "Gotowy plan: z etatu na własną firmę (20 tygodni)",
-  "head": "Z etatu",
-  "em": "na własną firmę",
-  "start": "Etat i pomysł w głowie",
-  "goal": "Własna firma z klientami od pierwszego dnia",
-  "lead": "Dla osób na etacie, które chcą odejść na swoje z klientami, a nie z samym pomysłem. Przez 20 tygodni po godzinach sprawdzasz usługę, zbierasz pierwsze zlecenia i poduszkę, a na końcu składasz wypowiedzenie z policzonym progiem.",
+  "head": "Z etatu na swoje",
+  "em": "z datą odejścia w kalendarzu",
+  "start": "Pracujesz na etacie, a pomysł na firmę od lat leży w głowie",
+  "goal": "Odejście z etatu z policzonym progiem, poduszką i planem na 90 dni",
+  "lead": "Chcesz odejść z etatu, ale nie wiesz, czy ktoś ci zapłaci. Ten plan pozwala to sprawdzić po godzinach, zanim złożysz wypowiedzenie. Po pierwszym tygodniu masz jedną usługę zapisaną jednym zdaniem. Jedno zadanie dziennie, 3-5 godzin w tygodniu, 20 tygodni.",
   "pains": [
-    "Pomysł na własną firmę mam od lat, ale po pracy nie wiem, od czego zacząć.",
-    "Boję się odejść z etatu, bo nie wiem, czy ktokolwiek mi za to zapłaci.",
-    "Czytam o ZUS-ie, formach działalności i stronach, a nie mam jeszcze ani jednego klienta."
+    "Pomysł na własną firmę jest od lat, ale po ośmiu godzinach pracy nie wiadomo, od czego zacząć.",
+    "Odejście z etatu kusi i straszy naraz, bo nie wiadomo, czy ktokolwiek za tę usługę zapłaci.",
+    "Wieczory schodzą na czytanie o ZUS-ie i formach działalności, a nie było jeszcze ani jednej rozmowy z klientem."
   ],
   "outcomes": [
     "Jedna usługa sprawdzona w 10 rozmowach i oferta na jednej stronie",
-    "Pierwsze płatne zlecenia zrobione po godzinach, z opinią i policzoną stawką za godzinę",
+    "20 wiadomości do znajomych, propozycja pierwszego płatnego zlecenia i policzona stawka za godzinę",
     "Policzone miesięczne minimum, osobne konto na poduszkę i próg odejścia zapisany liczbą",
-    "Data odejścia w kalendarzu i plan na pierwsze 90 dni we własnej firmie"
+    "Data decyzji o odejściu w kalendarzu i plan na pierwsze 90 dni na swoim"
   ],
   "forWho": [
-    "Pracujesz na etacie i masz umiejętność, którą da się sprzedać jako usługę.",
+    "Pracujesz na etacie i masz umiejętność do sprzedania jako usługa: projektowanie, programowanie, księgowość, szkolenia i podobne.",
     "Możesz poświęcić 3-5 godzin w tygodniu po pracy przez kilka miesięcy.",
     "Chcesz odejść dopiero wtedy, gdy liczby pokażą, że to ma sens."
   ],
@@ -37,11 +37,11 @@
     },
     {
       "q": "Co dokładnie dostaję za 19 zł?",
-      "a": "Plan na 20 tygodni wczytany do Planline jako zadania w kalendarzu. Każde zadanie ma opis: jak je zrobić i po czym poznać, że jest gotowe. Płacisz raz, 19 zł. Plan startuje w najbliższy poniedziałek, a Planline możesz używać przez 14 dni okresu próbnego bez podawania karty."
+      "a": "Plan na 20 tygodni wczytany do Planline jako 82 zadania w kalendarzu, jedno na dzień. Każde ma opis: jak je zrobić i po czym poznać, że jest gotowe. Płacisz raz, 19 zł. Plan startuje w najbliższy poniedziałek, a Planline możesz używać przez 14 dni okresu próbnego bez podawania karty."
     },
     {
       "q": "Czym to się różni od darmowej checklisty albo planu z ChatGPT?",
-      "a": "Checklistę czytasz raz i odkładasz. Tutaj zadania leżą w kalendarzu na konkretne dni, w kolejności, która ma sens: najpierw rozmowy i pierwsze zlecenie, dopiero potem konto firmowe i formalności. AI pomoże ci napisać ofertę, ale rozmowy z klientem i z szefem nie odbędzie za ciebie."
+      "a": "Listę kroków znajdziesz wszędzie, AI też ją napisze. Tu dostajesz kolejność i jedno zadanie North Star na tydzień: najpierw rozmowy i pierwsze zlecenie, dopiero potem konto firmowe i formalności. AI napisze za ciebie ofertę i maila. O tym, czy i kiedy odejść, decydujesz ty, a plan pilnuje, żeby ten cel nie zginął po pracy w natłoku spraw."
     },
     {
       "q": "Co jeśli wypadnę z rytmu na tydzień albo dwa?",
@@ -52,7 +52,7 @@
       "a": "Plan podpowiada, kiedy się tym zająć i o co zapytać. Nie zastąpi prawnika ani księgowej. Umowę o pracę, formę działalności i składki sprawdzasz ze specjalistą, a w planie masz na to osobne zadania."
     }
   ],
-  "note": "Plan to lista kroków, nie porada prawna ani podatkowa. Sprawy takie jak zakaz konkurencji, forma działalności i składki sprawdź z prawnikiem lub księgowym.",
+  "note": "Plan to lista kroków, nie porada prawna ani podatkowa i nie gwarancja zleceń. Datę odejścia wpisujesz dopiero wtedy, gdy twoje liczby spełniają próg. Sprawy takie jak zakaz konkurencji, forma działalności i składki sprawdź z prawnikiem lub księgowym.",
   "phases": [
     {
       "name": "Pomysł",

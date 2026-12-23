@@ -7,7 +7,7 @@
     },
     {
       "angle": "Pytanie",
-      "text": "Ile zarobisz za trzy miesiące? Jeśli nie umiesz odpowiedzieć, czytaj dalej."
+      "text": "Skąd przyjdzie następne zlecenie? Jeśli odpowiedź brzmi „zobaczymy”, czytaj dalej."
     },
     {
       "angle": "Liczba",
@@ -18,8 +18,12 @@
       "text": "Więcej usług w ofercie to nie więcej klientów. Zacznij od skreślania."
     },
     {
-      "angle": "AI nie zrobi tego za ciebie",
-      "text": "AI napisze ofertę. Nie zadzwoni do byłego klienta i nie poprosi o zaliczkę."
+      "angle": "AI pomoże, kierunek twój",
+      "text": "AI napisze ofertę i maila. Którą usługę sprzedawać i komu, decydujesz ty."
+    },
+    {
+      "angle": "Prosto z mostu",
+      "text": "Plan dla firmy usługowej: 24 tygodnie, 98 zadań w kalendarzu. 19 zł jednorazowo."
     },
     {
       "angle": "North Star",
@@ -38,21 +42,21 @@
     {
       "angle": "Problem",
       "primary": "Kiedy zleceń jest dużo, nie ma czasu na szukanie klientów. Kiedy się kończą, zaczyna się nerwowe pisanie do wszystkich.\n\nTen plan rozkłada pracę nad firmą usługową na 24 tygodnie. Jedna usługa i cena za efekt. Lista 50 firm i rozmowy. Trzy opisane realizacje. Spisany proces i szablony. Na końcu pakiet miesięczny i odkładanie rezerwy na 3 miesiące.\n\nKażdy tydzień ma jedno najważniejsze zadanie i kilka pomocniczych, z opisem wykonania.\n\n19 zł, jednorazowo. Plan od razu trafia do kalendarza Planline jako zadania.",
-      "headline": "Firma usługowa bez huśtawki zleceń",
+      "headline": "Od przypadkowych zleceń do pakietu",
       "description": "Gotowy plan na 24 tygodnie. 19 zł.",
       "cta": "Zobacz plan"
     },
     {
       "angle": "Kontrariański",
       "primary": "Na własnej działalności łatwo dodawać kolejne usługi, żeby nikomu nie odmówić. Efekt: każda wycena od zera i brak jednego zdania o tym, co właściwie robisz.\n\nTen plan zaczyna się odwrotnie. W pierwszym tygodniu wybierasz jedną usługę i skreślasz te, których nie lubisz. W drugim wybierasz jeden typ klienta. W trzecim ustalasz cenę za efekt.\n\nPotem przez kolejne tygodnie budujesz na tym klientów, dowody i proces.\n\n24 tygodnie zadań w kalendarzu Planline. 19 zł, płacisz raz.",
-      "headline": "Zacznij od jednej usługi",
+      "headline": "Od zleceń z przypadku do oferty",
       "description": "Plan dla firmy usługowej. 24 tygodnie.",
       "cta": "Dowiedz się więcej"
     },
     {
-      "angle": "AI nie zrobi tego za ciebie",
-      "primary": "AI pomoże ci napisać ofertę, opis realizacji i szablon maila. Skorzystaj z tego.\n\nSą jednak zadania, których za ciebie nie wykona. Telefon do trzech byłych klientów. Rozmowa o zaliczce. Prośba o opinię z imieniem i nazwiskiem. Propozycja pakietu miesięcznego powiedziana na głos.\n\nW tym planie każde z nich ma swój tydzień i swoje miejsce w kalendarzu. A każdy z 24 tygodni zaczyna się od jednego zadania North Star.\n\nCały plan kosztuje 19 zł, jednorazowo, i od razu ląduje w kalendarzu Planline. Start w najbliższy poniedziałek.",
-      "headline": "Plan: firma usługowa, która zarabia",
+      "angle": "AI pomoże, kierunek twój",
+      "primary": "AI napisze za ciebie ofertę, opis realizacji i maila do klienta. Skorzystaj z tego.\n\nJedno zostaje po twojej stronie: decyzja, dokąd ta firma zmierza i co w tym tygodniu jest najważniejsze. Między zleceniami ta decyzja ginie pierwsza.\n\nTen plan jej pilnuje. Każdy z 24 tygodni zaczyna się od jednego zadania North Star: jedna usługa, cena za efekt, lista 50 firm, spisany proces, pakiet miesięczny. Reszta zadań tygodnia mu pomaga.\n\nCały plan to 98 zadań z opisami. Kosztuje 19 zł, jednorazowo, i od razu ląduje w kalendarzu Planline. Start w najbliższy poniedziałek.",
+      "headline": "Do oferty, procesu i pakietu: plan",
       "description": "24 tygodnie zadań w kalendarzu.",
       "cta": "Zobacz plan"
     }
@@ -72,11 +76,11 @@
     },
     {
       "shot": "Mężczyzna rozmawia przez telefon przy oknie, uśmiecha się, notuje coś w zeszycie.",
-      "line": "Do klienta AI za ciebie nie zadzwoni."
+      "line": "AI pomoże w zadaniach. Kierunek firmy wybierasz ty."
     },
     {
       "shot": "Kawiarnia, podpisanie jednostronicowej umowy, obok dwie filiżanki.",
-      "line": "Oferta, klienci, proces, stały przychód."
+      "line": "Oferta, klienci, proces, pakiet miesięczny."
     },
     {
       "shot": "Popołudnie, zamykany laptop, telefon z odhaczonym tygodniem w Planline na blacie.",

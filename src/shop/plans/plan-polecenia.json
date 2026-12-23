@@ -3,21 +3,21 @@
   "path": "/plan-polecenia",
   "order": 22,
   "category": "Klienci",
-  "title": "Klienci z poleceń, nie z przypadku",
-  "productName": "Gotowy plan: klienci z poleceń, nie z przypadku (12 tygodni)",
-  "head": "Klienci z poleceń,",
+  "title": "Polecenia z planu, nie z przypadku",
+  "productName": "Gotowy plan: polecenia z planu, nie z przypadku (12 tygodni)",
+  "head": "Polecenia z planu,",
   "em": "nie z przypadku",
   "start": "Polecenia się zdarzają, ale nie masz na nie wpływu",
-  "goal": "Polecenia jako stały element pracy: prośby, partnerzy i podziękowania",
-  "lead": "Plan dla usługodawców, których najlepsi klienci przyszli z polecenia, ale nikt o te polecenia nie prosił. W 12 tygodni uczysz się prosić, zbierasz opinie, umawiasz partnerów i wpisujesz to w zwykły tydzień pracy.",
+  "goal": "Prośba o polecenie przy każdym zleceniu, 5 partnerów i 30 osób w stałym kontakcie",
+  "lead": "Najlepsi klienci przyszli z polecenia, o które nikt nie prosił. W 12 tygodni uczysz się prosić, zbierasz opinie, rozmawiasz z 5 partnerami i wpisujesz prośbę w zakończenie każdego zlecenia. Po pierwszym tygodniu masz jedno zdanie: kogo ci polecać.",
   "pains": [
-    "Najlepsi klienci przyszli z polecenia, ale nie umiem powiedzieć, kiedy przyjdzie następny.",
-    "Głupio mi prosić. Mam wrażenie, że to wygląda, jakby brakowało mi zleceń.",
-    "Znajomi polecają mnie do wszystkiego, więc trafiają do mnie ludzie, którym nie umiem pomóc."
+    "Najlepsi klienci przyszli z polecenia, ale nie wiadomo, kiedy przyjdzie następny.",
+    "Głupio prosić. Wygląda to tak, jakby brakowało zleceń.",
+    "Znajomi polecają do wszystkiego, więc trafiają się ludzie, którym nie da się pomóc."
   ],
   "outcomes": [
-    "Jedno zdanie „kogo mi polecać”, które twoi klienci i znajomi potrafią powtórzyć.",
-    "Co najmniej 15 wypowiedzianych próśb o polecenie i opinie z nazwiskiem od klientów, którzy się zgodzili.",
+    "Jedno zdanie „kogo mi polecać”, które łatwo powtórzyć, i gotowa wiadomość do przesłania dalej.",
+    "Ponad 15 próśb o polecenie do obecnych i dawnych klientów oraz 5 próśb o opinię z nazwiskiem.",
     "5 rozmów z partnerami, którzy obsługują tego samego klienta co ty: odbytych albo umówionych.",
     "Prośba o polecenie wpisana w zakończenie każdego zlecenia i lista 30 osób do stałego kontaktu."
   ],
@@ -37,7 +37,7 @@
     },
     {
       "q": "Ile czasu to zajmuje?",
-      "a": "Od 2 do 3 godzin tygodniowo. Większość zadań to telefon, wiadomość albo krótkie spotkanie. Wszystko jest rozłożone w kalendarzu Planline, więc nie zastanawiasz się, do kogo dziś napisać."
+      "a": "Od 2 do 3 godzin tygodniowo, jedno zadanie dziennie. Większość to telefon, wiadomość albo krótkie spotkanie. Wszystko jest rozłożone w kalendarzu Planline, więc nie zastanawiasz się, do kogo dziś napisać."
     },
     {
       "q": "Czy to zadziała w mojej branży?",
@@ -45,11 +45,11 @@
     },
     {
       "q": "Czym to się różni od poradnika o poleceniach albo listy z ChatGPT?",
-      "a": "Poradnik czytasz raz. Tu masz 12 tygodni zadań w kalendarzu i co tydzień jedno zadanie z gwiazdką, zwykle rozmowę albo prośbę. AI może ci pomóc ułożyć wiadomość, ale do twojego klienta nie zadzwoni."
+      "a": "Poradnik czytasz raz. AI ułoży prośbę o polecenie, podziękowanie i wiadomość do partnera. Nie zdecyduje za ciebie, jakich klientów chcesz dostawać, kogo warto prosić i z kim budować partnerstwo. Plan ustawia te decyzje w kolejności na 12 tygodni i co tydzień wskazuje jedno zadanie North Star, żeby polecenia nie przegrywały z bieżącymi zleceniami."
     },
     {
       "q": "Co dostaję i co, jeśli tydzień mi wypadnie?",
-      "a": "Dostajesz plan na 12 tygodni, ponad 50 zadań z opisami, za 19 zł płatne raz. Zadania pojawiają się w Planline od najbliższego poniedziałku i można je przesuwać. Planline ma 14 dni okresu próbnego bez karty."
+      "a": "Dostajesz plan na 12 tygodni, 60 zadań z opisami, za 19 zł płatne raz. Zadania pojawiają się w Planline od najbliższego poniedziałku i można je przesuwać. Gdy tydzień wypadnie, zrób samo zadanie z gwiazdką i przesuń resztę. Planline ma 14 dni okresu próbnego bez karty."
     }
   ],
   "note": "Plan to lista kroków, a nie gwarancja liczby poleceń ani zleceń. Jeśli chcesz płacić prowizje za polecenia albo publikować opinie z danymi klientów, omów to wcześniej z księgową i prawnikiem. Plan nie jest poradą prawną ani podatkową.",

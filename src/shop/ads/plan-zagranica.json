@@ -5,23 +5,25 @@
     { "angle": "Pytanie", "text": "Do ilu firm spoza Polski poszła w tym roku twoja wiadomość? Do ilu po angielsku, z konkretną ofertą?" },
     { "angle": "Liczba", "text": "1 rynek, 1 strona oferty po angielsku, 40 wiadomości. Rozłożone na 12 tygodni." },
     { "angle": "Kontrariański", "text": "Nie potrzebujesz perfekcyjnego angielskiego. Potrzebujesz jednego kraju i listy 40 firm." },
-    { "angle": "AI nie zrobi tego za ciebie", "text": "AI przetłumaczy ofertę. Nie wybierze za ciebie rynku i nie usiądzie przed kamerą na rozmowie z klientem." },
+    { "angle": "AI pomoże, kierunek twój", "text": "AI przetłumaczy ofertę i napisze wiadomość. Nie zdecyduje za ciebie, na który kraj stawiasz i co robisz w tym tygodniu." },
     { "angle": "North Star", "text": "Jedno zadanie w tygodniu. W tym: wyślij 10 wiadomości do firm z jednego kraju. Reszta to przygotowanie." },
     { "angle": "Lista", "text": "Rynek. Cena w walucie. Oferta. Profil. Księgowa. Wiadomości. Rozmowa. W tej kolejności." },
-    { "angle": "Koszt zwłoki", "text": "Pytanie o fakturę dla zagranicznej firmy zajmuje 30 minut u księgowej. Odkładane trwa latami." }
+    { "angle": "Koszt zwłoki", "text": "Pytanie o fakturę dla zagranicznej firmy zajmuje 30 minut u księgowej. Odkładane trwa latami." },
+    { "angle": "Pierwszy tydzień", "text": "Tydzień 1: wybierasz jeden kraj i jedną usługę. Decyzja zapisana jednym zdaniem, a nie kolejna lista możliwości." },
+    { "angle": "Prosto z mostu", "text": "Gotowy plan na 12 tygodni: od wyboru rynku do pierwszej rozmowy wideo po angielsku. 19 zł jednorazowo." }
   ],
   "ads": [
     {
       "angle": "Problem",
-      "primary": "Masz klientów w Polsce i dobre realizacje. O firmach z zagranicy myślisz od dawna, ale za każdym razem kończy się na tych samych pytaniach.\n\nOd którego kraju zacząć. Jak podać cenę. Co z fakturą i VAT. Czy angielski wystarczy na rozmowę.\n\nGotowy plan „Pierwsi klienci z zagranicy” ustawia te sprawy po kolei na 12 tygodni: jeden rynek, oferta i profil po angielsku, rozmowa z księgową, 40 wiadomości do firm, pierwsza rozmowa wideo.\n\nZadania od razu pojawiają się w kalendarzu Planline. Każdy tydzień ma jedno zadanie North Star.\n\n19 zł, jednorazowo. Plan nie zastępuje porady podatkowej i nie obiecuje kontraktu. Porządkuje drogę.",
-      "headline": "Zagraniczni klienci krok po kroku",
+      "primary": "Masz klientów w Polsce i dobre realizacje. O firmach z zagranicy myślisz od dawna, ale za każdym razem kończy się na tych samych pytaniach.\n\nOd którego kraju zacząć. Jak podać cenę. Co z fakturą i VAT. Czy angielski wystarczy na rozmowę.\n\nGotowy plan „Pierwsze rozmowy z klientami z zagranicy” ustawia te sprawy po kolei na 12 tygodni: jeden rynek, oferta i profil po angielsku, rozmowa z księgową, 40 wiadomości do firm, pierwsza rozmowa wideo.\n\nZadania od razu pojawiają się w kalendarzu Planline. Każdy tydzień ma jedno zadanie North Star.\n\n19 zł, jednorazowo. Plan nie zastępuje porady podatkowej i nie obiecuje kontraktu. Porządkuje drogę.",
+      "headline": "Pierwsze rozmowy z klientami z zagranicy",
       "description": "12 tygodni zadań w kalendarzu Planline",
       "cta": "Zobacz plan"
     },
     {
-      "angle": "AI nie zrobi tego za ciebie",
-      "primary": "Tłumaczenie oferty na angielski to dziś kwestia minuty. Dlatego nie tu leży trudność.\n\nTrudne są decyzje i kontakt: wybrać jeden kraj, podać cenę w euro bez zaniżania, napisać do obcej firmy, powiedzieć na głos, czym się zajmujesz, gdy po drugiej stronie ktoś słucha.\n\nTych kroków nie da się zlecić narzędziu. Da się je ustawić w kolejności.\n\nPlan na 12 tygodni podaje jedno takie zadanie na każdy tydzień i kilka mniejszych, które mu pomagają. Wszystko od razu w kalendarzu Planline, z opisami.\n\n19 zł, jednorazowo. Start w najbliższy poniedziałek.",
-      "headline": "AI przetłumaczy. Rozmawiasz ty",
+      "angle": "AI pomoże, kierunek twój",
+      "primary": "Tłumaczenie oferty na angielski to dziś kwestia minuty. AI napisze też wiadomość do firmy i pomoże przygotować się do rozmowy.\n\nJednego za ciebie nie rozstrzygnie: do czego zmierzasz. Który kraj, która usługa, jaka cena w euro i co z tego jest najważniejsze w tym tygodniu.\n\nGotowy plan na 12 tygodni ustawia te decyzje w kolejności, od wyboru rynku do pierwszej rozmowy wideo. Co tydzień jedno zadanie North Star, które przesuwa twój cel, i kilka mniejszych, które mu pomagają. Wszystko od razu w kalendarzu Planline, z opisami.\n\n19 zł, jednorazowo. Start w najbliższy poniedziałek.",
+      "headline": "AI przetłumaczy. Rynek wybierasz ty",
       "description": "Plan wejścia na jeden zagraniczny rynek",
       "cta": "Dowiedz się więcej"
     },
@@ -38,7 +40,7 @@
     { "shot": "Zbliżenie na dłoń, która zakreśla na kartce jeden kraj z trzech wypisanych.", "line": "Tydzień 1: jeden rynek." },
     { "shot": "Ekran laptopa z jedną stroną oferty po angielsku, kursor przy cenie w euro.", "line": "Oferta i cena w walucie klienta." },
     { "shot": "Telefon z kalendarzem Planline, zadanie z gwiazdką: wyślij 10 wiadomości.", "line": "Co tydzień jedno zadanie, które naprawdę przesuwa cel." },
-    { "shot": "Ta sama osoba poprawia słuchawki, bierze oddech i dołącza do rozmowy wideo. Na ekranie uśmiechnięty rozmówca w biurze.", "line": "AI przetłumaczy ofertę. Rozmowę prowadzisz ty." },
-    { "shot": "Ekran Planline z planem na 12 tygodni.", "line": "Pierwsi klienci z zagranicy. Gotowy plan, 19 zł." }
+    { "shot": "Ta sama osoba poprawia słuchawki, bierze oddech i dołącza do rozmowy wideo. Na ekranie uśmiechnięty rozmówca w biurze.", "line": "AI przetłumaczy ofertę. Kierunek wybierasz ty." },
+    { "shot": "Ekran Planline z planem na 12 tygodni.", "line": "Pierwsze rozmowy z klientami z zagranicy. Gotowy plan, 19 zł jednorazowo." }
   ]
 }

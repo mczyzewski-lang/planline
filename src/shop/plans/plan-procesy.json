@@ -9,15 +9,15 @@
   "em": "także bez ciebie",
   "start": "Cała wiedza o firmie siedzi w twojej głowie",
   "goal": "Spisane procesy i tydzień, w którym firma pracuje bez mojego udziału",
-  "lead": "Plan dla właścicieli małych firm usługowych, w których każda sprawa wraca do szefa. Przez 12 tygodni spisujesz powtarzalne procesy, robisz szablony i checklisty, zbierasz wiedzę w jednym miejscu. W tygodniu 11 sprawdzasz to w praktyce: pięć dni bez ciebie.",
+  "lead": "Każda sprawa wraca do ciebie, bo instrukcje są tylko w twojej głowie. Przez 12 tygodni spisujesz pięć procesów i zbierasz wiedzę w jednym miejscu. Po pierwszym tygodniu masz listę powtarzalnych spraw i wybraną piątkę. W tygodniu 11 test: pięć dni bez ciebie.",
   "pains": [
     "Nie mogę wyjechać na tydzień, bo nikt poza mną nie wie, jak cokolwiek tu działa.",
     "Za każdym razem piszę tę samą wiadomość do klienta od zera i szukam pliku sprzed pół roku.",
     "Obiecuję sobie, że spiszę procedury, ale zawsze jest coś pilniejszego."
   ],
   "outcomes": [
-    "Pięć najważniejszych procesów spisanych krok po kroku i sprawdzonych przez drugą osobę.",
-    "Zestaw szablonów wiadomości, oferty i checklist do startu oraz odbioru zlecenia.",
+    "Pięć procesów spisanych krok po kroku na jednym wzorze, w tym jeden wykonany na próbę przez inną osobę.",
+    "Szablony trzech odpowiedzi na zapytania, oferty i dwóch przypomnień o płatności oraz checklisty startu i odbioru zlecenia.",
     "Jedno miejsce z instrukcjami, dostępami i kontaktami awaryjnymi.",
     "Przeprowadzony tydzień testowy bez twojego udziału i lista poprawek po nim."
   ],
@@ -28,7 +28,7 @@
   ],
   "notFor": [
     "Nie dla firm, które dopiero szukają pierwszych klientów i nie mają jeszcze powtarzalnej pracy.",
-    "Nie dla osób, które szukają gotowych procedur do skopiowania. Tu spisujesz własne."
+    "Nie dla osób, które szukają gotowych procedur do skopiowania. Tu spisujesz własne i sprawdzasz je w tygodniu bez siebie."
   ],
   "faq": [
     {
@@ -40,8 +40,8 @@
       "a": "Od 2 do 5 godzin. Procesy spisujesz przy okazji ich wykonywania, więc część tej pracy i tak cię czeka. Każdy tydzień ma jedno zadanie North Star i kilka krótszych zadań pomocniczych. Gdy tydzień wypadnie, przesuwasz zadania w kalendarzu."
     },
     {
-      "q": "Czy AI nie spisze mi procesów szybciej?",
-      "a": "AI dobrze porządkuje notatki i zamienia nagranie w listę kroków. Nie wie jednak, jak naprawdę pracujesz, i nie sprawdzi, czy ktoś inny poradzi sobie z twoją instrukcją. Dlatego w planie są zadania, których nie da się oddać: test instrukcji na żywym człowieku i tydzień bez ciebie."
+      "q": "Czy AI nie spisze mi procesów szybciej? Po co mi do tego plan?",
+      "a": "Spisze, i warto mu to oddać: AI zamieni nagranie ekranu w listę kroków i poprawi szablon. Nie zdecyduje za ciebie, które pięć procesów jest w twojej firmie najważniejszych i co zrobić najpierw. Plan daje kolejność i jedno zadanie North Star na tydzień, żeby porządkowanie firmy nie przegrało z bieżącymi sprawami."
     },
     {
       "q": "Co dokładnie kupuję?",

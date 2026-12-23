@@ -3,13 +3,13 @@
   "path": "/plan-pierwsza-osoba-do-pomocy",
   "order": 50,
   "category": "Firma",
-  "title": "Pierwsza osoba do pomocy",
-  "productName": "Gotowy plan: pierwsza osoba do pomocy (12 tygodni)",
-  "head": "Pierwsza osoba",
-  "em": "do pomocy w firmie",
+  "title": "Pierwsza osoba do pomocy i 3 oddane zadania",
+  "productName": "Gotowy plan: pierwsza osoba do pomocy i 3 oddane zadania (12 tygodni)",
+  "head": "Pierwsza osoba do pomocy",
+  "em": "przejmuje 3 twoje stałe zadania",
   "start": "Wszystko robisz w pojedynkę i brakuje ci na to tygodnia",
-  "goal": "Sprawdzona osoba, która co tydzień przejmuje ode mnie stałe zadania",
-  "lead": "Plan dla osób prowadzących firmę w pojedynkę. Przez 12 tygodni wybierasz, co oddać, opisujesz zadania, znajdujesz asystenta lub podwykonawcę i przechodzisz z nim okres próbny. Kończysz ze stałym rytmem współpracy.",
+  "goal": "Sprawdzona osoba, która co tydzień przejmuje ode mnie 3 stałe zadania",
+  "lead": "Wszystko w firmie przechodzi przez ciebie, a wieczory idą na faktury i skrzynkę. W 12 tygodni wybierasz 3 zadania do oddania, nagrywasz instrukcje, szukasz osoby i przechodzisz z nią 4 tygodnie próby. Po pierwszym tygodniu wiesz, ile godzin możesz odzyskać.",
   "pains": [
     "Wiem, że trzeba coś oddać, ale wytłumaczenie tego komuś zajmie dłużej niż zrobienie od ręki.",
     "Mam za sobą jedno zlecenie komuś i skończyło się poprawianiem wszystkiego po nocach.",
@@ -18,8 +18,8 @@
   "outcomes": [
     "Lista zadań do oddania z policzonymi godzinami, które odzyskujesz co tydzień.",
     "Trzy zadania opisane nagraniem i instrukcją na jedną stronę, gotowe do przekazania.",
-    "Odbyte rozmowy z kandydatami, płatne zadania próbne i wybrana osoba po 4 tygodniach próby.",
-    "Stałe cotygodniowe spotkanie, jedna lista zadań i jasne zasady, co pomocnik rozstrzyga sam."
+    "Od 3 do 5 odbytych rozmów, płatne zadania próbne i zapisana decyzja po 4 tygodniach okresu próbnego.",
+    "Stałe cotygodniowe spotkanie, jedna lista zadań i 5-7 spisanych sytuacji, które pomocnik rozstrzyga sam."
   ],
   "forWho": [
     "Prowadzisz jednoosobową firmę usługową i regularnie pracujesz wieczorami nad sprawami, które nie wymagają ciebie.",
@@ -33,7 +33,7 @@
   "faq": [
     {
       "q": "Nie mam czasu na szukanie i wdrażanie kogokolwiek. Jak to pogodzić?",
-      "a": "Plan zakłada 2-5 godzin tygodniowo obok normalnej pracy. Każdy tydzień ma jedno zadanie North Star, które naprawdę przesuwa sprawę, i kilka krótkich zadań pomocniczych. Jeśli tydzień wypadnie, przesuwasz zadania w kalendarzu Planline i idziesz dalej od tego samego miejsca."
+      "a": "Plan zakłada 2-5 godzin tygodniowo obok normalnej pracy, zwykle jedno zadanie dziennie. Każdy tydzień ma jedno zadanie North Star, które przesuwa twój cel, i kilka krótkich zadań pomocniczych. Jeśli tydzień wypadnie, przesuwasz zadania w kalendarzu Planline i idziesz dalej od tego samego miejsca."
     },
     {
       "q": "Czy plan mówi, jaką umowę podpisać z pomocnikiem?",
@@ -41,11 +41,11 @@
     },
     {
       "q": "Czym to się różni od listy porad o delegowaniu albo odpowiedzi z ChatGPT?",
-      "a": "Porady mówią, co warto zrobić. Tu dostajesz kolejność i terminy: 12 tygodni zadań, które od razu lądują w twoim kalendarzu Planline. AI pomoże ci napisać ogłoszenie czy instrukcję, ale rozmowy z kandydatem i oddania zadania nie przeprowadzi za ciebie."
+      "a": "AI napisze ogłoszenie, pytania na rozmowę i szkic instrukcji z nagrania, a plan do tego zachęca. Nie zdecyduje za ciebie, które zadania oddać, ile na pomoc przeznaczyć i czy po próbie zostajecie razem. Tu dostajesz kolejność i jedno zadanie North Star w każdym tygodniu, od razu w kalendarzu Planline. Dzięki temu sprawa nie ginie pod bieżącą pracą."
     },
     {
       "q": "Co dokładnie dostaję za 19 zł?",
-      "a": "Płacisz jednorazowo 19 zł. Plan na 12 tygodni trafia od razu do Planline jako zadania rozłożone tydzień po tygodniu, z opisem każdego kroku. Start przypada na najbliższy poniedziałek, a zadania możesz przesuwać. Planline ma 14-dniowy okres próbny bez podawania karty."
+      "a": "Płacisz jednorazowo 19 zł. Plan na 12 tygodni, 55 zadań, trafia od razu do Planline jako zadania rozłożone tydzień po tygodniu, z opisem każdego kroku. Start przypada na najbliższy poniedziałek, a zadania możesz przesuwać. Planline ma 14-dniowy okres próbny bez podawania karty."
     },
     {
       "q": "Szukam asystentki zdalnej, a nie podwykonawcy. Czy plan pasuje?",

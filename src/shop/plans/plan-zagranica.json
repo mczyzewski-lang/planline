@@ -3,13 +3,13 @@
   "path": "/plan-klienci-z-zagranicy",
   "order": 25,
   "category": "Klienci",
-  "title": "Pierwsi klienci z zagranicy",
-  "productName": "Gotowy plan: pierwsi klienci z zagranicy (12 tygodni)",
+  "title": "Pierwsze rozmowy z klientami z zagranicy",
+  "productName": "Gotowy plan: pierwsze rozmowy z klientami z zagranicy (12 tygodni)",
   "head": "Pierwsze rozmowy z klientami",
   "em": "z zagranicy",
-  "start": "Pracujesz dla polskich firm i od dawna myślisz o klientach z zagranicy",
-  "goal": "Oferta po angielsku, 40 kontaktów na jednym rynku i pierwsze rozmowy",
-  "lead": "Dla freelancerów i ekspertów, którzy mają już klientów w Polsce. Przez 12 tygodni wybierasz jeden rynek, przygotowujesz ofertę i profil po angielsku, ustalasz rozliczenia z księgową i prowadzisz pierwsze rozmowy z firmami za granicą.",
+  "start": "Pracujesz dla polskich firm, a do zagranicznej nie poszła żadna wiadomość",
+  "goal": "Oferta po angielsku, 40 wiadomości do firm z jednego rynku i pierwsza rozmowa wideo",
+  "lead": "Klienci z zagranicy są w planach od lat, a wygrywa pilniejsze zlecenie z Polski. Przez 12 tygodni wybierasz jeden rynek, piszesz ofertę po angielsku, ustalasz rozliczenia z księgową i wysyłasz 40 wiadomości. Po pierwszym tygodniu masz wybrany kraj i usługę.",
   "pains": [
     "Wiem, że za granicą płacą lepiej, ale nie wiem, od którego kraju zacząć.",
     "Mój angielski jest w porządku w mailach. Na myśl o rozmowie z klientem robi mi się gorąco.",
@@ -19,7 +19,7 @@
     "Jeden wybrany rynek, jedna usługa i cena podana w walucie klienta.",
     "Oferta na jedną stronę sprawdzona przez osobę znającą ten rynek i profil po angielsku.",
     "Ustalenia z księgową na piśmie: faktura, waluta, płatność. Do tego gotowy wzór faktury po angielsku.",
-    "Co najmniej 40 wysłanych wiadomości, tabela odpowiedzi i przećwiczona rozmowa wideo po angielsku."
+    "40 wiadomości wysłanych do firm z jednego kraju, tabela odpowiedzi i odbyta rozmowa wideo po angielsku."
   ],
   "forWho": [
     "Dla osób, które świadczą usługę zdalnie i mają już choć kilka realizacji dla polskich klientów.",
@@ -45,11 +45,11 @@
     },
     {
       "q": "Mam mało czasu przy obecnych klientach. Ile to zajmuje?",
-      "a": "Około 3-4 godzin w tygodniu. Zadania są krótkie i każde da się zrobić w jednym posiedzeniu. Gdy przyjdzie gorący okres, zrób samo zadanie z gwiazdką i przesuń resztę w kalendarzu na kolejny tydzień."
+      "a": "Około 3-4 godzin w tygodniu, jedno zadanie dziennie. Każde da się zrobić w jednym posiedzeniu. Gdy przyjdzie gorący okres, zrób samo zadanie z gwiazdką i przesuń resztę w kalendarzu. Gdy wypadnie cały tydzień, wracasz do gwiazdki i idziesz dalej od niej."
     },
     {
       "q": "Czym to się różni od poradnika z internetu albo rozmowy z AI?",
-      "a": "AI przetłumaczy ofertę i poprawi gramatykę. Nie wybierze za ciebie rynku, nie napisze do czterdziestu firm i nie usiądzie przed kamerą. Plan ustawia te kroki w kalendarzu po kolei. Planline możesz testować 14 dni bez karty."
+      "a": "AI przetłumaczy ofertę, poprawi gramatykę i napisze pierwszą wersję wiadomości. Korzystaj z tego. Nie zdecyduje za ciebie, na który rynek wchodzisz i co w tym tygodniu jest najważniejsze. Plan daje kolejność i jedno zadanie North Star na tydzień, żeby cel nie zginął między zleceniami. Planline możesz testować 14 dni bez karty."
     }
   ],
   "note": "Plan to lista kroków, a nie porada podatkowa, prawna ani gwarancja zdobycia klienta. Zasady VAT, fakturowania i umów z zagranicznymi firmami ustal z księgową lub doradcą podatkowym dla swojej sytuacji.",

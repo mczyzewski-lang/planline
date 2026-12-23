@@ -5,23 +5,23 @@
     { "angle": "Pytanie", "text": "Co z twojej pracy klient mógłby kupić o drugiej w nocy, bez pisania do ciebie?" },
     { "angle": "Liczba", "text": "15 stron i 2 tygodnie. Tyle ma pierwszy produkt cyfrowy w tym planie." },
     { "angle": "Kontrariański", "text": "Pierwszy produkt cyfrowy ma być mały. Duży zwykle nie wychodzi z folderu „robocze”." },
-    { "angle": "AI nie zrobi tego za ciebie", "text": "AI wygładzi ci każde zdanie w e-booku. Nie wybierze problemu i nie naciśnie „Opublikuj”." },
+    { "angle": "AI pomoże, decyzja twoja", "text": "AI wygładzi każde zdanie w e-booku. Nie wybierze za ciebie problemu ani dnia, w którym produkt jest skończony." },
     { "angle": "North Star", "text": "Jedno zadanie z gwiazdką na ten tydzień: skończyć surową wersję do piątku. Brzydką, ale całą." },
     { "angle": "Tożsamość", "text": "Dla tych, którzy mają w komputerze dziesięć szablonów dla klientów i żadnego na sprzedaż." },
-    { "angle": "Prosto z mostu", "text": "E-book, szablon albo checklista. Plan na 12 tygodni, zadania w kalendarzu, 19 zł." }
+    { "angle": "Prosto z mostu", "text": "E-book, szablon albo checklista w sprzedaży. Plan na 12 tygodni, 54 zadania w kalendarzu, 19 zł jednorazowo." }
   ],
   "ads": [
     {
       "angle": "Problem",
       "primary": "Pierwszy produkt cyfrowy rzadko przegrywa z konkurencją. Zwykle przegrywa z folderem „do dokończenia”.\n\nRozrasta się, dochodzą rozdziały, zmienia się pomysł. Po roku plik jest dłuższy i dalej nie ma go w sprzedaży.\n\nTen plan robi odwrotnie. Jeden problem, jedna forma, najwyżej 15 stron. Surowa wersja w tydzień, test na 3 osobach w drugim. Potem cena, strona sprzedaży, premiera i opinie.\n\n12 tygodni zadań z opisami, od razu w kalendarzu Planline. W każdym tygodniu jedno zadanie z gwiazdką.\n\n19 zł, jednorazowo.",
-      "headline": "Mały produkt, który wychodzi",
+      "headline": "Mały produkt, gotowy i w sprzedaży",
       "description": "Gotowy plan na 12 tygodni",
       "cta": "Zobacz plan"
     },
     {
-      "angle": "AI nie zrobi tego za ciebie",
-      "primary": "Redakcję, nazwę i opis strony zrobisz dziś z AI w jeden wieczór.\n\nTego, co zostaje, żadne narzędzie nie załatwi. Trzeba zapytać klientów, co chcieliby dostać gotowe. Dać niedokończony plik trzem osobom i patrzeć, gdzie się gubią. Powiedzieć cenę na głos. Napisać do 20 osób w dniu premiery.\n\nPlan „Pierwszy produkt cyfrowy” układa te kroki tydzień po tygodniu i oznacza je gwiazdką. Pozostałe zadania są przygotowaniem.\n\nPo zakupie plan na 12 tygodni od razu pojawia się w kalendarzu Planline. 19 zł, jednorazowo. Bez obietnic sprzedaży, z konkretną listą kroków.",
-      "headline": "AI zredaguje. Opublikujesz ty",
+      "angle": "AI pomoże, decyzja twoja",
+      "primary": "Redakcję, nazwę i opis strony AI zrobi za ciebie w jeden wieczór.\n\nDecyzje zostają twoje: który jeden problem rozwiązujesz, co z produktu wycinasz i kiedy mówisz „wersja 1.0, koniec poprawek”. Bez nich plik rośnie i nie wychodzi z folderu.\n\nPlan układa te decyzje tydzień po tygodniu. W każdym tygodniu jedno zadanie North Star z gwiazdką, które przesuwa twój cel. Pozostałe zadania są przygotowaniem.\n\nPo zakupie plan na 12 tygodni od razu pojawia się w kalendarzu Planline. 19 zł, jednorazowo. Bez obietnic sprzedaży, z konkretną listą kroków.",
+      "headline": "Pierwszy produkt cyfrowy w sprzedaży",
       "description": "Plan pierwszego produktu, 19 zł",
       "cta": "Dowiedz się więcej"
     },
@@ -35,10 +35,10 @@
   ],
   "video": [
     { "shot": "Ekran laptopa z folderem pełnym plików o nazwach typu „ebook wersja 7 ostateczna”. Kursor zawisa nad nimi.", "line": "Znasz ten folder." },
-    { "shot": "Mężczyzna w domowym biurze zamyka laptop i sięga po telefon.", "line": "" },
+    { "shot": "Mężczyzna w domowym biurze zamyka laptop i sięga po telefon.", "line": "AI wygładzi tekst. Co wychodzi i kiedy, decydujesz ty." },
     { "shot": "Zbliżenie na telefon: Planline, zadanie z gwiazdką „Skończ surową wersję całego produktu do piątku”.", "line": "Jedno zadanie na ten tydzień." },
     { "shot": "Kawiarnia. Mężczyzna podaje tablet znajomej, ona czyta i wskazuje palcem jedno miejsce.", "line": "Potem trzy osoby i ich uwagi." },
     { "shot": "Wieczór, biurko. Palec naciska klawisz, na ekranie pojawia się opublikowana strona produktu.", "line": "I publikujesz. Mały, ale gotowy." },
-    { "shot": "Ekran telefonu z planem w Planline, kciuk odhacza zadanie z gwiazdką.", "line": "Pierwszy produkt cyfrowy. Plan na 12 tygodni, 19 zł." }
+    { "shot": "Ekran telefonu z planem w Planline, kciuk odhacza zadanie z gwiazdką.", "line": "Pierwszy produkt cyfrowy. 12 tygodni, 19 zł jednorazowo." }
   ]
 }

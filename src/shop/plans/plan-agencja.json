@@ -8,8 +8,8 @@
   "head": "Od freelancera",
   "em": "do małej agencji",
   "start": "Masz więcej zleceń, niż dasz radę wykonać własnymi rękami",
-  "goal": "Projekty klientów realizowane przez podwykonawców pod moim nadzorem",
-  "lead": "Plan dla freelancerów z pełnym kalendarzem. Przez 12 tygodni zamieniasz swoją usługę w pakiet, liczysz marżę, sprawdzasz podwykonawców na płatnych próbach i oddajesz im pierwsze projekty klientów. Kończysz z dwoma projektami prowadzonymi przez zespół.",
+  "goal": "Trzy projekty klientów wykonane przez podwykonawców pod moim nadzorem",
+  "lead": "Kalendarz pełny, a zapytania wciąż przychodzą. W 12 tygodni liczysz marżę, sprawdzasz podwykonawców na płatnych próbach i oddajesz im projekty. Po pierwszym tygodniu masz jedną usługę opisaną jako pakiet. Finał: trzy projekty klientów wykonane przez zespół.",
   "pains": [
     "Odmawiam zleceń albo biorę je i pracuję w weekendy, bo doba się nie rozciąga.",
     "Boję się, że podwykonawca zrobi gorzej i klient odejdzie, więc wszystko robię w pojedynkę.",
@@ -19,7 +19,7 @@
     "Jedna usługa opisana jako pakiet: zakres, etapy, checklista jakości i szablon briefu.",
     "Wyliczona cena i marża na projekt po opłaceniu wykonawcy i twojego czasu prowadzenia.",
     "Dwóch podwykonawców sprawdzonych płatnym zadaniem próbnym, z uzgodnionymi warunkami.",
-    "Dwa projekty klientów wykonane przez zespół i policzone po zakończeniu."
+    "Trzy projekty klientów wykonane przez podwykonawców, z marżą policzoną po każdym."
   ],
   "forWho": [
     "Pracujesz jako freelancer od co najmniej roku i regularnie masz więcej zapytań, niż możesz przyjąć.",
@@ -45,7 +45,7 @@
     },
     {
       "q": "Czym to się różni od poradnika o budowaniu agencji albo rozmowy z ChatGPT?",
-      "a": "Poradnik opisuje model. Tu masz 12 tygodni zadań w kolejności, od wyboru usługi do decyzji, co dalej. AI pomoże napisać brief i ofertę. Nie odda za ciebie projektu klienta w cudze ręce i nie powstrzyma cię przed poprawianiem po nocach."
+      "a": "Poradnik opisuje model. Tu masz 12 tygodni zadań w kolejności, od wyboru usługi do decyzji, co dalej. AI napisze brief, ofertę i wiadomość do kandydata. Nie zdecyduje za ciebie, którą usługę oddać, komu zaufać i czego przestajesz robić własnoręcznie. Te decyzje są w planie zadaniami North Star, po jednym na tydzień."
     },
     {
       "q": "Co dostaję i ile to kosztuje?",

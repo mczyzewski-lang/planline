@@ -18,12 +18,12 @@
       "text": "Do porządku w finansach firmy nie potrzebujesz rozbudowanego arkusza. Potrzebujesz stałego dnia na faktury."
     },
     {
-      "angle": "AI nie zrobi tego za ciebie",
-      "text": "AI napisze przypomnienie o płatności. Do klienta z fakturą miesiąc po terminie dzwonisz ty."
+      "angle": "AI wykona, ty decydujesz",
+      "text": "AI napisze i wyśle przypomnienie o płatności. Ile wypłacasz sobie co miesiąc, ustalasz ty."
     },
     {
       "angle": "North Star",
-      "text": "Jedno zadanie w tym tygodniu: wystaw wszystkie zaległe faktury. Reszta finansów może poczekać do piątku."
+      "text": "Jedno zadanie z gwiazdką na tydzień. W czwartym: wystaw wszystkie zaległe faktury. Reszta mu pomaga."
     },
     {
       "angle": "Historia",
@@ -32,13 +32,17 @@
     {
       "angle": "Koszt zwłoki",
       "text": "Każda niewystawiona faktura to nieoprocentowana pożyczka, której udzielasz klientowi."
+    },
+    {
+      "angle": "Prosto z mostu",
+      "text": "12 tygodni: osobne konto, stała wypłata, dzień na faktury, poduszka i przegląd pięciu liczb."
     }
   ],
   "ads": [
     {
       "angle": "Problem",
       "primary": "Prowadzisz jednoosobową firmę. Księgowa pilnuje deklaracji, a ty pilnujesz klientów.\n\nA kto pilnuje pieniędzy? Firmowe i prywatne są na jednym koncie. Faktury wychodzą, kiedy sobie przypomnisz. Przelew na podatki co miesiąc zaskakuje.\n\nGotowy plan „Porządek w finansach jednoosobowej firmy” rozkłada to na 12 tygodni. Rozdzielasz konta, ustawiasz sobie stałą wypłatę, wprowadzasz dzień fakturowania i przypomnienia, zaczynasz poduszkę, układasz budżet na trzy miesiące.\n\nPlan trafia do kalendarza Planline jako zadania tydzień po tygodniu. 19 zł, jednorazowo.\n\nTo nie jest doradztwo podatkowe ani inwestycyjne. To porządek.",
-      "headline": "Porządek w finansach firmy",
+      "headline": "Wiesz, ile zostaje ci z firmy",
       "description": "Gotowy plan na 12 tygodni w kalendarzu",
       "cta": "Zobacz plan"
     },
@@ -50,9 +54,9 @@
       "cta": "Dowiedz się więcej"
     },
     {
-      "angle": "AI nie zrobi tego za ciebie",
-      "primary": "AI ułoży ci tabelę budżetu i napisze uprzejme przypomnienie o płatności.\n\nNie zadzwoni do klienta, który zalega od miesiąca. Nie powie nowemu klientowi o zaliczce. Nie zdecyduje, ile wypłacasz sobie co miesiąc.\n\nWłaśnie te kroki porządkują finanse małej firmy. W planie „Porządek w finansach jednoosobowej firmy” są rozpisane po jednym na tydzień, razem z przygotowaniem do każdego.\n\n12 tygodni. Zadania w kalendarzu Planline, start w najbliższy poniedziałek.\n\nCena: 19 zł, jednorazowo. Bez porad podatkowych i inwestycyjnych.",
-      "headline": "Tego telefonu AI nie wykona",
+      "angle": "AI wykona, ty decydujesz",
+      "primary": "AI ułoży ci tabelę budżetu. Napisze uprzejme przypomnienie o płatności i samo je wyśle.\n\nNie zdecyduje za ciebie, ile wypłacasz sobie co miesiąc. Nie wybierze, na ile miesięcy ma wystarczyć poduszka ani od czego zacząć porządki. To decyzje o kierunku i należą do ciebie.\n\nW planie „Porządek w finansach jednoosobowej firmy” każdy tydzień ma jedno zadanie North Star, a krótsze zadania obok je przygotowują. Dzięki temu porządek w pieniądzach nie ginie między zleceniami.\n\n12 tygodni. Zadania w kalendarzu Planline, start w najbliższy poniedziałek.\n\nCena: 19 zł, jednorazowo. Bez porad podatkowych i inwestycyjnych.",
+      "headline": "Ile zostaje z firmy? Wiesz co miesiąc",
       "description": "Plan porządkujący finanse firmy",
       "cta": "Zobacz plan"
     }
@@ -75,8 +79,8 @@
       "line": "Jedno zadanie North Star w tygodniu."
     },
     {
-      "shot": "Mężczyzna stoi przy oknie z telefonem przy uchu, bierze oddech i zaczyna mówić.",
-      "line": "AI napisze przypomnienie. Dzwonisz ty."
+      "shot": "Mężczyzna zapisuje na kartce jedną kwotę i datę, podkreśla ją i przypina nad biurkiem. Na laptopie obok gotowa tabela budżetu.",
+      "line": "AI policzy i przypomni. Kwotę wypłaty ustalasz ty."
     },
     {
       "shot": "Ten sam stół, czysty blat, zamknięty laptop. Na ekranie telefonu plan w kalendarzu Planline i logo.",

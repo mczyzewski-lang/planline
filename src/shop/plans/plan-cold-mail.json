@@ -8,17 +8,17 @@
   "head": "Zimne maile,",
   "em": "które umawiają rozmowy",
   "start": "Chcesz pisać do firm, ale nie wiesz, do kogo ani co",
-  "goal": "Stała wysyłka 40 maili tygodniowo i rozmowy z firmami, które odpisały",
-  "lead": "Plan dla osób, które sprzedają usługi firmom i nie chcą czekać, aż klient sam je znajdzie. W 12 tygodni budujesz listę 200 firm, piszesz krótkie maile z follow-upami i wysyłasz je ręcznie, w stałym rytmie.",
+  "goal": "40 maili tygodniowo w stałym rytmie i rozmowa proponowana każdej firmie, która odpisze",
+  "lead": "Zlecenia przychodzą z polecenia albo wcale, bo do firm nie piszesz. W 12 tygodni budujesz listę 200 firm, piszesz mail do 90 słów z dwoma follow-upami i wysyłasz 240 maili ręcznie. Po pierwszym tygodniu masz jedną grupę firm i ofertę w dwóch zdaniach.",
   "pains": [
     "Poszło kiedyś ode mnie 30 maili z ofertą w załączniku. Nie odpisał nikt, więc temat uznaję za zamknięty.",
-    "Nie wiem, skąd wziąć adresy, ile maili wysyłać i czy nie wyląduję w spamie.",
-    "Piszę jednego maila godzinę, a i tak brzmi jak ulotka."
+    "Nie wiadomo, skąd wziąć adresy, ile maili wysyłać i czy wszystko nie skończy w spamie.",
+    "Jeden mail powstaje godzinę, a i tak brzmi jak ulotka."
   ],
   "outcomes": [
     "Lista 200 firm z nazwiskiem osoby decyzyjnej i powodem, dla którego do niej piszesz.",
-    "Sprawdzony mail do 90 słów, dwa follow-upy i gotowe odpowiedzi na typowe reakcje.",
-    "Kilkaset wysłanych maili i tabela z liczbami: wysłane, odpowiedzi, umówione rozmowy.",
+    "Mail do 90 słów poprawiony po pierwszych odpowiedziach, dwa follow-upy i gotowe odpowiedzi na 4 typowe reakcje.",
+    "240 maili wysłanych ręcznie i tabela z liczbami: wysłane, odpowiedzi, umówione rozmowy.",
     "Tygodniowy rozkład wysyłki, który mieści się w 3-4 godzinach obok zleceń."
   ],
   "forWho": [
@@ -41,7 +41,7 @@
     },
     {
       "q": "Czym to się różni od szablonów maili z internetu albo z ChatGPT?",
-      "a": "Szablon to jeden mail. Tu dostajesz kolejność pracy na 12 tygodni: oferta, lista, skrzynka, wysyłka, follow-upy, rozmowy, poprawki. AI pomoże ci wygładzić zdania, ale listy właściwych firm nie wybierze i na odpowiedź klienta nie zareaguje za ciebie."
+      "a": "Szablon to jeden mail, a AI napisze ci ich sto razem z follow-upami. Nie zdecyduje za ciebie, do jakiej grupy firm piszesz, o jaki pierwszy krok prosisz i który wariant zostaje po 200 mailach. Plan daje kolejność na 12 tygodni: oferta, lista, skrzynka, wysyłka, rozmowy, liczby. Co tydzień jedno zadanie North Star pilnuje, żeby wysyłka nie zginęła między zleceniami."
     },
     {
       "q": "Co, jeśli jeden tydzień mi wypadnie?",
@@ -49,7 +49,7 @@
     },
     {
       "q": "Co dokładnie kupuję?",
-      "a": "Plan na 12 tygodni, około 60 zadań z opisami, który po zakupie ląduje w twoim kalendarzu Planline i startuje w najbliższy poniedziałek. Cena to 19 zł, jednorazowo. Planline ma 14 dni okresu próbnego bez karty."
+      "a": "Plan na 12 tygodni, 60 zadań z opisami, który po zakupie ląduje w twoim kalendarzu Planline i startuje w najbliższy poniedziałek. Każdy tydzień otwiera zadanie North Star z gwiazdką. Cena to 19 zł, jednorazowo. Planline ma 14 dni okresu próbnego bez karty."
     }
   ],
   "note": "Plan to lista kroków, nie porada prawna ani gwarancja odpowiedzi czy zleceń. Zanim wyślesz pierwszy mail, sprawdź z prawnikiem zasady wysyłki do firm, w tym RODO i prawo komunikacji elektronicznej. Za sposób i treść wysyłki odpowiadasz ty.",

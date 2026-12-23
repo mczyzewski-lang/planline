@@ -3,17 +3,17 @@
   "path": "/plan-pierwsze-zlecenia",
   "order": 5,
   "category": "Start",
-  "title": "Freelancer: pierwsze płatne zlecenia",
-  "productName": "Gotowy plan: freelancer, pierwsze płatne zlecenia (12 tygodni)",
-  "head": "Pierwsze płatne zlecenie",
-  "em": "zamiast kolejnego kursu",
+  "title": "Freelancer: droga do pierwszego zlecenia",
+  "productName": "Gotowy plan: freelancer, droga do pierwszego zlecenia (12 tygodni)",
+  "head": "Droga do pierwszego zlecenia",
+  "em": "3 próbki, 40 ofert, 12 tygodni",
   "start": "Umiesz coś, za co inni płacą, ale nikt ci jeszcze nie zapłacił",
-  "goal": "Pierwsze płatne zlecenie oddane i opinia od klienta",
-  "lead": "Dla osób, które chcą zacząć zarabiać na własnej umiejętności obok etatu albo studiów. Przez 12 tygodni wybierasz jedną usługę, robisz 3 próbki, wysyłasz oferty i prowadzisz pierwsze zlecenie od wyceny do opinii.",
+  "goal": "Portfolio z 3 próbkami, 40 wysłanych ofert i gotowa ścieżka pierwszego zlecenia",
+  "lead": "Miesiące nauki, a nadal nie wiadomo, czy ktoś zapłaci. Ten plan to sprawdza: jedna usługa, 3 próbki dla prawdziwych firm, co najmniej 40 ofert, zlecenie od wyceny do opinii. Po pierwszym tygodniu masz usługę zapisaną jednym zdaniem. 3-5 godzin tygodniowo.",
   "pains": [
-    "Uczę się od miesięcy, a dalej nie wiem, czy ktoś mi za to zapłaci.",
-    "Nie mam portfolio, więc nie wysyłam ofert. Nie mam zleceń, więc nie mam portfolio.",
-    "Nie wiem, ile wziąć ani do kogo napisać, więc poprawiam logo i nazwę."
+    "Miesiące nauki i kolejny kurs, a dalej nie wiadomo, czy ktoś za to zapłaci.",
+    "Bez portfolio nie idą oferty. Bez zleceń nie ma portfolio. I tak w kółko.",
+    "Nie wiadomo, ile wziąć ani do kogo napisać, więc czas idzie na logo i nazwę."
   ],
   "outcomes": [
     "Jedna usługa z zakresem i ceną, którą umiesz podać bez tłumaczenia się.",
@@ -33,7 +33,7 @@
   "faq": [
     {
       "q": "Co dokładnie dostaję za 19 zł?",
-      "a": "Plan na 12 tygodni, który od razu po zakupie trafia do Planline jako zadania w kalendarzu. Każdy tydzień ma jedno zadanie North Star i kilka zadań pomocniczych z opisem, jak je zrobić. Płacisz raz. Plan startuje w najbliższy poniedziałek."
+      "a": "Plan na 12 tygodni, który od razu po zakupie trafia do Planline jako 58 zadań w kalendarzu, jedno na dzień. Każdy tydzień ma jedno zadanie North Star i kilka zadań pomocniczych z opisem, jak je zrobić. Płacisz raz. Plan startuje w najbliższy poniedziałek."
     },
     {
       "q": "Pracuję na etacie. Zmieszczę to w tygodniu?",
@@ -41,7 +41,7 @@
     },
     {
       "q": "Czym to się różni od darmowej checklisty albo pytania do ChatGPT?",
-      "a": "Lista mówi, co warto zrobić. Tutaj zadania stoją w kalendarzu w konkretnych tygodniach i widzisz, które jedno jest najważniejsze. AI pomoże ci napisać ofertę. Nie wybierze za ciebie usługi, nie wyśle wiadomości i nie odbędzie rozmowy z klientem."
+      "a": "Listę kroków znajdziesz za darmo, AI też ją napisze. Tu dostajesz kolejność i jedno zadanie North Star na tydzień, od razu w kalendarzu. AI napisze za ciebie ofertę i wiadomość do firmy. Co chcesz sprzedawać i do czego zmierzasz, decydujesz ty. Plan pilnuje, żeby ten cel nie zginął między etatem, nauką i kolejnym kursem."
     },
     {
       "q": "Czy plan pasuje do mojej branży?",

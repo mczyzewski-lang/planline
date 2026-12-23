@@ -5,11 +5,11 @@
   "category": "Skupienie",
   "title": "AI w jednoosobowej firmie",
   "productName": "Gotowy plan: AI w jednoosobowej firmie (12 tygodni)",
-  "head": "AI przygotuje.",
-  "em": "Ty decydujesz.",
+  "head": "AI pisze maile i oferty.",
+  "em": "Ty decydujesz, co ważne.",
   "start": "Używasz AI od czasu do czasu i nie widzisz, żeby coś dawało",
-  "goal": "AI na stałe w przygotowaniu pracy, a twój czas w rozmowach z klientami",
-  "lead": "Dla osób, które prowadzą firmę w pojedynkę. Przez 12 tygodni oddajesz AI maile, notatki, szkice ofert i research, a zasady poufności ustalasz na początku. Kończysz z własnymi promptami i jasną granicą: decyzje, rozmowy i sprzedaż zostają przy tobie.",
+  "goal": "AI na stałe w mailach, notatkach i ofertach, a kierunek i decyzje u mnie",
+  "lead": "Pytasz AI raz na parę dni, dostajesz ogólniki i dalej piszesz ręcznie. Po pierwszym tygodniu masz jedną stronę: co oddajesz AI, a co zostaje u ciebie. W 12 tygodni przenosisz na AI maile, notatki, oferty i research. O kierunku i priorytetach decydujesz ty.",
   "pains": [
     "Pytam AI o coś raz na parę dni, dostaję ogólniki i wracam do pisania wszystkiego ręcznie.",
     "Nie wiem, czy wolno mi wklejać tam dane klientów, więc na wszelki wypadek nie używam do niczego ważnego.",
@@ -18,7 +18,7 @@
   "outcomes": [
     "Lista zadań oddanych AI i lista tych, które zostają przy tobie, na jednej stronie.",
     "Spisane zasady poufności: czego nie wklejasz, jak usuwasz dane klientów, co wynika z twoich umów.",
-    "Opis twojej firmy i stylu oraz 8 sprawdzonych promptów do maili, notatek, ofert i researchu.",
+    "Opis twojej firmy i stylu oraz co najmniej 8 własnych promptów przetestowanych na prawdziwych mailach, notatkach i ofertach.",
     "Policzony odzyskany czas i stały blok w kalendarzu na rozmowy z klientami."
   ],
   "forWho": [
@@ -28,7 +28,7 @@
   ],
   "notFor": [
     "Nie dla ciebie, jeśli szukasz kursu programowania, automatyzacji i łączenia systemów. Tu pracujesz w zwykłym oknie rozmowy z AI.",
-    "Nie dla ciebie, jeśli liczysz, że AI będzie sprzedawać i rozmawiać z klientami zamiast ciebie. Plan zakłada coś odwrotnego."
+    "Nie dla ciebie, jeśli chcesz oddać AI także rozmowy sprzedażowe i decyzje o cenie. W tym planie zostawiasz je przy sobie z wyboru."
   ],
   "faq": [
     {
@@ -40,8 +40,8 @@
       "a": "Temu poświęcony jest cały drugi tydzień, zanim cokolwiek wkleisz. Sprawdzasz zapisy o poufności w swoich umowach, ustawienia narzędzia i uczysz się usuwać dane osobowe z tekstu. Plan pokazuje, o co zapytać i co sprawdzić. Nie jest poradą prawną, więc przy wątpliwościach pytasz prawnika albo inspektora ochrony danych."
     },
     {
-      "q": "Czym to się różni od darmowej listy promptów?",
-      "a": "Lista promptów jest pisana dla wszystkich, więc daje teksty jak dla wszystkich. Tutaj budujesz własne: z opisem twojej firmy, twoim stylem i przykładami twoich maili. Do tego 60 zadań leży w kalendarzu tydzień po tygodniu i każde kończy się czymś użytym w prawdziwej pracy, a nie w ćwiczeniu."
+      "q": "Czym to się różni od darmowej listy promptów albo planu ułożonego przez AI?",
+      "a": "Lista promptów jest pisana dla wszystkich, więc daje teksty jak dla wszystkich. Tutaj budujesz własne: z opisem twojej firmy, twoim stylem i przykładami twoich maili. AI wykona dużo, ale nie zdecyduje za ciebie, co jest ważne. Dlatego 60 zadań leży w kalendarzu w ustalonej kolejności, a jedno zadanie North Star na tydzień pilnuje twojego celu."
     },
     {
       "q": "Nie mam czasu. Ile to zajmuje?",
@@ -49,7 +49,7 @@
     },
     {
       "q": "Co dokładnie dostaję za 19 zł?",
-      "a": "Plan na 12 tygodni: 60 zadań z opisami, w tym 12 zadań North Star, które wykonujesz osobiście. Płacisz jednorazowo 19 zł, plan od razu trafia do Planline jako zadania w kalendarzu i startuje w najbliższy poniedziałek. Planline ma okres próbny 14 dni bez karty."
+      "a": "Plan na 12 tygodni: 60 zadań z opisami, w tym 12 zadań North Star, po jednym na tydzień. Płacisz jednorazowo 19 zł, plan od razu trafia do Planline jako zadania w kalendarzu i startuje w najbliższy poniedziałek. Planline ma okres próbny 14 dni bez karty."
     }
   ],
   "note": "Plan to lista kroków, a nie porada prawna ani gwarancja wyniku. Zanim użyjesz AI na danych klientów, sprawdź swoje umowy, zasady RODO i warunki narzędzia, a w razie wątpliwości zapytaj prawnika. Teksty i fakty od AI zawsze sprawdzasz osobiście i ty za nie odpowiadasz.",
@@ -126,7 +126,7 @@
         { "t": "Wyślij ofertę z własną ceną, zakresem i terminem", "star": true, "d": "Szkielet masz z zeszłego tygodnia. Wpisz cenę, zakres i termin, a w pierwszym akapicie użyj dwóch zdań klienta z rozmowy. Przeczytaj na głos i zatrzymaj się przy każdej kwocie i obietnicy. Wyślij dziś i wpisz w kalendarz telefon za trzy dni." },
         { "t": "Zapisz ofertę jako szablon z promptem", "d": "Usuń dane klienta, zostaw układ i dopisz prompt, którym powstał szkic. Kolejna oferta zajmie wyraźnie mniej czasu i da się ją wysłać w dniu rozmowy." },
         { "t": "Wypisz trzy pytania na telefon w sprawie oferty", "d": "Pytania otwarte, na przykład co w ofercie jest niejasne i od czego zależy decyzja. Możesz ułożyć je z AI, ale na rozmowie mówisz z głowy. Zajmuje to 15 minut." },
-        { "t": "Zadzwoń trzy dni po wysyłce i zapytaj, co jest niejasne", "d": "Krótki telefon, bez nacisku na decyzję. Zadaj przygotowane pytania i słuchaj odpowiedzi. Tej rozmowy nie zastąpi wiadomość z automatu ani przypomnienie pisane przez AI." },
+        { "t": "Zadzwoń trzy dni po wysyłce i zapytaj, co jest niejasne", "d": "Krótki telefon, bez nacisku na decyzję. Zadaj przygotowane pytania i słuchaj odpowiedzi. Rozmowę zostawiasz sobie z wyboru: w niej usłyszysz, co dla klienta jest naprawdę ważne." },
         { "t": "Ustal następny krok po rozmowie o ofercie", "d": "Zaraz po telefonie zapisz, co ustaliliście: poprawka oferty, termin decyzji albo rezygnacja. Wyślij klientowi dwa zdania potwierdzenia. Poprawkę oferty zrób tego samego dnia." }
       ]
     },

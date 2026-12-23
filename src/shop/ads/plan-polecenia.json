@@ -5,30 +5,31 @@
     { "angle": "Pytanie", "text": "Skoro tylu klientów przychodzi z polecenia, to ile próśb o polecenie padło w tym miesiącu?" },
     { "angle": "Liczba", "text": "15 próśb o polecenie, 5 próśb o opinię, 5 rozmów z partnerami. Tyle jest do zrobienia w tym planie przez 12 tygodni." },
     { "angle": "Kontrariański", "text": "Polecenia nie biorą się z samej dobrej roboty. Zadowolony klient po prostu nie wie, że szukasz kolejnych." },
-    { "angle": "AI nie zrobi tego za ciebie", "text": "AI napisze ładną prośbę o polecenie. Do klienta po półrocznej współpracy trzeba zadzwonić osobiście." },
-    { "angle": "North Star", "text": "Jedno zadanie z gwiazdką w tym tygodniu: poprosić 5 zadowolonych klientów o polecenie. Reszta może poczekać." },
+    { "angle": "AI i twoja decyzja", "text": "AI ułoży prośbę o polecenie w minutę. Kogo prosisz i jakich klientów chcesz dostawać, ustalasz ty." },
+    { "angle": "North Star", "text": "Zadanie z gwiazdką w czwartym tygodniu: poprosić 5 zadowolonych klientów o polecenie. Reszta je przygotowuje." },
+    { "angle": "Prosto z mostu", "text": "Plan na 12 tygodni: zdanie „kogo mi polecać”, prośby, opinie, 5 rozmów z partnerami. 19 zł jednorazowo." },
     { "angle": "Historia", "text": "Dobra robota, zadowolony klient, faktura, koniec. I tak przy każdym zleceniu, bez jednego pytania na koniec." },
     { "angle": "Tożsamość", "text": "Dla tych, którzy wolą rozmowę z kimś poleconym niż kolejną kampanię reklamową do nieznajomych." }
   ],
   "ads": [
     {
       "angle": "Problem",
-      "primary": "Polecenia to u wielu usługodawców najlepsze źródło klientów. I jedyne, nad którym nikt nie pracuje.\n\nPrzychodzą, kiedy chcą. Od ludzi, którym nikt nie podziękował. Często z opisem, który niewiele ma wspólnego z tym, co naprawdę robisz.\n\nGotowy plan „Klienci z poleceń, nie z przypadku” zamienia to w zwykłą, zaplanowaną pracę. Zdanie „kogo mi polecać”, prośby w dobrym momencie, opinie, partnerzy, podziękowania.\n\n12 tygodni zadań, od razu w kalendarzu Planline. Kosztuje 19 zł, jednorazowo.",
-      "headline": "Polecenia, o które umiesz poprosić",
+      "primary": "Polecenia to u wielu usługodawców najlepsze źródło klientów. I jedyne, nad którym nikt nie pracuje.\n\nPrzychodzą, kiedy chcą. Od ludzi, którym nikt nie podziękował. Często z opisem, który niewiele ma wspólnego z tym, co naprawdę robisz.\n\nGotowy plan „Polecenia z planu, nie z przypadku” zamienia to w zwykłą, zaplanowaną pracę. Zdanie „kogo mi polecać”, prośby w dobrym momencie, opinie, partnerzy, podziękowania. Słowa pomoże ułożyć AI. Kogo prosisz i jakich klientów szukasz, ustalasz ty.\n\n12 tygodni zadań, od razu w kalendarzu Planline. Kosztuje 19 zł, jednorazowo.",
+      "headline": "Polecenia z planu, nie z przypadku",
       "description": "Gotowy plan na 12 tygodni. 19 zł jednorazowo.",
       "cta": "Zobacz plan"
     },
     {
       "angle": "Wstyd przed proszeniem",
-      "primary": "Prośba o polecenie wielu osobom nie przechodzi przez gardło. Wydaje się, że to przyznanie się do braku zleceń.\n\nKlient widzi to inaczej. Jest zadowolony, chętnie by pomógł, tylko nie wie, kogo szukasz. Jedno konkretne zdanie w dobrym momencie załatwia sprawę.\n\nTen plan daje ci to zdanie, moment i kolejność. W drugim tygodniu ćwiczysz prośbę na jednym życzliwym kliencie. W czwartym prosisz pięciu. W dziesiątym prośba jest już częścią zakończenia każdego zlecenia.\n\n12 tygodni, ponad 50 zadań w twoim kalendarzu Planline. 19 zł, płatne raz.",
-      "headline": "Jak prosić i nie czuć się głupio",
+      "primary": "Prośba o polecenie wielu osobom nie przechodzi przez gardło. Wydaje się, że to przyznanie się do braku zleceń.\n\nKlient widzi to inaczej. Jest zadowolony, chętnie by pomógł, tylko nie wie, kogo szukasz. Jedno konkretne zdanie w dobrym momencie załatwia sprawę.\n\nTen plan daje ci to zdanie, moment i kolejność. W drugim tygodniu ćwiczysz prośbę na jednym życzliwym kliencie. W czwartym prosisz pięciu. W dziesiątym prośba jest już częścią zakończenia każdego zlecenia.\n\n12 tygodni, 60 zadań w twoim kalendarzu Planline. 19 zł, płatne raz.",
+      "headline": "Prosisz o polecenia bez skrępowania",
       "description": "12 tygodni zadań w kalendarzu Planline.",
       "cta": "Dowiedz się więcej"
     },
     {
       "angle": "Partnerzy",
-      "primary": "Księgowa zna prawnika. Grafik zna drukarnię. Ktoś obsługuje twoich klientów tuż przed tobą albo zaraz po tobie.\n\nTacy ludzie mogą polecać cię co miesiąc, jeśli wiedzą, kiedy o tobie wspomnieć. Zwykle nie wiedzą, bo nikt im tego nie powiedział.\n\nW planie „Klienci z poleceń, nie z przypadku” trzy tygodnie są tylko o partnerach: lista zawodów, zaproszenia, rozmowy, kartka „kiedy mnie polecić” i zasada, że pierwszy polecasz ty.\n\nCały plan to 12 tygodni, jedno najważniejsze zadanie w każdym. 19 zł jednorazowo, zadania od razu w Planline.",
-      "headline": "Partnerzy, którzy o tobie pamiętają",
+      "primary": "Księgowa zna prawnika. Grafik zna drukarnię. Ktoś obsługuje twoich klientów tuż przed tobą albo zaraz po tobie.\n\nTacy ludzie chętniej o tobie wspomną, jeśli wiedzą kiedy. Zwykle nie wiedzą, bo nikt im tego nie powiedział.\n\nW planie „Polecenia z planu, nie z przypadku” trzy tygodnie są tylko o partnerach: lista zawodów, zaproszenia, rozmowy, kartka „kiedy mnie polecić” i zasada, że pierwszy polecasz ty.\n\nCały plan to 12 tygodni, jedno najważniejsze zadanie w każdym. 19 zł jednorazowo, zadania od razu w Planline.",
+      "headline": "Polecenia od partnerów: 5 rozmów",
       "description": "Plan poleceń na 12 tygodni. Start w poniedziałek.",
       "cta": "Kup teraz"
     }
@@ -36,9 +37,9 @@
   "video": [
     { "shot": "Pracownia, popołudnie. Kobieta wystawia fakturę, zamyka laptop, zlecenie skończone.", "line": "Dobra robota. Zadowolony klient. I koniec." },
     { "shot": "Zbliżenie na telefon z otwartym kontaktem klienta. Kciuk zawisa nad zieloną słuchawką.", "line": "Jedno pytanie, którego prawie nikt nie zadaje." },
-    { "shot": "Ekran Planline: tydzień z zadaniem z gwiazdką „Poproś 5 zadowolonych klientów o polecenie”.", "line": "Co tydzień jedno zadanie, które naprawdę coś zmienia." },
-    { "shot": "Kobieta rozmawia przez telefon przy oknie, uśmiecha się, zapisuje nazwisko na kartce.", "line": "AI pomoże ułożyć słowa. Zadzwonić trzeba samemu." },
+    { "shot": "Ekran Planline: tydzień z zadaniem z gwiazdką „Poproś 5 zadowolonych klientów o polecenie”.", "line": "Co tydzień jedno zadanie, które przesuwa twój cel." },
+    { "shot": "Kobieta rozmawia przez telefon przy oknie, uśmiecha się, zapisuje nazwisko na kartce.", "line": "Słowa ułoży AI. Kogo prosisz i o kogo, wybierasz ty." },
     { "shot": "Kawiarnia. Dwie osoby przy stoliku, jedna przesuwa drugiej kartkę, podają sobie ręce.", "line": "Klienci, opinie, partnerzy. Po kolei." },
-    { "shot": "Telefon na biurku z planem „Klienci z poleceń” i odhaczonym zadaniem tygodnia.", "line": "Gotowy plan na 12 tygodni. 19 zł, od razu w kalendarzu." }
+    { "shot": "Telefon na biurku z planem „Polecenia z planu” i odhaczonym zadaniem tygodnia.", "line": "Gotowy plan na 12 tygodni. 19 zł jednorazowo, od razu w kalendarzu." }
   ]
 }

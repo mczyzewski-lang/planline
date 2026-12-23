@@ -3,13 +3,13 @@
   "path": "/plan-case-study",
   "order": 26,
   "category": "Klienci",
-  "title": "Dowody, które sprzedają: opinie i case studies",
-  "productName": "Gotowy plan: dowody, które sprzedają, opinie i case studies (12 tygodni)",
+  "title": "Opinie i 3 case studies w twojej ofercie",
+  "productName": "Gotowy plan: opinie i 3 case studies w twojej ofercie (12 tygodni)",
   "head": "Niech zadowoleni klienci",
   "em": "mówią za ciebie",
   "start": "Masz zadowolonych klientów, ale na stronie i w ofercie tego nie widać",
   "goal": "Trzy case studies i opinie klientów w ofercie, na stronie i w rozmowach",
-  "lead": "Dla usługodawców i ekspertów, którzy mają za sobą dobre realizacje. Przez 12 tygodni prosisz klientów o opinie, spisujesz 3 case studies za ich zgodą i wstawiasz je tam, gdzie nowy klient się waha: na stronę, do oferty i do rozmowy.",
+  "lead": "Klienci chwalą cię w mailach, a nowy klient widzi tylko twoje zapewnienia. Przez 12 tygodni prosisz o opinie, spisujesz 3 case studies za zgodą klientów i wstawiasz je na stronę, do oferty i do rozmów. Po pierwszym tygodniu masz wybranych trzech klientów.",
   "pains": [
     "Klienci chwalą mnie w mailach i przez telefon, ale nigdzie tego nie widać.",
     "Głupio mi prosić o opinię. Mam wrażenie, że się narzucam.",
@@ -45,11 +45,11 @@
     },
     {
       "q": "Nie mogę po prostu poprosić AI o napisanie case study?",
-      "a": "AI pomoże zredagować tekst z twoich notatek. Nie zadzwoni do klienta, nie zapyta, co się u niego zmieniło, i nie dostanie od niego zgody. Bez tego zostaje ładnie napisana historia, której nikt nie potwierdził."
+      "a": "Możesz i warto. AI napisze szkic z twoich notatek, ułoży pytania do rozmowy i skróci opinię. Nie zdecyduje za ciebie, którzy klienci i które historie są najważniejsze dla twojej oferty. Plan daje kolejność i jedno zadanie North Star na tydzień, żeby zbieranie dowodów nie przegrywało z bieżącymi projektami."
     },
     {
       "q": "Ile czasu to zajmuje i co, jeśli wypadnę z rytmu?",
-      "a": "Około 2-4 godzin tygodniowo. Najdłuższe zadania to rozmowy z klientami po 30 minut. Gdy tydzień się nie uda, zrób tylko zadanie z gwiazdką i przesuń pozostałe w kalendarzu. Planline możesz wypróbować przez 14 dni bez karty."
+      "a": "Około 2-4 godzin tygodniowo, jedno zadanie dziennie. Najdłuższe zadania to rozmowy z klientami po 30 minut. Gdy tydzień się nie uda, zrób tylko zadanie z gwiazdką i przesuń pozostałe w kalendarzu. Planline możesz wypróbować przez 14 dni bez karty."
     }
   ],
   "note": "Plan to lista kroków, a nie gwarancja sprzedaży ani porada prawna. Publikuj wyłącznie prawdziwe opinie i dane, na które klient wyraźnie się zgodził. Przy umowach o poufności i danych osobowych zapytaj prawnika.",

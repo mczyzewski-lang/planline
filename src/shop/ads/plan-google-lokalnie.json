@@ -5,10 +5,12 @@
     { "angle": "Pytanie", "text": "Kiedy ostatnio ktoś wystawił twojej firmie opinię w Google? W tym miesiącu czy dwa lata temu?" },
     { "angle": "Liczba", "text": "20 próśb o opinię, 30 zdjęć z pracy, 5 lokalnych fraz. Tyle porządków w Google na 12 tygodni." },
     { "angle": "Kontrariański", "text": "Na start nie potrzebujesz reklam w Google. Najpierw wizytówka, w której wszystko się zgadza." },
-    { "angle": "AI nie zrobi tego za ciebie", "text": "AI napisze opis firmy. Nie poprosi klienta o opinię i nie zrobi zdjęcia skończonej łazienki." },
+    { "angle": "AI pomoże, kierunek twój", "text": "AI napisze opis firmy i prośbę o opinię. Nie zdecyduje za ciebie, czy w tym tygodniu ważniejsze są opinie, czy strona." },
     { "angle": "North Star", "text": "Jedno zadanie na tydzień. W tym: poproś 10 zadowolonych klientów o opinię. Reszta może poczekać." },
     { "angle": "Historia", "text": "Robota skończona, klient zadowolony, narzędzia spakowane. I znowu nikt nie poprosił o opinię." },
-    { "angle": "Prosto z mostu", "text": "Gotowy plan: klienci lokalni z Google. 12 tygodni zadań w kalendarzu za 19 zł." }
+    { "angle": "Prosto z mostu", "text": "Gotowy plan: klienci lokalni z Google. 12 tygodni zadań w kalendarzu, 19 zł jednorazowo." },
+    { "angle": "Koszt zwłoki", "text": "Wizytówka założona lata temu dalej pokazuje stare godziny i stary numer. Ktoś właśnie pod niego dzwoni." },
+    { "angle": "Pierwszy tydzień", "text": "Tydzień 1: przejmujesz wizytówkę Google i zaczynasz weryfikację. Od tego momentu to ty decydujesz, co w niej widać." }
   ],
   "ads": [
     {
@@ -19,10 +21,10 @@
       "cta": "Zobacz plan"
     },
     {
-      "angle": "AI nie zrobi tego za ciebie",
-      "primary": "Opis firmy do wizytówki Google możesz dziś wygenerować w minutę. To akurat najmniejsza część roboty.\n\nNikt za ciebie nie poprosi klienta o opinię, kiedy stoi zadowolony w drzwiach. Nikt nie zrobi zdjęcia przed spakowaniem narzędzi. Nikt nie oddzwoni na nieodebrany telefon w ciągu godziny.\n\nTo drobne rzeczy. Robione co tydzień sprawiają, że firmę widać w okolicy.\n\nGotowy plan na 12 tygodni podaje je po kolei, jako zadania w kalendarzu Planline. W każdym tygodniu jedno zadanie North Star.\n\n19 zł, jednorazowo. Start w najbliższy poniedziałek.",
-      "headline": "Opinii nie poprosi za ciebie AI",
-      "description": "12 tygodni małych kroków w kalendarzu",
+      "angle": "AI pomoże, kierunek twój",
+      "primary": "Opis firmy do wizytówki Google, wzór prośby o opinię, treść prostej strony. To wszystko AI napisze dziś w kilka minut.\n\nNie zdecyduje za ciebie o jednym: co w tym tygodniu jest najważniejsze. Opinie, zdjęcia czy strona. Bez tej decyzji lista rośnie, a wizytówka stoi w miejscu.\n\nGotowy plan „Klienci lokalni z Google” ustawia kolejność na 12 tygodni. W każdym tygodniu jedno zadanie North Star, które przesuwa cel, i kilka pomocniczych. Wszystko od razu w kalendarzu Planline.\n\n19 zł, jednorazowo. Start w najbliższy poniedziałek.",
+      "headline": "Widoczność w Google: co najpierw",
+      "description": "12 tygodni, jedno zadanie North Star co tydzień",
       "cta": "Dowiedz się więcej"
     },
     {
@@ -37,8 +39,8 @@
     { "shot": "Ulica małego miasta o poranku. Ręka trzyma telefon z otwartą mapą i trzema firmami na liście.", "line": "Ktoś właśnie szuka tego, co robisz." },
     { "shot": "Warsztat. Fachowiec wyciera ręce, patrzy na telefon z wizytówką bez zdjęć i z dwiema starymi opiniami.", "line": "Co widzi, kiedy trafia na ciebie?" },
     { "shot": "Skończona realizacja. Fachowiec robi telefonem zdjęcie, zanim spakuje narzędzia.", "line": "Tydzień 3: zdjęcia z prawdziwej pracy." },
-    { "shot": "Drzwi mieszkania. Zadowolona klientka podaje rękę, fachowiec pokazuje jej kod QR na telefonie.", "line": "Tydzień 4: poproś o opinię. Tego nikt nie zrobi za ciebie." },
-    { "shot": "Kabina auta. Telefon z kalendarzem Planline, palec odhacza zadanie z gwiazdką.", "line": "Jedno najważniejsze zadanie w tygodniu." },
-    { "shot": "Telefon dzwoni na desce rozdzielczej, fachowiec odbiera z uśmiechem.", "line": "Klienci lokalni z Google. Plan na 12 tygodni, 19 zł." }
+    { "shot": "Drzwi mieszkania. Zadowolona klientka podaje rękę, fachowiec pokazuje jej kod QR na telefonie.", "line": "Tydzień 4: North Star to prośba o opinię do 10 klientów." },
+    { "shot": "Kabina auta. Telefon z kalendarzem Planline, palec odhacza zadanie z gwiazdką.", "line": "AI napisze teksty. Co jest ważne w tym tygodniu, wybierasz ty." },
+    { "shot": "Fachowiec chowa telefon do kieszeni i wraca do pracy. Na ekranie przez chwilę widać plan tygodnia.", "line": "Klienci lokalni z Google. Plan na 12 tygodni, 19 zł jednorazowo." }
   ]
 }

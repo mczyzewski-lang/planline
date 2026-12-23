@@ -3,26 +3,26 @@
   "path": "/plan-podwyzka-cen",
   "order": 11,
   "category": "Oferta i ceny",
-  "title": "Podnieś ceny bez utraty klientów",
-  "productName": "Gotowy plan: podnieś ceny bez utraty klientów (12 tygodni)",
+  "title": "Podnieś ceny z planem na każdą rozmowę",
+  "productName": "Gotowy plan: podnieś ceny z planem na każdą rozmowę (12 tygodni)",
   "head": "Podnieś ceny",
-  "em": "bez utraty klientów",
+  "em": "z planem na każdą rozmowę",
   "start": "Od lat masz te same stawki i boisz się je ruszyć",
   "goal": "Nowy cennik wdrożony u obecnych klientów i podawany nowym",
-  "lead": "Plan dla freelancerów i jednoosobowych firm, które od dawna pracują na starych stawkach. Przez 12 tygodni liczysz swoją realną stawkę, układasz nowy cennik i przeprowadzasz rozmowy z klientami w ustalonej kolejności. Bez zgadywania, od czego zacząć.",
+  "lead": "Koszty rosną co roku, a stawka u stałych klientów stoi. Ten plan prowadzi do nowego cennika: najpierw liczby, potem cennik z datą, na końcu rozmowy, od najłatwiejszej. Po pierwszym tygodniu znasz swoją realną stawkę za godzinę. 2-4 godziny tygodniowo.",
   "pains": [
-    "Koszty rosną co roku, a moja stawka stoi w miejscu od trzech lat.",
-    "Wiem, że pora podnieść ceny, ale nie wiem, jak to powiedzieć stałym klientom.",
-    "Nowym klientom podaję starą cenę, bo głupio mi, że stali płacą mniej."
+    "Koszty rosną co roku, a stawka stoi w miejscu od trzech lat.",
+    "Pora podnieść ceny, tylko nie wiadomo, jak to powiedzieć stałym klientom.",
+    "Nowi klienci dostają starą cenę, bo głupio, że stali płacą mniej."
   ],
   "outcomes": [
     "Policzona realna stawka za godzinę i stawka minimalna, poniżej której nie pracujesz.",
     "Nowy cennik z datą wejścia w życie i osobną decyzją dla każdego klienta.",
-    "Wszyscy obecni klienci poinformowani o nowej cenie, z ustaleniami potwierdzonymi na piśmie.",
+    "Każdy obecny klient poinformowany o nowej cenie i dacie, z potwierdzeniem wysłanym na piśmie.",
     "Nowe ceny w szablonach wycen, na stronie i na pierwszych fakturach."
   ],
   "forWho": [
-    "Dla osób, które mają stałych klientów i nie zmieniały stawek od roku lub dłużej.",
+    "Dla freelancerów i jednoosobowych firm usługowych z dowolnej branży, ze stałymi klientami i tą samą stawką od roku lub dłużej.",
     "Dla tych, którzy pracują dużo, a po opłaceniu ZUS-u i podatków zostaje im za mało.",
     "Dla osób, które odkładają rozmowę o cenie, bo nie wiedzą, jak ją zacząć."
   ],
@@ -33,7 +33,7 @@
   "faq": [
     {
       "q": "Co dokładnie dostaję?",
-      "a": "Plan na 12 tygodni rozpisany na konkretne zadania z opisami. Po zakupie od razu pojawia się w twoim kalendarzu w Planline. W każdym tygodniu jedno zadanie ma gwiazdkę North Star. Reszta zadań mu pomaga. Cena to 19 zł, płacisz raz."
+      "a": "Plan na 12 tygodni rozpisany na 58 zadań z opisami, jedno na dzień. Po zakupie od razu pojawia się w twoim kalendarzu w Planline. W każdym tygodniu jedno zadanie ma gwiazdkę North Star. Reszta zadań mu pomaga. Cena to 19 zł, płacisz raz."
     },
     {
       "q": "Czy naprawdę nie stracę żadnego klienta?",
@@ -49,7 +49,7 @@
     },
     {
       "q": "Czym to się różni od artykułu o podnoszeniu cen albo porady z AI?",
-      "a": "Artykuł przeczytasz i odłożysz. Tu każde zadanie ma swój tydzień w kalendarzu. AI pomoże ułożyć wiadomość do klienta, ale rozmowę z największym klientem przeprowadzasz ty. Planline możesz testować 14 dni bez karty."
+      "a": "Artykuł i porada z AI powiedzą, co warto zrobić. Tu dostajesz kolejność i jedno zadanie North Star na tydzień, od razu w kalendarzu. AI napisze za ciebie wiadomość o zmianie cen. O ile podnieść, komu i gdzie jest granica ustępstw, decydujesz ty. Plan pilnuje, żeby ta decyzja nie zginęła w bieżących zleceniach. Planline możesz testować 14 dni bez karty."
     }
   ],
   "note": "Plan to lista kroków, a nie porada prawna, podatkowa ani finansowa. Nie gwarantuje, że wszyscy klienci zaakceptują nowe ceny. Zanim zmienisz warunki trwającej umowy, sprawdź jej zapisy, a w razie wątpliwości zapytaj prawnika.",

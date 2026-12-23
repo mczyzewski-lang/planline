@@ -5,7 +5,8 @@
     { "angle": "Pytanie", "text": "Kiedy ostatnio zmieniła się cena u klienta, z którym pracujesz od lat?" },
     { "angle": "Liczba", "text": "Podziel przychód z trzech miesięcy przez wszystkie przepracowane godziny. Ta liczba bywa niemiłą niespodzianką." },
     { "angle": "Kontrariański", "text": "Mail „od stycznia nowe ceny” wysłany do wszystkich naraz to najprostszy sposób, żeby podwyżka się nie udała." },
-    { "angle": "AI nie zrobi tego za ciebie", "text": "AI ułoży ci wiadomość o podwyżce. Rozmowy z największym klientem za ciebie nie przeprowadzi." },
+    { "angle": "AI pomoże, kierunek twój", "text": "AI ułoży ci wiadomość o podwyżce. O ile podnieść i komu powiedzieć najpierw, decydujesz ty." },
+    { "angle": "Prosto z mostu", "text": "Plan podwyżki cen: 12 tygodni, 58 zadań w kalendarzu. 19 zł jednorazowo." },
     { "angle": "North Star", "text": "W tym tygodniu jedno zadanie: powiedzieć o nowej cenie dwóm klientom. Reszta zadań temu pomaga." },
     { "angle": "Koszt zwłoki", "text": "Każdy miesiąc na starej stawce to faktura, której różnicy już nie odzyskasz." },
     { "angle": "Historia", "text": "Trzy lata ta sama stawka. Potem jedna tabela, sześć tygodni przygotowań i pierwsza rozmowa o cenie." }
@@ -13,8 +14,8 @@
   "ads": [
     {
       "angle": "Koszt zwłoki",
-      "primary": "Koszty prowadzenia firmy rosną co roku. Stawka u stałych klientów często stoi w miejscu, bo trudno zacząć tę rozmowę.\n\nPlan „Podnieś ceny bez utraty klientów” rozkłada ją na 12 tygodni. Najpierw liczysz realną stawkę i podłogę. Potem układasz cennik z datą. Dopiero wtedy rozmawiasz, od najłatwiejszych klientów do najtrudniejszych.\n\nGotowy plan kosztuje 19 zł, jednorazowo. Zadania od razu trafiają do kalendarza w Planline, tydzień po tygodniu.",
-      "headline": "Nowy cennik krok po kroku",
+      "primary": "Koszty prowadzenia firmy rosną co roku. Stawka u stałych klientów często stoi w miejscu, bo trudno zacząć tę rozmowę.\n\nPlan „Podnieś ceny z planem na każdą rozmowę” rozkłada ją na 12 tygodni. Najpierw liczysz realną stawkę i podłogę. Potem układasz cennik z datą. Dopiero wtedy rozmawiasz, od najłatwiejszych klientów do najtrudniejszych.\n\nGotowy plan kosztuje 19 zł, jednorazowo. Zadania od razu trafiają do kalendarza w Planline, tydzień po tygodniu.",
+      "headline": "Podnieś ceny z planem na 12 tygodni",
       "description": "12 tygodni zadań w twoim kalendarzu",
       "cta": "Zobacz plan"
     },
@@ -26,8 +27,8 @@
       "cta": "Dowiedz się więcej"
     },
     {
-      "angle": "AI nie zrobi tego za ciebie",
-      "primary": "Wiadomość o zmianie cen napiszesz z pomocą AI w pięć minut.\n\nTrudniejsza część zaczyna się potem: zadzwonić, powiedzieć kwotę i datę, zamilknąć. Tego nie da się zlecić.\n\nDlatego w planie takie zadania mają gwiazdkę. Jedno na tydzień. Pozostałe zadania im pomagają: tabela klientów, stawka minimalna, odpowiedzi na „za drogo”, próba rozmowy na głos.\n\nPlan na 12 tygodni kosztuje 19 zł, płacisz raz. Po zakupie zadania są w kalendarzu Planline od najbliższego poniedziałku.",
+      "angle": "AI pomoże, kierunek twój",
+      "primary": "Wiadomość o zmianie cen AI napisze w pięć minut. Policzy też stawkę i ułoży cennik.\n\nPo twojej stronie zostaje decyzja: o ile podnosisz, komu mówisz najpierw i gdzie jest granica ustępstw. Tę decyzję najłatwiej odkładać z miesiąca na miesiąc.\n\nTen plan pilnuje, żeby zapadła. Każdy tydzień ma jedno zadanie North Star z gwiazdką: realna stawka, stawka minimalna, cennik z datą, rozmowa z dwoma pierwszymi klientami. Pozostałe zadania mu pomagają.\n\nPlan na 12 tygodni, 58 zadań, kosztuje 19 zł, płacisz raz. Po zakupie zadania są w kalendarzu Planline od najbliższego poniedziałku.",
       "headline": "Rozmowa o cenie, do której masz plan",
       "description": "Jedno ważne zadanie na tydzień",
       "cta": "Kup teraz"
@@ -36,7 +37,7 @@
   "video": [
     { "shot": "Biurko wieczorem. Mężczyzna patrzy na fakturę na ekranie, obok kubek i kalkulator.", "line": "Ta sama stawka. Trzeci rok." },
     { "shot": "Zbliżenie na dłoń, która pisze na kartce jedną liczbę i podkreśla ją dwa razy.", "line": "Najpierw policz, ile naprawdę zarabiasz za godzinę." },
-    { "shot": "Telefon z Planline na blacie. Widać tydzień i jedno zadanie z gwiazdką.", "line": "Potem jedno zadanie na tydzień." },
+    { "shot": "Telefon z Planline na blacie. Widać tydzień i jedno zadanie z gwiazdką.", "line": "AI ułoży wiadomość. O ile podnieść, decydujesz ty. Jedno zadanie na tydzień." },
     { "shot": "Mężczyzna idzie ulicą z telefonem przy uchu, zatrzymuje się, mówi spokojnie.", "line": "Powiedz nową cenę. I zamilknij." },
     { "shot": "Kawiarnia. Uścisk dłoni nad stolikiem, na stole laptop i dwie filiżanki.", "line": "" },
     { "shot": "Kciuk odhacza zadanie w Planline. Pojawia się logo.", "line": "Podnieś ceny z planem. 12 tygodni, 19 zł." }

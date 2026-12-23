@@ -5,21 +5,21 @@
   "category": "Skupienie",
   "title": "90 dni na jeden duży cel",
   "productName": "Gotowy plan: 90 dni na jeden duży cel (12 tygodni)",
-  "head": "90 dni",
-  "em": "na jeden duży cel",
+  "head": "Jeden duży cel",
+  "em": "na mecie za 90 dni",
   "start": "Masz kilka celów naraz i żaden nie rusza z miejsca",
   "goal": "Jeden duży cel doprowadzony do mety w 12 tygodni",
-  "lead": "Dla osób, które zaczynają dużo i kończą mało. Wybierasz jeden cel, dzielisz go na 12 kamieni milowych i co tydzień dowozisz jeden z nich. Kończysz z gotowym wynikiem i rytmem, który da się powtórzyć.",
+  "lead": "Tydzień jest zajęty, a duża rzecz stoi w miejscu. Tu wybierasz jeden cel, dzielisz go na 12 kamieni milowych i co tydzień dowozisz jeden. Po pierwszym tygodniu masz cel zapisany jako wynik z datą i miarą. W tygodniu 12 pokazujesz gotowy wynik odbiorcom.",
   "pains": [
     "W styczniu było pięć celów. Dziś nie umiem powiedzieć, który z nich jest choćby w połowie.",
     "Zaczynam z rozpędem, po trzech tygodniach coś wypada i już do tego nie wracam.",
-    "Cały tydzień jestem zajęty, a w piątek widzę, że duża rzecz znowu stała w miejscu."
+    "Cały tydzień w biegu, a w piątek widzę, że duża rzecz znowu stała w miejscu."
   ],
   "outcomes": [
-    "Jeden cel zapisany jako wynik z datą i miarą, a reszta świadomie odłożona na później.",
+    "Jeden cel zapisany jako wynik z datą i miarą, a reszta świadomie odłożona na listę „po 90 dniach”.",
     "Mapa 12 kamieni milowych, z których każdy da się dowieźć w jeden tydzień.",
-    "Stały przegląd tygodnia po 20 minut i zapis tego, co działało, a co nie.",
-    "Własny plan powrotu po przerwie oraz cel wybrany na kolejne 90 dni."
+    "Wynik pokazany jednej osobie w tygodniu 9 i ogłoszony odbiorcom w tygodniu 12.",
+    "Stały przegląd tygodnia po 20 minut, plan powrotu po przerwie na jednej kartce i cel wybrany na kolejne 90 dni."
   ],
   "forWho": [
     "Prowadzisz firmę w pojedynkę albo pracujesz na etacie i masz cel, który odkładasz od miesięcy.",
@@ -45,7 +45,7 @@
     },
     {
       "q": "Czym to się różni od listy celów w notatniku albo planu z ChatGPT?",
-      "a": "Lista leży w notatniku, a ten plan leży w kalendarzu. Po zakupie 60 zadań trafia do Planline, tydzień po tygodniu, z jednym zadaniem North Star w każdym tygodniu. AI pomoże ci rozpisać kroki, ale wyboru celu i wykonania pracy nie zrobi za ciebie. Plan pilnuje właśnie tej części."
+      "a": "Lista leży w notatniku, a ten plan leży w kalendarzu. Po zakupie 60 zadań trafia do Planline, tydzień po tygodniu. AI rozpisze ci kroki, przygotuje szkic, a nawet wyśle wiadomość. Nie wybierze za ciebie celu i nie zdecyduje, co w tym tygodniu jest najważniejsze. Tego pilnuje jedno zadanie North Star na tydzień, żeby cel nie zginął w natłoku spraw."
     },
     {
       "q": "Co dokładnie dostaję za 19 zł?",
@@ -97,7 +97,7 @@
         { "t": "Zapisz, co wybiło cię z bloku w tym tygodniu", "d": "Po każdym bloku jedna linijka: telefon, klient, zmęczenie, niejasny krok. Po tygodniu masz listę powodów i widzisz, który powtarza się najczęściej. Tym jednym zajmij się w pierwszej kolejności." },
         { "t": "Przenieś jedno zobowiązanie, które koliduje z blokiem", "d": "Sprawdź kalendarz na cztery tygodnie do przodu. Jedno spotkanie albo stałe zajęcie wchodzi w twój blok. Przesuń je teraz, zamiast co tydzień rezygnować z pracy nad celem." },
         { "t": "Umów termin trudnej części z drugą osobą", "d": "Kamień numer 5 to fragment celu, który odkładasz najdłużej. Jeśli to rozmowa, wyślij zaproszenie na początek przyszłego tygodnia. Jeśli praca własna, napisz komuś, kiedy pokażesz wynik. Termin z człowiekiem trzyma lepiej niż przypomnienie." },
-        { "t": "Przygotuj wersję roboczą trudnej części z pomocą AI", "d": "Poproś o szkic: plan rozmowy, strukturę dokumentu, listę pytań. To skraca przygotowanie. Samą rozmowę, decyzję albo wysyłkę wykonujesz ty w przyszłym tygodniu i tego nie da się oddać." },
+        { "t": "Przygotuj wersję roboczą trudnej części z pomocą AI", "d": "Poproś o szkic: plan rozmowy, strukturę dokumentu, listę pytań. To skraca przygotowanie. Samą rozmowę, decyzję albo wysyłkę zostawiasz sobie na przyszły tydzień, bo to ona przesuwa twój cel." },
         { "t": "Zrób przegląd tygodnia numer 4", "d": "Sprawdź trzy tygodnie pracy: ile zaplanowanych bloków się odbyło. Jeśli mniej niż połowę, zmień dni albo godziny bloków. Pora, która nie działa przez trzy tygodnie, nie zacznie działać w czwartym." }
       ]
     },

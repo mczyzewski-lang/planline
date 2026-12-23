@@ -5,21 +5,21 @@
   "category": "Oferta i ceny",
   "title": "Płatne konsultacje od zera",
   "productName": "Gotowy plan: płatne konsultacje od zera (12 tygodni)",
-  "head": "Płatne konsultacje",
-  "em": "od zera",
+  "head": "Płatne konsultacje w ofercie:",
+  "em": "cena, strona zapisu, 20 zaproszeń",
   "start": "Ludzie pytają cię o radę, a ty odpowiadasz za darmo",
-  "goal": "Konsultacje w stałej ofercie: strona zapisu, cena i pierwsze płatne sesje",
-  "lead": "Plan dla ekspertów, którzy chcą zacząć sprzedawać swoją wiedzę w formie konsultacji. Przez 12 tygodni wybierasz temat, ustalasz cenę, uruchamiasz zapis z płatnością i zapraszasz pierwsze osoby na płatne sesje. Co tydzień masz jasno wskazane, co zrobić.",
+  "goal": "Konsultacje w ofercie: temat, cena, strona zapisu i 20 wysłanych zaproszeń",
+  "lead": "Ludzie pytają cię o radę, a godzina odpowiedzi nic nie kosztuje. W 12 tygodni wybierasz temat, ustalasz cenę, uruchamiasz zapis z płatnością i zapraszasz 20 osób na płatną sesję. Po pierwszym tygodniu masz jeden temat i 5 zaproszeń na sesję próbną.",
   "pains": [
-    "Znajomi i obcy piszą „mogę cię o coś zapytać” i schodzi mi na to godzina dziennie.",
-    "Wiem dużo, ale nie mam pojęcia, ile wziąć za godzinę rozmowy i czy ktoś zapłaci.",
-    "Myślę o konsultacjach od roku, a nadal nie mam nawet strony, na której można się zapisać."
+    "„Mogę cię o coś zapytać?” i godzina znika. Trzeci raz w tym tygodniu, za darmo.",
+    "Wiedzy jest dużo, ale nie wiadomo, ile wziąć za godzinę rozmowy i czy ktoś zapłaci.",
+    "Konsultacje są w planach od roku, a nadal nie ma strony, na której można się zapisać."
   ],
   "outcomes": [
-    "Jeden temat konsultacji z nazwą, opisem i ceną za sesję oraz za pakiet.",
-    "Strona zapisu z kalendarzem, płatnością z góry i formularzem przed sesją.",
-    "Odbyte sesje próbne i pierwsze płatne, z notatką dla klienta i zebranymi opiniami.",
-    "Gotowa odpowiedź na prośby o darmową radę i stałe dni konsultacji w kalendarzu."
+    "Jeden temat konsultacji z nazwą, stałym przebiegiem 60 minut i ceną za sesję oraz za pakiet 3 sesji.",
+    "Strona zapisu z kalendarzem, płatnością z góry i formularzem z 3 pytaniami przed sesją.",
+    "2 odbyte sesje próbne z opiniami i 20 osobistych zaproszeń na płatną sesję, wysłanych do osób z twojej listy.",
+    "Gotowa odpowiedź na prośby o darmową radę, limit sesji w tygodniu i stałe dni konsultacji w kalendarzu."
   ],
   "forWho": [
     "Dla specjalistów z kilkuletnim doświadczeniem, do których inni regularnie zwracają się po radę.",
@@ -33,7 +33,7 @@
   "faq": [
     {
       "q": "Co dokładnie kupuję?",
-      "a": "Plan na 12 tygodni rozpisany na zadania z opisami. Po zakupie od razu trafia do kalendarza Planline. W każdym tygodniu jedno zadanie to North Star z gwiazdką, a pozostałe je przygotowują. Płacisz 19 zł jednorazowo."
+      "a": "Plan na 12 tygodni: 57 zadań z opisami, jak je wykonać. Po zakupie od razu trafia do kalendarza Planline. Każdy tydzień zaczyna się w poniedziałek od zadania North Star z gwiazdką, a pozostałe je przygotowują. Płacisz 19 zł jednorazowo."
     },
     {
       "q": "Nie mam publiczności ani listy mailowej. Czy to ma sens?",
@@ -41,18 +41,18 @@
     },
     {
       "q": "Pracuję na etacie. Ile czasu to wymaga?",
-      "a": "Od 2 do 5 godzin tygodniowo, w krótkich blokach wieczorem albo w weekend. Plan rusza w najbliższy poniedziałek, a zadania możesz przesuwać. Kwestie formalne, czyli jak rozliczać konsultacje w twojej sytuacji, sprawdź z księgową."
+      "a": "Od 2 do 5 godzin tygodniowo, jedno zadanie dziennie, w krótkich blokach wieczorem albo w weekend. Plan rusza w najbliższy poniedziałek, a zadania możesz przesuwać. Kwestie formalne, czyli jak rozliczać konsultacje w twojej sytuacji, sprawdź z księgową."
     },
     {
       "q": "Czym to się różni od poradnika albo planu z ChatGPT?",
-      "a": "Poradnik powie, że trzeba ustalić cenę i zrobić stronę. Tu masz kolejność, terminy w kalendarzu i jedno najważniejsze zadanie na tydzień. AI pomoże ci napisać opis konsultacji. Nie napisze do dziesięciu osób i nie poprowadzi sesji."
+      "a": "Poradnik powie, że trzeba ustalić cenę i zrobić stronę. AI napisze opis konsultacji, regulamin i zaproszenia. Nie zdecyduje za ciebie, w jakim temacie doradzasz, ile kosztuje twoja godzina i komu od dziś odpowiadasz linkiem zamiast darmowej rady. Plan ustawia te decyzje w kolejności i daje jedno zadanie North Star na tydzień, żeby cel nie zginął wśród bieżącej pracy."
     },
     {
       "q": "Co, jeśli w którymś tygodniu nie dam rady?",
       "a": "Przesuwasz zadania na kolejny tydzień. Jeśli czasu jest bardzo mało, zrób tylko zadanie z gwiazdką. Planline możesz wypróbować przez 14 dni bez karty i zobaczyć, czy taki rytm ci pasuje."
     }
   ],
-  "note": "Plan to lista kroków, a nie porada prawna, podatkowa ani finansowa. Nie gwarantuje sprzedaży konsultacji. Formę rozliczeń, regulamin i zasady przetwarzania danych klientów ustal z księgową lub prawnikiem, stosownie do swojej sytuacji.",
+  "note": "Plan to lista kroków, a nie porada prawna, podatkowa ani finansowa. Nie gwarantuje sprzedaży konsultacji: o zapisie decydują zaproszone osoby. Formę rozliczeń, regulamin i zasady przetwarzania danych klientów ustal z księgową lub prawnikiem, stosownie do swojej sytuacji.",
   "phases": [
     { "name": "Temat i cena", "weeks": 3 },
     { "name": "Zapis i strona", "weeks": 2 },

@@ -5,21 +5,21 @@
   "category": "Klienci",
   "title": "Pierwsi klienci B2B",
   "productName": "Gotowy plan: pierwsi klienci B2B (12 tygodni)",
-  "head": "Pierwsi klienci",
-  "em": "B2B",
-  "start": "Masz usługę, nie masz klientów",
-  "goal": "Pierwsze płatne współprace i polecenia",
-  "lead": "Dla osób, które mają usługę dla firm i pusty kalendarz rozmów. Przez 12 tygodni budujesz listę 100 firm, piszesz do nich codziennie, prowadzisz rozmowy i kończysz płatnymi pilotażami oraz prośbą o polecenie.",
+  "head": "Droga do pierwszych klientów B2B",
+  "em": "100 firm, rozmowy, pilotaż",
+  "start": "Masz usługę dla firm, ale kalendarz rozmów jest pusty",
+  "goal": "100 firm na liście, rozmowy co tydzień i oferty na płatny pilotaż",
+  "lead": "Usługa dla firm jest gotowa, a w skrzynce cisza. Ten plan zamienia czekanie na polecenia w stały rytm: lista 100 firm, 10 wiadomości dziennie, rozmowy, propozycja płatnego pilotażu. Po pierwszym tygodniu masz opis idealnego klienta i 5 pasujących firm.",
   "pains": [
-    "Mam dobrą usługę, ale firmy, które mogłyby ją kupić, nie wiedzą, że istnieję.",
-    "Poszło ode mnie kilka maili, nikt nie odpisał i od tamtej pory czekam na polecenia.",
-    "Nie wiem, do kogo w firmie pisać ani co napisać, żeby nie brzmieć jak spam."
+    "Usługa jest dobra, ale firmy, które mogłyby ją kupić, nie wiedzą, że istnieje.",
+    "Kilka maili poszło, nikt nie odpisał i od tamtej pory trwa czekanie na polecenia.",
+    "Nie wiadomo, do kogo w firmie pisać ani co napisać, żeby nie brzmieć jak spam."
   ],
   "outcomes": [
     "Opis idealnego klienta w jednym zdaniu i oferta, która mieści się na jednym ekranie",
     "Lista 100 firm z imieniem i stanowiskiem osoby oraz szablon wiadomości poprawiony po 30 wysyłkach",
-    "Kilkanaście odbytych rozmów z notatkami i ofertami wysłanymi w 24 godziny",
-    "Płatne pilotaże z raportem efektu, case study z liczbami i plan na kolejny kwartał"
+    "Stały rytm 10 wiadomości dziennie z przypomnieniami, 7 pytań na rozmowę i oferta wysyłana w 24 godziny",
+    "Propozycja płatnego pilotażu dla 3 firm, wzór raportu z efektu i plan na kolejny kwartał"
   ],
   "forWho": [
     "Sprzedajesz usługę firmom: marketing, IT, szkolenia, doradztwo, projektowanie i podobne.",
@@ -41,18 +41,18 @@
     },
     {
       "q": "Czym to się różni od szablonów maili z internetu albo z ChatGPT?",
-      "a": "Szablon to jedno zadanie z ponad 50. Tu dostajesz kolejność: do kogo, kiedy, co po odpowiedzi, co po rozmowie, jak domknąć pilotaż. AI pomoże ci wygładzić wiadomość, ale nie zadzwoni do osoby, która odpisała, i nie poprosi o polecenie."
+      "a": "Szablon wiadomości to jedno z 52 zadań. Tu dostajesz kolejność: do kogo, kiedy, co po odpowiedzi, co po rozmowie, jak domknąć pilotaż. Do tego jedno zadanie North Star na tydzień. AI napisze wiadomość, a nawet zadzwoni. Do jakich firm chcesz trafić i co w tym tygodniu jest najważniejsze, decydujesz ty. Plan pilnuje, żeby sprzedaż nie zginęła pod bieżącą pracą."
     },
     {
       "q": "Co dokładnie dostaję i ile to kosztuje?",
-      "a": "Plan na 12 tygodni wczytany do Planline jako zadania w kalendarzu, każde z opisem, jak je wykonać. Płacisz jednorazowo 19 zł. Plan startuje w najbliższy poniedziałek. Planline możesz używać przez 14 dni okresu próbnego bez podawania karty."
+      "a": "Plan na 12 tygodni wczytany do Planline jako 52 zadania w kalendarzu, jedno na dzień, każde z opisem, jak je wykonać. Płacisz jednorazowo 19 zł. Plan startuje w najbliższy poniedziałek. Planline możesz używać przez 14 dni okresu próbnego bez podawania karty."
     },
     {
       "q": "Co jeśli przez tydzień nie wyślę ani jednej wiadomości?",
       "a": "Przesuwasz zadania i wracasz do zadania North Star z tygodnia, na którym stoisz. Lista firm i szablon czekają. W sprzedaży do firm liczy się powrót do rytmu, nie idealna seria."
     }
   ],
-  "note": "Plan to lista kroków, nie porada prawna ani podatkowa. Umowy, ceny i podatki sprawdź z prawnikiem lub księgowym.",
+  "note": "Plan to lista kroków, nie porada prawna ani podatkowa i nie gwarancja klientów. To, czy firma odpisze i kupi, zależy także od niej. Umowy, ceny i podatki sprawdź z prawnikiem lub księgowym.",
   "phases": [
     {
       "name": "Kto i co",

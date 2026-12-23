@@ -4,24 +4,26 @@
     { "angle": "Problem", "text": "Strona działa od trzech lat. Ostatnie zapytanie z formularza przyszło tak dawno, że trudno sobie przypomnieć." },
     { "angle": "Pytanie", "text": "Co obca osoba zrozumie z twojej strony w 5 sekund?" },
     { "angle": "Kontrariański", "text": "Twojej stronie nie brakuje nowego wyglądu. Brakuje jej jednego zdania na górze." },
-    { "angle": "AI nie zrobi tego za ciebie", "text": "AI napisze tekst na stronę w minutę. Nie zadzwoni do trzech klientów i nie zapyta, dlaczego wybrali ciebie." },
+    { "angle": "AI pomoże, kierunek twój", "text": "AI napisze tekst na stronę w minutę. Nie zdecyduje za ciebie, dla kogo jest ta strona i którą usługę pokazuje." },
     { "angle": "North Star", "text": "Jedno zadanie w tygodniu, które naprawdę przesuwa stronę do przodu. Reszta tylko mu pomaga." },
     { "angle": "Lista", "text": "Nagłówek. Opinie. Cena. Formularz z trzema polami. W tej kolejności, tydzień po tygodniu." },
     { "angle": "Koszt zwłoki", "text": "Każdy miesiąc ze stroną „do poprawy” to miesiąc, w którym polecenia są jedynym źródłem klientów." },
-    { "angle": "Prosto z mostu", "text": "12 tygodni, jedna strona jednej usługi, 19 zł. Plan ląduje w twoim kalendarzu." }
+    { "angle": "Prosto z mostu", "text": "12 tygodni, jedna strona jednej usługi, 19 zł jednorazowo. Plan ląduje w twoim kalendarzu." },
+    { "angle": "Liczba", "text": "5 osób sprawdza nagłówek. 5 klientów dostaje prośbę o opinię. 3 osoby przechodzą stronę na telefonie." },
+    { "angle": "Pierwszy tydzień", "text": "Tydzień 1 to jedno zdanie: dla kogo jest ta strona i z jaką usługą. Bez niego każda poprawka to zgadywanie." }
   ],
   "ads": [
     {
       "angle": "Problem",
       "primary": "Strona jest. Zapytań z niej nie ma.\n\nZwykle powód jest ten sam: tekst jest o wszystkim i dla każdego, a poprawki zaczynają się od kolorów.\n\nTen plan prowadzi przez 12 tygodni pracy nad jedną stroną jednej usługi. Najpierw komunikat i słowa klientów, potem opinie i cena, potem budowa, publikacja i pierwsza poprawka po danych.\n\nW każdym tygodniu jedno zadanie North Star i kilka pomocniczych. 2-5 godzin tygodniowo.\n\n19 zł jednorazowo. Plan od razu trafia do kalendarza Planline jako zadania, start w najbliższy poniedziałek.",
-      "headline": "Strona, która sprzedaje usługi",
+      "headline": "Strona, która mówi, co sprzedajesz",
       "description": "Plan na 12 tygodni w twoim kalendarzu",
       "cta": "Zobacz plan"
     },
     {
-      "angle": "AI nie zrobi tego za ciebie",
-      "primary": "Tekst na stronę da się dziś wygenerować w minutę. Dlatego tyle stron brzmi tak samo.\n\nTego, co odróżnia twoją, żadne narzędzie nie zrobi: rozmowy z trzema klientami, prośby o pięć opinii, decyzji o cenie, przeczytania tekstu na głos komuś spoza branży.\n\nGotowy plan „Strona, która sprzedaje twoje usługi” rozkłada te kroki na 12 tygodni. 60 zadań z opisami, jedno najważniejsze w każdym tygodniu.\n\nPłacisz 19 zł jednorazowo, a plan pojawia się w Planline jako zadania w kalendarzu.",
-      "headline": "AI napisze tekst. Resztę robisz ty",
+      "angle": "AI pomoże, kierunek twój",
+      "primary": "Tekst na stronę AI napisze dziś w minutę. Skróci go, poprawi i podpowie dziesięć nagłówków.\n\nNie zdecyduje za ciebie, dla kogo jest ta strona, którą usługę pokazuje i co w tym tygodniu jest najważniejsze. Bez tych decyzji powstaje kolejny tekst o wszystkim i dla każdego.\n\nGotowy plan „Strona, która jasno mówi, co sprzedajesz” ustawia je w kolejności na 12 tygodni. 60 zadań z opisami, w każdym tygodniu jedno zadanie North Star, które przesuwa twój cel.\n\nPłacisz 19 zł jednorazowo, a plan pojawia się w Planline jako zadania w kalendarzu.",
+      "headline": "AI napisze tekst. Kierunek dajesz ty",
       "description": "12 tygodni, 60 zadań, 19 zł jednorazowo",
       "cta": "Dowiedz się więcej"
     },
@@ -37,8 +39,8 @@
     { "shot": "Wieczór, biurko przy oknie. Kobieta patrzy na laptopa z otwartą stroną internetową, obok pusta skrzynka odbiorcza w telefonie.", "line": "Strona jest. Zapytań nie ma." },
     { "shot": "Zbliżenie na dłoń, która skreśla długi akapit na wydruku i zostawia jedno zdanie.", "line": "Zacznij od jednego zdania na górze." },
     { "shot": "Kawiarnia, kobieta rozmawia przez telefon i notuje w zeszycie słowa klienta.", "line": "Zapytaj klientów, dlaczego wybrali ciebie." },
-    { "shot": "Telefon z kalendarzem Planline: tydzień z pięcioma zadaniami, pierwsze oznaczone gwiazdką.", "line": "Jedno zadanie North Star w każdym tygodniu." },
-    { "shot": "Kobieta klika „Opublikuj”, odchyla się na krześle. Telefon na biurku podświetla się powiadomieniem.", "line": "12 tygodni. Jedna strona jednej usługi." },
-    { "shot": "Ciemne tło, logo Planline i nazwa planu.", "line": "Gotowy plan za 19 zł. Od razu w twoim kalendarzu." }
+    { "shot": "Telefon z kalendarzem Planline: tydzień z pięcioma zadaniami, pierwsze oznaczone gwiazdką.", "line": "AI napisze tekst. Co jest ważne w tym tygodniu, wybierasz ty." },
+    { "shot": "Kobieta klika „Opublikuj” i odchyla się na krześle. Na ekranie strona z jednym wyraźnym zdaniem na górze.", "line": "12 tygodni. Jedna strona jednej usługi." },
+    { "shot": "Ciemne tło, logo Planline i nazwa planu.", "line": "Gotowy plan za 19 zł jednorazowo. Od razu w twoim kalendarzu." }
   ]
 }

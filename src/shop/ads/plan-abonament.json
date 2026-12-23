@@ -3,32 +3,33 @@
   "hooks": [
     { "angle": "Problem", "text": "Pierwszy dzień miesiąca, kalendarz pełny, a ty nadal nie wiesz, ile wpłynie na konto." },
     { "angle": "Pytanie", "text": "Ilu klientów wróciło do ciebie w tym roku więcej niż raz? I ilu z nich dostało propozycję stałej współpracy?" },
-    { "angle": "Kontrariański", "text": "Nie potrzebujesz nowych klientów, żeby mieć stałe umowy. Zacznij od tych, którzy już do ciebie wracają." },
-    { "angle": "AI nie zrobi tego za ciebie", "text": "AI napisze ofertę abonamentu. Nie usiądzie z twoim klientem i nie zapyta, czy zaczynacie od przyszłego miesiąca." },
+    { "angle": "Kontrariański", "text": "Propozycja stałej współpracy nie wymaga nowych klientów. Wystarczą ci, którzy wrócili już drugi albo trzeci raz." },
+    { "angle": "AI i twoja decyzja", "text": "AI napisze ofertę abonamentu w minutę. Którym klientom ją złożyć i na jakich zasadach, decydujesz ty." },
     { "angle": "North Star", "text": "Jedno zadanie z gwiazdką na tydzień. W siódmym tygodniu brzmi ono: zaproponuj abonament dwóm klientom." },
-    { "angle": "Lista", "text": "Pakiet, cena, umowa, propozycja, rozmowa. Pięć kroków od pojedynczych zleceń do stałej współpracy." },
-    { "angle": "Koszt zwłoki", "text": "Ten sam klient, czwarta wycena w tym roku. Każdą z nich mogła zastąpić jedna umowa." },
-    { "angle": "Prosto z mostu", "text": "Plan na 12 tygodni: od zleceń jednorazowych do pierwszych propozycji stałej współpracy. 19 zł." }
+    { "angle": "Lista", "text": "Pakiet, cena, umowa, propozycja, rozmowa. W tej kolejności, bo każdy krok korzysta z poprzedniego." },
+    { "angle": "Koszt zwłoki", "text": "Ten sam klient, czwarta wycena w tym roku. Pakietu miesięcznego nikt mu jeszcze nie zaproponował." },
+    { "angle": "Liczba", "text": "5 klientów, którzy już wracają. 5 rozmów. 5 propozycji pakietu miesięcznego. Tyle mieści się w 12 tygodniach." },
+    { "angle": "Prosto z mostu", "text": "Plan na 12 tygodni: pakiet miesięczny, cena, umowa i 5 propozycji dla klientów, którzy wracają. 19 zł jednorazowo." }
   ],
   "ads": [
     {
       "angle": "Problem",
-      "primary": "Praca jest, klienci wracają, a mimo to każdy miesiąc zaczynasz od zera.\n\nTen sam klient prosi o wycenę czwarty raz w roku. Ty czwarty raz ją piszesz.\n\nPlan „Stały przychód: klienci na abonament” prowadzi przez 12 tygodni: sprawdzasz, co się u klientów powtarza, układasz pakiet miesięczny z ceną i umową, a potem proponujesz go pięciu klientom, którzy już cię znają.\n\nPlan kosztuje 19 zł, jednorazowo. Zadania od razu trafiają do twojego kalendarza w Planline.",
-      "headline": "Od zleceń do stałej współpracy",
+      "primary": "Praca jest, klienci wracają, a mimo to każdy miesiąc zaczynasz od zera.\n\nTen sam klient prosi o wycenę czwarty raz w roku. Ty czwarty raz ją piszesz.\n\nPlan „Abonament dla klientów, którzy wracają” prowadzi przez 12 tygodni: sprawdzasz, co się u klientów powtarza, układasz pakiet miesięczny z ceną i umową, a potem proponujesz go pięciu klientom, którzy już cię znają. Decyzja należy do nich. Ty masz gotową propozycję i umówione rozmowy.\n\nPlan kosztuje 19 zł, jednorazowo. Zadania od razu trafiają do twojego kalendarza w Planline.",
+      "headline": "Pakiet miesięczny i 5 propozycji",
       "description": "Gotowy plan na 12 tygodni za 19 zł",
       "cta": "Zobacz plan"
     },
     {
       "angle": "Kontrariański",
       "primary": "Stała współpraca rzadko zaczyna się od nowego klienta.\n\nZwykle zaczyna się od kogoś, kto wrócił już dwa albo trzy razy i komu nikt nie zaproponował prostszego układu.\n\nW tym planie wybierasz pięciu takich klientów, pytasz, co robią sami między zleceniami, i wracasz do nich z pakietem na jednej stronie. Po drodze ustalasz cenę, okres wypowiedzenia i limit miejsc.\n\n12 tygodni zadań w kalendarzu Planline. 19 zł, płacisz raz.",
-      "headline": "Zacznij od klientów, których masz",
+      "headline": "Abonament dla klientów, którzy wracają",
       "description": "Pakiet, cena, umowa i pięć rozmów",
       "cta": "Dowiedz się więcej"
     },
     {
-      "angle": "AI nie zrobi tego za ciebie",
-      "primary": "Wzór oferty abonamentowej masz dziś w minutę. Wystarczy poprosić AI.\n\nTyle że oferta w szufladzie niczego nie zmienia. Zmienia rozmowa, w której mówisz klientowi: proponuję stałą współpracę, kosztuje tyle miesięcznie.\n\nW planie takie zadania mają gwiazdkę. Jedno na tydzień, przez 12 tygodni. Reszta zadań przygotowuje cię do nich: pakiet, wyliczenie godzin, zasady, odpowiedzi na pytania klientów.\n\nGotowy plan za 19 zł jednorazowo. Po zakupie czeka w kalendarzu Planline od najbliższego poniedziałku.",
-      "headline": "Propozycję abonamentu składasz ty",
+      "angle": "AI i twoja decyzja",
+      "primary": "Ofertę abonamentową, umowę i wiadomość do klienta AI napisze ci w kilka minut.\n\nNie zdecyduje za ciebie, którym klientom proponujesz stałą współpracę, co wchodzi do pakietu i ilu abonentów udźwigniesz. To twoje decyzje i to one giną między bieżącymi zleceniami.\n\nW planie każdy tydzień ma jedno zadanie z gwiazdką. To North Star: krok, który przesuwa twój cel. Pozostałe zadania go przygotowują i w wielu z nich AI ci pomoże.\n\nGotowy plan na 12 tygodni za 19 zł jednorazowo. Po zakupie czeka w kalendarzu Planline od najbliższego poniedziałku.",
+      "headline": "Ty decydujesz, komu proponujesz pakiet",
       "description": "Jedno ważne zadanie na tydzień",
       "cta": "Kup teraz"
     }
@@ -38,7 +39,7 @@
     { "shot": "Skrzynka mailowa, zbliżenie na temat wiadomości: prośba o kolejną wycenę od znanego klienta.", "line": "Ten sam klient. Czwarta wycena." },
     { "shot": "Telefon z Planline w dłoni. Tydzień siódmy, jedno zadanie z gwiazdką na górze listy.", "line": "Jedno zadanie w tym tygodniu jest najważniejsze." },
     { "shot": "Kawiarnia. Kobieta rozmawia z klientem, obraca laptop w jego stronę, pokazuje jedną stronę.", "line": "Zaproponuj stałą współpracę." },
-    { "shot": "Klient kiwa głową, oboje zaglądają w kalendarz.", "line": "" },
-    { "shot": "Kciuk odhacza zadanie z gwiazdką w Planline. Pojawia się logo.", "line": "Klienci na abonament. Gotowy plan na 12 tygodni, 19 zł." }
+    { "shot": "Oboje zaglądają w kalendarz i ustalają, do kiedy klient da odpowiedź.", "line": "Ofertę napisze AI. Komu ją złożyć, wybierasz ty." },
+    { "shot": "Kciuk odhacza zadanie z gwiazdką w Planline. Pojawia się logo.", "line": "Abonament dla klientów, którzy wracają. Plan na 12 tygodni, 19 zł jednorazowo." }
   ]
 }

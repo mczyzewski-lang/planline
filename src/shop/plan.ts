@@ -93,10 +93,10 @@ const read = <T,>(key: string): T | null => {
   }
 }
 
-/** Plan zaczyna się w tym tygodniu, jeśli jest najpóźniej środa; inaczej od najbliższego poniedziałku. */
+/** Plan zaczyna się dziś tylko w poniedziałek; w pozostałe dni od najbliższego poniedziałku, żeby gwiazdka była pierwsza. */
 export function planStart(now: ISODate = today()): ISODate {
   const monday = weekStart(now)
-  return now <= addDays(monday, 2) ? monday : addDays(monday, 7)
+  return now === monday ? monday : addDays(monday, 7)
 }
 
 /** Zadania planu rozłożone na tygodnie: North Star w poniedziałek, reszta od wtorku do piątku. */

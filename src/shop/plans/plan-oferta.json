@@ -9,17 +9,17 @@
   "em": "łatwo kupić",
   "start": "Robisz wszystko dla wszystkich i każdą wycenę piszesz od zera",
   "goal": "Jedna jasna oferta z ceną, zakresem i dowodem, sprawdzona w rozmowach",
-  "lead": "Plan dla osób sprzedających usługi w pojedynkę. Przez 12 tygodni wybierasz jedną usługę, ustalasz jej zakres i cenę, zbierasz dowody i sprawdzasz ofertę w rozmowach z prawdziwymi klientami. Co tydzień wiesz, co jest do zrobienia.",
+  "lead": "Każda wycena pisana od zera, a klient i tak znika po mailu. Ten plan prowadzi do jednej oferty na jednej stronie: jedna usługa, zakres, cena i dowód, sprawdzone w rozmowach. Po pierwszym tygodniu masz 3 zlecenia, które chcesz powtarzać. 2-5 godzin tygodniowo.",
   "pains": [
-    "Na pytanie „czym się zajmujesz” odpowiadam inaczej za każdym razem.",
-    "Każdą wycenę piszę od nowa i zgaduję cenę, a klient i tak znika po mailu.",
-    "Biorę wszystko, co wpadnie, bo boję się, że zawężenie zabierze mi zlecenia."
+    "Na pytanie „czym się zajmujesz” za każdym razem pada inna odpowiedź.",
+    "Każda wycena pisana od nowa, cena zgadywana, a klient i tak znika po mailu.",
+    "Brane jest wszystko, co wpadnie, bo zawężenie wygląda jak utrata zleceń."
   ],
   "outcomes": [
     "Jedna usługa na pierwszym miejscu, z obietnicą zapisaną w jednym zdaniu.",
     "Oferta na jednej stronie: dla kogo, zakres, przebieg, termin i jedna cena.",
-    "Opinie zebrane od klientów i jeden opisany przykład zlecenia jako dowód.",
-    "Minimum 5 odbytych rozmów z ceną podaną wprost i oferta poprawiona po nich."
+    "Prośba o opinię wysłana do 3 klientów i jedno zlecenie opisane jako przykład.",
+    "Oferta wysłana do 25 osób, rozmowy z ceną podaną wprost i poprawki po nich."
   ],
   "forWho": [
     "Dla freelancerów i ekspertów, którzy mają za sobą przynajmniej kilka płatnych zleceń.",
@@ -33,7 +33,7 @@
   "faq": [
     {
       "q": "Co dokładnie dostaję za 19 zł?",
-      "a": "Plan na 12 tygodni rozpisany na zadania. Po zakupie od razu trafia do twojego kalendarza w Planline. Każdy tydzień ma jedno zadanie North Star oznaczone gwiazdką i kilka zadań, które mu pomagają. Każde zadanie ma opis, jak je zrobić. Płacisz raz, 19 zł."
+      "a": "Plan na 12 tygodni rozpisany na 56 zadań, jedno na dzień. Po zakupie od razu trafia do twojego kalendarza w Planline. Każdy tydzień ma jedno zadanie North Star oznaczone gwiazdką i kilka zadań, które mu pomagają. Każde zadanie ma opis, jak je zrobić. Płacisz raz, 19 zł."
     },
     {
       "q": "Nie mam czasu. Ile to zajmuje w tygodniu?",
@@ -41,7 +41,7 @@
     },
     {
       "q": "Czym to się różni od darmowej checklisty albo odpowiedzi z ChatGPT?",
-      "a": "Lista mówi, co warto zrobić. Tu masz kolejność, terminy i jedno najważniejsze zadanie na tydzień. AI pomoże ci zredagować ofertę, ale nie zadzwoni do twoich klientów i nie powie ceny na głos. Te zadania są w planie oznaczone gwiazdką."
+      "a": "Listę kroków znajdziesz za darmo, AI też ją napisze. Tu masz kolejność i jedno zadanie North Star na tydzień, od razu w kalendarzu. AI zredaguje za ciebie ofertę i maila. Którą usługę stawiasz na pierwszym miejscu, dla kogo i za ile, decydujesz ty. Plan pilnuje, żeby ta decyzja zapadła i nie zginęła między zleceniami."
     },
     {
       "q": "Czy to zadziała w mojej branży?",

@@ -3,13 +3,13 @@
   "path": "/plan-pierwsze-reklamy",
   "order": 34,
   "category": "Marketing",
-  "title": "Pierwsze reklamy na Facebooku i Instagramie",
-  "productName": "Gotowy plan: pierwsze reklamy na Facebooku i Instagramie (12 tygodni)",
-  "head": "Pierwsze reklamy",
-  "em": "na Facebooku i Instagramie",
+  "title": "Pierwszy test reklam na Facebooku i Instagramie",
+  "productName": "Gotowy plan: pierwszy test reklam na Facebooku i Instagramie (12 tygodni)",
+  "head": "Pierwszy test reklam na Facebooku",
+  "em": "z limitem i policzonym wynikiem",
   "start": "Chcesz spróbować reklam, ale boisz się przepalić budżet",
-  "goal": "Pierwsza kampania przetestowana i decyzja, co dalej z reklamami",
-  "lead": "Dla usługodawcy, który nigdy nie puszczał płatnych reklam. Przez 12 tygodni przygotowujesz jedną ofertę, stronę, piksel i 3 kreacje, robisz test za małe pieniądze i kończysz z policzonym wynikiem oraz decyzją, czy reklamy są dla ciebie.",
+  "goal": "Test reklam za tobą: policzony koszt zapytania i decyzja, co dalej",
+  "lead": "„Promuj post” kliknięte, pieniądze wydane i nie wiadomo, co z tego wyszło. W 12 tygodni przygotowujesz jedną ofertę, stronę i 3 kreacje, robisz 4 tygodnie testu z limitem wydatków i liczysz wynik. Po pierwszym tygodniu masz wybraną usługę i budżet testu.",
   "pains": [
     "Raz kliknięte „Promuj post”, zeszło 200 zł i do dziś nie wiem, co z tego wyszło.",
     "Otwieram Menedżera reklam, widzę sto ustawień i zamykam kartę.",
@@ -18,7 +18,7 @@
   "outcomes": [
     "Stronę docelową z jedną ofertą i formularzem, sprawdzoną na telefonie i na żywych ludziach.",
     "Konto reklamowe z limitem wydatków i piksel, który rejestruje zapytania.",
-    "3 kreacje przetestowane na małym budżecie i arkusz z wynikami tydzień po tygodniu.",
+    "3 kreacje sprawdzone w 4 tygodniach emisji i arkusz z wynikami dzień po dniu.",
     "Policzony koszt zapytania i klienta oraz zapisaną decyzję: zwiększasz, utrzymujesz czy wyłączasz."
   ],
   "forWho": [
@@ -41,15 +41,15 @@
     },
     {
       "q": "Czym to się różni od poradnika z internetu albo pytania do ChatGPT?",
-      "a": "Poradnik powie ci, co kliknąć. Plan układa całą drogę w kolejności i wkłada ją do kalendarza Planline jako zadania na 12 tygodni. W każdym tygodniu jedno zadanie ma gwiazdkę: to, którego nie da się zlecić AI, na przykład nagranie wideo albo telefon do osoby z zapytania."
+      "a": "AI napisze tekst reklamy, zrobi grafikę i podpowie ustawienia. Korzystaj z tego. Nie zdecyduje za ciebie, którą usługę reklamować, ile możesz przeznaczyć na test i kiedy kampanię wyłączyć. Plan układa całą drogę w kolejności i wkłada ją do kalendarza Planline. W każdym tygodniu jedno zadanie North Star z gwiazdką, żeby test nie utknął między zleceniami."
     },
     {
-      "q": "Nie mam czasu. Ile to zajmuje w tygodniu?",
-      "a": "Od 2 do 5 godzin, w kilku krótkich posiedzeniach. Najwięcej pracy jest przy stronie i kreacjach. Kiedy kampania już działa, wystarcza kilka minut dziennie i jedno dłuższe podsumowanie w tygodniu. Zadania możesz przesuwać w kalendarzu."
+      "q": "Nie mam czasu. Ile to zajmuje i co, jeśli wypadnie mi tydzień?",
+      "a": "Od 2 do 5 godzin w tygodniu, zwykle jedno zadanie dziennie. Najwięcej pracy jest przy stronie i kreacjach. Kiedy kampania już działa, wystarcza kilka minut dziennie i jedno podsumowanie w tygodniu. Gdy wypadnie ci tydzień przed startem kampanii, przesuwasz zadania w kalendarzu i ruszasz później."
     },
     {
       "q": "Co dokładnie dostaję po zakupie?",
-      "a": "12 tygodni zadań z opisami, od razu w Planline, rozłożonych w kalendarzu od najbliższego poniedziałku. Jeśli nie masz konta, zakładasz je przy zakupie. Planline ma 14 dni okresu próbnego bez podawania karty."
+      "a": "Plan na 12 tygodni: 58 zadań z opisami, w każdym tygodniu jedno zadanie North Star. 19 zł jednorazowo. Zadania od razu trafiają do kalendarza Planline i startują w najbliższy poniedziałek. Jeśli nie masz konta, zakładasz je przy zakupie. Planline ma 14 dni okresu próbnego bez podawania karty."
     }
   ],
   "note": "Plan to lista kroków, a nie gwarancja wyników reklam ani porada prawna czy podatkowa. Koszty i skuteczność reklam zależą od branży, oferty i rynku. Zasady reklamowe Meta oraz wymagania dotyczące zgód i danych osobowych sprawdź samodzielnie w aktualnych źródłach.",

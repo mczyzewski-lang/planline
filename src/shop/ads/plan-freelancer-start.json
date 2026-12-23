@@ -1,34 +1,35 @@
 {
   "audience": "Osoby na etacie lub studiach zainteresowane freelancingiem, pracą zdalną i zleceniami: copywriting, grafika, strony, montaż wideo, tłumaczenia. Obserwują kursy i grupy ze zleceniami, ale jeszcze nie sprzedały własnej usługi.",
   "hooks": [
-    { "angle": "Problem", "text": "Bez portfolio nie ma zleceń, a bez zleceń nie ma portfolio. Z tego kółka da się wyjść w trzy tygodnie." },
+    { "angle": "Problem", "text": "Bez portfolio nie ma zleceń, a bez zleceń nie ma portfolio. Wyjście: trzy próbki dla prawdziwych firm." },
     { "angle": "Pytanie", "text": "Ile ofert poszło od ciebie w tym miesiącu? Nie kursów obejrzanych, tylko ofert." },
     { "angle": "Liczba", "text": "3 próbki, 40 ofert, 1 zlecenie od wyceny do opinii. Rozpisane na 12 tygodni." },
     { "angle": "Kontrariański", "text": "Logo, nazwa i wizytówki nie są potrzebne do pierwszego zlecenia. Potrzebna jest jedna usługa i cena." },
-    { "angle": "AI nie zrobi tego za ciebie", "text": "AI napisze ci ofertę w minutę. Nie zdecyduje, co sprzedajesz, i nie kliknie „wyślij” do obcej firmy." },
+    { "angle": "AI pomoże, kierunek twój", "text": "AI napisze ci ofertę w minutę. Co sprzedajesz i komu, to już twoja decyzja." },
+    { "angle": "Zamiast kursu", "text": "Zamiast kolejnego kursu: jedna usługa, jedna cena i pierwsza oferta wysłana do firmy." },
     { "angle": "North Star", "text": "Jedno zadanie w tygodniu, które przybliża do zlecenia. W tym tygodniu: powiedz komuś swoją cenę na głos." },
     { "angle": "Koszt zwłoki", "text": "Kolejny kwartał nauki bez żadnej wysłanej oferty to kwartał, po którym dalej nie wiesz, czy ktoś zapłaci." },
-    { "angle": "Prosto z mostu", "text": "Gotowy plan pierwszych zleceń: 12 tygodni zadań w kalendarzu, 19 zł jednorazowo." }
+    { "angle": "Prosto z mostu", "text": "Plan drogi do pierwszego zlecenia: 12 tygodni, 58 zadań w kalendarzu, 19 zł jednorazowo." }
   ],
   "ads": [
     {
       "angle": "Problem",
-      "primary": "Umiesz pisać, projektować albo montować. Uczysz się od miesięcy. A pierwszego płatnego zlecenia dalej nie ma.\n\nZwykle nie brakuje umiejętności. Brakuje kolejności: najpierw jedna usługa i cena, potem trzy próbki, potem oferty wysyłane co tydzień.\n\nGotowy plan „Freelancer: pierwsze płatne zlecenia” rozkłada to na 12 tygodni. Po zakupie zadania od razu lądują w kalendarzu Planline. Każdy tydzień ma jedno zadanie z gwiazdką, czyli to najważniejsze, i kilka pomocniczych z opisem, jak je zrobić.\n\n19 zł, jednorazowo. Start w najbliższy poniedziałek. Do zrobienia obok etatu, w 3-5 godzin tygodniowo.",
-      "headline": "Pierwsze zlecenie: plan na 12 tygodni",
+      "primary": "Umiesz pisać, projektować albo montować. Uczysz się od miesięcy. A pierwszego płatnego zlecenia dalej nie ma.\n\nZwykle nie brakuje umiejętności. Brakuje kolejności: najpierw jedna usługa i cena, potem trzy próbki, potem oferty wysyłane co tydzień.\n\nGotowy plan „Freelancer: droga do pierwszego zlecenia” rozkłada to na 12 tygodni. Po zakupie zadania od razu lądują w kalendarzu Planline. Każdy tydzień ma jedno zadanie z gwiazdką, czyli to najważniejsze, i kilka pomocniczych z opisem, jak je zrobić.\n\n19 zł, jednorazowo. Start w najbliższy poniedziałek. Do zrobienia obok etatu, w 3-5 godzin tygodniowo.",
+      "headline": "Droga do pierwszego zlecenia: plan",
       "description": "Zadania tydzień po tygodniu w kalendarzu",
       "cta": "Zobacz plan"
     },
     {
-      "angle": "AI nie zrobi tego za ciebie",
-      "primary": "AI pomoże ci napisać ofertę, opis usługi i wiadomość do klienta. To się przydaje.\n\nNie wybierze jednak za ciebie, co sprzedajesz. Nie powie twojej ceny na głos. Nie wyśle dziesięciu wiadomości do firm, które cię nie znają, i nie odbierze telefonu, gdy ktoś odpisze.\n\nTe kroki są po twojej stronie. Łatwiej, gdy wiesz, który jest na ten tydzień.\n\nGotowy plan pierwszych zleceń to 12 tygodni zadań w kalendarzu Planline. Każdy tydzień zaczyna się od jednego zadania North Star: decyzji, wysyłki, publikacji albo próbki do pokazania. Reszta zadań mu pomaga.\n\n19 zł, jednorazowo. Plan trafia do kalendarza od razu po zakupie.",
-      "headline": "AI napisze ofertę. Ty ją wyślesz",
+      "angle": "AI pomoże, kierunek twój",
+      "primary": "AI napisze za ciebie ofertę, opis usługi i wiadomość do firmy. Korzystaj z tego.\n\nJedno zostaje po twojej stronie: decyzja, co chcesz sprzedawać i co w tym tygodniu jest najważniejsze. Między etatem, nauką i kolejnym kursem ta decyzja łatwo się rozmywa.\n\nTen plan jej pilnuje. To 12 tygodni i 58 zadań w kalendarzu Planline. Każdy tydzień zaczyna się od jednego zadania North Star: decyzji, próbki do pokazania, publikacji albo wysyłki ofert. Reszta zadań mu pomaga.\n\n19 zł, jednorazowo. Plan trafia do kalendarza od razu po zakupie.",
+      "headline": "AI napisze ofertę. Kierunek twój",
       "description": "12 tygodni, jedno ważne zadanie na tydzień",
       "cta": "Dowiedz się więcej"
     },
     {
       "angle": "Lista",
       "primary": "Co robisz przez 12 tygodni z tym planem:\n\nTygodnie 1-2: wybierasz jedną usługę, klienta i cenę startową.\nTygodnie 3-5: robisz trzy próbki dla prawdziwych firm i publikujesz portfolio pod jednym linkiem.\nTygodnie 6-9: piszesz do znajomych, do firm i na ogłoszenia. Co najmniej 40 ofert, wszystkie w jednej tabeli.\nTygodnie 10-12: wycena, ustalenia na piśmie, oddanie pracy i prośba o opinię.\n\nPlan nie obiecuje zlecenia, bo tego nikt uczciwie nie obieca. Daje kolejność i jedno najważniejsze zadanie na każdy tydzień.\n\nZadania od razu w kalendarzu Planline. 19 zł, jednorazowo.",
-      "headline": "Od pomysłu do pierwszej opinii",
+      "headline": "3 próbki, 40 ofert, 12 tygodni",
       "description": "Gotowy plan na 12 tygodni za 19 zł",
       "cta": "Kup teraz"
     }
@@ -37,8 +38,8 @@
     { "shot": "Wieczór, biurko przy oknie. Młoda osoba zamyka kartę z kolejnym kursem na laptopie.", "line": "Kolejny kurs nie wyśle za ciebie oferty." },
     { "shot": "Zbliżenie na kartkę: skreślona lista pomysłów, jedno zdanie zakreślone markerem.", "line": "Tydzień 1: jedna usługa." },
     { "shot": "Telefon z kalendarzem Planline, kciuk dotyka zadania z gwiazdką.", "line": "Co tydzień jedno zadanie, które naprawdę przybliża do zlecenia." },
-    { "shot": "Kawiarnia. Ta sama osoba bierze oddech i naciska „wyślij” na laptopie.", "line": "AI pomoże napisać. Wysłać musisz ty." },
+    { "shot": "Kawiarnia. Ta sama osoba bierze oddech i naciska „wyślij” na laptopie.", "line": "AI napisze ofertę. Co sprzedajesz, decydujesz ty." },
     { "shot": "Telefon wibruje na stole, na ekranie podgląd wiadomości od firmy. Lekki uśmiech.", "line": "" },
-    { "shot": "Ekran Planline z planem na 12 tygodni i odhaczonymi zadaniami.", "line": "Gotowy plan pierwszych zleceń. 19 zł, od razu w kalendarzu." }
+    { "shot": "Ekran Planline z planem na 12 tygodni i odhaczonymi zadaniami.", "line": "Gotowy plan na 12 tygodni. 19 zł jednorazowo, od razu w kalendarzu." }
   ]
 }

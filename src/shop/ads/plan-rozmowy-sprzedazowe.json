@@ -5,30 +5,31 @@
     { "angle": "Pytanie", "text": "Ile wysłanych ofert czeka teraz na odpowiedź, o którą nikt nie zapytał?" },
     { "angle": "Liczba", "text": "24 godziny. Tyle ma propozycja, żeby trafić do klienta, zanim rozmowa wywietrzeje mu z głowy." },
     { "angle": "Kontrariański", "text": "Jasne „nie” od klienta to dobry wynik rozmowy. Zły wynik to „odezwę się”, po którym nikt się nie odzywa." },
-    { "angle": "AI nie zrobi tego za ciebie", "text": "AI ułoży ci pytania i szablon oferty. Ceny na głos nie poda i ciszy po niej za ciebie nie wytrzyma." },
-    { "angle": "North Star", "text": "Jedno zadanie na ten tydzień: podać cenę i poczekać na reakcję. Reszta tygodnia kręci się wokół tych kilku sekund." },
+    { "angle": "AI i twoja decyzja", "text": "AI ułoży pytania i szablon oferty. Jaka jest twoja cena i z kim w ogóle się umawiasz, decydujesz ty." },
+    { "angle": "North Star", "text": "Zadanie z gwiazdką w piątym tygodniu: podać cenę i poczekać na reakcję. Reszta tygodnia je przygotowuje." },
     { "angle": "Historia", "text": "Pada pytanie o cenę. Zaczyna się „to zależy”, potem tłumaczenie, a na końcu rabat, o który nikt nie prosił." },
-    { "angle": "Prosto z mostu", "text": "12 tygodni ćwiczenia rozmów z klientami: kwalifikacja, pytania, cena, propozycja, decyzja." }
+    { "angle": "Prosto z mostu", "text": "12 tygodni ćwiczenia rozmów z klientami: kwalifikacja, pytania, cena, propozycja, prośba o decyzję. 19 zł." },
+    { "angle": "Lista", "text": "Scenariusz na jednej stronie, zdanie o cenie, propozycja w 24 godziny, trzy kontakty po wysyłce. Po kolei." }
   ],
   "ads": [
     {
       "angle": "Problem",
       "primary": "Wiele rozmów z klientami nie kończy się odmową. Kończy się niczym.\n\n„Proszę wysłać ofertę”. „Muszę to przemyśleć”. „Odezwę się po weekendzie”. I cisza, w której nie wiadomo, czy jeszcze czekać, czy już odpuścić.\n\nGotowy plan „Rozmowy sprzedażowe, które kończą się decyzją” prowadzi przez to tydzień po tygodniu. Pytania przed rozmową, scenariusz na jednej stronie, cena powiedziana wprost, propozycja w 24 godziny i prośba o jasną odpowiedź.\n\n12 tygodni zadań w kalendarzu Planline. 19 zł, jednorazowo.",
-      "headline": "Koniec z „odezwę się”",
+      "headline": "Rozmowy, które kończą się decyzją",
       "description": "Gotowy plan na 12 tygodni. 19 zł jednorazowo.",
       "cta": "Zobacz plan"
     },
     {
       "angle": "Cena",
-      "primary": "Najtrudniejsze kilka sekund w rozmowie z klientem to te tuż po podaniu ceny.\n\nKusi, żeby od razu coś dopowiedzieć. Że można taniej. Że da się rozłożyć. Że to tylko propozycja. Klient jeszcze nic nie powiedział, a cena już spadła.\n\nW piątym tygodniu tego planu jest jedno zadanie z gwiazdką: podać cenę jednym zdaniem i poczekać. Tydzień wcześniej przygotowujesz zdanie o cenie i swoją dolną granicę.\n\nCały plan to 12 tygodni i ponad 50 zadań, od razu w twoim kalendarzu Planline. Płacisz raz, 19 zł.",
-      "headline": "Powiedz cenę i poczekaj",
+      "primary": "Najtrudniejsze kilka sekund w rozmowie z klientem to te tuż po podaniu ceny.\n\nKusi, żeby od razu coś dopowiedzieć. Że można taniej. Że da się rozłożyć. Że to tylko propozycja. Klient jeszcze nic nie powiedział, a cena już spadła.\n\nW piątym tygodniu tego planu jest jedno zadanie z gwiazdką: podać cenę jednym zdaniem i poczekać. Tydzień wcześniej przygotowujesz zdanie o cenie i swoją dolną granicę.\n\nCały plan to 12 tygodni i 60 zadań, od razu w twoim kalendarzu Planline. Płacisz raz, 19 zł.",
+      "headline": "Cena wprost, potem prośba o decyzję",
       "description": "12 tygodni praktyki w twoim kalendarzu.",
       "cta": "Dowiedz się więcej"
     },
     {
-      "angle": "AI nie zrobi tego za ciebie",
-      "primary": "Skrypt rozmowy sprzedażowej można dziś dostać w minutę. Od tego nikt nie zaczął lepiej rozmawiać.\n\nRozmowy uczy się w rozmowach. Zadając pytanie i słuchając do końca. Dzwoniąc do kogoś, kto wybrał innego wykonawcę, żeby zapytać dlaczego. Prosząc o decyzję, kiedy łatwiej byłoby poczekać.\n\nTen plan układa taką praktykę na 12 tygodni. Każdy tydzień ma jedno zadanie North Star do wykonania z prawdziwym klientem i kilka zadań, które je przygotowują albo domykają.\n\nKosztuje 19 zł jednorazowo. Po zakupie zadania są w kalendarzu Planline i startują w najbliższy poniedziałek.",
-      "headline": "Rozmowy uczy się w rozmowach",
+      "angle": "AI i twoja decyzja",
+      "primary": "Skrypt rozmowy, listę pytań i szablon propozycji AI przygotuje w minutę. Warto z tego korzystać.\n\nNie zdecyduje za ciebie, z kim się umawiasz, ile kosztuje twoja praca, gdzie jest dolna granica i kiedy prosisz o jasne „tak” albo „nie”. Bez tych decyzji nawet dobry skrypt kończy się na „odezwę się”.\n\nTen plan układa je na 12 tygodni. Każdy tydzień ma jedno zadanie North Star, które przesuwa twój cel, i kilka zadań, które je przygotowują albo domykają.\n\nKosztuje 19 zł jednorazowo. Po zakupie zadania są w kalendarzu Planline i startują w najbliższy poniedziałek.",
+      "headline": "Rozmowy z decyzją: cenę ustalasz ty",
       "description": "Plan na 12 tygodni. Jedno ważne zadanie co tydzień.",
       "cta": "Kup teraz"
     }
@@ -37,8 +38,8 @@
     { "shot": "Biuro domowe. Mężczyzna kończy rozmowę wideo z uśmiechem, zamyka laptop, wypuszcza powietrze.", "line": "Dobra rozmowa. Oferta wysłana." },
     { "shot": "Przebitka: ten sam mężczyzna przy kawie sprawdza pocztę na telefonie. Nic nowego.", "line": "Trzy tygodnie później: cisza." },
     { "shot": "Kartka na biurku z odręcznym planem rozmowy w pięciu punktach, obok długopis.", "line": "Scenariusz na jednej stronie." },
-    { "shot": "Telefon z Planline: zadanie z gwiazdką „Podaj cenę w rozmowie i poczekaj na reakcję”.", "line": "Co tydzień jedno zadanie, którego AI nie zrobi za ciebie." },
+    { "shot": "Telefon z Planline: zadanie z gwiazdką „Podaj cenę w rozmowie i poczekaj na reakcję”.", "line": "Skrypt przygotuje AI. Cenę i granicę ustalasz ty." },
     { "shot": "Mężczyzna w rozmowie wideo mówi jedno zdanie i milknie. Zbliżenie na spokojną twarz.", "line": "Cena. I cisza." },
-    { "shot": "Uścisk dłoni w kawiarni, na stole telefon z kalendarzem i wpisanym terminem.", "line": "Gotowy plan na 12 tygodni. 19 zł, od razu w kalendarzu Planline." }
+    { "shot": "Mężczyzna wpisuje w telefonie termin kolejnej rozmowy i odhacza zadanie z gwiazdką w Planline.", "line": "Gotowy plan na 12 tygodni. 19 zł jednorazowo, od razu w kalendarzu Planline." }
   ]
 }

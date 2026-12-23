@@ -5,29 +5,31 @@
     { "angle": "Pytanie", "text": "Co odpowiadasz, kiedy ktoś pyta o twoich dotychczasowych klientów? Za każdym razem to samo?" },
     { "angle": "Liczba", "text": "10 próśb o opinię, 3 rozmowy po 30 minut, 3 case studies. Rozpisane na 12 tygodni." },
     { "angle": "Kontrariański", "text": "Dwadzieścia opinii „polecam, profesjonalnie” znaczy mniej niż jedna historia z nazwiskiem i efektem." },
-    { "angle": "AI nie zrobi tego za ciebie", "text": "AI wygładzi tekst case study. Nie zadzwoni do klienta i nie dostanie od niego zgody na publikację." },
+    { "angle": "AI pomoże, kierunek twój", "text": "AI napisze szkic case study w kwadrans. Nie zdecyduje za ciebie, którą historię klienta pokazać jako pierwszą." },
     { "angle": "North Star", "text": "Jedno zadanie na ten tydzień: wyślij prośbę o opinię do 10 klientów. To godzina, którą odkłada się latami." },
     { "angle": "Historia", "text": "Projekt oddany, klient zachwycony, wszyscy wracają do pracy. Po roku nikt nie pamięta liczb." },
-    { "angle": "Tożsamość", "text": "Dobra robota nie obroni się sama, jeśli wie o niej tylko klient, który ją zamówił." }
+    { "angle": "Tożsamość", "text": "Dobra robota nie obroni się sama, jeśli wie o niej tylko klient, który ją zamówił." },
+    { "angle": "Pierwszy tydzień", "text": "Tydzień 1: wybierasz trzech klientów i pytasz ich o zgodę na opisanie współpracy. Od tego zaczyna się cały plan." },
+    { "angle": "Prosto z mostu", "text": "Gotowy plan na 12 tygodni: 10 próśb o opinię i 3 case studies za zgodą klientów. 19 zł jednorazowo." }
   ],
   "ads": [
     {
       "angle": "Problem",
-      "primary": "Masz za sobą dobre projekty i klientów, którzy dziękowali. Nowa osoba, która trafia na twoją stronę albo dostaje ofertę, nic o tym nie wie.\n\nWidzi twoje zapewnienia i cenę. Dlatego się waha, dopytuje, prosi o rabat.\n\nGotowy plan „Dowody, które sprzedają” to 12 tygodni pracy nad opiniami i case studies. Prosisz klientów o opinie, przeprowadzasz trzy rozmowy, spisujesz trzy historie i wstawiasz je na stronę, do oferty i do rozmów. Wszystko za zgodą klientów.\n\nZadania od razu trafiają do kalendarza Planline, z jednym najważniejszym na każdy tydzień.\n\n19 zł, jednorazowo.",
+      "primary": "Masz za sobą dobre projekty i klientów, którzy dziękowali. Nowa osoba, która trafia na twoją stronę albo dostaje ofertę, nic o tym nie wie.\n\nWidzi twoje zapewnienia i cenę. Dlatego się waha, dopytuje, prosi o rabat.\n\nGotowy plan „Opinie i 3 case studies w twojej ofercie” rozkłada tę pracę na 12 tygodni. Prosisz klientów o opinie, przeprowadzasz trzy rozmowy, spisujesz trzy historie i wstawiasz je na stronę, do oferty i do rozmów. Wszystko za zgodą klientów.\n\nZadania od razu trafiają do kalendarza Planline, z jednym najważniejszym na każdy tydzień.\n\n19 zł, jednorazowo.",
       "headline": "Niech klienci mówią za ciebie",
       "description": "Opinie i 3 case studies w 12 tygodni",
       "cta": "Zobacz plan"
     },
     {
-      "angle": "AI nie zrobi tego za ciebie",
-      "primary": "Case study da się dziś napisać w kwadrans. Wystarczy podać narzędziu kilka zdań o projekcie.\n\nTylko że taki tekst niczego nie dowodzi. Dowodem jest dopiero to, co powiedział klient, i jego zgoda, żeby to pokazać.\n\nA to wymaga rzeczy, których nie zrobi za ciebie żadne narzędzie: napisać do klienta, zadzwonić, zapytać, co się u niego zmieniło, wysłać tekst do akceptacji.\n\nPlan na 12 tygodni ustawia te kroki w kalendarzu Planline. W każdym tygodniu jedno zadanie North Star, zwykle rozmowa albo wysyłka, i kilka zadań pomocniczych.\n\n19 zł, jednorazowo. Tylko prawdziwe opinie, tylko za zgodą.",
-      "headline": "Case study zaczyna się od telefonu",
+      "angle": "AI pomoże, kierunek twój",
+      "primary": "Szkic case study AI napisze dziś w kwadrans. Ułoży też pytania do rozmowy z klientem i skróci opinię do trzech zdań.\n\nNie zdecyduje za ciebie, o czym te historie mają przekonać. Którzy klienci, która obawa nowego klienta, co z tego jest najważniejsze w tym tygodniu. Bez tej decyzji pochwały zostają w mailach, a szkice w folderze.\n\nPlan na 12 tygodni ustawia kolejność w kalendarzu Planline. W każdym tygodniu jedno zadanie North Star, które przesuwa twój cel, i kilka zadań pomocniczych.\n\n19 zł, jednorazowo. Tylko prawdziwe opinie, tylko za zgodą.",
+      "headline": "Opinie klientów: od czego zacząć",
       "description": "12 tygodni zadań w kalendarzu za 19 zł",
       "cta": "Dowiedz się więcej"
     },
     {
       "angle": "Lista",
-      "primary": "Jak wygląda 12 tygodni z planem „Dowody, które sprzedają”:\n\nTygodnie 1-3: wybierasz klientów, wysyłasz 10 próśb o opinię, zbierasz zgody na publikację.\nTygodnie 4-7: trzy rozmowy po 30 minut i trzy case studies, każde zaakceptowane przez klienta.\nTygodnie 8-10: opinie przy cenie i formularzu na stronie, sekcja dowodów w ofercie, wpisy z historiami klientów.\nTygodnie 11-12: historie w wersji na 60 sekund do rozmów i prośba o opinię jako stały krok każdego projektu.\n\nPlan nie obiecuje sprzedaży. Daje ci dowody, których dziś brakuje w ofercie.\n\nZadania tydzień po tygodniu w kalendarzu Planline. 19 zł, jednorazowo.",
+      "primary": "Jak wygląda 12 tygodni z planem „Opinie i 3 case studies w twojej ofercie”:\n\nTygodnie 1-3: wybierasz klientów, wysyłasz 10 próśb o opinię, zbierasz zgody na publikację.\nTygodnie 4-7: trzy rozmowy po 30 minut i trzy case studies, każde zaakceptowane przez klienta.\nTygodnie 8-10: opinie przy cenie i formularzu na stronie, sekcja dowodów w ofercie, wpisy z historiami klientów.\nTygodnie 11-12: historie w wersji na 60 sekund do rozmów i prośba o opinię jako stały krok każdego projektu.\n\nPlan nie obiecuje sprzedaży. Daje ci dowody, których dziś brakuje w ofercie.\n\nZadania tydzień po tygodniu w kalendarzu Planline. 19 zł, jednorazowo.",
       "headline": "Opinie i case studies po kolei",
       "description": "Gotowy plan na 12 tygodni w Planline",
       "cta": "Kup teraz"
@@ -37,8 +39,8 @@
     { "shot": "Biurko, laptop z otwartą skrzynką. Na ekranie mail od klienta z podziękowaniem, kursor zamyka wiadomość.", "line": "Klienci cię chwalą. Kto o tym wie?" },
     { "shot": "Kawiarnia. Inna osoba przegląda na telefonie stronę z ofertą, marszczy brwi i odkłada telefon.", "line": "Nowy klient widzi tylko twoje słowa." },
     { "shot": "Telefon z kalendarzem Planline, zadanie z gwiazdką: wyślij prośbę o opinię do 10 klientów.", "line": "Jedno najważniejsze zadanie w tygodniu." },
-    { "shot": "Ekspertka przy oknie rozmawia przez telefon i notuje w zeszycie, uśmiecha się.", "line": "AI wygładzi tekst. Do klienta dzwonisz ty." },
+    { "shot": "Ekspertka przy oknie rozmawia przez telefon i notuje w zeszycie, uśmiecha się.", "line": "AI napisze szkic. Którą historię pokazać, wybierasz ty." },
     { "shot": "Ekran laptopa: strona z historią klienta, zdjęciem i cytatem. Dłoń klika „opublikuj”.", "line": "Trzy historie. Wszystkie za zgodą klientów." },
-    { "shot": "Ekran Planline z planem na 12 tygodni i odhaczonymi zadaniami.", "line": "Dowody, które sprzedają. Gotowy plan, 19 zł." }
+    { "shot": "Ekran Planline z planem na 12 tygodni i odhaczonymi zadaniami.", "line": "Opinie i 3 case studies w twojej ofercie. Gotowy plan, 19 zł jednorazowo." }
   ]
 }

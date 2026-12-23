@@ -3,42 +3,43 @@
   "hooks": [
     { "angle": "Problem", "text": "Post raz na miesiąc, trzy polubienia od znajomych z dawnej pracy. I cisza w skrzynce." },
     { "angle": "Pytanie", "text": "Kiedy ostatnio ktoś napisał do ciebie na LinkedIn w sprawie zlecenia, a nie szkolenia do kupienia?" },
-    { "angle": "Liczba", "text": "20 minut dziennie przez 12 tygodni. Tyle zajmuje LinkedIn, który kończy się rozmowami." },
+    { "angle": "Liczba", "text": "20 minut dziennie przez 12 tygodni. Profil, lista 100 osób, posty, 20 wiadomości i zaproszenia do rozmów." },
     { "angle": "Kontrariański", "text": "Zasięg posta mało znaczy. Ważne, czy przeczytało go 30 osób, które mogą u ciebie kupić." },
-    { "angle": "AI nie zrobi tego za ciebie", "text": "AI napisze ci post w minutę. Nie zaproponuje za ciebie rozmowy osobie, która go skomentowała." },
-    { "angle": "North Star", "text": "Jedno zadanie w tygodniu, które naprawdę coś zmienia. W tym tygodniu: 10 wiadomości do właściwych osób." },
+    { "angle": "AI i twoja decyzja", "text": "AI napisze ci post w minutę. Do kogo ma trafić i po co go publikujesz, ustalasz ty." },
+    { "angle": "North Star", "text": "Jedno zadanie w tygodniu, które przesuwa twój cel. W siódmym: 10 wiadomości do osób, które reagowały na posty." },
     { "angle": "Historia", "text": "Profil jak CV, nagłówek ze stanowiskiem sprzed trzech lat. Tym zajmują się dwa pierwsze tygodnie planu." },
-    { "angle": "Prosto z mostu", "text": "Plan na 12 tygodni LinkedIna dla freelancera. Co tydzień wiesz, co opublikować i do kogo napisać." }
+    { "angle": "Lista", "text": "Profil, lista osób, posty, komentarze, wiadomości, rozmowy. Kolejność ma znaczenie i plan ją ustawia." },
+    { "angle": "Prosto z mostu", "text": "Plan na 12 tygodni LinkedIna pod rozmowy z klientami. Co tydzień wiesz, co opublikować i do kogo napisać. 19 zł." }
   ],
   "ads": [
     {
       "angle": "Problem",
-      "primary": "Masz profil na LinkedIn. Czasem coś wrzucisz. Klienci i tak przychodzą skądinąd.\n\nZwykle powód jest prosty: profil wygląda jak CV, posty są o wszystkim, a do nikogo nie piszesz, bo nie chcesz być natrętem.\n\nGotowy plan „Klienci z LinkedIn” rozkłada to na 12 tygodni. Najpierw profil pod jednego klienta. Potem lista właściwych osób, posty, komentarze, wiadomości i rozmowy.\n\nKupujesz raz za 19 zł. Zadania od razu lądują w twoim kalendarzu Planline, tydzień po tygodniu. Start w najbliższy poniedziałek.",
-      "headline": "LinkedIn rozpisany na 12 tygodni",
+      "primary": "Masz profil na LinkedIn. Czasem coś wrzucisz. Klienci i tak przychodzą skądinąd.\n\nZwykle powód jest prosty: profil wygląda jak CV, posty są o wszystkim, a do nikogo nie piszesz, bo nie chcesz być natrętem.\n\nGotowy plan „Rozmowy z klientami z LinkedIn” rozkłada to na 12 tygodni. Najpierw profil pod jednego klienta. Potem lista 100 właściwych osób, posty, komentarze, wiadomości i zaproszenia do rozmów.\n\nKupujesz raz za 19 zł. Zadania od razu lądują w twoim kalendarzu Planline, tydzień po tygodniu. Start w najbliższy poniedziałek.",
+      "headline": "Rozmowy z klientami z LinkedIn",
       "description": "Gotowy plan w kalendarzu. 19 zł jednorazowo.",
       "cta": "Zobacz plan"
     },
     {
-      "angle": "AI nie zrobi tego za ciebie",
-      "primary": "AI pomoże ci napisać post, poprawić nagłówek i wymyślić dziesięć tematów.\n\nNie zadzwoni do twojego klienta z pytaniem, za co cię ceni. Nie skomentuje z sensem cudzego wpisu. Nie zaproponuje rozmowy osobie, która od miesiąca czyta twoje posty.\n\nTe rzeczy robisz ty. W planie „Klienci z LinkedIn” każdy tydzień ma jedno takie zadanie, oznaczone gwiazdką. Reszta zadań tygodnia je przygotowuje.\n\n12 tygodni, ponad 50 zadań z opisami, od razu w kalendarzu Planline. 19 zł, płatne raz.",
-      "headline": "Jedno ważne zadanie na tydzień",
+      "angle": "AI i twoja decyzja",
+      "primary": "AI napisze post, poprawi nagłówek, wymyśli dziesięć tematów i przygotuje wiadomość.\n\nNie zdecyduje za ciebie, do jakiej grupy klientów piszesz, po co publikujesz i z kim chcesz usiąść do rozmowy. Bez tej decyzji posty są o wszystkim, a tydzień mija na przewijaniu.\n\nW planie „Rozmowy z klientami z LinkedIn” każdy tydzień ma jedno zadanie z gwiazdką. To North Star: krok, który przesuwa twój cel. Reszta zadań tygodnia go przygotowuje.\n\n12 tygodni, 59 zadań z opisami, od razu w kalendarzu Planline. 19 zł, płatne raz.",
+      "headline": "Rozmowy z LinkedIn: kierunek ustalasz ty",
       "description": "12 tygodni. Plan od razu w twoim kalendarzu.",
       "cta": "Dowiedz się więcej"
     },
     {
       "angle": "Liczba",
-      "primary": "20 minut dziennie. Tyle wymaga ten plan.\n\nW tym czasie: kilka zaproszeń do osób z twojej grupy klientów, 3 komentarze tam, gdzie oni czytają, 2 wiadomości do tych, którzy zareagowali. Do tego 2 posty w tygodniu, pisane w jednym posiedzeniu.\n\nPo 12 tygodniach masz profil, z którego wiadomo, czym się zajmujesz, listę 100 osób, kilkanaście postów i odbyte rozmowy. Bez obietnic, ile z nich skończy się zleceniem. To zależy od oferty.\n\nGotowy plan kosztuje 19 zł jednorazowo i trafia prosto do kalendarza Planline.",
-      "headline": "20 minut dziennie na LinkedIn",
+      "primary": "20 minut dziennie. Tyle wymaga ten plan.\n\nW tym czasie: kilka zaproszeń do osób z twojej grupy klientów, 3 komentarze tam, gdzie oni czytają, 2 wiadomości do tych, którzy zareagowali. Do tego 2 posty w tygodniu, pisane w jednym posiedzeniu.\n\nPo 12 tygodniach masz profil, z którego wiadomo, czym się zajmujesz, listę 100 osób, posty w stałym rytmie, 20 wysłanych wiadomości i zaproszenia do rozmów. Bez obietnic, ile rozmów skończy się zleceniem. To zależy od oferty.\n\nGotowy plan kosztuje 19 zł jednorazowo i trafia prosto do kalendarza Planline.",
+      "headline": "LinkedIn pod rozmowy, 20 minut dziennie",
       "description": "Plan na 12 tygodni, zadanie po zadaniu.",
       "cta": "Kup teraz"
     }
   ],
   "video": [
-    { "shot": "Kawiarnia, rano. Kobieta przewija LinkedIn na telefonie, odkłada go ekranem do stołu.", "line": "Profil jest. Klientów z niego nie ma." },
+    { "shot": "Kawiarnia, rano. Kobieta przewija LinkedIn na telefonie, odkłada go ekranem do stołu.", "line": "Profil jest. Rozmów z niego nie ma." },
     { "shot": "Zbliżenie na laptop: nagłówek profilu ze stanowiskiem zostaje skasowany, kursor miga.", "line": "Tydzień pierwszy: komu właściwie pomagasz." },
-    { "shot": "Telefon z kalendarzem Planline. Lista zadań tygodnia, jedno z gwiazdką na górze.", "line": "Co tydzień jedno zadanie, które naprawdę coś zmienia." },
-    { "shot": "Ta sama kobieta pisze wiadomość, waha się nad przyciskiem wysyłania, naciska.", "line": "AI pomoże napisać. Wysłać musisz sama." },
-    { "shot": "Biurko przy oknie, rozmowa wideo na laptopie, kobieta notuje w zeszycie.", "line": "Po kilku tygodniach: rozmowy z właściwymi osobami." },
-    { "shot": "Ekran Planline z planem „Klienci z LinkedIn” i odhaczonym zadaniem.", "line": "Gotowy plan na 12 tygodni. 19 zł, od razu w kalendarzu." }
+    { "shot": "Telefon z kalendarzem Planline. Lista zadań tygodnia, jedno z gwiazdką na górze.", "line": "Co tydzień jedno zadanie, które przesuwa twój cel." },
+    { "shot": "Ta sama kobieta przegląda listę osób w arkuszu, zaznacza jedną i wysyła wiadomość.", "line": "Wiadomość napisze AI. Do kogo i po co, wybierasz ty." },
+    { "shot": "Biurko przy oknie, rozmowa wideo na laptopie, kobieta notuje w zeszycie.", "line": "Od ósmego tygodnia zapraszasz na rozmowy." },
+    { "shot": "Ekran Planline z planem „Rozmowy z klientami z LinkedIn” i odhaczonym zadaniem.", "line": "Gotowy plan na 12 tygodni. 19 zł jednorazowo, od razu w kalendarzu." }
   ]
 }

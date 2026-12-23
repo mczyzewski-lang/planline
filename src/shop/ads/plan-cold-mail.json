@@ -5,8 +5,9 @@
     { "angle": "Pytanie", "text": "Na jaki mail od nieznajomej firmy odpisujesz? Raczej nie na ten z plikiem PDF i słowem „synergia”." },
     { "angle": "Liczba", "text": "90 słów. Tyle ma mail, na który zajęty właściciel firmy jest w stanie odpowiedzieć z telefonu." },
     { "angle": "Kontrariański", "text": "Lepiej napisać do 20 dobrze wybranych firm niż do 5000 z kupionej bazy." },
-    { "angle": "AI nie zrobi tego za ciebie", "text": "AI wygładzi ci zdania. Nie wybierze firm, do których warto napisać, i nie odbierze telefonu, gdy ktoś oddzwoni." },
-    { "angle": "North Star", "text": "Zadanie numer jeden w tym tygodniu: wysłać 20 maili. Wszystko inne na liście tylko to przygotowuje." },
+    { "angle": "AI i twoja decyzja", "text": "AI napisze mail i follow-upy w minutę. Do jakich firm piszesz i o co je prosisz, to już twoja decyzja." },
+    { "angle": "North Star", "text": "Zadanie z gwiazdką w czwartym tygodniu: wysłać 20 maili. Wszystko inne na liście tylko to przygotowuje." },
+    { "angle": "Prosto z mostu", "text": "Plan na 12 tygodni: lista 200 firm, mail do 90 słów, dwa follow-upy i stały tydzień wysyłki. 19 zł jednorazowo." },
     { "angle": "Koszt zwłoki", "text": "Kiedy kończy się duże zlecenie, a w kalendarzu nie ma żadnej rozmowy, na budowanie listy jest już późno." },
     { "angle": "Lista", "text": "Lista firm, jedna oferta, krótki mail, dwa follow-upy. W tej kolejności, tydzień po tygodniu." }
   ],
@@ -14,21 +15,21 @@
     {
       "angle": "Problem",
       "primary": "Wiele zimnych maili przegrywa, zanim ktokolwiek je otworzy.\n\nIdą do przypadkowych firm, na adres biura. Mają pół strony o nadawcy i załącznik z ofertą. Po jednej próbie bez odpowiedzi autor uznaje, że ta metoda jest nie dla niego.\n\nGotowy plan „Zimne maile, które umawiają rozmowy” układa to inaczej. Najpierw jedna oferta i lista 100 firm z nazwiskami. Potem krótki mail, follow-upy, odpowiedzi i rozmowy. Po drodze zadanie: sprawdzić zasady wysyłki z prawnikiem.\n\n12 tygodni, zadania od razu w kalendarzu Planline. 19 zł jednorazowo.",
-      "headline": "Zimne maile krok po kroku",
+      "headline": "Zimne maile, które umawiają rozmowy",
       "description": "Plan na 12 tygodni w twoim kalendarzu.",
       "cta": "Zobacz plan"
     },
     {
       "angle": "Rytm zamiast zrywu",
       "primary": "Jedna wysyłka raz na pół roku niczego nie pokaże. Stały tydzień wysyłki już tak.\n\nPoniedziałek: 40 firm i powód, dla którego piszesz do każdej. Wtorek, środa, czwartek: po kilka maili dziennie i follow-upy. Piątek: tabela i liczby.\n\nPlan „Zimne maile, które umawiają rozmowy” doprowadza cię do takiego tygodnia w 12 tygodni. Każdy ma jedno zadanie z gwiazdką, zwykle to, które najłatwiej odłożyć: wysłać.\n\nPłacisz raz, 19 zł. Plan trafia do kalendarza Planline i startuje w najbliższy poniedziałek.",
-      "headline": "40 maili tygodniowo, bez zrywów",
+      "headline": "40 maili tygodniowo i rozmowy z firmami",
       "description": "Gotowy plan na 12 tygodni. 19 zł jednorazowo.",
       "cta": "Dowiedz się więcej"
     },
     {
-      "angle": "AI nie zrobi tego za ciebie",
-      "primary": "Treść maila można dziś wygenerować w kilka sekund. Dlatego skrzynki firm są pełne maili, które brzmią identycznie.\n\nRóżnicę robi to, czego automat nie zrobi: wybór właściwych firm, jedno zdanie, z którego widać, że znasz ich stronę, i szybka odpowiedź, kiedy ktoś odpisze.\n\nW tym planie masz na to 12 tygodni i około 60 zadań z opisami: od listy firm i ustawienia skrzynki po rozmowy i analizę liczb. Co tydzień jedno zadanie North Star.\n\nKosztuje 19 zł jednorazowo. Po zakupie zadania czekają w twoim kalendarzu Planline.",
-      "headline": "Mail, który nie brzmi jak automat",
+      "angle": "AI i twoja decyzja",
+      "primary": "Mail do firmy, dwa follow-upy i odpowiedź na „proszę przesłać ofertę” AI napisze w kilka sekund. Dlatego skrzynki firm są pełne maili, które brzmią podobnie.\n\nRóżnicę robi to, co ustalasz ty: do jakiej grupy firm piszesz, z jakim powodem i o jaki mały krok prosisz. Kiedy ten kierunek jest jasny, AI wykona resztę szybciej i lepiej.\n\nW tym planie masz na to 12 tygodni i 60 zadań z opisami: od listy firm i ustawienia skrzynki po rozmowy i analizę liczb. Co tydzień jedno zadanie North Star, które przesuwa twój cel.\n\nKosztuje 19 zł jednorazowo. Po zakupie zadania czekają w twoim kalendarzu Planline.",
+      "headline": "Zimne maile do firm, które wybierasz ty",
       "description": "12 tygodni. Jedno ważne zadanie co tydzień.",
       "cta": "Kup teraz"
     }
@@ -37,8 +38,8 @@
     { "shot": "Biurko wieczorem. Mężczyzna patrzy na pustą skrzynkę odbiorczą, odświeża ją jeszcze raz.", "line": "Wysłane: 30. Odpowiedzi: 0." },
     { "shot": "Zbliżenie na ekran: długi mail z załącznikiem zostaje zaznaczony i skasowany.", "line": "Może problemem jest sam mail." },
     { "shot": "Rano, kubek kawy, arkusz z listą firm. Mężczyzna dopisuje jedno zdanie przy nazwie.", "line": "Najpierw lista. Potem powód, dla którego piszesz." },
-    { "shot": "Telefon z kalendarzem Planline: zadanie z gwiazdką „Wyślij 20 pierwszych maili”.", "line": "Jedno zadanie w tygodniu, którego AI nie wyśle za ciebie." },
-    { "shot": "Dłoń naciska „wyślij”. Cięcie: powiadomienie o nowej odpowiedzi na ekranie telefonu.", "line": "Krótki mail. Follow-up. Rozmowa." },
-    { "shot": "Mężczyzna rozmawia przez telefon, chodząc po pokoju, na laptopie otwarty kalendarz.", "line": "Gotowy plan na 12 tygodni. 19 zł, od razu w Planline." }
+    { "shot": "Telefon z kalendarzem Planline: zadanie z gwiazdką „Wyślij 20 pierwszych maili”.", "line": "Treść napisze AI. Do kogo piszesz i po co, ustalasz ty." },
+    { "shot": "Dłoń naciska „wyślij”. Cięcie: w tabeli wysyłek przybywa kolejny wiersz z datą.", "line": "Krótki mail. Follow-up. Propozycja rozmowy." },
+    { "shot": "Mężczyzna rozmawia przez telefon, chodząc po pokoju, na laptopie otwarty kalendarz.", "line": "Gotowy plan na 12 tygodni. 19 zł jednorazowo, od razu w Planline." }
   ]
 }

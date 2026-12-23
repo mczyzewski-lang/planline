@@ -8,18 +8,18 @@
   "head": "Rozmowy sprzedażowe,",
   "em": "które kończą się decyzją",
   "start": "Rozmawiasz z klientami, a potem słyszysz „odezwę się”",
-  "goal": "Każda rozmowa z klientem kończy się jasnym „tak”, „nie” albo terminem",
-  "lead": "Plan dla usługodawców, którzy mają rozmowy z klientami, ale za dużo z nich rozpływa się w ciszy. W 12 tygodni budujesz scenariusz rozmowy, uczysz się mówić cenę, wysyłasz propozycję w 24 godziny i prosisz o decyzję.",
+  "goal": "Po każdej rozmowie: propozycja w 24 godziny, termin w kalendarzu i prośba o decyzję",
+  "lead": "Rozmowa była miła, oferta poszła i zapadła cisza. W 12 tygodni budujesz scenariusz rozmowy, uczysz się mówić cenę, wysyłasz propozycję w 24 godziny i prosisz o decyzję. Po pierwszym tygodniu wiesz, na którym etapie urywają się twoje rozmowy.",
   "pains": [
-    "Rozmowa była miła, klient kiwał głową, oferta poszła i od trzech tygodni cisza.",
-    "Kiedy pada pytanie o cenę, zaczynam się tłumaczyć i bez pytania daję rabat.",
-    "Nie wiem, co mówię źle, bo nikt mi nie powiedział, dlaczego wybrał kogoś innego."
+    "Rozmowa miła, klient kiwa głową, oferta wysłana. I od trzech tygodni cisza.",
+    "Pada pytanie o cenę i zaczyna się tłumaczenie, a potem rabat, o który nikt nie prosił.",
+    "Nie wiadomo, co poszło źle, bo nikt nie mówi, dlaczego wybiera kogoś innego."
   ],
   "outcomes": [
-    "Scenariusz rozmowy na jednej stronie, przećwiczony na głos i sprawdzony z klientami.",
-    "Pytania kwalifikujące, które zadajesz przed rozmową, i jasna zasada, z kim się nie umawiasz.",
-    "Szablon propozycji na jedną stronę i stały rytm trzech kontaktów po jej wysłaniu.",
-    "Spisane powody przegranych, poznane w rozmowach z osobami, które nie kupiły."
+    "Scenariusz rozmowy na jednej stronie, przećwiczony na głos i poprawiony po rozmowach z klientami.",
+    "4 pytania, które zadajesz przed rozmową, i 3 sygnały, po których się nie umawiasz.",
+    "Zdanie, którym podajesz cenę, zapisana dolna granica i odpowiedzi na 6 najczęstszych zastrzeżeń.",
+    "Szablon propozycji na jedną stronę, trzy kontakty po wysyłce i wnioski z 5 rozmów z osobami, które nie kupiły."
   ],
   "forWho": [
     "Sprzedajesz własne usługi i osobiście prowadzisz rozmowy z klientami.",
@@ -37,11 +37,11 @@
     },
     {
       "q": "Ile czasu potrzebuję i ile rozmów muszę mieć?",
-      "a": "Od 2 do 4 godzin tygodniowo, wliczając same rozmowy. Wystarczą 2-3 rozmowy w miesiącu. Część zadań ćwiczysz z zaufaną osobą, więc plan działa także w tygodniu bez spotkań."
+      "a": "Od 2 do 4 godzin tygodniowo, wliczając same rozmowy. Jedno zadanie dziennie, najważniejsze w poniedziałek. Wystarczą 2-3 rozmowy w miesiącu. Część zadań ćwiczysz z zaufaną osobą, więc plan działa także w tygodniu bez spotkań."
     },
     {
       "q": "Czym to się różni od książki o sprzedaży albo skryptu z ChatGPT?",
-      "a": "Książka daje wiedzę, skrypt daje słowa. Plan daje 12 tygodni praktyki: co tydzień jedno zadanie z gwiazdką, które wykonujesz w prawdziwej rozmowie. AI pomoże ci przygotować pytania. Ceny na głos nie powie za ciebie."
+      "a": "Książka daje wiedzę. AI da skrypt, przygotuje pytania i napisze propozycję. Nie zdecyduje za ciebie, z kim się umawiasz, gdzie jest twoja dolna granica ceny i kiedy prosisz o jasną odpowiedź. Plan ustawia te decyzje w kolejności i daje 12 tygodni praktyki: co tydzień jedno zadanie North Star, które wykonujesz przy prawdziwej rozmowie."
     },
     {
       "q": "Co, jeśli w danym tygodniu nie mam żadnej rozmowy?",
@@ -49,7 +49,7 @@
     },
     {
       "q": "Co dokładnie dostaję za 19 zł?",
-      "a": "Plan na 12 tygodni, ponad 50 zadań z opisami, który po zakupie od razu trafia do twojego kalendarza Planline i startuje w najbliższy poniedziałek. Płacisz raz. Planline ma 14 dni okresu próbnego bez podawania karty."
+      "a": "Plan na 12 tygodni, 60 zadań z opisami, który po zakupie od razu trafia do twojego kalendarza Planline i startuje w najbliższy poniedziałek. Płacisz raz. Planline ma 14 dni okresu próbnego bez podawania karty."
     }
   ],
   "note": "Plan to lista kroków do przećwiczenia, a nie gwarancja sprzedaży. Wynik rozmów zależy od oferty, ceny i klienta. Rozmowy nagrywaj wyłącznie za wyraźną zgodą rozmówcy. Wzory umów i warunki współpracy skonsultuj z prawnikiem.",

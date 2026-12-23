@@ -3,23 +3,23 @@
   "path": "/plan-abonament",
   "order": 12,
   "category": "Oferta i ceny",
-  "title": "Stały przychód: klienci na abonament",
-  "productName": "Gotowy plan: stały przychód, klienci na abonament (12 tygodni)",
-  "head": "Stały przychód:",
-  "em": "klienci na abonament",
-  "start": "Żyjesz od zlecenia do zlecenia i każdy miesiąc zaczynasz od zera",
-  "goal": "Pakiet miesięczny zaproponowany klientom i pierwsze umowy o stałą współpracę",
-  "lead": "Plan dla osób, które sprzedają usługi jednorazowo i chcą przejść na stałą współpracę miesięczną. Przez 12 tygodni układasz pakiet, cenę i umowę, a potem proponujesz abonament klientom, którzy już cię znają. Tydzień po tygodniu, w ustalonej kolejności.",
+  "title": "Abonament dla klientów, którzy wracają",
+  "productName": "Gotowy plan: abonament dla klientów, którzy wracają (12 tygodni)",
+  "head": "Pakiet miesięczny i 5 propozycji",
+  "em": "dla klientów, którzy już wracają",
+  "start": "Każdy miesiąc zaczynasz od zera i te same prace wyceniasz od nowa",
+  "goal": "Pakiet miesięczny z ceną i umową, zaproponowany 5 klientom w rozmowie",
+  "lead": "Klienci wracają, a każdy miesiąc i tak zaczynasz od zera. W 12 tygodni układasz pakiet miesięczny, cenę i umowę, a potem proponujesz stałą współpracę 5 klientom, którzy cię znają. Po pierwszym tygodniu wiesz, które prace wracają u nich co miesiąc.",
   "pains": [
-    "Pierwszego dnia miesiąca nie wiem, ile zarobię, choć pracuję bez przerwy.",
-    "Ci sami klienci wracają co kilka tygodni, a ja za każdym razem wyceniam od nowa.",
-    "Chcę zaproponować stałą współpracę, ale nie wiem, co do niej włożyć i ile za to wziąć."
+    "Pierwszy dzień miesiąca, kalendarz pełny, a nadal nie wiadomo, ile wpłynie na konto.",
+    "Ten sam klient wraca co kilka tygodni i za każdym razem trzeba pisać wycenę od nowa.",
+    "Stała współpraca chodzi po głowie od dawna, ale nie wiadomo, co do niej włożyć i ile za to wziąć."
   ],
   "outcomes": [
-    "Pakiet miesięczny opisany na jednej stronie: co klient dostaje, w jakim czasie i za ile.",
-    "Zasady współpracy i wzór umowy z okresem wypowiedzenia oraz płatnością z góry.",
-    "Minimum 5 rozmów z obecnymi klientami zakończonych konkretną propozycją abonamentu.",
-    "Raport miesięczny, stałe dni pracy dla abonentów i limit miejsc, który udźwigniesz."
+    "Pakiet miesięczny na jednej stronie: co klient dostaje, cena, trzy warianty i zasady prac dodatkowych.",
+    "Wzór umowy z okresem wypowiedzenia i płatnością z góry oraz szablon faktury cyklicznej.",
+    "5 rozmów z obecnymi klientami, każda z propozycją abonamentu i prośbą o decyzję. Do tego 5 wiadomości do dawnych.",
+    "Szablon raportu miesięcznego, stałe dni pracy dla abonentów i limit miejsc policzony z twoich godzin."
   ],
   "forWho": [
     "Dla freelancerów i małych firm usługowych, do których klienci wracają z kolejnymi zleceniami.",
@@ -28,12 +28,12 @@
   ],
   "notFor": [
     "Nie dla osób, które robią duże, jednorazowe projekty i klient potem nie ma po co wracać.",
-    "Nie dla tych, którzy nie mają jeszcze klientów. Plan zaczyna się od rozmów z obecnymi."
+    "Nie dla tych, którzy nie mają jeszcze klientów. Już w pierwszym tygodniu dzwonisz do trzech, którzy wracali."
   ],
   "faq": [
     {
       "q": "Co dostaję po zakupie?",
-      "a": "Plan na 12 tygodni podzielony na zadania z opisami. Od razu pojawia się w kalendarzu Planline. Każdy tydzień ma jedno zadanie North Star z gwiazdką oraz kilka zadań przygotowujących. Kosztuje 19 zł i jest to opłata jednorazowa."
+      "a": "Plan na 12 tygodni: 57 zadań z opisami, jak je wykonać. Od razu pojawia się w kalendarzu Planline. Każdy tydzień zaczyna się w poniedziałek od zadania North Star z gwiazdką, a 3-5 pozostałych zadań je przygotowuje. Kosztuje 19 zł i jest to opłata jednorazowa."
     },
     {
       "q": "Czy abonament pasuje do mojej usługi?",
@@ -41,15 +41,15 @@
     },
     {
       "q": "Mam mało czasu przy bieżących zleceniach. Dam radę?",
-      "a": "Zadania zajmują 2-4 godziny w tygodniu i dzielą się na krótkie posiedzenia. Plan zaczyna się w najbliższy poniedziałek. Każde zadanie możesz przesunąć w kalendarzu na inny dzień albo tydzień."
+      "a": "Zadania zajmują 2-4 godziny w tygodniu: jedno dziennie, najważniejsze w poniedziałek. Plan zaczyna się w najbliższy poniedziałek. Każde zadanie możesz przesunąć w kalendarzu na inny dzień albo tydzień. Łatwo nie będzie w tygodniach z rozmowami o cenie, ale do nich prowadzi cała reszta."
     },
     {
-      "q": "Po co mi plan, skoro mogę poprosić AI o wzór oferty abonamentowej?",
-      "a": "Wzór oferty to jedno zadanie z kilkudziesięciu. AI pomoże ci go napisać. Nie zapyta twoich klientów, co robią sami między zleceniami, i nie zaproponuje im stałej współpracy w rozmowie. Plan pilnuje, żeby te kroki naprawdę się wydarzyły."
+      "q": "Po co mi plan, skoro AI napisze mi ofertę abonamentową?",
+      "a": "AI napisze ofertę, umowę i wiadomość do klienta. Korzystaj z niego przy zadaniach z planu. Nie zdecyduje za ciebie, którym klientom proponujesz stałą współpracę, co wchodzi do pakietu i ilu abonentów udźwigniesz. Plan ustawia te decyzje w kolejności i co tydzień wskazuje jedno zadanie North Star, żeby cel nie zginął między bieżącymi zleceniami."
     },
     {
       "q": "A jeśli przez dwa tygodnie nic nie zrobię?",
-      "a": "Wracasz do ostatniego zadania z gwiazdką i przesuwasz resztę. Plan nie znika z kalendarza. Planline ma 14 dni okresu próbnego bez podawania karty, więc zobaczysz, czy taki sposób pracy ci odpowiada."
+      "a": "Wracasz do ostatniego zadania z gwiazdką i przesuwasz resztę. Plan nie znika z kalendarza. Gdy tydzień jest ciężki, zrób samo zadanie z gwiazdką. Planline ma 14 dni okresu próbnego bez podawania karty, więc zobaczysz, czy taki sposób pracy ci odpowiada."
     }
   ],
   "note": "Plan to lista kroków, a nie porada prawna, podatkowa ani finansowa. Nie gwarantuje podpisania umów ani określonego przychodu. Wzór umowy o stałą współpracę i sposób fakturowania skonsultuj z prawnikiem i księgową.",

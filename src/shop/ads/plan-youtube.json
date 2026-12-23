@@ -4,11 +4,12 @@
     { "angle": "Problem", "text": "Kanał założony dawno temu. Filmów: zero. Powód: jeszcze nie ten sprzęt, jeszcze nie ten moment." },
     { "angle": "Pytanie", "text": "Ile razy w tym miesiącu padło to samo pytanie od klienta?" },
     { "angle": "Kontrariański", "text": "Na pierwszy film na YouTube wystarczy telefon, okno i jedno pytanie klienta." },
-    { "angle": "AI nie zrobi tego za ciebie", "text": "AI napisze konspekt i tytuł. Przed telefonem musisz stanąć ty, bo klient wybiera człowieka, którego widział." },
-    { "angle": "North Star", "text": "W każdym tygodniu jedno zadanie z gwiazdką. Najczęściej brzmi: opublikuj film." },
+    { "angle": "AI pomoże, kierunek twój", "text": "AI napisze konspekt, tytuł i napisy. Nie wybierze za ciebie, o czym jest kanał i który film wychodzi w tym tygodniu." },
+    { "angle": "North Star", "text": "W każdym tygodniu jedno zadanie z gwiazdką, które przesuwa twój cel. Najczęściej brzmi: opublikuj film." },
     { "angle": "Liczba", "text": "8 filmów w 12 tygodni. Nagranych telefonem, po 2-3 godziny pracy na film." },
     { "angle": "Obawa", "text": "Głos na nagraniu brzmi obco prawie każdemu. Dlatego pierwszy film w tym planie nagrywasz tylko dla siebie." },
-    { "angle": "Prosto z mostu", "text": "Plan kanału YouTube dla eksperta: 12 tygodni, 62 zadania, 19 zł. Od razu w kalendarzu." }
+    { "angle": "Prosto z mostu", "text": "Plan na 8 filmów na YouTube: 12 tygodni, 62 zadania, 19 zł jednorazowo. Od razu w kalendarzu." },
+    { "angle": "Koszt zwłoki", "text": "Każde pytanie klienta, na które odpowiadasz dziś mailem, za miesiąc padnie znowu. Film odpowiada raz." }
   ],
   "ads": [
     {
@@ -19,17 +20,17 @@
       "cta": "Zobacz plan"
     },
     {
-      "angle": "AI nie zrobi tego za ciebie",
-      "primary": "Konspekt, tytuł, napisy: w tym AI pomoże w kilka minut.\n\nW jednym nie pomoże. Klient chce zobaczyć i usłyszeć osobę, której ma zaufać. Twojej twarzy, głosu i przykładów z pracy nie da się wygenerować.\n\nGotowy plan „Kanał YouTube eksperta” prowadzi od próbnego nagrania do ośmiu opublikowanych filmów. W każdym tygodniu jedno zadanie North Star, reszta to przygotowanie.\n\nKosztuje 19 zł, płatne jednorazowo. Zadania na 12 tygodni pojawiają się w kalendarzu Planline ze startem w najbliższy poniedziałek.",
-      "headline": "AI napisze konspekt. Nagrasz ty",
+      "angle": "AI pomoże, kierunek twój",
+      "primary": "Konspekt, tytuł, napisy, montaż: AI zrobi to za ciebie w kilka minut.\n\nJedna rzecz zostaje po twojej stronie. Decyzja, po co ci kanał, do kogo mówisz i który film ma wyjść w tym tygodniu. Bez niej kanał przegrywa z bieżącymi zleceniami.\n\nGotowy plan prowadzi od próbnego nagrania telefonem do ośmiu opublikowanych filmów. W każdym tygodniu jedno zadanie North Star, które przesuwa twój cel. Reszta to przygotowanie.\n\nKosztuje 19 zł, płatne jednorazowo. Zadania na 12 tygodni pojawiają się w kalendarzu Planline ze startem w najbliższy poniedziałek.",
+      "headline": "8 filmów. Kierunek wybierasz ty",
       "description": "12 tygodni, 8 filmów, 19 zł jednorazowo",
       "cta": "Dowiedz się więcej"
     },
     {
       "angle": "Te same pytania",
-      "primary": "Klienci pytają cię w kółko o to samo. Każda taka odpowiedź mogłaby być filmem, który pracuje, kiedy ty zajmujesz się zleceniami.\n\nPlan na 12 tygodni: wybierasz 8 pytań, nagrywasz 8 odpowiedzi telefonem i publikujesz je w stałym dniu. Uczysz się tytułów i miniatur na własnych danych. Na koniec wysyłasz filmy osobom, którym mogą pomóc.\n\n62 zadania, każde z opisem, jak je wykonać. Zadania można przesuwać, gdy tydzień się posypie.\n\nJednorazowo 19 zł. Plan ląduje w kalendarzu Planline od razu po zakupie.",
-      "headline": "Zamień pytania klientów w filmy",
-      "description": "Kanał YouTube eksperta: gotowy plan",
+      "primary": "Klienci pytają cię w kółko o to samo. Każda taka odpowiedź mogłaby być filmem, do którego wysyłasz link, zamiast pisać ją od nowa.\n\nPlan na 12 tygodni: wybierasz 8 pytań, nagrywasz 8 odpowiedzi telefonem i publikujesz je w stałym dniu. Uczysz się tytułów i miniatur na własnych danych. Na koniec wysyłasz filmy osobom, którym mogą pomóc.\n\n62 zadania, każde z opisem, jak je wykonać. Zadania można przesuwać, gdy tydzień się posypie.\n\nJednorazowo 19 zł. Plan ląduje w kalendarzu Planline od razu po zakupie.",
+      "headline": "8 pytań klientów, 8 filmów telefonem",
+      "description": "Gotowy plan na 12 tygodni, 19 zł",
       "cta": "Kup teraz"
     }
   ],
@@ -38,7 +39,7 @@
     { "shot": "Zbliżenie na twarz: głęboki wdech, spojrzenie w obiektyw, na ekranie telefonu zapala się czerwona kropka nagrywania.", "line": "Najtrudniejsze są pierwsze trzy minuty." },
     { "shot": "Wieczór na kanapie. Mężczyzna przycina nagranie kciukiem w telefonie, obok kubek herbaty.", "line": "Bez studia. Bez ekipy." },
     { "shot": "Telefon z kalendarzem Planline. Zadanie z gwiazdką: „Opublikuj film nr 1”. Palec je odhacza.", "line": "W każdym tygodniu jedno zadanie, które liczy się najbardziej." },
-    { "shot": "Kawiarnia. Inna osoba ogląda jego film w telefonie ze słuchawkami w uszach i kiwa głową.", "line": "Tego nagrania nikt nie zrobi za ciebie." },
-    { "shot": "Ciemne tło, logo Planline i nazwa planu.", "line": "Kanał YouTube eksperta. 12 tygodni, 19 zł." }
+    { "shot": "Kawiarnia. Inna osoba ogląda jego film w telefonie ze słuchawkami w uszach i kiwa głową.", "line": "AI pomoże w konspekcie i montażu. O czym mówisz, decydujesz ty." },
+    { "shot": "Ciemne tło, logo Planline i nazwa planu.", "line": "8 filmów na YouTube. 12 tygodni, 19 zł jednorazowo." }
   ]
 }

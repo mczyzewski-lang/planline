@@ -5,11 +5,11 @@
   "category": "Firma",
   "title": "Porządek w finansach jednoosobowej firmy",
   "productName": "Gotowy plan: porządek w finansach jednoosobowej firmy (12 tygodni)",
-  "head": "Porządek w finansach",
-  "em": "jednoosobowej firmy",
+  "head": "Wiesz, ile zostaje ci z firmy",
+  "em": "w każdym miesiącu",
   "start": "Nie wiesz, ile naprawdę zostaje ci z firmy co miesiąc",
-  "goal": "Osobne konto, poduszka, budżet i comiesięczny przegląd liczb firmy",
-  "lead": "Plan dla osób na jednoosobowej działalności, u których pieniądze firmowe i prywatne płyną jednym strumieniem. Przez 12 tygodni rozdzielasz konta, ustawiasz rytm faktur i przypomnień, zaczynasz poduszkę i układasz budżet. Kończysz z comiesięcznym przeglądem.",
+  "goal": "Osobne konto, stała wypłata, poduszka i comiesięczny przegląd pięciu liczb firmy",
+  "lead": "Pieniądze firmowe i prywatne płyną jednym strumieniem. Trudno powiedzieć, ile jest twoje. Po pierwszym tygodniu masz stan finansów na jednej stronie. W 12 tygodni rozdzielasz konta, ustawiasz wypłatę i rytm faktur, zaczynasz poduszkę i comiesięczny przegląd.",
   "pains": [
     "Na koncie raz jest dużo, raz pusto, i nie umiem powiedzieć, ile z tego jest naprawdę moje.",
     "Faktury wystawiam, gdy sobie przypomnę, a o zaległą płatność wstydzę się upomnieć.",
@@ -17,7 +17,7 @@
   ],
   "outcomes": [
     "Wpływy i koszty firmy na jednym koncie, a dla ciebie stała wypłata w ustalonym dniu.",
-    "Stały dzień fakturowania, szablony przypomnień i tabela należności bez zaległych pozycji.",
+    "Stały dzień fakturowania, trzy szablony przypomnień i tabela należności, w której każda zaległa faktura ma ustalony kolejny krok.",
     "Osobny rachunek na poduszkę z pierwszymi wpłatami i zasadą, kiedy wolno z niego brać.",
     "Budżet na trzy miesiące na jednej stronie i dwa przeprowadzone przeglądy liczb."
   ],
@@ -45,7 +45,7 @@
     },
     {
       "q": "Czym to się różni od arkusza budżetowego z internetu albo ChatGPT?",
-      "a": "Arkusz to narzędzie, a tu dostajesz kolejność działań na 12 tygodni. AI pomoże ci ułożyć tabelę i napisać przypomnienie o płatności. Nie zadzwoni do klienta z fakturą po terminie i nie zdecyduje, ile sobie wypłacasz. Te kroki są w planie oznaczone gwiazdką."
+      "a": "Arkusz to narzędzie, a tu dostajesz kolejność działań na 12 tygodni. AI ułoży ci tabelę, napisze przypomnienie o płatności i może je nawet wysłać. Nie zdecyduje za ciebie, ile sobie wypłacasz i co w twoich finansach uporządkować najpierw. Tego pilnuje jedno zadanie North Star w każdym tygodniu."
     },
     {
       "q": "Co dostaję po zakupie?",

@@ -69,7 +69,7 @@ Jakość planu (to jest produkt, za który ktoś płaci):
 - Kolejność ma sens: najpierw decyzje i fundament, potem działanie z rynkiem, potem powtarzalność. Każdy tydzień buduje na poprzednim.
 - Zadania mają być wykonalne obok normalnej pracy: 2-5 godzin łącznie w tygodniu. Jedno zadanie = jedno posiedzenie.
 - Konkret zamiast ogólników: liczby (5 rozmów, 20 wiadomości, 1 strona), nazwy narzędzi tylko popularnych i neutralnie, polskie realia (ZUS, faktury, KSeF, CEIDG tylko tam, gdzie pasuje i bez udzielania porad prawnych).
-- Zadanie North Star to zwykle rozmowa, wysyłka, publikacja, decyzja albo sprzedaż - coś, co wymaga odwagi i czego AI nie zrobi za człowieka. Zadania pomocnicze to przygotowanie.
+- Zadanie North Star to zwykle rozmowa, wysyłka, publikacja, decyzja albo sprzedaż - coś, co przesuwa cel klienta; AI może w tym pomóc, ale o kierunku i priorytecie decyduje człowiek. Zadania pomocnicze to przygotowanie.
 - Opisy piszemy na "ty", prosto, bez żargonu i bez anglicyzmów, gdy jest polskie słowo.
 
 ## Spojrzenie Alexa Hormoziego (oferta) i eksperta CRO (strona) - zastosuj przy pisaniu
@@ -106,9 +106,9 @@ CRO:
 ```
 
 - `audience` (30-300).
-- `hooks`: 8 pozycji, każda inny kąt (`angle` 3-30 znaków, np. "Problem", "Pytanie", "Liczba", "Kontrariański", "AI nie zrobi tego za ciebie",
+- `hooks`: 8 pozycji, każda inny kąt (`angle` 3-30 znaków, np. "Problem", "Pytanie", "Liczba", "Kontrariański", "AI wykona, ty decydujesz",
   "Historia", "Lista", "Koszt zwłoki", "Tożsamość", "Prosto z mostu"); `text` (15-130). Hooki mają się od siebie wyraźnie różnić - nie parafrazy.
-  Co najmniej jeden hook na kąt "AI pomoże, ale tego nie zrobi za ciebie" i jeden na "North Star: jedno zadanie w tygodniu".
+  Co najmniej jeden hook na kąt "AI wykona wiele zadań, ale nie zdecyduje za ciebie, co jest ważne" i jeden na "North Star: jedno zadanie w tygodniu".
 - `ads`: dokładnie 3 pełne reklamy, każda innym kątem; `primary` (150-900), `headline` (10-40), `description` (10-60), `cta` (3-25; jedno z: "Dowiedz się więcej", "Kup teraz", "Zobacz plan").
   W `primary` pojawia się cena (19 zł, jednorazowo) i co klient dostaje (liczba tygodni, plan w kalendarzu).
 - `video`: 4-7 ujęć krótkiego filmu reklamowego 15-20 s w stylu kinowym (ludzie przy pracy, kawiarnia, biurko, telefon z Planline); `shot` (10-160), `line` (0-160).

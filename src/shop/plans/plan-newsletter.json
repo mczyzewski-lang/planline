@@ -3,13 +3,13 @@
   "path": "/plan-newsletter",
   "order": 32,
   "category": "Marketing",
-  "title": "Newsletter, który przyciąga klientów",
-  "productName": "Gotowy plan: newsletter, który przyciąga klientów (12 tygodni)",
-  "head": "Newsletter,",
-  "em": "który przyciąga klientów",
+  "title": "Newsletter: 12 wydań i pierwsza oferta",
+  "productName": "Gotowy plan: newsletter, 12 wydań i pierwsza oferta (12 tygodni)",
+  "head": "12 wydań newslettera",
+  "em": "i pierwsza oferta do listy",
   "start": "Chcesz mieć własną listę, ale start ciągle odkładasz",
   "goal": "12 wysłanych wydań i pierwsza oferta wysłana do własnej listy",
-  "lead": "Dla osób sprzedających usługi lub wiedzę, które chcą mieć własną listę czytelników. Przez 12 tygodni wysyłasz 12 wydań, stawiasz stronę zapisu i magnes, a na koniec pokazujesz liście pierwszą ofertę. Pierwsze wydanie wychodzi już w tygodniu 1.",
+  "lead": "Narzędzie wybrane, nazwa wymyślona, a pierwsze wydanie dalej nie wyszło. Przez 12 tygodni wysyłasz 12 wydań, stawiasz stronę zapisu i magnes, a na koniec pokazujesz liście pierwszą ofertę. Wydanie nr 1 wychodzi już w pierwszym tygodniu.",
   "pains": [
     "Od miesięcy wybieram narzędzie i nazwę, a pierwsze wydanie dalej nie wyszło.",
     "Mam obserwujących w mediach społecznościowych, ale wystarczy zmiana algorytmu i zostaję z niczym.",
@@ -18,7 +18,7 @@
   "outcomes": [
     "12 wysłanych wydań w stałym dniu tygodnia i własny układ, który piszesz w godzinę.",
     "Strona zapisu, magnes i wiadomości powitalne, które działają bez twojego udziału.",
-    "Lista czytelników zebrana osobistymi zaproszeniami i wymianą poleceń, nie kupiona.",
+    "45 osobistych zaproszeń do czytania i 8 propozycji wymiany poleceń z autorami innych newsletterów.",
     "Pierwsza oferta wysłana do listy i wnioski z rozmów z czytelnikami po niej."
   ],
   "forWho": [
@@ -37,11 +37,11 @@
     },
     {
       "q": "Ile czasu zajmuje to w tygodniu?",
-      "a": "Od 2 do 4 godzin: około godziny na napisanie wydania i reszta na zadania tygodnia. Każdy tydzień ma jedno zadanie North Star. Gdy brakuje czasu, robisz je i wysyłasz wydanie, a resztę przesuwasz w kalendarzu."
+      "a": "Od 2 do 4 godzin, jedno zadanie dziennie: około godziny na napisanie wydania i reszta na zadania tygodnia. Każdy tydzień ma jedno zadanie North Star. Gdy brakuje czasu, robisz je i wysyłasz wydanie, a resztę przesuwasz w kalendarzu."
     },
     {
       "q": "Czy AI nie może pisać newslettera za mnie?",
-      "a": "Może pomóc w redakcji i tytułach. Ludzie zostają jednak na liście dla twoich przykładów i twojego zdania. Poza tym zaproszenia do 30 osób, telefonu do czytelnika i decyzji, co sprzedajesz, AI za ciebie nie załatwi. Plan pilnuje właśnie tych kroków."
+      "a": "Może i warto z tego korzystać: AI napisze szkic wydania, poprawi tytuł i skróci tekst. Nie zdecyduje za ciebie, dla kogo piszesz, jaką ofertę pokażesz liście i co w tym tygodniu jest najważniejsze. Plan daje kolejność i jedno zadanie North Star na tydzień, żeby newsletter nie przegrywał z bieżącą pracą."
     },
     {
       "q": "Co z RODO i zgodami?",

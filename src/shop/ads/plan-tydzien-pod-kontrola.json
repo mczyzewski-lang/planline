@@ -5,10 +5,11 @@
     { "angle": "Pytanie", "text": "Kto układa twój tydzień: ty w niedzielę wieczorem czy skrzynka mailowa w poniedziałek rano?" },
     { "angle": "Liczba", "text": "30 minut w niedzielę. Tyle trwa plan tygodnia, po którym poniedziałek zaczynasz od pracy." },
     { "angle": "Kontrariański", "text": "Kolejna aplikacja do zadań nie pomoże, jeśli zadania leżą w pięciu miejscach i na wszystko się zgadzasz." },
-    { "angle": "AI nie zrobi tego za ciebie", "text": "AI napisze za ciebie maila. Klientowi, który dzwoni o 21:00, zasady przedstawiasz ty." },
-    { "angle": "North Star", "text": "Jedno zadanie w tygodniu ma gwiazdkę. Jeśli zrobisz tylko je, tydzień nie był stracony." },
+    { "angle": "AI wykona, ty decydujesz", "text": "AI napisze maila i streści spotkanie. Co w tym tygodniu jest najważniejsze, ustalasz ty." },
+    { "angle": "North Star", "text": "Jedno zadanie w tygodniu ma gwiazdkę: to, które przesuwa twój cel. Zrobisz tylko je i tydzień nie był stracony." },
     { "angle": "Historia", "text": "Piątek, 18:00. Lista zadań jest dłuższa niż w poniedziałek, chociaż nie było wolnej godziny." },
-    { "angle": "Prosto z mostu", "text": "12 tygodni. Co tydzień jedna zmiana w sposobie pracy. Bez rewolucji w jeden weekend." }
+    { "angle": "Prosto z mostu", "text": "12 tygodni. Co tydzień jedna zmiana w sposobie pracy. Bez rewolucji w jeden weekend." },
+    { "angle": "Koszt zwłoki", "text": "Każde „jasne, zrobię” bez zajrzenia w kalendarz kosztuje jeden wieczór. Policz te z ostatniego miesiąca." }
   ],
   "ads": [
     {
@@ -21,14 +22,14 @@
     {
       "angle": "North Star",
       "primary": "Na liście jest 80 zadań i wszystkie wyglądają na pilne. Dlatego żadne nie jest.\n\nW tym planie każdy tydzień ma jedno zadanie z gwiazdką North Star. To zadanie, które zmienia sposób twojej pracy: pierwsza odmowa, skrócone spotkanie, zasady kontaktu wysłane klientom. Pozostałe zadania tygodnia pomagają je utrzymać i przygotowują kolejne.\n\nMasz tylko godzinę w tym tygodniu? Robisz samo zadanie z gwiazdką i plan idzie dalej.\n\n„Tydzień pod kontrolą”: 12 tygodni, 60 zadań z opisami, plan od razu w kalendarzu Planline. Kosztuje 19 zł, płacisz raz.",
-      "headline": "Jedno ważne zadanie na tydzień",
+      "headline": "Twój tydzień: jedno zadanie z gwiazdką",
       "description": "Gotowy plan na 12 tygodni za 19 zł",
       "cta": "Dowiedz się więcej"
     },
     {
-      "angle": "AI nie zrobi tego za ciebie",
-      "primary": "AI streści ci spotkanie i napisze szkic odpowiedzi. To realna oszczędność czasu.\n\nAle nie odwoła spotkania, na które nie masz po co iść. Nie powie klientowi, że odpisujesz do końca następnego dnia. Nie odmówi zleceniu na wczoraj. To są rozmowy, które prowadzisz osobiście, i od nich zależy, jak wygląda twój tydzień.\n\nPlan „Tydzień pod kontrolą” prowadzi przez te rozmowy krok po kroku, z gotowymi zdaniami do wysłania. 12 tygodni, jedno zadanie North Star w każdym.\n\n19 zł jednorazowo. Plan trafia do kalendarza Planline zaraz po zakupie.",
-      "headline": "Tych rozmów nikt nie przejmie",
+      "angle": "AI wykona, ty decydujesz",
+      "primary": "AI streści ci spotkanie, napisze odpowiedź i uprzejmą odmowę. To realna oszczędność czasu.\n\nNie zdecyduje za ciebie, które spotkanie odwołać, któremu zleceniu odmówić i co w tym tygodniu jest najważniejsze. Bez tej decyzji zaoszczędzony czas wypełnią kolejne maile.\n\nPlan „Tydzień pod kontrolą” prowadzi przez te decyzje krok po kroku, z przykładowymi zdaniami do wysłania. 12 tygodni, w każdym jedno zadanie North Star, które pilnuje twojego celu w natłoku spraw.\n\n19 zł jednorazowo. Plan trafia do kalendarza Planline zaraz po zakupie.",
+      "headline": "AI odpisze. Tydzień układasz ty.",
       "description": "Plan tygodnia, bloki pracy, zasady dla klientów",
       "cta": "Zobacz plan"
     }
@@ -38,7 +39,7 @@
     { "shot": "Zbliżenie na biurko: karteczki, notes, otwarte trzy listy zadań. Dłoń zgarnia karteczki w jeden stos.", "line": "Najpierw wszystko w jedno miejsce." },
     { "shot": "Niedzielny wieczór, kanapa, lampka. Ta sama osoba z telefonem, na ekranie Planline z widokiem tygodnia i zadaniem z gwiazdką.", "line": "30 minut w niedzielę. Jedno zadanie North Star." },
     { "shot": "Poranek, kawiarnia. Laptop, słuchawki, telefon ekranem do blatu. Skupiona praca, za oknem ruch uliczny.", "line": "90 minut bez poczty i telefonu." },
-    { "shot": "Mężczyzna wysyła wiadomość, odkłada telefon i wypuszcza powietrze. Widać ulgę.", "line": "AI napisze szkic. Odmawiasz ty." },
+    { "shot": "Mężczyzna czyta w telefonie gotowy szkic odmowy, chwilę się waha i naciska „wyślij”. Odkłada telefon, widać ulgę.", "line": "AI napisze odmowę. Czemu odmówić, decydujesz ty." },
     { "shot": "Zegar pokazuje 17:30. Zamknięty laptop, puste biurko, światło dnia. Na końcu ekran z logo Planline.", "line": "Tydzień pod kontrolą. Gotowy plan na 12 tygodni, 19 zł." }
   ]
 }

@@ -5,11 +5,11 @@
   "category": "Skupienie",
   "title": "Tydzień pod kontrolą",
   "productName": "Gotowy plan: tydzień pod kontrolą (12 tygodni)",
-  "head": "Tydzień",
-  "em": "pod kontrolą",
+  "head": "Tydzień, który układasz ty",
+  "em": "a nie skrzynka i telefon",
   "start": "Pracujesz od rana do wieczora, a najważniejsze sprawy stoją",
   "goal": "Stały rytm tygodnia z chronionym czasem na najważniejszą pracę",
-  "lead": "Dla solo przedsiębiorcy, któremu tydzień układają klienci, maile i telefony. Przez 12 tygodni porządkujesz zadania, wprowadzasz niedzielny plan tygodnia i bloki pracy w skupieniu. Kończysz z własnym, stałym rytmem tygodnia.",
+  "lead": "Tydzień układają ci klienci, maile i telefony, a własna praca dostaje wieczory. Po pierwszym tygodniu masz jedną listę zadań. Potem co tydzień jedna zmiana: niedzielny plan, bloki skupienia, zasady dla klientów. Kończysz z własnym wzorem tygodnia.",
   "pains": [
     "Mam zadania w trzech aplikacjach, w mailach i na karteczkach. Nie wiem, od czego zacząć poniedziałek.",
     "Odpisuję klientom cały dzień, a do pracy, za którą mi płacą, siadam o dwudziestej.",
@@ -41,7 +41,7 @@
     },
     {
       "q": "Czym to się różni od darmowych porad o produktywności albo planu z ChatGPT?",
-      "a": "Porady już znasz. Brakuje kolejności i miejsca w kalendarzu. Tutaj dostajesz 60 zadań rozłożonych na 12 tygodni, z jednym zadaniem North Star w każdym tygodniu. Są wśród nich rzeczy, których nie da się zlecić: odmowa, skrócenie spotkania, wysłanie zasad klientom."
+      "a": "Porady już znasz. Brakuje kolejności i miejsca w kalendarzu. Tutaj dostajesz 60 zadań rozłożonych na 12 tygodni. AI napisze za ciebie maila, odmowę i zasady dla klientów. Nie zdecyduje, co w twoim tygodniu jest najważniejsze i czemu odmówić. Tego pilnuje jedno zadanie North Star w każdym tygodniu."
     },
     {
       "q": "Co jeśli w trzecim tygodniu wszystko się posypie?",

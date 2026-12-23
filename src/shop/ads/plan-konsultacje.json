@@ -4,31 +4,32 @@
     { "angle": "Problem", "text": "Kiedy „mogę cię o coś zapytać” zamienia się w godzinę darmowej pracy. Trzeci raz w tym tygodniu." },
     { "angle": "Pytanie", "text": "Ile godzin w tym miesiącu poszło na odpowiadanie na pytania, za które nikt nie zapłacił?" },
     { "angle": "Kontrariański", "text": "Do płatnych konsultacji nie potrzebujesz zasięgów. Potrzebujesz listy osób, które już pytały cię o radę." },
-    { "angle": "AI nie zrobi tego za ciebie", "text": "AI napisze opis konsultacji. Nie napisze do dziesięciu znajomych, że od dziś twoja godzina ma cenę." },
-    { "angle": "North Star", "text": "Jedno zadanie w tygodniu, które robi różnicę. W szóstym: napisz do 10 osób, które pytały cię o radę." },
-    { "angle": "Lista", "text": "Temat, cena, strona zapisu, pierwsza płatna sesja. Cztery rzeczy, które odkładasz od roku." },
-    { "angle": "Tożsamość", "text": "Dla osób, do których cała branża pisze po radę, a które nigdy nie wystawiły za nią faktury." },
-    { "angle": "Prosto z mostu", "text": "12 tygodni: od darmowych porad do strony zapisu z ceną i pierwszych płatnych sesji. Plan za 19 zł." }
+    { "angle": "AI i twoja decyzja", "text": "AI napisze opis konsultacji i zaproszenia. Ile kosztuje twoja godzina i w czym doradzasz, decydujesz ty." },
+    { "angle": "North Star", "text": "Jedno zadanie w tygodniu, które przesuwa cel. W szóstym: napisz do 10 osób, które pytały cię o radę." },
+    { "angle": "Lista", "text": "Temat, cena, strona zapisu, zaproszenia. Cztery rzeczy i każda ma w planie swój tydzień." },
+    { "angle": "Sytuacja", "text": "Pół branży pisze po radę, a link do płatnej konsultacji nie istnieje. Plan zaczyna od spisania tych pytań." },
+    { "angle": "Liczba", "text": "20 pytań z ostatniego roku. Z nich wybierasz jeden temat konsultacji, jeszcze w pierwszym tygodniu." },
+    { "angle": "Prosto z mostu", "text": "12 tygodni: temat, cena, strona zapisu z płatnością i 20 zaproszeń na płatną sesję. Plan za 19 zł jednorazowo." }
   ],
   "ads": [
     {
       "angle": "Problem",
-      "primary": "„Mogę cię o coś zapytać?”\n\nOdpowiadasz, bo wypada. Godzina znika, a wieczorem nadrabiasz własną pracę.\n\nPlan „Płatne konsultacje od zera” zamienia te pytania w usługę. Przez 12 tygodni wybierasz jeden temat, sprawdzasz go na dwóch sesjach próbnych, ustalasz cenę, uruchamiasz zapis z płatnością i zapraszasz pierwsze osoby.\n\nKosztuje 19 zł, jednorazowo. Po zakupie plan od razu jest w twoim kalendarzu w Planline, rozłożony na tygodnie.",
-      "headline": "Twoja godzina ma cenę",
+      "primary": "„Mogę cię o coś zapytać?”\n\nOdpowiadasz, bo wypada. Godzina znika, a wieczorem nadrabiasz własną pracę.\n\nPlan „Płatne konsultacje od zera” zamienia te pytania w usługę. Przez 12 tygodni wybierasz jeden temat, sprawdzasz go na dwóch sesjach próbnych, ustalasz cenę, uruchamiasz zapis z płatnością i zapraszasz 20 osób, które już pytały.\n\nKosztuje 19 zł, jednorazowo. Po zakupie plan od razu jest w twoim kalendarzu w Planline, rozłożony na tygodnie.",
+      "headline": "Płatne konsultacje w twojej ofercie",
       "description": "Gotowy plan na 12 tygodni za 19 zł",
       "cta": "Zobacz plan"
     },
     {
       "angle": "Kontrariański",
-      "primary": "Częsta wymówka brzmi: najpierw zbuduję publiczność, potem zacznę konsultacje.\n\nTen plan zaczyna od drugiej strony. Spisujesz 20 pytań, które ludzie zadali ci w ostatnim roku. Wybierasz jeden temat. Zapraszasz bezpośrednio osoby, które już o to pytały.\n\nRegularne publikacje pojawiają się dopiero w dziesiątym tygodniu. Wcześniej masz temat, cenę, stronę zapisu i odbyte sesje.\n\n12 tygodni zadań w kalendarzu Planline. 19 zł, płacisz raz.",
-      "headline": "Konsultacje bez czekania na zasięgi",
+      "primary": "Częsta wymówka brzmi: najpierw zbuduję publiczność, potem zacznę konsultacje.\n\nTen plan zaczyna od drugiej strony. Spisujesz 20 pytań, które ludzie zadali ci w ostatnim roku. Wybierasz jeden temat. Zapraszasz bezpośrednio osoby, które już o to pytały.\n\nRegularne publikacje pojawiają się dopiero w dziesiątym tygodniu. Wcześniej masz temat, cenę, stronę zapisu, dwie sesje próbne i 20 wysłanych zaproszeń.\n\n12 tygodni zadań w kalendarzu Planline. 19 zł, płacisz raz.",
+      "headline": "Płatne konsultacje bez zasięgów",
       "description": "Zacznij od osób, które już pytały",
       "cta": "Dowiedz się więcej"
     },
     {
-      "angle": "AI nie zrobi tego za ciebie",
-      "primary": "Opis konsultacji, regulamin, treść strony. W tym wszystkim AI ci pomoże.\n\nZostają rzeczy, których nikt za ciebie nie zrobi: powiedzieć cenę na głos, wysłać dziesięć zaproszeń jednego dnia, odpowiedzieć linkiem na prośbę o darmową radę, poprowadzić pierwszą płatną sesję.\n\nW planie każde z tych zadań ma gwiazdkę i swój tydzień. Reszta zadań tylko je przygotowuje.\n\nGotowy plan na 12 tygodni kosztuje 19 zł jednorazowo. Zadania czekają w kalendarzu Planline od najbliższego poniedziałku.",
-      "headline": "Pierwszą płatną sesję prowadzisz ty",
+      "angle": "AI i twoja decyzja",
+      "primary": "Opis konsultacji, regulamin, treść strony, zaproszenia. To wszystko AI napisze za ciebie.\n\nNie zdecyduje, w jakim temacie doradzasz, ile kosztuje twoja godzina i komu od dziś odpowiadasz linkiem zamiast darmowej rady. Te decyzje należą do ciebie i to one najdłużej czekają na swoją kolej.\n\nW planie każda z nich ma swój tydzień i gwiazdkę. To North Star: jedno zadanie, które przesuwa twój cel. Reszta zadań je przygotowuje.\n\nGotowy plan na 12 tygodni kosztuje 19 zł jednorazowo. Zadania czekają w kalendarzu Planline od najbliższego poniedziałku.",
+      "headline": "Cenę i temat konsultacji wybierasz ty",
       "description": "Jedno ważne zadanie na tydzień",
       "cta": "Kup teraz"
     }
@@ -37,8 +38,8 @@
     { "shot": "Wieczór, kanapa. Mężczyzna czyta wiadomość na telefonie: ktoś prosi o szybką radę. Wzdycha i zaczyna pisać.", "line": "„Mogę cię o coś zapytać?”" },
     { "shot": "Zegar na ścianie, minęła godzina. Na ekranie długa odpowiedź gotowa do wysłania.", "line": "Godzina pracy. Za darmo." },
     { "shot": "Rano przy biurku otwiera Planline. Na górze tygodnia jedno zadanie z gwiazdką.", "line": "W tym tygodniu jedno zadanie: ustal cenę sesji." },
-    { "shot": "Zbliżenie na dłonie na klawiaturze. Wysyła krótką wiadomość z linkiem do zapisu.", "line": "Napisz do osób, które już pytały." },
-    { "shot": "Rozmowa wideo na laptopie. Mężczyzna słucha, notuje, uśmiecha się do rozmówczyni.", "line": "Pierwsza płatna sesja." },
-    { "shot": "Kciuk odhacza zadanie z gwiazdką w Planline. Pojawia się logo.", "line": "Płatne konsultacje od zera. Gotowy plan na 12 tygodni, 19 zł." }
+    { "shot": "Zbliżenie na dłonie na klawiaturze. Wysyła krótką wiadomość z linkiem do zapisu.", "line": "Zaproszenie napisze AI. Cenę i temat wybierasz ty." },
+    { "shot": "Rozmowa wideo na laptopie. Mężczyzna słucha, notuje, uśmiecha się do rozmówczyni.", "line": "Zapraszasz osoby, które już pytały." },
+    { "shot": "Kciuk odhacza zadanie z gwiazdką w Planline. Pojawia się logo.", "line": "Płatne konsultacje od zera. Gotowy plan na 12 tygodni, 19 zł jednorazowo." }
   ]
 }

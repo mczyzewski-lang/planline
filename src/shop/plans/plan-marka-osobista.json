@@ -3,13 +3,13 @@
   "path": "/plan-marka-osobista",
   "order": 31,
   "category": "Marketing",
-  "title": "Marka osobista eksperta",
-  "productName": "Gotowy plan: marka osobista eksperta (12 tygodni)",
+  "title": "Marka eksperta: jeden temat i stały rytm",
+  "productName": "Gotowy plan: marka eksperta, jeden temat i stały rytm (12 tygodni)",
   "head": "Jeden temat,",
   "em": "z którym cię kojarzą",
   "start": "Znasz się na rzeczy, ale mało kto o tym wie",
-  "goal": "Jeden temat, jeden kanał, stały rytm i pierwsze wystąpienia gościnne",
-  "lead": "Dla ekspertów i freelancerów, którzy chcą być kojarzeni z jedną rzeczą. Przez 12 tygodni wybierasz temat i kanał, publikujesz dwa razy w tygodniu i występujesz gościnnie u innych. Co tydzień masz jedno zadanie, które liczy się najbardziej.",
+  "goal": "Jeden temat, jeden kanał, 20 publikacji, 10 propozycji wystąpień i własne spotkanie",
+  "lead": "Publikujesz zrywami i o wszystkim po trochu. Przez 12 tygodni wybierasz jeden temat i kanał, publikujesz dwa razy w tygodniu, wysyłasz 10 propozycji wystąpień i prowadzisz własne spotkanie online. Po pierwszym tygodniu masz temat zapisany jednym zdaniem.",
   "pains": [
     "Publikuję zrywami: trzy posty w tydzień, a potem dwa miesiące ciszy.",
     "Piszę o wszystkim po trochu i nikt nie umie powiedzieć, czym się właściwie zajmuję.",
@@ -40,19 +40,19 @@
       "a": "Na jednym, który wybierasz w tygodniu 3 na podstawie tego, gdzie są twoi klienci. Plan działa dla LinkedIn, Instagrama, bloga, podcastu czy YouTube. Zadania mówią o „treściach”, a format dobierasz do siebie."
     },
     {
-      "q": "Co, jeśli wypadnę z rytmu?",
-      "a": "Każdy tydzień ma jedno zadanie North Star. Jeśli tydzień się nie uda, zrób tylko je, a pozostałe przesuń w kalendarzu Planline na później. Plan uwzględnia też zapas gotowych treści na gorsze tygodnie."
+      "q": "Ile czasu to zajmuje i co, jeśli wypadnę z rytmu?",
+      "a": "Plan zakłada 3-5 godzin tygodniowo, jedno zadanie dziennie. Każdy tydzień ma jedno zadanie North Star. Jeśli tydzień się nie uda, zrób tylko je, a pozostałe przesuń w kalendarzu Planline na później. Plan uwzględnia też zapas gotowych treści na gorsze tygodnie."
     },
     {
       "q": "Przecież treści może pisać AI. Po co mi plan?",
-      "a": "AI pomoże ci zredagować tekst. Nie wybierze za ciebie tematu, nie ma twoich historii z pracy z klientami i nie wyśle w twoim imieniu propozycji do prowadzącego podcast. Plan układa właśnie te kroki w kolejności i pilnuje, żeby działy się co tydzień."
+      "a": "Może i warto z tego korzystać. AI zredaguje tekst, podpowie tytuły i napisze szkic propozycji wystąpienia. Nie zdecyduje za ciebie, z jakim tematem mają cię kojarzyć i co w tym tygodniu jest najważniejsze. Plan daje kolejność i jedno zadanie North Star na tydzień, żeby marka nie przegrywała z bieżącymi zleceniami."
     },
     {
       "q": "Co dokładnie dostaję?",
       "a": "Plan na 12 tygodni: 60 zadań z opisami, jedno zadanie North Star w każdym tygodniu. Płacisz jednorazowo 19 zł, plan od razu trafia do Planline jako zadania w kalendarzu i startuje w najbliższy poniedziałek. Planline ma 14 dni okresu próbnego bez karty."
     }
   ],
-  "note": "Plan to lista kroków, a nie gwarancja zasięgów, zaproszeń ani zleceń. Efekt zależy od twojej branży, tematu i regularności. Gdy opisujesz pracę z klientem, zadbaj o jego zgodę i tajemnicę zawodową, jeśli cię obowiązuje.",
+  "note": "Plan to lista kroków, a nie gwarancja zasięgów, zaproszeń ani zleceń. Propozycje wystąpień wysyłasz ty, o zaproszeniu decyduje gospodarz. Gdy opisujesz pracę z klientem, zadbaj o jego zgodę i tajemnicę zawodową, jeśli cię obowiązuje.",
   "phases": [
     { "name": "Temat", "weeks": 3 },
     { "name": "Rytm publikacji", "weeks": 4 },
