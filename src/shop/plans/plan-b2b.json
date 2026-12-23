@@ -12,7 +12,7 @@
   "lead": "Dla osób, które mają usługę dla firm i pusty kalendarz rozmów. Przez 12 tygodni budujesz listę 100 firm, piszesz do nich codziennie, prowadzisz rozmowy i kończysz płatnymi pilotażami oraz prośbą o polecenie.",
   "pains": [
     "Mam dobrą usługę, ale firmy, które mogłyby ją kupić, nie wiedzą, że istnieję.",
-    "Wysłałem kilka maili, nikt nie odpisał i od tamtej pory czekam na polecenia.",
+    "Poszło ode mnie kilka maili, nikt nie odpisał i od tamtej pory czekam na polecenia.",
     "Nie wiem, do kogo w firmie pisać ani co napisać, żeby nie brzmieć jak spam."
   ],
   "outcomes": [
@@ -23,7 +23,7 @@
   ],
   "forWho": [
     "Sprzedajesz usługę firmom: marketing, IT, szkolenia, doradztwo, projektowanie i podobne.",
-    "Pracujesz sam albo w małym zespole i sprzedaż robisz własnymi rękami.",
+    "Pracujesz w pojedynkę albo w małym zespole i sprzedaż robisz własnymi rękami.",
     "Możesz codziennie rano poświęcić 30-40 minut na wiadomości do firm."
   ],
   "notFor": [
@@ -49,7 +49,7 @@
     },
     {
       "q": "Co jeśli przez tydzień nie wyślę ani jednej wiadomości?",
-      "a": "Przesuwasz zadania i wracasz do zadania North Star z tygodnia, na którym stanąłeś. Lista firm i szablon czekają. W sprzedaży do firm liczy się powrót do rytmu, nie idealna seria."
+      "a": "Przesuwasz zadania i wracasz do zadania North Star z tygodnia, na którym stoisz. Lista firm i szablon czekają. W sprzedaży do firm liczy się powrót do rytmu, nie idealna seria."
     }
   ],
   "note": "Plan to lista kroków, nie porada prawna ani podatkowa. Umowy, ceny i podatki sprawdź z prawnikiem lub księgowym.",
@@ -78,11 +78,11 @@
         {
           "t": "Opisz idealnego klienta jednym zdaniem",
           "star": true,
-          "d": "Napisz zdanie według wzoru: firma z jakiej branży, jakiej wielkości, z jakim kłopotem. Jeśli pasuje do niego połowa rynku, zawęź. Gotowe, gdy potrafisz z głowy wymienić trzy takie firmy."
+          "d": "Napisz zdanie według wzoru: firma z jakiej branży, jakiej wielkości, z jakim kłopotem. Jeśli pasuje do niego połowa rynku, zawęź. Gotowe, gdy potrafisz z głowy wymienić trzy takie firmy. Pozostałe zadania tygodnia doprecyzują to zdanie."
         },
         {
           "t": "Branża i wielkość firmy",
-          "d": "Wybierz jedną branżę i przedział wielkości, na przykład 10-50 osób. Kieruj się tym, gdzie masz już doświadczenie albo choć jedną realizację. Szeroki wybór brzmi bezpiecznie, ale utrudnia każdą wiadomość."
+          "d": "Sprawdź poniedziałkowe zdanie: zostaw w nim jedną branżę i jeden przedział wielkości, na przykład 10-50 osób. Kieruj się tym, gdzie masz już doświadczenie albo choć jedną realizację. Szeroki wybór brzmi bezpiecznie, ale utrudnia każdą wiadomość."
         },
         {
           "t": "Kto podejmuje decyzję",
@@ -94,7 +94,7 @@
         },
         {
           "t": "Wypisz 5 firm, które pasują idealnie",
-          "d": "Wypisz z nazwy pięć firm, dla których chciałbyś pracować i które pasują do twojego zdania. Przy każdej zapisz, dlaczego pasuje. To wzorzec, do którego porównasz listę 100 firm."
+          "d": "Wypisz z nazwy pięć firm, dla których chcesz pracować i które pasują do twojego zdania. Przy każdej zapisz, dlaczego pasuje. To wzorzec, do którego porównasz listę 100 firm."
         }
       ]
     },
@@ -108,7 +108,7 @@
         },
         {
           "t": "5 rozmów o tym problemie",
-          "d": "Umów pięć rozmów po 20 minut z osobami na stanowisku, które wskazałeś. Pytasz, jak sobie radzą z problemem i ile ich kosztuje. Niczego nie sprzedajesz. Zacznij od znajomych i byłych współpracowników."
+          "d": "Umów pięć rozmów po 20 minut z osobami na stanowisku wskazanym w zeszłym tygodniu. Pytasz, jak sobie radzą z problemem i ile ich kosztuje. Niczego nie sprzedajesz. Zacznij od znajomych i byłych współpracowników."
         },
         {
           "t": "Zapisz ich własne słowa",
@@ -130,11 +130,11 @@
         },
         {
           "t": "Odpowiedzi na 5 obiekcji",
-          "d": "Wypisz pięć zastrzeżeń, które usłyszałeś albo spodziewasz się usłyszeć: cena, czas, „mamy już kogoś”. Do każdego napisz dwa zdania odpowiedzi. Przydadzą się w rozmowach od tygodnia 7."
+          "d": "Wypisz pięć zastrzeżeń, które już padły w rozmowach albo których się spodziewasz: cena, czas, „mamy już kogoś”. Do każdego napisz dwa zdania odpowiedzi. Przydadzą się w rozmowach od tygodnia 7."
         },
         {
           "t": "Jeden dowód: liczba albo opinia",
-          "d": "Dodaj do oferty jeden konkret: wynik z wcześniejszej pracy albo zdanie od osoby, której pomogłeś. Jeśli nie masz klienta, użyj efektu z etatu lub własnego projektu i nazwij go uczciwie."
+          "d": "Dodaj do oferty jeden konkret: wynik z wcześniejszej pracy albo zdanie od osoby, której twoja praca pomogła. Jeśli nie masz klienta, użyj efektu z etatu lub własnego projektu i nazwij go uczciwie."
         },
         {
           "t": "Profil LinkedIn pod ofertę",
@@ -156,15 +156,15 @@
         },
         {
           "t": "Imię i stanowisko osoby",
-          "d": "Przy każdej firmie wpisz imię, nazwisko i stanowisko jednej osoby decyzyjnej. Wiadomość do „biura” prawie nigdy nie dociera tam, gdzie trzeba. Brak osoby oznacza skreślenie firmy z listy."
+          "d": "Przy każdej firmie wpisz imię, nazwisko i stanowisko jednej osoby decyzyjnej. Wiadomość do „biura” rzadko dociera tam, gdzie trzeba. Brak osoby oznacza skreślenie firmy z listy."
         },
         {
           "t": "Jedno zdanie o każdej firmie",
-          "d": "Dopisz przy każdej firmie jedno zdanie, które pokazuje, że ją sprawdziłeś: nowy produkt, rekrutacja, wpis właściciela. Dwie minuty na firmę. To zdanie otworzy twoją wiadomość."
+          "d": "Dopisz przy każdej firmie jedno zdanie, które pokazuje, że wiesz, co się u niej dzieje: nowy produkt, rekrutacja, wpis właściciela. Dwie minuty na firmę. To zdanie otworzy twoją wiadomość."
         },
         {
           "t": "Sprawdź, czy adres jest służbowy",
-          "d": "Przejrzyj kolumnę z adresami i zostaw tylko służbowe, imienne adresy firmowe. Usuń prywatne skrzynki. Zasady kontaktu z firmami w sprawach handlowych sprawdź z prawnikiem."
+          "d": "Dopisz do tabeli adres każdej osoby i zostaw tylko służbowe, imienne adresy firmowe. Usuń prywatne skrzynki. Zasady kontaktu z firmami w sprawach handlowych sprawdź z prawnikiem."
         }
       ]
     },
@@ -174,15 +174,15 @@
         {
           "t": "10 wiadomości dziennie",
           "star": true,
-          "d": "Przez pięć dni roboczych wysyłaj po 10 osobnych wiadomości do osób z listy, każdą z własnym pierwszym zdaniem. Gotowe, gdy w piątek tabela pokazuje 50 wysłanych. Liczy się seria, nie idealny tekst."
+          "d": "Przez pięć dni roboczych wysyłaj po 10 osobnych wiadomości do osób z listy, każdą z własnym pierwszym zdaniem. Pierwszą dziesiątkę napisz prosto: zdanie o firmie, problem, jedno pytanie. Gotowe, gdy w piątek tabela pokazuje 50 wysłanych. Liczy się seria, nie idealny tekst."
         },
         {
           "t": "Szablon z jednym pytaniem",
-          "d": "Napisz wiadomość na 4-5 zdań: zdanie o firmie, problem ich słowami, jedno zdanie o tobie i jedno pytanie na koniec. Pytanie ma dać się odpisać jednym słowem."
+          "d": "Z poniedziałkowych wiadomości zrób szablon na 4-5 zdań: zdanie o firmie, problem ich słowami, jedno zdanie o tobie i jedno pytanie na koniec. Pytanie ma dać się odpisać jednym słowem."
         },
         {
           "t": "Bez załączników i cennika",
-          "d": "W pierwszej wiadomości nie wysyłaj PDF-ów, prezentacji ani cen. Załączniki obniżają szansę, że mail dotrze i zostanie przeczytany. Ofertę wysyłasz dopiero po rozmowie."
+          "d": "W pierwszej wiadomości nie wysyłaj PDF-ów, prezentacji ani cen. Załączniki mogą obniżać szansę, że mail dotrze i zostanie przeczytany. Ofertę wysyłasz dopiero po rozmowie."
         },
         {
           "t": "Wysyłka rano, przed 9",
@@ -208,7 +208,7 @@
         {
           "t": "Przypomnij się po 3 i 7 dniach",
           "star": true,
-          "d": "Do każdej osoby bez odpowiedzi wyślij krótkie przypomnienie po trzech dniach i drugie po siedmiu, w tym samym wątku. Dwa zdania, nowe ujęcie, to samo pytanie. Duża część odpowiedzi przychodzi dopiero wtedy."
+          "d": "Do każdej osoby bez odpowiedzi wyślij krótkie przypomnienie po trzech dniach i drugie po siedmiu, w tym samym wątku. Dwa zdania, nowe ujęcie, to samo pytanie. Odpowiedź często przychodzi dopiero wtedy."
         },
         {
           "t": "Dzwoń, gdy ktoś odpisze",
@@ -234,7 +234,7 @@
         },
         {
           "t": "Nagraj i odsłuchaj jedną rozmowę",
-          "d": "Za zgodą rozmówcy nagraj jedną rozmowę i odsłuchaj ją następnego dnia. Zanotuj, gdzie przerwałeś, gdzie mówiłeś za długo i które pytanie otworzyło rozmówcę."
+          "d": "Za zgodą rozmówcy nagraj jedną rozmowę i odsłuchaj ją następnego dnia. Zanotuj, gdzie przerywasz, gdzie mówisz za długo i które pytanie otworzyło rozmówcę."
         }
       ]
     },
@@ -262,11 +262,11 @@
         {
           "t": "Płatny pilotaż dla 3 firm",
           "star": true,
-          "d": "Zaproponuj trzem firmom z rozmów mały, płatny projekt na 2-4 tygodnie z jednym mierzalnym celem. Niższy próg wejścia ułatwia decyzję. Gotowe, gdy trzy firmy potwierdziły start."
+          "d": "Zaproponuj trzem firmom z rozmów mały, płatny projekt na 1-3 tygodnie z jednym mierzalnym celem. Niższy próg wejścia ułatwia decyzję. Gotowe, gdy trzy firmy potwierdziły start."
         },
         {
           "t": "Jasny zakres i termin",
-          "d": "Dla każdego pilotażu spisz na pół strony, co robisz, czego nie robisz, kiedy zaczynasz i kiedy oddajesz. Wyślij do akceptacji mailem. Niedopowiedziany zakres to najczęstsze źródło sporów."
+          "d": "Dla każdego pilotażu spisz na pół strony, co robisz, czego nie robisz, kiedy zaczynasz i kiedy oddajesz. Wyślij do akceptacji mailem. Niedopowiedziany zakres to częste źródło sporów."
         },
         {
           "t": "Jedna liczba, którą poprawisz",
@@ -288,7 +288,7 @@
         {
           "t": "Pokaż raport z efektu pilotażu",
           "star": true,
-          "d": "Przygotuj na 1-2 strony raport: stan przed, co zrobiłeś, stan po, co rekomendujesz dalej. Przedstaw go na rozmowie, nie tylko mailem. Od tej rozmowy zależy, czy pilotaż zmieni się we współpracę."
+          "d": "Przygotuj na 1-2 strony raport: stan przed, co zostało zrobione, stan na dziś, co rekomendujesz dalej. Jeśli pilotaż jeszcze trwa, pokaż wynik cząstkowy. Przedstaw go na rozmowie, nie tylko mailem. Od tej rozmowy zależy, czy pilotaż zmieni się we współpracę."
         },
         {
           "t": "Rozmowa o dalszej pracy",
@@ -318,7 +318,7 @@
         },
         {
           "t": "Zapytaj: kogo jeszcze to boli?",
-          "d": "Zapytaj klienta, w jakich firmach albo działach widzi ten sam problem. Zapisz nazwy i dodaj je do listy z dopiskiem, od kogo masz trop. Takie kontakty odpisują znacznie częściej."
+          "d": "Zapytaj klienta, w jakich firmach albo działach widzi ten sam problem. Zapisz nazwy i dodaj je do listy z dopiskiem, od kogo masz trop. Na wiadomość z powołaniem się na znajomą osobę łatwiej o odpowiedź."
         },
         {
           "t": "Wyślij case study do 20 firm z listy",

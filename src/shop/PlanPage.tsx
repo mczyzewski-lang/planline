@@ -288,10 +288,10 @@ function Landing({ plan, price, consent, setConsent, trial, setTrial, buy, busy,
 
           <section className="shop-section shop-ai">
             <h2>
-              AI ułoży ci plan w minutę. <em>Tego zadania nie zrobi za ciebie.</em>
+              AI zrobi za ciebie sporo. <em>Nie zdecyduje, co jest ważne.</em>
             </h2>
             <p>
-              Rozmowy z klientem, wysłania oferty, decyzji o cenie nie da się zlecić. Dlatego każdy tydzień ma jedno zadanie North Star: to, które naprawdę przesuwa cel. Robisz je najpierw. Reszta może poczekać.
+              Maila, ofertę czy prezentację przygotujesz dziś z AI w kilka minut. Trudniejsze jest co innego: wiedzieć, co w tym tygodniu naprawdę przesuwa twój cel. Dlatego każdy tydzień planu ma jedno zadanie North Star. Robisz je najpierw. Reszta może poczekać.
             </p>
           </section>
 

@@ -1165,7 +1165,7 @@
   font-weight: 700;
   font-size: 15px;
   opacity: 0;
-  animation: wl-rise 0.5s 3.2s forwards;
+  animation: wl-rise 0.5s 2.5s forwards;
 }
 .wl-you svg {
   flex: none;

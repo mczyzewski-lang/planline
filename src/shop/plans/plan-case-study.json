@@ -63,9 +63,9 @@
     {
       "name": "Co już masz",
       "tasks": [
-        { "t": "Wybierz 3 klientów na case studies i zapytaj ich o zgodę", "star": true, "d": "Wybierz realizacje z wyraźnym efektem i dobrą relacją. Napisz lub zadzwoń: chcę opisać naszą współpracę, zajmie ci to 30 minut rozmowy, tekst dostaniesz do akceptacji. Wybierz też dwóch rezerwowych." },
-        { "t": "Spisz 15 realizacji z ostatnich dwóch lat", "d": "Tabela: klient, co robiłeś, jaki był efekt, czy macie kontakt, czy jest umowa o poufności. Efekt wpisz nawet w przybliżeniu. Zaznacz pięć, z których jesteś najbardziej dumny." },
-        { "t": "Zbierz pochwały, które już dostałeś", "d": "Przeszukaj pocztę, komunikatory i media społecznościowe po słowach „dziękuję”, „super”, „polecam”. Zrób zrzuty i wrzuć do jednego folderu. To jeszcze nie opinie do publikacji, bo brakuje zgody." },
+        { "t": "Wybierz 3 klientów na case studies i zapytaj ich o zgodę", "star": true, "d": "Weź trzy realizacje, które od razu przychodzą ci do głowy: wyraźny efekt i dobra relacja. Napisz lub zadzwoń: chcę opisać naszą współpracę, zajmie ci to 30 minut rozmowy, tekst dostaniesz do akceptacji. Nie czekaj na pełną listę projektów." },
+        { "t": "Spisz 15 realizacji z ostatnich dwóch lat", "d": "Tabela: klient, zakres pracy, efekt, czy macie kontakt, czy jest umowa o poufności. Efekt wpisz nawet w przybliżeniu. Zaznacz dwóch rezerwowych do case studies i dziesięć osób, które w przyszłym tygodniu poprosisz o opinię." },
+        { "t": "Zbierz pochwały, które już masz", "d": "Przeszukaj pocztę, komunikatory i media społecznościowe po słowach „dziękuję”, „super”, „polecam”. Zrób zrzuty i wrzuć do jednego folderu. To jeszcze nie opinie do publikacji, bo brakuje zgody." },
         { "t": "Sprawdź w umowach zapisy o poufności", "d": "Przejrzyj umowy z klientami z listy. Zanotuj, gdzie nie wolno podawać nazwy lub wyników. W razie wątpliwości zapytaj prawnika. Tych klientów opiszesz anonimowo albo wcale." },
         { "t": "Wypisz 3 obawy, z którymi nowy klient najczęściej przychodzi", "d": "Cena, termin, czy zrozumiesz jego branżę, czy efekt się utrzyma. Dowody zbierasz pod te obawy. Opinia, która odpowiada na konkretną wątpliwość, działa lepiej niż dziesięć ogólnych." }
       ]

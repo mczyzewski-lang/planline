@@ -7,11 +7,11 @@
     },
     {
       "angle": "Pytanie",
-      "text": "Co stałoby się z twoją firmą, gdybyś jutro zniknął na tydzień?"
+      "text": "Co stałoby się z twoją firmą, gdyby jutro zabrakło cię na tydzień?"
     },
     {
       "angle": "Liczba",
-      "text": "Pięć spisanych procesów wystarczy, żeby firma przetrwała tydzień bez właściciela."
+      "text": "Pięć spisanych procesów. Od tego zaczyna się próba: tydzień firmy bez właściciela."
     },
     {
       "angle": "Kontrariański",
@@ -27,7 +27,7 @@
     },
     {
       "angle": "Historia",
-      "text": "Trzy dni z gorączką i trzy dni ciszy w skrzynce klientów. Potem spisała wszystko."
+      "text": "Trzy dni z gorączką to trzy dni ciszy dla klientów, gdy całą firmę zna jedna głowa."
     },
     {
       "angle": "Prosto z mostu",
@@ -37,7 +37,7 @@
   "ads": [
     {
       "angle": "Pytanie",
-      "primary": "Co stałoby się z twoją firmą, gdybyś jutro zniknął na tydzień?\n\nJeśli odpowiedź brzmi „wszystko stanie”, to znaczy, że cała wiedza o firmie siedzi w jednej głowie. Jak odpowiadać na zapytania, gdzie są pliki klienta, kiedy wysłać fakturę.\n\nGotowy plan „Firma, która działa także bez ciebie” prowadzi przez 12 tygodni. Spisujesz pięć najważniejszych procesów, robisz szablony i checklisty, porządkujesz dostępy. W tygodniu 11 robisz test: pięć dni roboczych bez twojego udziału.\n\nPlan trafia do kalendarza Planline jako zadania tydzień po tygodniu. 19 zł, jednorazowo.",
+      "primary": "Co stałoby się z twoją firmą, gdyby jutro zabrakło cię na tydzień?\n\nJeśli odpowiedź brzmi „wszystko stanie”, to znaczy, że cała wiedza o firmie siedzi w jednej głowie. Jak odpowiadać na zapytania, gdzie są pliki klienta, kiedy wysłać fakturę.\n\nGotowy plan „Firma, która działa także bez ciebie” prowadzi przez 12 tygodni. Spisujesz pięć najważniejszych procesów, robisz szablony i checklisty, porządkujesz dostępy. W tygodniu 11 robisz test: pięć dni roboczych bez twojego udziału.\n\nPlan trafia do kalendarza Planline jako zadania tydzień po tygodniu. 19 zł, jednorazowo.",
       "headline": "Firma, która działa także bez ciebie",
       "description": "Plan na 12 tygodni z tygodniem testowym",
       "cta": "Zobacz plan"

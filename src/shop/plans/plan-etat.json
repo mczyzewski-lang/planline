@@ -45,7 +45,7 @@
     },
     {
       "q": "Co jeśli wypadnę z rytmu na tydzień albo dwa?",
-      "a": "Zadania można przesuwać. Wracasz do zadania North Star z tygodnia, na którym się zatrzymałeś, i idziesz dalej. Plan nie ma terminów, które przepadają."
+      "a": "Zadania można przesuwać. Wracasz do zadania North Star z tygodnia, na którym stoisz, i idziesz dalej. Plan nie ma terminów, które przepadają."
     },
     {
       "q": "Czy plan mówi, jaką formę działalności wybrać i co z zakazem konkurencji?",
@@ -82,11 +82,11 @@
         {
           "t": "Wybierz jedną usługę na początek",
           "star": true,
-          "d": "Z listy umiejętności wybierz jedną rzecz, którą możesz zrobić dla klienta w dwa tygodnie po godzinach. Zapisz ją jednym zdaniem: co robisz i dla kogo. Resztę pomysłów odłóż na później."
+          "d": "Wypisz na szybko 5 rzeczy, które umiesz, i wybierz jedną, którą możesz zrobić dla klienta w dwa tygodnie po godzinach. Zapisz ją jednym zdaniem: co robisz i dla kogo. Resztę pomysłów odłóż na później."
         },
         {
           "t": "Spisz, co umiesz najlepiej",
-          "d": "Wypisz 10 rzeczy, które robisz w pracy i poza nią, a inni proszą cię o pomoc. Przy każdej zaznacz, czy ktoś już kiedyś za coś podobnego płacił. Zajmie ci to około 30 minut."
+          "d": "Sprawdź swój wybór. Rozszerz listę do 10 rzeczy, o które inni proszą cię w pracy i poza nią, i przy każdej zaznacz, czy ktoś już za coś podobnego płacił. Jeśli wybrana usługa wypada słabo, zmień ją teraz. Około 30 minut."
         },
         {
           "t": "Komu to realnie pomaga",
@@ -144,11 +144,11 @@
         {
           "t": "Oferta na jednej stronie",
           "star": true,
-          "d": "Napisz jedną stronę: dla kogo, jaki problem, co dokładnie robisz, w jakim terminie i za ile. Użyj słów z rozmów. Gotowe, gdy możesz ją wysłać znajomemu jako PDF albo link bez tłumaczenia."
+          "d": "Napisz jedną stronę: dla kogo, jaki problem, co dokładnie robisz, w jakim terminie i za ile. Użyj słów z rozmów, a cenę wpisz na razie roboczo. Gotowe, gdy możesz ją wysłać znajomemu jako PDF albo link bez tłumaczenia."
         },
         {
           "t": "Cena testowa dla pierwszych 3 osób",
-          "d": "Ustal niższą cenę dla trzech pierwszych klientów w zamian za opinię i zgodę na opisanie efektu. Zapisz kwotę i to, że dotyczy tylko trzech osób. Nie pracuj za darmo."
+          "d": "Ustal niższą cenę dla trzech pierwszych klientów w zamian za opinię i zgodę na opisanie efektu. Wpisz kwotę do oferty w miejsce roboczej i zaznacz, że dotyczy tylko trzech osób. Nie pracuj za darmo."
         },
         {
           "t": "Stałe godziny po pracy w kalendarzu",
@@ -164,7 +164,7 @@
         },
         {
           "t": "Jeden wolny dzień w tygodniu",
-          "d": "Wybierz jeden dzień, w którym nie robisz ani etatu, ani firmy, i zaznacz go w kalendarzu. Dwadzieścia tygodni to długi dystans. Bez odpoczynku odpadniesz około ósmego."
+          "d": "Wybierz jeden dzień, w którym nie robisz ani etatu, ani firmy, i zaznacz go w kalendarzu. Dwadzieścia tygodni to długi dystans. Bez stałego odpoczynku trudno go dokończyć."
         }
       ]
     },
@@ -178,7 +178,7 @@
         },
         {
           "t": "Poproś o polecenie",
-          "d": "W każdej wiadomości dodaj jedno pytanie: „Znasz kogoś, komu to by się przydało?”. Większość pierwszych zleceń przychodzi od znajomych znajomych, nie od samych adresatów."
+          "d": "Każdej osobie, która odpisze, zadaj jedno pytanie: „Znasz kogoś, komu to by się przydało?”. Pierwsze zlecenia często przychodzą od znajomych znajomych, nie od samych adresatów."
         },
         {
           "t": "Post o tym, co robisz",
@@ -222,7 +222,7 @@
         },
         {
           "t": "Spisz, ile godzin to trwało",
-          "d": "Zsumuj cały czas spędzony na zleceniu: rozmowy, poprawki, maile, samą pracę. Zapisz jedną liczbę. Zwykle wychodzi o połowę więcej, niż ci się wydawało."
+          "d": "Zsumuj cały czas spędzony na zleceniu: rozmowy, poprawki, maile, samą pracę. Zapisz jedną liczbę. Zwykle wychodzi więcej, niż się wydaje w trakcie pracy."
         },
         {
           "t": "Policz stawkę za godzinę",
@@ -254,11 +254,11 @@
         {
           "t": "Policz swoje miesięczne minimum",
           "star": true,
-          "d": "Zsumuj wszystko, co musisz zapłacić w miesiącu, żeby normalnie żyć. Zapisz jedną kwotę. To liczba, którą firma musi kiedyś pokryć, i od niej zależą trzy kolejne tygodnie."
+          "d": "Otwórz wyciąg z ostatniego miesiąca i zsumuj wszystko, co musisz zapłacić, żeby normalnie żyć. Zapisz jedną kwotę. To liczba, którą firma musi kiedyś pokryć. W kolejnych dniach ją doprecyzujesz, a zależą od niej trzy następne tygodnie."
         },
         {
           "t": "Spisz stałe wydatki",
-          "d": "Przejrzyj wyciąg z ostatnich trzech miesięcy i wypisz stałe pozycje: mieszkanie, rachunki, raty, abonamenty, jedzenie, transport. Bierz liczby z konta, nie z pamięci."
+          "d": "Przejrzyj wyciąg z ostatnich trzech miesięcy i wypisz stałe pozycje: mieszkanie, rachunki, raty, abonamenty, jedzenie, transport. Bierz liczby z konta, nie z pamięci. Jeśli suma różni się od poniedziałkowej, popraw minimum."
         },
         {
           "t": "Zetnij trzy z nich",
@@ -320,7 +320,7 @@
         {
           "t": "Policz próg odejścia",
           "star": true,
-          "d": "Zapisz dwie liczby: ile ma być na koncie poduszki i ile firma ma zarabiać miesięcznie, żebyś złożył wypowiedzenie. To twój próg. Decyzja opiera się wtedy na liczbach, a nie na gorszym dniu w pracy."
+          "d": "Zapisz dwie liczby: ile ma być na koncie poduszki i ile firma ma zarabiać miesięcznie, żeby złożyć wypowiedzenie. To twój próg. Decyzja opiera się wtedy na liczbach, a nie na gorszym dniu w pracy."
         },
         {
           "t": "Ile zleceń daje minimum",
@@ -336,7 +336,7 @@
         },
         {
           "t": "Sprawdź ubezpieczenie",
-          "d": "Sprawdź, co po odejściu stanie się z twoim ubezpieczeniem zdrowotnym, pakietem medycznym i polisą z pracy. Zapytaj w kadrach i u księgowej. Zapisz, co musisz załatwić sam i ile to kosztuje."
+          "d": "Sprawdź, co po odejściu stanie się z twoim ubezpieczeniem zdrowotnym, pakietem medycznym i polisą z pracy. Zapytaj w kadrach i u księgowej. Zapisz, co trzeba załatwić na własną rękę i ile to kosztuje."
         },
         {
           "t": "Zapisz, co musi być prawdą, żeby odejść",
@@ -402,7 +402,7 @@
         },
         {
           "t": "Poproś o polecenia",
-          "d": "Napisz do każdego klienta, z którym skończyłeś pracę, z prośbą o wskazanie jednej osoby, której mógłbyś pomóc. Podaj gotowe zdanie do przekazania dalej. Zadowolony klient rzadko poleca sam z siebie."
+          "d": "Napisz do każdego klienta, z którym praca jest zakończona, z prośbą o wskazanie jednej osoby, której możesz pomóc. Podaj gotowe zdanie do przekazania dalej. Zadowolony klient rzadko poleca sam z siebie."
         },
         {
           "t": "Podnieś cenę dla nowych",
@@ -430,11 +430,11 @@
         {
           "t": "Wybierz formę działalności",
           "star": true,
-          "d": "Podejmij decyzję, w jakiej formie będziesz działać i jak się opodatkujesz, po rozmowie z księgową. Zapisz wybór i powód. Decyzję podejmujesz ty, ale na podstawie jej wyliczeń, nie artykułów z sieci."
+          "d": "Zacznij od umówienia na ten tydzień rozmowy z księgową i spisz pytania o formę działalności i opodatkowanie. Po rozmowie zapisz wybór i powód. Decyzję podejmujesz ty, ale na podstawie jej wyliczeń, nie artykułów z sieci."
         },
         {
           "t": "Rozmowa z księgową",
-          "d": "Umów godzinę z księgową i przynieś liczby: przewidywany przychód, koszty, typ klientów. Zapytaj o formy działalności, podatki, składki i terminy. Spisz odpowiedzi tego samego dnia."
+          "d": "Na umówioną godzinę z księgową przynieś liczby: przewidywany przychód, koszty, typ klientów. Zapytaj o formy działalności, podatki, składki i terminy. Spisz odpowiedzi tego samego dnia."
         },
         {
           "t": "Konto firmowe",
@@ -482,7 +482,7 @@
         },
         {
           "t": "Rozstań się w zgodzie",
-          "d": "Podziękuj osobiście ludziom, z którymi pracowałeś, i zostaw prywatny kontakt. Nie krytykuj firmy na odchodne. Byli współpracownicy to częste źródło poleceń w pierwszym roku."
+          "d": "Podziękuj osobiście ludziom, z którymi pracujesz, i zostaw prywatny kontakt. Nie krytykuj firmy na odchodne. Byli współpracownicy to częste źródło poleceń w pierwszym roku."
         },
         {
           "t": "Zabierz kontakty, nie dane firmy",
@@ -520,7 +520,7 @@
         },
         {
           "t": "Zrób sobie wolny piątek",
-          "d": "Wybierz jeden piątek w pierwszym miesiącu i nie pracuj. Po to między innymi odszedłeś. Zapisz, jak się z tym czułeś i co chcesz zachować w swoim rytmie na stałe."
+          "d": "Wybierz jeden piątek w pierwszym miesiącu i nie pracuj. Między innymi po to jest własna firma. Zapisz, jak ci z tym było i co chcesz zachować w swoim rytmie na stałe."
         }
       ]
     }

@@ -6,11 +6,11 @@ import { Check, Play, Star } from '../icons'
 export const WELCOME_LINES: { at: number; text: string }[] = [
   { at: 0, text: 'Twój plan jest już w kalendarzu. Zadanie po zadaniu, tydzień po tygodniu.' },
   { at: 5.2, text: 'W każdym tygodniu jedno zadanie ma gwiazdkę. To North Star. Zrób je najpierw.' },
-  { at: 10.8, text: 'Pozostałe zadania je przygotowują. Odhaczaj je po kolei. A jeśli coś wypadnie, po prostu przesuń.' },
-  { at: 17.3, text: 'AI pomoże ci napisać maila albo ofertę. Ale zadania z gwiazdką nie zrobi za ciebie.' },
-  { at: 23.6, text: 'Zacznij w poniedziałek. Jeden tydzień, jedna gwiazdka.' },
+  { at: 10.9, text: 'Pozostałe zadania je przygotowują. Odhaczaj je po kolei. A jeśli coś wypadnie, po prostu przesuń.' },
+  { at: 17.5, text: 'AI wykona za ciebie wiele zadań. Ale tylko ty wiesz, do czego zmierzasz. Gwiazdka pilnuje, żeby cel nie zginął w natłoku spraw.' },
+  { at: 26.8, text: 'Zacznij w poniedziałek. Jeden tydzień, jedna gwiazdka.' },
 ]
-export const WELCOME_LENGTH = 27.6
+export const WELCOME_LENGTH = 30.9
 const SRC = './plan-media/welcome.mp3'
 
 /**
@@ -112,9 +112,9 @@ export function Welcome({ weeks }: { weeks: number }) {
           )}
           {scene === 3 && (
             <div className="wl-ai">
-              <p className="wl-bubble">AI: oto szkic maila do klienta.</p>
+              <p className="wl-bubble">AI: gotowe. Mail, oferta i prezentacja.</p>
               <p className="wl-you">
-                <Star filled width={20} height={20} /> Wysłać go i zadzwonić musisz ty.
+                <Star filled width={20} height={20} /> Co jest ważne w tym tygodniu, wiesz tylko ty.
               </p>
             </div>
           )}

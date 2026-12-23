@@ -22,7 +22,7 @@
     "Przeprowadzony tydzień testowy bez twojego udziału i lista poprawek po nim."
   ],
   "forWho": [
-    "Prowadzisz firmę usługową sam albo z jedną lub dwiema osobami do pomocy i wszystko przechodzi przez ciebie.",
+    "Prowadzisz firmę usługową w pojedynkę albo z jedną lub dwiema osobami do pomocy i wszystko przechodzi przez ciebie.",
     "Wykonujesz podobne zlecenia regularnie, więc masz co spisywać.",
     "Chcesz móc zachorować lub wyjechać bez zamykania firmy na ten czas."
   ],
@@ -32,12 +32,12 @@
   ],
   "faq": [
     {
-      "q": "Pracuję zupełnie sam. Kto ma prowadzić firmę w tygodniu testowym?",
+      "q": "Pracuję w pojedynkę. Kto ma prowadzić firmę w tygodniu testowym?",
       "a": "Plan przewiduje krok, w którym prosisz jedną osobę o zastępstwo: podwykonawcę, asystentkę na godziny albo zaufaną osobę z branży. Część spraw przejmują szablony i automatyczne odpowiedzi. Celem testu jest sprawdzenie, czego brakuje w instrukcjach, a nie udawanie, że nic się nie wydarzy."
     },
     {
       "q": "Ile czasu to zajmuje w tygodniu?",
-      "a": "Od 2 do 5 godzin. Procesy spisujesz przy okazji ich wykonywania, więc część pracy i tak byś zrobił. Każdy tydzień ma jedno zadanie North Star i kilka krótszych zadań pomocniczych. Gdy tydzień wypadnie, przesuwasz zadania w kalendarzu."
+      "a": "Od 2 do 5 godzin. Procesy spisujesz przy okazji ich wykonywania, więc część tej pracy i tak cię czeka. Każdy tydzień ma jedno zadanie North Star i kilka krótszych zadań pomocniczych. Gdy tydzień wypadnie, przesuwasz zadania w kalendarzu."
     },
     {
       "q": "Czy AI nie spisze mi procesów szybciej?",
@@ -49,7 +49,7 @@
     },
     {
       "q": "Czy to pasuje do mojej branży?",
-      "a": "Plan nie zakłada konkretnej branży. Opiera się na trzech procesach, które ma prawie każda firma usługowa: od zapytania do oferty, realizacja zlecenia, faktura i płatność. Dwa kolejne wybierasz sam z własnej listy."
+      "a": "Plan nie zakłada konkretnej branży. Opiera się na trzech procesach, które ma prawie każda firma usługowa: od zapytania do oferty, realizacja zlecenia, faktura i płatność. Dwa kolejne wybierasz z własnej listy."
     }
   ],
   "note": "Plan to lista kroków organizacyjnych, bez gwarancji wyniku. Nie jest poradą prawną ani z zakresu ochrony danych. Zasady udostępniania danych klientów, pełnomocnictwa i umowy z osobą zastępującą skonsultuj z prawnikiem.",
@@ -63,16 +63,16 @@
     {
       "name": "Lista powtarzalnych spraw",
       "tasks": [
-        { "t": "Wybierz pięć procesów, które spiszesz jako pierwsze", "star": true, "d": "Z pełnej listy wskaż pięć spraw, które zdarzają się najczęściej albo najbardziej bolą, gdy coś pójdzie źle. Trzy z nich to zwykle: zapytanie i oferta, realizacja, faktura i płatność." },
-        { "t": "Wypisz wszystko, co w firmie robisz więcej niż raz", "d": "Przejrzyj kalendarz, skrzynkę i historię przelewów z ostatniego miesiąca. Zapisz 20-30 pozycji, po jednej w wierszu. Nie porządkuj jeszcze, sama lista." },
-        { "t": "Oceń każdą pozycję: jak często i jak bardzo boli błąd", "d": "Dwie kolumny w arkuszu: częstotliwość (codziennie, co tydzień, co miesiąc) i skutek błędu w skali 1-3. Na górę trafia to, co częste i bolesne." },
-        { "t": "Zaznacz sprawy, o których wiesz tylko ty", "d": "Postaw znak przy pozycjach, przy których nikt inny nie wiedziałby nawet, gdzie szukać informacji. To twoje największe ryzyko i dobry kandydat do pierwszej piątki." }
+        { "t": "Wypisz powtarzalne sprawy firmy i wskaż pięć do spisania", "star": true, "d": "Przejrzyj kalendarz, skrzynkę i przelewy z ostatniego miesiąca. Zapisz 20-30 spraw, po jednej w wierszu, i od razu zaznacz pięć najczęstszych albo najbardziej bolesnych. Trzy z nich to zwykle: zapytanie i oferta, realizacja, faktura i płatność." },
+        { "t": "Oceń każdą pozycję: jak często i jak bardzo boli błąd", "d": "Dwie kolumny w arkuszu: częstotliwość (codziennie, co tydzień, co miesiąc) i skutek błędu w skali 1-3. Jeśli na górze listy ląduje sprawa spoza wstępnej piątki, podmień najsłabszą pozycję." },
+        { "t": "Zaznacz sprawy, o których wiesz tylko ty", "d": "Postaw znak przy pozycjach, przy których nikt inny nie wiedziałby nawet, gdzie szukać informacji. To twoje największe ryzyko. Sprawdź, czy przynajmniej dwie takie sprawy są w piątce." },
+        { "t": "Zatwierdź piątkę i ustal kolejność spisywania", "d": "Przepisz pięć wybranych procesów na górę arkusza w kolejności, w jakiej je spiszesz. Od tej chwili nie zmieniasz wyboru do końca planu. Pozostałe pozycje zostają na liście na później." }
       ]
     },
     {
       "name": "Jedno miejsce na wiedzę",
       "tasks": [
-        { "t": "Zdecyduj o jednym miejscu na instrukcje i załóż je", "star": true, "d": "Folder w chmurze albo prosty notatnik online. Wybierz to, czego już używasz, i załóż strukturę jeszcze dziś. Najgorszy wybór to brak wyboru i instrukcje rozrzucone po trzech narzędziach." },
+        { "t": "Zdecyduj o jednym miejscu na instrukcje i załóż je", "star": true, "d": "Folder w chmurze albo prosty notatnik online. Wybierz to, czego już używasz, i załóż pusty folder główny jeszcze dziś. Najgorszy wybór to brak wyboru i instrukcje rozrzucone po trzech narzędziach." },
         { "t": "Ułóż pięć działów w nowym miejscu", "d": "Na przykład: sprzedaż, realizacja, pieniądze, narzędzia i dostępy, sytuacje awaryjne. Pięć wystarczy. Każda instrukcja ma trafić do dokładnie jednego działu." },
         { "t": "Przygotuj wzór instrukcji na jedną stronę", "d": "Stałe nagłówki: po co ten proces, kiedy się zaczyna, kroki, po czym poznać, że gotowe, co zrobić, gdy coś pójdzie nie tak. Każdą kolejną instrukcję piszesz na tym wzorze." },
         { "t": "Ustal sposób nazywania plików i trzymaj się go", "d": "Jeden wzór, na przykład: dział, nazwa procesu, data ostatniej zmiany. Zapisz go na górze głównego folderu. Dzięki temu za rok znajdziesz plik w kilka sekund." },
@@ -82,7 +82,7 @@
     {
       "name": "Od zapytania do oferty",
       "tasks": [
-        { "t": "Spisz proces od zapytania klienta do wysłania oferty", "star": true, "d": "Zrób to przy najbliższym prawdziwym zapytaniu. Zapisuj każdy krok w chwili, gdy go wykonujesz, razem z tym, gdzie klikasz i czego szukasz. Gotowe, gdy mieści się na wzorze instrukcji." },
+        { "t": "Spisz proces od zapytania klienta do wysłania oferty", "star": true, "d": "Otwórz ostatnie prawdziwe zapytanie i odtwórz drogę do oferty krok po kroku, razem z tym, gdzie klikasz i czego szukasz. Przy następnym zapytaniu sprawdź, czy niczego nie brakuje. Gotowe, gdy mieści się na wzorze instrukcji." },
         { "t": "Napisz trzy szablony odpowiedzi na zapytania", "d": "Pierwsza odpowiedź z pytaniami, odpowiedź z ofertą, uprzejma odmowa. Weź za podstawę swoje najlepsze wysłane wiadomości. Miejsca do uzupełnienia zaznacz nawiasem kwadratowym." },
         { "t": "Zrób szablon oferty z miejscami do uzupełnienia", "d": "Jeden plik: zakres, termin, cena, warunki płatności, kolejny krok. Usuń dane ostatniego klienta. Sprawdź, czy przygotowanie nowej oferty zajmuje teraz mniej niż 20 minut." },
         { "t": "Ułóż listę pytań do klienta przed wyceną", "d": "Spisz 6-8 pytań, które i tak zawsze zadajesz. Jedna lista w szablonie pierwszej odpowiedzi oszczędza kilka wymian wiadomości na każdym zapytaniu." }
@@ -127,7 +127,7 @@
     {
       "name": "Zasady kontaktu i automaty",
       "tasks": [
-        { "t": "Powiedz klientom, jak i kiedy odpowiadasz", "star": true, "d": "Wyślij obecnym klientom krótką wiadomość z zasadami: jeden kanał kontaktu, czas odpowiedzi, numer na sprawy pilne. Dopisz to do szablonu oferty. Większość klientów przyjmie to z ulgą." },
+        { "t": "Powiedz klientom, jak i kiedy odpowiadasz", "star": true, "d": "Wyślij obecnym klientom krótką wiadomość z zasadami: jeden kanał kontaktu, czas odpowiedzi, numer na sprawy pilne. Dopisz to do szablonu oferty. Jasne zasady porządkują kontakt po obu stronach." },
         { "t": "Ustaw gotowe odpowiedzi w poczcie", "d": "Wgraj szablony z tygodnia 3 i 5 do funkcji gotowych odpowiedzi w swoim programie pocztowym. Sprawdź, czy wstawienie zajmuje dwa kliknięcia." },
         { "t": "Włącz automatyczne przypomnienia o fakturach", "d": "Większość programów do faktur wysyła przypomnienia sama. Ustaw je według swoich dwóch szablonów. Jedna sprawa mniej, o której musi pamiętać człowiek." },
         { "t": "Udostępnij link do umawiania spotkań", "d": "Ustaw w kalendarzu okna, w których klienci mogą rezerwować rozmowy, i wklej link do stopki. Umawianie terminu przestaje wymagać twojej odpowiedzi." }
@@ -147,18 +147,20 @@
       "name": "Przygotowanie do testu",
       "tasks": [
         { "t": "Uprzedź klientów o tygodniu swojej nieobecności", "star": true, "d": "Napisz do każdego klienta z otwartym zleceniem: w jakich dniach cię nie ma, kto odpowiada w tym czasie, co będzie gotowe przed. Wysłanie tej wiadomości sprawia, że test staje się prawdziwy." },
-        { "t": "Zrób próbę generalną: jeden dzień bez ciebie", "d": "Wybierz jeden dzień roboczy. Zastępca działa według instrukcji, ty nie zaglądasz do skrzynki. Wieczorem 20 minut rozmowy o tym, co się zacięło." },
+        { "t": "Napisz listę: dzwoń do mnie tylko wtedy, gdy", "d": "Trzy do pięciu sytuacji, na przykład groźba utraty klienta lub awaria strony. Wszystko inne czeka do twojego powrotu. Im krótsza lista, tym uczciwszy test." },
+        { "t": "Poproś zastępcę o dziennik braków", "d": "Umówcie się na jedną notatkę dziennie: gdzie instrukcja nie wystarczyła, o co chciał zapytać, co rozstrzygnął sam. Załóż na to wspólny plik. Ten dziennik będzie głównym wynikiem tygodnia testowego." },
+        { "t": "Zrób próbę generalną: jeden dzień bez ciebie", "d": "Wybierz jeden dzień roboczy. Zastępca działa według instrukcji i prowadzi dziennik braków, ty nie zaglądasz do skrzynki. Wieczorem 20 minut rozmowy o tym, co się zacięło." },
         { "t": "Zamknij sprawy, których nie da się przekazać", "d": "Wypisz zadania wymagające ciebie osobiście i dokończ je przed testem albo przesuń termin z klientem. Lista powinna być krótka. Jeśli jest długa, brakuje instrukcji." },
-        { "t": "Napisz listę: dzwoń do mnie tylko wtedy, gdy", "d": "Trzy do pięciu sytuacji, na przykład groźba utraty klienta lub awaria strony. Wszystko inne czeka do twojego powrotu. Im krótsza lista, tym uczciwszy test." }
+        { "t": "Ustaw automatyczną odpowiedź i wycisz firmowe powiadomienia", "d": "Napisz automatyczną odpowiedź z datami i kontaktem do zastępcy i ustaw jej start na poniedziałek. W piątek po pracy wyloguj się z poczty i komunikatorów w telefonie. Bez tego test kończy się we wtorek o dziewiątej." }
       ]
     },
     {
       "name": "Tydzień bez ciebie",
       "tasks": [
         { "t": "Przejdź pięć dni roboczych bez dotykania bieżących spraw", "star": true, "d": "Nie odpowiadasz klientom, nie wystawiasz faktur, nie poprawiasz. Odbierasz tylko telefon w sytuacjach z listy. Każde twoje wejście to informacja, której szukasz, ale lepiej zebrać ją po fakcie." },
-        { "t": "Wyloguj się z poczty i komunikatorów firmowych", "d": "Wyłącz powiadomienia w telefonie i ustaw automatyczną odpowiedź z kontaktem do zastępcy. Bez tego test kończy się we wtorek o dziewiątej." },
-        { "t": "Zapisuj każdą chwilę, gdy chcesz zajrzeć do firmy", "d": "Notuj w telefonie, o co się martwisz i o której godzinie. Po tygodniu ta lista pokaże, którym procesom jeszcze nie ufasz." },
-        { "t": "Poproś zastępcę o dziennik braków", "d": "Jedna notatka dziennie: gdzie instrukcja nie wystarczyła, o co chciał zapytać, co rozstrzygnął sam. Ten dziennik jest głównym wynikiem całego tygodnia." }
+        { "t": "Zapisuj każdą chwilę, gdy chcesz zajrzeć do firmy", "d": "Notuj w telefonie, o co się martwisz i o której godzinie. Zacznij już w poniedziałek i prowadź notatkę do piątku. Po tygodniu ta lista pokaże, którym procesom jeszcze nie ufasz." },
+        { "t": "Wypisz trzy sprawy, do których firma naprawdę cię potrzebuje", "d": "Z dystansu lepiej widać, co jest twoją pracą, a co tylko przyzwyczajeniem. Zapisz trzy rzeczy, których nie odda się nikomu. Resztę da się kiedyś opisać i przekazać." },
+        { "t": "Pogrupuj swoje obawy z tygodnia w trzy kupki", "d": "W piątek przeczytaj notatki i podziel je: brak instrukcji, brak zaufania do zastępcy, zwykły nawyk sprawdzania. Do skrzynki nadal nie zaglądasz. Tę listę weźmiesz na rozmowę po teście." }
       ]
     },
     {
@@ -168,7 +170,7 @@
         { "t": "Uzupełnij instrukcje o braki z dziennika", "d": "Przejdź dziennik punkt po punkcie i dopisz brakujące kroki. Zmień datę w nazwie pliku. Jeśli jakiś proces okazał się nieopisany, dodaj go do kolejki." },
         { "t": "Wpisz do kalendarza kwartalny przegląd instrukcji", "d": "Godzina co trzy miesiące: otwierasz każdą instrukcję i sprawdzasz, czy nadal tak pracujesz. Nieaktualna instrukcja jest gorsza od braku instrukcji." },
         { "t": "Zaplanuj prawdziwy tydzień wolnego", "d": "Wybierz termin w ciągu najbliższych trzech miesięcy i wpisz go do kalendarza. Uzgodnij zastępstwo. Po to był ten plan." },
-        { "t": "Wybierz kolejne trzy procesy do spisania", "d": "Wróć do listy z tygodnia 1 i weź trzy następne pozycje. Zaplanuj po jednej na miesiąc. W tym tempie w rok masz opisaną całą firmę." }
+        { "t": "Wybierz kolejne trzy procesy do spisania", "d": "Wróć do listy z tygodnia 1 i weź trzy następne pozycje. Zaplanuj po jednej na miesiąc i wpisz terminy do kalendarza. Po kwartale wracasz do listy po kolejne trzy." }
       ]
     }
   ]

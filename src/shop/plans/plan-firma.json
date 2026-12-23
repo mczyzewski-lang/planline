@@ -9,20 +9,20 @@
   "em": "która zarabia",
   "start": "Umiesz coś, za co ludzie płacą",
   "goal": "Stali klienci i przewidywalny przychód",
-  "lead": "Dla osób, które umieją coś, za co ludzie płacą, ale zlecenia przychodzą nieregularnie. Przez 24 tygodnie układasz jedną ofertę, zdobywasz klientów, opisujesz realizacje i kończysz z pakietem miesięcznym oraz rezerwą.",
+  "lead": "Dla osób, które umieją coś, za co ludzie płacą, ale zlecenia przychodzą nieregularnie. Przez 24 tygodnie układasz jedną ofertę, zdobywasz klientów, opisujesz realizacje i kończysz z pakietem miesięcznym oraz odkładaną rezerwą.",
   "pains": [
     "Raz mam trzy zlecenia naraz, a potem przez miesiąc nic i nie wiem, skąd wziąć następne.",
     "Robię wszystko dla wszystkich, każdą wycenę liczę od zera i wciąż rozliczam się za godziny.",
-    "Wiem, że powinienem mieć ofertę, proces i stałych klientów, ale ciągle gaszę bieżące sprawy."
+    "Wiem, że potrzebuję oferty, procesu i stałych klientów, ale ciągle gaszę bieżące sprawy."
   ],
   "outcomes": [
     "Jedna usługa dla jednego typu klienta, z ceną za efekt i ofertą na jednej stronie",
     "Lista 50 firm, odbyte rozmowy i pierwsze realizacje z zaliczką i umową",
     "Trzy opisane realizacje z opiniami na stronie oraz spisany proces z szablonami",
-    "Pakiet miesięczny zaproponowany klientom, wyższa cena dla nowych i rezerwa na 3 miesiące"
+    "Pakiet miesięczny zaproponowany klientom, wyższa cena dla nowych i konto z odkładaną rezerwą na 3 miesiące"
   ],
   "forWho": [
-    "Świadczysz usługi sam albo z jednym pomocnikiem i masz za sobą choć kilka zleceń.",
+    "Świadczysz usługi w pojedynkę albo z jednym pomocnikiem i masz za sobą choć kilka zleceń.",
     "Chcesz przejść od przypadkowych zleceń do stałych klientów i przewidywalnego miesiąca.",
     "Możesz co tydzień wygospodarować 3-5 godzin na pracę nad firmą, nie tylko w firmie."
   ],
@@ -37,7 +37,7 @@
     },
     {
       "q": "Czy to pasuje do mojej branży usługowej?",
-      "a": "Plan jest pisany pod usługi dla firm i klientów, którym da się pokazać efekt: marketing, IT, projektowanie, księgowość, szkolenia, doradztwo, usługi techniczne. Kroki są wspólne, treść oferty i wiadomości wypełniasz sam. Jeśli sprzedajesz produkty, to nie ten plan."
+      "a": "Plan jest pisany pod usługi dla firm i klientów, którym da się pokazać efekt: marketing, IT, projektowanie, księgowość, szkolenia, doradztwo, usługi techniczne. Kroki są wspólne, treść oferty i wiadomości wypełniasz po swojemu. Jeśli sprzedajesz produkty, to nie ten plan."
     },
     {
       "q": "Co dokładnie kupuję za 19 zł?",
@@ -49,7 +49,7 @@
     },
     {
       "q": "Co jeśli w połowie zrobię przerwę?",
-      "a": "Zadania można przesuwać. Po przerwie wracasz do zadania North Star z tygodnia, na którym stanąłeś. To, co już zrobiłeś, czyli oferta, lista firm i szablony, dalej pracuje."
+      "a": "Zadania można przesuwać. Po przerwie wracasz do zadania North Star z tygodnia, na którym stoisz. To, co masz już zrobione, czyli oferta, lista firm i szablony, dalej pracuje."
     }
   ],
   "note": "Plan to lista kroków, nie porada prawna ani podatkowa. Umowy, ceny i podatki sprawdź z prawnikiem lub księgowym.",
@@ -86,7 +86,7 @@
         {
           "t": "Wybierz jedną usługę, którą sprzedajesz",
           "star": true,
-          "d": "Wskaż jedną usługę, od której zaczyna się twoja oferta, i zapisz ją jednym zdaniem. Pozostałe możesz robić dla stałych klientów, ale nowym pokazujesz tylko tę. Decyzja na pół roku, nie na zawsze."
+          "d": "Wskaż jedną usługę, od której zaczyna się twoja oferta, i zapisz ją jednym zdaniem. Pozostałe możesz robić dla stałych klientów, ale nowym pokazujesz tylko tę. Decyzja na pół roku, nie na zawsze. W kolejnych dniach sprawdzisz ją na liście zleceń."
         },
         {
           "t": "Spisz wszystko, za co ktoś Ci już zapłacił",
@@ -94,7 +94,7 @@
         },
         {
           "t": "Zaznacz 3 zlecenia z najlepszym efektem",
-          "d": "Na liście zleceń zaznacz trzy, po których klient miał najwyraźniejszy wynik i był najbardziej zadowolony. Sprawdź, co je łączy: typ klienta, rodzaj pracy, zakres."
+          "d": "Na liście zleceń zaznacz trzy, po których klient miał najwyraźniejszy wynik i był najbardziej zadowolony. Sprawdź, co je łączy: typ klienta, rodzaj pracy, zakres. Jeśli żadne nie dotyczy usługi wybranej w poniedziałek, wróć do tamtej decyzji."
         },
         {
           "t": "Skreśl usługi, których nie lubisz robić",
@@ -108,11 +108,11 @@
         {
           "t": "Wybierz jeden typ klienta",
           "star": true,
-          "d": "Zdecyduj, dla jakiego typu klienta jest twoja usługa: branża, wielkość, sytuacja. Oprzyj się na trzech najlepszych zleceniach i rozmowach z tego tygodnia. Zapisz wybór jednym zdaniem."
+          "d": "Zdecyduj, dla jakiego typu klienta jest twoja usługa: branża, wielkość, sytuacja. Oprzyj się na trzech najlepszych zleceniach z zeszłego tygodnia. Zapisz wybór jednym zdaniem. Rozmowy w kolejnych dniach go potwierdzą albo poprawią."
         },
         {
           "t": "Zadzwoń do 3 byłych klientów",
-          "d": "Zadzwoń do trzech klientów, z którymi dobrze ci się pracowało. Powiedz, że porządkujesz ofertę i prosisz o 15 minut. Telefon, nie ankieta. W rozmowie pada więcej niż w mailu."
+          "d": "Zadzwoń do trzech klientów, z którymi dobrze ci się pracowało, najlepiej w typie wybranym w poniedziałek. Powiedz, że porządkujesz ofertę i prosisz o 15 minut. Telefon, nie ankieta. W rozmowie pada więcej niż w mailu."
         },
         {
           "t": "Zapytaj, co było problemem przed współpracą",
@@ -124,7 +124,7 @@
         },
         {
           "t": "Opisz klienta w jednym zdaniu",
-          "d": "Złóż z notatek zdanie: kto, w jakiej sytuacji, z jakim kłopotem. Przeczytaj je komuś spoza branży. Jeśli od razu wymieni znajomą firmę, która pasuje, zdanie jest dobre."
+          "d": "Popraw poniedziałkowe zdanie na podstawie notatek: kto, w jakiej sytuacji, z jakim kłopotem. Przeczytaj je komuś spoza branży. Jeśli od razu wymieni znajomą firmę, która pasuje, zdanie jest dobre."
         },
         {
           "t": "Lista 10 firm takich jak oni",
@@ -138,11 +138,11 @@
         {
           "t": "Ustal cenę za efekt, nie za godzinę",
           "star": true,
-          "d": "Ustal jedną kwotę za całą usługę z określonym wynikiem i terminem. Policz ją od wartości dla klienta, a stawkę minimalną traktuj jako dolną granicę. Zapisz cenę i powiedz ją na głos, zanim trafi do oferty."
+          "d": "Ustal jedną kwotę za całą usługę z określonym wynikiem i terminem. Policz ją od wartości dla klienta. Zapisz cenę i powiedz ją na głos, zanim trafi do oferty. W kolejnych dniach sprawdzisz ją ze swoją stawką minimalną i cenami na rynku."
         },
         {
           "t": "Policz minimalną stawkę miesięczną",
-          "d": "Zsumuj koszty życia, koszty firmy, składki i podatki i dodaj zapas. Podziel przez liczbę realizacji, które mieścisz w miesiącu. Poniżej tej kwoty za realizację dokładasz do pracy."
+          "d": "Zsumuj koszty życia, koszty firmy, składki i podatki i dodaj zapas. Podziel przez liczbę realizacji, które mieścisz w miesiącu. Poniżej tej kwoty za realizację dokładasz do pracy. Jeśli cena z poniedziałku jest niższa, popraw ją."
         },
         {
           "t": "Sprawdź 5 ofert konkurencji",
@@ -156,19 +156,19 @@
         {
           "t": "Spisz ofertę na jednej stronie",
           "star": true,
-          "d": "Złóż jedną stronę: nagłówek, dla kogo, trzy kroki, zakres, cena, termin, kontakt. Wyślij ją dwóm byłym klientom z pytaniem, co jest niejasne. Gotowe, gdy nie musisz nic dopowiadać."
+          "d": "Złóż pierwszą wersję na jednej stronie: nagłówek, dla kogo, trzy kroki, zakres, cena, termin, kontakt. Wyślij ją tego samego dnia dwóm byłym klientom z pytaniem, co jest niejasne. Pozostałe zadania tygodnia to poprawki po ich uwagach."
         },
         {
           "t": "Nagłówek: efekt dla klienta",
-          "d": "Napisz nagłówek, który mówi, co klient będzie miał po współpracy, jego własnymi słowami z rozmów. Bez nazwy usługi i bez przymiotników. Przygotuj trzy wersje i wybierz najprostszą."
+          "d": "Popraw nagłówek pierwszej wersji tak, żeby mówił, co klient będzie miał po współpracy, jego własnymi słowami z rozmów. Bez nazwy usługi i bez przymiotników. Przygotuj trzy wersje i wybierz najprostszą."
         },
         {
           "t": "Trzy kroki współpracy",
-          "d": "Opisz współpracę w trzech krokach, każdy w jednym zdaniu: start, praca, oddanie. Klient ma zobaczyć, że wiesz, co będzie się działo, i że nie wymaga to od niego dużo czasu."
+          "d": "Dopracuj opis współpracy w trzech krokach, każdy w jednym zdaniu: start, praca, oddanie. Klient ma zobaczyć, że wiesz, co będzie się działo, i że nie wymaga to od niego dużo czasu."
         },
         {
           "t": "Cena i termin czarno na białym",
-          "d": "Wpisz do oferty konkretną kwotę albo cenę „od” i liczbę dni lub tygodni realizacji. „Wycena indywidualna” odsyła klienta do kogoś, kto podał liczbę."
+          "d": "Sprawdź, czy w ofercie jest konkretna kwota albo cena „od” i liczba dni lub tygodni realizacji. Jeśli nie, wpisz je teraz. „Wycena indywidualna” odsyła klienta do kogoś, kto podał liczbę."
         },
         {
           "t": "Jeden przycisk kontaktu",
@@ -234,7 +234,7 @@
         },
         {
           "t": "Przypomnij się po 3 dniach",
-          "d": "Osobom, które nie odpisały, wyślij po trzech dniach dwa zdania w tym samym wątku. Bez wyrzutów, z tym samym pytaniem. Brak odpowiedzi najczęściej oznacza zajęty tydzień, nie odmowę."
+          "d": "Osobom, które nie odpisały, wyślij po trzech dniach dwa zdania w tym samym wątku. Bez wyrzutów, z tym samym pytaniem. Brak odpowiedzi często oznacza zajęty tydzień, nie odmowę."
         },
         {
           "t": "Umów 5 rozmów",
@@ -252,11 +252,11 @@
         {
           "t": "Zamknij pierwszą płatną realizację",
           "star": true,
-          "d": "Wybierz rozmówcę najbliżej decyzji i wyślij mu ofertę z zakresem, ceną i terminem odpowiedzi. Zadzwoń w ustalonym dniu i zapytaj o decyzję. Gotowe, gdy masz „tak” na piśmie."
+          "d": "Wybierz rozmówcę najbliżej decyzji i wyślij mu ofertę z zakresem, ceną, zaliczką i terminem odpowiedzi. Zadzwoń w ustalonym dniu i zapytaj o decyzję. Gotowe, gdy masz „tak” na piśmie."
         },
         {
           "t": "Weź zaliczkę przed startem",
-          "d": "Poproś o zaliczkę, na przykład 30-50% kwoty, i zacznij pracę po jej wpływie. Wpisz ten warunek do oferty i umowy. Zaliczka chroni twój czas i potwierdza decyzję klienta."
+          "d": "Poproś o zaliczkę, na przykład 30-50% kwoty, i zacznij pracę po jej wpływie. Ten sam warunek wpisz do umowy. Zaliczka chroni twój czas i potwierdza decyzję klienta."
         },
         {
           "t": "Umowa na jednej stronie",
@@ -274,11 +274,11 @@
         {
           "t": "Zmierz efekt u klienta",
           "star": true,
-          "d": "Po zakończeniu realizacji sprawdź razem z klientem, co się zmieniło w liczbach albo w codziennej pracy. Zapisz wynik obok stanu „przed”. Bez pomiaru masz tylko wrażenie, że poszło dobrze."
+          "d": "Ustal z klientem, co i kiedy mierzycie: jedna, dwie liczby albo konkretna zmiana w codziennej pracy. Pierwszy pomiar zróbcie od razu, drugi po oddaniu pracy, i zapisz oba obok siebie. Bez pomiaru masz tylko wrażenie, że poszło dobrze."
         },
         {
           "t": "Zapisz stan „przed”",
-          "d": "Na starcie realizacji zapisz, jak wygląda sytuacja klienta: jedna lub dwie liczby albo krótki opis. Poproś klienta o potwierdzenie mailem. Po zakończeniu pracy tego już nie odtworzysz."
+          "d": "Spisz pierwszy pomiar jako stan wyjściowy: jedna lub dwie liczby albo krótki opis sytuacji klienta. Poproś klienta o potwierdzenie mailem. Po zakończeniu pracy tego już nie odtworzysz."
         },
         {
           "t": "Zrób zdjęcia lub zrzuty ekranu",
@@ -292,11 +292,11 @@
         {
           "t": "Opisz pierwszą realizację",
           "star": true,
-          "d": "Napisz opis realizacji na pół strony i pokaż go klientowi do akceptacji. Ma go zrozumieć osoba spoza branży. Gotowe, gdy klient odpisze, że się zgadza z treścią."
+          "d": "Napisz opis realizacji na pół strony, w trzech akapitach: problem, twoja praca, wynik. Wyślij go klientowi do akceptacji. Ma go zrozumieć osoba spoza branży. Gotowe, gdy klient odpisze, że się zgadza z treścią."
         },
         {
           "t": "Problem, co zrobiłeś, wynik",
-          "d": "Ułóż opis w trzech akapitach: z czym klient przyszedł, co zrobiłeś, co się zmieniło. W ostatnim podaj liczbę albo konkretny efekt. Zacznij od problemu, nie od siebie."
+          "d": "Po uwagach klienta dopracuj trzy akapity: z czym klient przyszedł, co zostało zrobione, co się zmieniło. W ostatnim podaj liczbę albo konkretny efekt. Opis zaczyna się od problemu, nie od ciebie."
         },
         {
           "t": "Poproś klienta o opinię",
@@ -392,7 +392,7 @@
         },
         {
           "t": "Automatyczne przypomnienie o płatności",
-          "d": "Włącz w programie do faktur automatyczne przypomnienia przed terminem i po nim. Jeśli program tego nie ma, ustaw powtarzające się zadanie w kalendarzu. Nie musisz wtedy sam upominać się o pieniądze."
+          "d": "Włącz w programie do faktur automatyczne przypomnienia przed terminem i po nim. Jeśli program tego nie ma, ustaw powtarzające się zadanie w kalendarzu. Nie musisz wtedy osobiście upominać się o pieniądze."
         },
         {
           "t": "Gotowy mail powitalny",
@@ -446,11 +446,11 @@
         {
           "t": "Wybierz jeden kanał",
           "star": true,
-          "d": "Zdecyduj, w jakim jednym miejscu będziesz regularnie widoczny przez następne trzy miesiące. Wybierz to, gdzie są klienci, a nie to, co lubisz przeglądać. Zapisz decyzję i odpuść pozostałe."
+          "d": "Przypomnij sobie, skąd przyszły dotychczasowe zapytania, i zdecyduj, w jakim jednym miejscu regularnie publikujesz przez następne trzy miesiące. Wybierz to, gdzie są klienci, a nie to, co lubisz przeglądać. Zapisz decyzję i odpuść pozostałe."
         },
         {
           "t": "Sprawdź, gdzie są Twoi klienci",
-          "d": "Zapytaj pięciu klientów, gdzie szukają informacji zawodowych i gdzie cię znaleźli. Zajrzyj też do tabeli: skąd przyszły dotychczasowe zapytania. Dane zamiast przeczucia."
+          "d": "Potwierdź wybór kanału: zapytaj pięciu klientów, gdzie szukają informacji zawodowych i gdzie cię znaleźli. Jeśli odpowiedzi wskazują inne miejsce niż wybrane w poniedziałek, zmień decyzję teraz, a nie za trzy miesiące."
         },
         {
           "t": "Spisz 12 tematów z ich pytań",
@@ -490,11 +490,11 @@
         {
           "t": "Newsletter do dotychczasowych kontaktów",
           "star": true,
-          "d": "Wyślij pierwszy mail do klientów i osób, z którymi rozmawiałeś, jeśli masz ich zgodę na taki kontakt. Jedna przydatna rada i jedno zdanie o tym, czym się zajmujesz. Zasady zgód sprawdź z prawnikiem."
+          "d": "Wyślij pierwszy mail do klientów i osób z dotychczasowych rozmów, jeśli masz ich zgodę na taki kontakt. Jedna przydatna rada i jedno zdanie o tym, czym się zajmujesz. Zasady zgód sprawdź z prawnikiem."
         },
         {
           "t": "Formularz zapisu na stronie",
-          "d": "Dodaj na stronie oferty prosty formularz: adres e-mail i informacja, co i jak często wysyłasz. Skorzystaj z popularnego narzędzia do newsletterów, które samo pilnuje zgód i wypisów."
+          "d": "Dodaj na stronie oferty prosty formularz: adres e-mail i informacja, co i jak często wysyłasz. Skorzystaj z popularnego narzędzia do newsletterów, które ułatwia obsługę zgód i wypisów."
         },
         {
           "t": "Jeden mail co 2 tygodnie",
@@ -520,7 +520,7 @@
         },
         {
           "t": "Wytnij kanał bez efektu",
-          "d": "Sprawdź, które źródło przez trzy miesiące nie dało ani jednego zapytania, i przestań w nie inwestować czas. Zwolnione godziny przenieś do najlepszego kanału."
+          "d": "Sprawdź, które źródło od początku planu nie dało ani jednego zapytania, i przestań w nie inwestować czas. Zwolnione godziny przenieś do najlepszego kanału."
         }
       ]
     },
@@ -556,7 +556,7 @@
         },
         {
           "t": "Rozmowa o planie na rok",
-          "d": "Zanim powiesz o pakiecie, zapytaj klienta, co chce osiągnąć w najbliższych 12 miesiącach. Pokaż potem, w czym pakiet pomaga. Propozycja oparta na jego planach nie brzmi jak sprzedaż."
+          "d": "W każdej z pięciu rozmów, zanim powiesz o pakiecie, zapytaj klienta, co chce osiągnąć w najbliższych 12 miesiącach. Pokaż potem, w czym pakiet pomaga. Propozycja oparta na jego planach nie brzmi jak sprzedaż."
         },
         {
           "t": "Umowa na 6 miesięcy",

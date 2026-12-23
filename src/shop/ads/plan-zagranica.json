@@ -2,7 +2,7 @@
   "audience": "Freelancerzy i jednoosobowe firmy usługowe pracujące zdalnie: IT, projektowanie, marketing, tłumaczenia, konsulting. Zainteresowani pracą dla zagranicznych firm, eksportem usług i rozliczeniami w walutach.",
   "hooks": [
     { "angle": "Problem", "text": "Klienci z zagranicy są w planach od lat. Zawsze jest pilniejsze zlecenie od kogoś z Polski." },
-    { "angle": "Pytanie", "text": "Do ilu firm spoza Polski napisałeś w tym roku? Do ilu po angielsku, z konkretną ofertą?" },
+    { "angle": "Pytanie", "text": "Do ilu firm spoza Polski poszła w tym roku twoja wiadomość? Do ilu po angielsku, z konkretną ofertą?" },
     { "angle": "Liczba", "text": "1 rynek, 1 strona oferty po angielsku, 40 wiadomości. Rozłożone na 12 tygodni." },
     { "angle": "Kontrariański", "text": "Nie potrzebujesz perfekcyjnego angielskiego. Potrzebujesz jednego kraju i listy 40 firm." },
     { "angle": "AI nie zrobi tego za ciebie", "text": "AI przetłumaczy ofertę. Nie wybierze za ciebie rynku i nie usiądzie przed kamerą na rozmowie z klientem." },
@@ -20,7 +20,7 @@
     },
     {
       "angle": "AI nie zrobi tego za ciebie",
-      "primary": "Tłumaczenie oferty na angielski to dziś kwestia minuty. Dlatego nie tu leży trudność.\n\nTrudne są decyzje i kontakt: wybrać jeden kraj, podać cenę w euro bez zaniżania, napisać do obcej firmy, powiedzieć na głos, czym się zajmujesz, gdy po drugiej stronie ktoś słucha.\n\nTych kroków nie da się zlecić narzędziu. Da się je ustawić w kolejności.\n\nPlan na 12 tygodni podaje jedno takie zadanie na każdy tydzień i kilka mniejszych, które je przygotowują. Wszystko od razu w kalendarzu Planline, z opisami.\n\n19 zł, jednorazowo. Start w najbliższy poniedziałek.",
+      "primary": "Tłumaczenie oferty na angielski to dziś kwestia minuty. Dlatego nie tu leży trudność.\n\nTrudne są decyzje i kontakt: wybrać jeden kraj, podać cenę w euro bez zaniżania, napisać do obcej firmy, powiedzieć na głos, czym się zajmujesz, gdy po drugiej stronie ktoś słucha.\n\nTych kroków nie da się zlecić narzędziu. Da się je ustawić w kolejności.\n\nPlan na 12 tygodni podaje jedno takie zadanie na każdy tydzień i kilka mniejszych, które mu pomagają. Wszystko od razu w kalendarzu Planline, z opisami.\n\n19 zł, jednorazowo. Start w najbliższy poniedziałek.",
       "headline": "AI przetłumaczy. Rozmawiasz ty",
       "description": "Plan wejścia na jeden zagraniczny rynek",
       "cta": "Dowiedz się więcej"

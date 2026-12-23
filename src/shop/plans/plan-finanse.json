@@ -22,7 +22,7 @@
     "Budżet na trzy miesiące na jednej stronie i dwa przeprowadzone przeglądy liczb."
   ],
   "forWho": [
-    "Prowadzisz jednoosobową działalność usługową i księgowość oddajesz biuru, ale sam nie patrzysz w liczby.",
+    "Prowadzisz jednoosobową działalność usługową i księgowość oddajesz biuru, ale w liczby rzadko zaglądasz.",
     "Twoje przychody są nieregularne i chcesz przestać żyć od przelewu do przelewu.",
     "Masz 2-5 godzin w tygodniu i wolisz proste zasady niż rozbudowane arkusze."
   ],
@@ -78,7 +78,7 @@
         {
           "t": "Spisz na jednej stronie stan finansów firmy",
           "star": true,
-          "d": "Cztery liczby: ile jest na kontach, ile winni są ci klienci, ile ty jesteś winien, ile średnio zostaje miesięcznie. Bez zaokrąglania na swoją korzyść. Z tą kartką zaczynasz każdy kolejny tydzień."
+          "d": "Zaloguj się do banku i programu do faktur. Cztery liczby: ile jest na kontach, ile winni są ci klienci, ile ty masz do zapłacenia, ile średnio zostaje miesięcznie. Czego nie wiesz, oszacuj i oznacz znakiem zapytania. W kolejnych dniach to sprawdzisz."
         },
         {
           "t": "Pobierz wyciągi z ostatnich trzech miesięcy",
@@ -94,7 +94,7 @@
         },
         {
           "t": "Zrób listę faktur, za które jeszcze nie zapłacono",
-          "d": "Klient, kwota, termin płatności, liczba dni po terminie. Wystarczy prosta tabela. Zdziwienie przy sumie jest częstym i przydatnym efektem."
+          "d": "Klient, kwota, termin płatności, liczba dni po terminie. Wystarczy prosta tabela. Na koniec popraw na kartce z poniedziałku liczby, które były tylko szacunkiem."
         }
       ]
     },
@@ -121,6 +121,10 @@
         {
           "t": "Ustal zasadę: zero prywatnych zakupów z konta firmy",
           "d": "Zapisz ją jednym zdaniem i schowaj kartę firmową z portfela, jeśli trzeba. Prywatne wydatki opłacasz od dziś tylko z wypłaty, którą ustawisz w przyszłym tygodniu."
+        },
+        {
+          "t": "Policz miesięczne koszty swojego życia",
+          "d": "Mieszkanie, jedzenie, transport, raty, reszta. Weź średnią z trzech miesięcy z prywatnych wyciągów. Tej liczby potrzebujesz w poniedziałek, żeby kwota wypłaty nie była zgadywaniem."
         }
       ]
     },
@@ -130,11 +134,7 @@
         {
           "t": "Ustal stałą miesięczną wypłatę dla siebie",
           "star": true,
-          "d": "Jedna kwota i jeden dzień w miesiącu. Wybierz kwotę, którą firma udźwignie także w słabszym miesiącu. To najtrudniejsza decyzja w planie i ta, która najbardziej uspokaja domowy budżet."
-        },
-        {
-          "t": "Policz miesięczne koszty swojego życia",
-          "d": "Mieszkanie, jedzenie, transport, raty, reszta. Weź średnią z trzech miesięcy z prywatnych wyciągów. Bez tej liczby kwota wypłaty będzie zgadywaniem."
+          "d": "Jedna kwota i jeden dzień w miesiącu. Zestaw koszty życia policzone w zeszłym tygodniu z tym, co firma udźwignie także w słabszym miesiącu. To najtrudniejsza decyzja w planie. Zapisz kwotę i datę pierwszej wypłaty."
         },
         {
           "t": "Ustaw zlecenie stałe z konta firmy na prywatne",
@@ -142,7 +142,7 @@
         },
         {
           "t": "Załóż subkonto na podatki i składki",
-          "d": "Osobny rachunek przy koncie firmowym. Pieniądze, które na nim leżą, nie są twoje. Większość banków pozwala założyć takie subkonto w kilka minut w aplikacji."
+          "d": "Osobny rachunek przy koncie firmowym. Pieniądze, które na nim leżą, nie są twoje. W wielu bankach takie subkonto zakłada się w aplikacji, bez wizyty w oddziale."
         },
         {
           "t": "Zapytaj księgową, jaką część wpływu odkładać",
@@ -204,7 +204,7 @@
         {
           "t": "Zaproponuj zaliczkę przy najbliższym nowym zleceniu",
           "star": true,
-          "d": "Powiedz o niej w rozmowie, zanim wyślesz ofertę: część kwoty przed startem, reszta po oddaniu. Powiedz to jednym zdaniem i nie tłumacz się. Większość klientów uzna to za normalną praktykę."
+          "d": "Powiedz o niej w rozmowie, zanim wyślesz ofertę: część kwoty przed startem, reszta po oddaniu. Powiedz to jednym zdaniem i nie tłumacz się. Jeśli w tym tygodniu nie ma nowego zlecenia, przećwicz to zdanie na głos i użyj przy pierwszej okazji."
         },
         {
           "t": "Dopisz warunki płatności do szablonu oferty",
@@ -226,11 +226,11 @@
         {
           "t": "Zrezygnuj z trzech kosztów, z których nie korzystasz",
           "star": true,
-          "d": "Wybierz trzy pozycje z listy abonamentów i wypowiedz je jeszcze dziś. Samo postanowienie się nie liczy, liczy się potwierdzenie rezygnacji w skrzynce."
+          "d": "Otwórz listę stałych kosztów z tygodnia 1, wybierz trzy pozycje i wypowiedz je jeszcze dziś. Samo postanowienie się nie liczy, liczy się potwierdzenie rezygnacji w skrzynce."
         },
         {
-          "t": "Przejrzyj wszystkie abonamenty i daty odnowień",
-          "d": "Tabela: nazwa, kwota, okres rozliczenia, data odnowienia, kiedy ostatnio użyte. Wyciągi z tygodnia 1 pokażą pozycje, o których nie pamiętasz."
+          "t": "Przejrzyj pozostałe abonamenty i daty odnowień",
+          "d": "Tabela dla tych, które zostają: nazwa, kwota, okres rozliczenia, data odnowienia, kiedy ostatnio użyte. Wyciągi z tygodnia 1 pokażą pozycje, o których nie pamiętasz."
         },
         {
           "t": "Podziel koszty firmy na pięć kategorii",
@@ -246,17 +246,17 @@
       "name": "Poduszka firmy",
       "tasks": [
         {
-          "t": "Ustal cel poduszki i zrób pierwszy przelew",
+          "t": "Załóż rachunek na poduszkę i zrób pierwszy przelew",
           "star": true,
-          "d": "Cel policz w miesiącach: stałe koszty firmy plus twoja wypłata razy liczba miesięcy, którą chcesz przetrwać bez wpływów. Pierwszy przelew zrób dziś, nawet jeśli jest mały. Zaczyna się od nawyku."
+          "d": "Osobny rachunek, oddzielny od bieżącego konta i od subkonta na daniny, z łatwym dostępem do środków. Plan nie wskazuje, gdzie lokować pieniądze. Pierwszy przelew zrób dziś, nawet jeśli jest mały. Zaczyna się od nawyku."
         },
         {
           "t": "Policz, ile kosztuje jeden miesiąc bez przychodu",
           "d": "Dodaj stałe koszty firmy z tygodnia 1 i swoją wypłatę z tygodnia 3. Zapisz tę kwotę. To jednostka, w której odtąd mierzysz poduszkę."
         },
         {
-          "t": "Załóż osobny rachunek tylko na poduszkę",
-          "d": "Oddzielny od bieżącego konta i od subkonta na daniny, z łatwym dostępem do środków. Plan nie wskazuje, gdzie lokować pieniądze. Chodzi o to, żeby nie leżały razem z bieżącymi."
+          "t": "Ustal cel poduszki w miesiącach",
+          "d": "Zdecyduj, ile miesięcy bez wpływów chcesz móc przetrwać, i pomnóż przez koszt jednego miesiąca. Zapisz kwotę docelową w nazwie rachunku albo w arkuszu. O właściwą liczbę miesięcy dla siebie możesz zapytać księgową."
         },
         {
           "t": "Ustaw stałą część każdej wpłaty na poduszkę",
@@ -274,11 +274,11 @@
         {
           "t": "Ułóż budżet firmy na najbliższe trzy miesiące",
           "star": true,
-          "d": "Jedna strona, trzy kolumny. W wierszach: spodziewane wpływy, koszty w pięciu kategoriach, daniny, wypłata, poduszka. Jeśli któryś miesiąc wychodzi na minus, widzisz to teraz, a nie w dniu przelewu."
+          "d": "Jedna strona, trzy kolumny. W wierszach: spodziewane wpływy, koszty w pięciu kategoriach, daniny, wypłata, poduszka. Wpisz kwoty, które znasz dziś. Jeśli któryś miesiąc wychodzi na minus, widzisz to teraz, a nie w dniu przelewu."
         },
         {
-          "t": "Wpisz wpływy z potwierdzonych zleceń",
-          "d": "Tylko to, co podpisane albo w trakcie, z datą spodziewanej płatności. Rozmowy i nadzieje zapisz osobno, poniżej kreski. Budżet opiera się na tym, co pewne."
+          "t": "Zostaw w budżecie tylko wpływy z potwierdzonych zleceń",
+          "d": "Przejdź wiersz wpływów. Zostaje to, co podpisane albo w trakcie, z datą spodziewanej płatności. Rozmowy i nadzieje przenieś poniżej kreski. Budżet opiera się na tym, co pewne."
         },
         {
           "t": "Rozłóż koszty roczne na dwanaście części",
@@ -287,6 +287,10 @@
         {
           "t": "Wyznacz minimalny przychód miesiąca",
           "d": "Koszty stałe, daniny, wypłata i część na poduszkę razem dają kwotę, poniżej której miesiąc jest na minusie. Zapisz ją dużymi cyframi nad biurkiem."
+        },
+        {
+          "t": "Przygotuj arkusz z pięcioma liczbami",
+          "d": "Przychód, koszty, to, co zostaje, należności, poduszka w miesiącach. Jeden wiersz na miesiąc. Nie dodawaj wykresów ani kolejnych wskaźników, bo przestaniesz go wypełniać. Wypełnisz go pierwszy raz w poniedziałek."
         }
       ]
     },
@@ -296,19 +300,19 @@
         {
           "t": "Zrób pierwszy comiesięczny przegląd liczb",
           "star": true,
-          "d": "60 minut, zamknięte drzwi. Wpisz pięć liczb za poprzedni miesiąc i porównaj je z budżetem. Na koniec zapisz jedną decyzję, która z nich wynika."
-        },
-        {
-          "t": "Przygotuj arkusz z pięcioma liczbami",
-          "d": "Przychód, koszty, to, co zostaje, należności, poduszka w miesiącach. Jeden wiersz na miesiąc. Nie dodawaj wykresów ani kolejnych wskaźników, bo przestaniesz go wypełniać."
+          "d": "60 minut, zamknięte drzwi. Wpisz do arkusza pięć liczb za poprzedni miesiąc i porównaj je z budżetem. Na koniec zapisz jedną decyzję, która z nich wynika."
         },
         {
           "t": "Wyznacz stały termin przeglądu w każdym miesiącu",
           "d": "Na przykład pierwszy poniedziałek po zamknięciu miesiąca, zaraz po przekazaniu dokumentów księgowej. Wpisz jako cykliczne z przypomnieniem dzień wcześniej."
         },
         {
-          "t": "Zapisuj pytania do księgowej podczas przeglądu",
+          "t": "Spisz pytania do księgowej po przeglądzie",
           "d": "Wszystko, czego nie rozumiesz w liczbach, trafia na jedną listę. Nie szukaj odpowiedzi samodzielnie po forach. Lista przyda się w przyszłym tygodniu."
+        },
+        {
+          "t": "Umów rozmowę z księgową na przyszły tydzień",
+          "d": "Poproś o 30-45 minut, najlepiej w poniedziałek lub wtorek. Napisz, że chcesz przejść swoje liczby i kilka pytań, i wyślij listę wcześniej. Gotowe, gdy termin jest w kalendarzu."
         }
       ]
     },
@@ -316,9 +320,9 @@
       "name": "Rozmowa z księgową",
       "tasks": [
         {
-          "t": "Umów rozmowę z księgową i przejdź listę pytań",
+          "t": "Przejdź z księgową listę pytań z przeglądu",
           "star": true,
-          "d": "30-45 minut, raz na kwartał. Zapytaj o to, co zebrałeś, i o jedno więcej: na co w mojej sytuacji powinienem uważać w najbliższych miesiącach. Notuj odpowiedzi."
+          "d": "Rozmowa umówiona w zeszłym tygodniu, 30-45 minut. Zadaj wszystkie pytania z listy i jedno więcej: na co w mojej sytuacji warto uważać w najbliższych miesiącach. Notuj odpowiedzi i umów taką rozmowę raz na kwartał."
         },
         {
           "t": "Uzgodnij stały termin przekazywania dokumentów",
@@ -330,7 +334,7 @@
         },
         {
           "t": "Skoryguj procent odkładany na daniny",
-          "d": "Porównaj to, co odłożyłeś przez ostatnie tygodnie, z tym, co faktycznie zapłaciłeś. Jeśli brakowało albo zostało dużo, ustal z księgową nowy procent."
+          "d": "Porównaj kwotę odłożoną przez ostatnie tygodnie z kwotą faktycznie zapłaconą. Jeśli brakowało albo zostało dużo, ustal z księgową nowy procent."
         }
       ]
     },

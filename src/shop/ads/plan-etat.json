@@ -51,7 +51,7 @@
     },
     {
       "angle": "AI nie zrobi tego za ciebie",
-      "primary": "AI pomoże ci nazwać usługę, napisać ofertę i policzyć stawkę. To dobra pomoc.\n\nAle nie zadzwoni do 20 znajomych. Nie poprosi klienta o zaliczkę. Nie usiądzie z tobą do rozmowy o pieniądzach w domu i nie powie szefowi, że odchodzisz.\n\nTen plan pokazuje, które z tych rzeczy zrobić w którym tygodniu, żeby przejście z etatu na swoje oprzeć na liczbach.\n\n20 tygodni zadań z opisami. 19 zł, płacisz raz. Plan wczytuje się do kalendarza Planline i startuje w poniedziałek.",
+      "primary": "AI pomoże ci nazwać usługę, napisać ofertę i policzyć stawkę. To dobra pomoc.\n\nAle nie odbędzie za ciebie 10 rozmów z możliwymi klientami. Nie poprosi klienta o zaliczkę. Nie usiądzie z tobą do rozmowy o pieniądzach w domu i nie powie szefowi, że odchodzisz.\n\nTen plan pokazuje, które z tych rzeczy zrobić w którym tygodniu, żeby przejście z etatu na swoje oprzeć na liczbach.\n\n20 tygodni zadań z opisami. 19 zł, płacisz raz. Plan wczytuje się do kalendarza Planline i startuje w poniedziałek.",
       "headline": "Tych kroków AI za ciebie nie zrobi",
       "description": "Gotowy plan: z etatu na własną firmę.",
       "cta": "Zobacz plan"
