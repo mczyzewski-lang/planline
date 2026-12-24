@@ -31,3 +31,12 @@ Stałe zasady:
 - Zostało / do sprawdzenia w kolejnych dniach: długie nagłówki po zmianach (np. plan-b2b, plan-abonament, plan-konsultacje) obejrzeć na telefonie; adresy `/plan-strona-ktora-sprzedaje`, `/plan-klienci-z-zagranicy`, `/plan-podwyzka-cen` nie pasują już dosłownie do tytułów (decyzja właściciela, czy zmieniać adresy); etap „Wystąpienia gościnne” w plan-marka-osobista; tygodnie z 6 zadaniami; kilka gwiazdek związanych z umówionym terminem (webinar, rozmowy) aplikacja i tak stawia w poniedziałek.
 - Do decyzji właściciela: ujęcie z mężczyzną na ławce do filmu odrzucił filtr dostawcy; zastąpione zbliżeniem bohaterki.
 
+### 2026-12-24 - dzień 2 (ukończony)
+- Format zadań: nowe pola `steps` (kroki, w aplikacji lista kontrolna do odhaczania) i `tpl` (gotowiec do skopiowania, trafia do notatki zadania). Obsługa w `planTasks`, walidatorze, podglądzie `/demo` i w sekcji podglądu na stronie sprzedażowej; test jednostkowy dodany (43 testy przechodzą).
+- Instrukcja dla redaktorów: `docs/plany-glebia-zadan.md`.
+- Treść dopisana w 15 planach: plan-etat, plan-b2b, plan-firma, plan-freelancer-start, plan-oferta, plan-podwyzka-cen, plan-abonament, plan-konsultacje, plan-linkedin, plan-cold-mail, plan-polecenia, plan-rozmowy-sprzedazowe, plan-google-lokalnie, plan-zagranica, plan-case-study. Każda gwiazdka ma kroki i gotowiec; łącznie 511 gotowców, bez powtórzeń w obrębie planu. Sprawdzone skryptem: poza `steps`/`tpl` nic się w tych plikach nie zmieniło.
+- Sprawdzone na oku: jedno zadanie z gwiazdką na stronie plan-linkedin (telefon). Nie sprawdzone: wygląd kroków i gotowca w samej aplikacji po zakupie (tylko test jednostkowy), lektura wszystkich gotowców.
+- Zostało na dzień 3: pozostałe 15 planów (te, których nie ma na liście wyżej), według tej samej instrukcji.
+- Na dzień 4: lista niespójności zgłoszonych przez redaktorów w `docs/plany-do-poprawy.md` (m.in. sprawdzić, czy czat w wizytówce Google jeszcze istnieje, limit notek w zaproszeniach LinkedIn, kolejność „prawnik przed zbieraniem adresów” w cold mailu).
+- Do decyzji właściciela: czy w sprzedawanym plan-firma wolno poprawić pisownię tytułów („Ci”, „Twoi”, forma męska „zrobiłeś”); czy gotowce w pierwszej osobie mają mieć warianty rodzaju; strona sprzedażowa pokazuje gotowce z pierwszych tygodni za darmo (uznałem to za próbkę).
+
