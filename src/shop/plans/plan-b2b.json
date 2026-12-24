@@ -78,7 +78,14 @@
         {
           "t": "Opisz idealnego klienta jednym zdaniem",
           "star": true,
-          "d": "Napisz zdanie według wzoru: firma z jakiej branży, jakiej wielkości, z jakim kłopotem. Jeśli pasuje do niego połowa rynku, zawęź. Gotowe, gdy potrafisz z głowy wymienić trzy takie firmy. Pozostałe zadania tygodnia doprecyzują to zdanie."
+          "d": "Napisz zdanie według wzoru: firma z jakiej branży, jakiej wielkości, z jakim kłopotem. Jeśli pasuje do niego połowa rynku, zawęź. Gotowe, gdy potrafisz z głowy wymienić trzy takie firmy. Pozostałe zadania tygodnia doprecyzują to zdanie.",
+          "steps": [
+            "Wypisz branże, w których masz doświadczenie albo realizację",
+            "Uzupełnij wzór: branża, wielkość, kłopot",
+            "Zawęź zdanie, jeśli pasuje do połowy rynku",
+            "Wymień z głowy trzy firmy, które do niego pasują"
+          ],
+          "tpl": "Wzór:\nPomagam [typ firmy z jakiej branży], które zatrudniają [liczba] osób i mają kłopot z [kłopot].\n\nPrzykład:\nPomagam biurom rachunkowym, które zatrudniają 5-20 osób i nie nadążają z odpowiadaniem na maile klientów.\n\nTest zawężenia:\n1. Czy umiem wymienić z nazwy trzy takie firmy?\n2. Czy wiem, kogo w firmie ten kłopot boli?\n3. Czy firma spoza opisu od razu widzi, że to nie dla niej?"
         },
         {
           "t": "Branża i wielkość firmy",
@@ -94,7 +101,8 @@
         },
         {
           "t": "Wypisz 5 firm, które pasują idealnie",
-          "d": "Wypisz z nazwy pięć firm, dla których chcesz pracować i które pasują do twojego zdania. Przy każdej zapisz, dlaczego pasuje. To wzorzec, do którego porównasz listę 100 firm."
+          "d": "Wypisz z nazwy pięć firm, dla których chcesz pracować i które pasują do twojego zdania. Przy każdej zapisz, dlaczego pasuje. To wzorzec, do którego porównasz listę 100 firm.",
+          "tpl": "Tabela wzorcowa:\nFirma | Branża | Liczba osób | Kłopot, który u niej widzę | Kto decyduje (stanowisko) | Dlaczego pasuje\n[firma 1] | [branża] | [liczba] | [kłopot] | [stanowisko] | [powód]\n\nPowód ma być konkretny: „rekrutują trzech handlowców”, „właściciel pisał o tym w zeszłym miesiącu”. Samo „duża i znana” to za mało."
         }
       ]
     },
@@ -104,11 +112,25 @@
         {
           "t": "Nazwij problem, który rozwiązujesz",
           "star": true,
-          "d": "Zapisz jednym zdaniem kłopot, za którego usunięcie firma jest gotowa zapłacić. Ma brzmieć jak skarga klienta, a nie jak nazwa usługi. Popraw je po rozmowach z tego tygodnia."
+          "d": "Zapisz jednym zdaniem kłopot, za którego usunięcie firma jest gotowa zapłacić. Ma brzmieć jak skarga klienta, a nie jak nazwa usługi. Popraw je po rozmowach z tego tygodnia.",
+          "steps": [
+            "Zapisz pierwszą wersję zdania przed rozmowami",
+            "Sprawdź, czy brzmi jak skarga klienta, a nie jak nazwa usługi",
+            "Po rozmowach podmień swoje słowa na te, które padły",
+            "Zapisz wersję końcową pod opisem idealnego klienta"
+          ],
+          "tpl": "Wzór zdania:\n[Kto w firmie] traci [czas, pieniądze albo klientów], bo [przyczyna].\n\nNazwa usługi, czyli tak nie: „Porządkowanie procesu sprzedaży”.\nSkarga klienta, czyli tak: „Handlowcy przepisują zamówienia ręcznie i co tydzień coś ginie”.\n\nPytania kontrolne:\n1. Czy klient powiedziałby to tymi słowami przy kawie?\n2. Czy widać, co go to kosztuje?\n3. Czy ktoś w firmie odpowiada za ten kłopot?"
         },
         {
           "t": "5 rozmów o tym problemie",
-          "d": "Umów pięć rozmów po 20 minut z osobami na stanowisku wskazanym w zeszłym tygodniu. Pytasz, jak sobie radzą z problemem i ile ich kosztuje. Niczego nie sprzedajesz. Zacznij od znajomych i byłych współpracowników."
+          "d": "Umów pięć rozmów po 20 minut z osobami na stanowisku wskazanym w zeszłym tygodniu. Pytasz, jak sobie radzą z problemem i ile ich kosztuje. Niczego nie sprzedajesz. Zacznij od znajomych i byłych współpracowników.",
+          "steps": [
+            "Wypisz 10 osób na wskazanym stanowisku, zaczynając od znajomych",
+            "Wyślij każdej prośbę o 20 minut rozmowy",
+            "Wpisz pięć terminów do kalendarza",
+            "Zadaj w każdej rozmowie te same pytania i notuj odpowiedzi"
+          ],
+          "tpl": "Prośba o rozmowę:\nCześć [imię], zbieram wiedzę o tym, jak firmy z branży [branża] radzą sobie z [problem]. Niczego nie sprzedaję. Znajdziesz 20 minut w tym tygodniu? Pasuje mi [dzień, godzina] albo [dzień, godzina].\n\nPytania w rozmowie:\n1. Jak to u was dziś wygląda?\n2. Kiedy ostatnio był z tym kłopot? Co się wtedy stało?\n3. Ile was to kosztuje: czasu, pieniędzy, nerwów?\n4. Co już próbowaliście?\n5. Kto u was decyduje, gdy trzeba coś z tym zrobić?"
         },
         {
           "t": "Zapisz ich własne słowa",
@@ -122,7 +144,14 @@
         {
           "t": "Zmieść ofertę na jednym ekranie",
           "star": true,
-          "d": "Napisz ofertę, którą widać w całości bez przewijania: problem, co robisz, efekt, cena od, następny krok. Otwórz ją na telefonie. Jeśli trzeba przewijać, skracaj."
+          "d": "Napisz ofertę, którą widać w całości bez przewijania: problem, co robisz, efekt, cena od, następny krok. Otwórz ją na telefonie. Jeśli trzeba przewijać, skracaj.",
+          "steps": [
+            "Wypełnij szkielet: problem, co robisz, efekt, cena od, następny krok",
+            "Podmień swoje sformułowania na słowa z rozmów",
+            "Otwórz ofertę na telefonie",
+            "Skracaj, aż całość widać bez przewijania"
+          ],
+          "tpl": "[Nagłówek: problem słowami klienta, np. „Zamówienia giną między mailem a magazynem”]\n\nCo robię: [jedno zdanie: usługa i dla jakich firm]\n\nEfekt: [co firma ma po zakończeniu, konkretnie]\n\nJak to wygląda: [liczba] tygodni, [liczba] spotkań, po waszej stronie potrzebuję [czego]\n\nCena: od [kwota] zł netto\n\nNastępny krok: 20 minut rozmowy. Terminy: [link do kalendarza]\n\n[imię i nazwisko], [telefon]"
         },
         {
           "t": "Trzy pakiety cenowe",
@@ -130,7 +159,8 @@
         },
         {
           "t": "Odpowiedzi na 5 obiekcji",
-          "d": "Wypisz pięć zastrzeżeń, które już padły w rozmowach albo których się spodziewasz: cena, czas, „mamy już kogoś”. Do każdego napisz dwa zdania odpowiedzi. Przydadzą się w rozmowach od tygodnia 7."
+          "d": "Wypisz pięć zastrzeżeń, które już padły w rozmowach albo których się spodziewasz: cena, czas, „mamy już kogoś”. Do każdego napisz dwa zdania odpowiedzi. Przydadzą się w rozmowach od tygodnia 7.",
+          "tpl": "Wzór odpowiedzi: najpierw przyznaj rację, potem dopytaj.\n\n„Za drogo”: Rozumiem. Ile dziś kosztuje was [problem] w miesiącu? Od tej kwoty warto zacząć porównanie.\n„Nie mamy teraz czasu”: Jasne. Po waszej stronie to [liczba] godzin. Kiedy będzie spokojniej: w [miesiąc] czy później?\n„Mamy już kogoś”: To dobrze. Co działa, a czego wam w tej współpracy brakuje?\n„Proszę wysłać ofertę”: Wyślę. Żeby była konkretna, potrzebuję 15 minut rozmowy. Pasuje [termin]?\n„Musimy to przemyśleć”: Oczywiście. Co musicie ustalić i kto jeszcze bierze w tym udział?"
         },
         {
           "t": "Jeden dowód: liczba albo opinia",
@@ -138,7 +168,8 @@
         },
         {
           "t": "Profil LinkedIn pod ofertę",
-          "d": "Zmień nagłówek profilu na zdanie o tym, komu pomagasz i w czym. Sekcja „O mnie” ma powtarzać ofertę, a nie życiorys. Osoba po twojej wiadomości zajrzy tam w pierwszej kolejności."
+          "d": "Zmień nagłówek profilu na zdanie o tym, komu pomagasz i w czym. Sekcja „O mnie” ma powtarzać ofertę, a nie życiorys. Osoba po twojej wiadomości zajrzy tam w pierwszej kolejności.",
+          "tpl": "Nagłówek profilu:\nPomagam [typ firm] z [problem]. [Twoja usługa jednym wyrażeniem].\n\nSekcja „O mnie”:\n[Problem słowami klienta, jedno zdanie.]\n[Co robię i dla jakich firm, jedno zdanie.]\n[Efekt, który firma ma po zakończeniu.]\n[Jeden dowód: wynik albo zdanie od osoby, której praca pomogła.]\nChcesz sprawdzić, czy to dla was? Umów 20 minut: [link do kalendarza]."
         },
         {
           "t": "Link do kalendarza rozmów",
@@ -152,7 +183,15 @@
         {
           "t": "Lista 100 firm",
           "star": true,
-          "d": "Zbierz w jednej tabeli 100 firm pasujących do opisu klienta. Korzystaj z LinkedIn, katalogów branżowych, list wystawców targów. Rozłóż to na trzy posiedzenia. Gotowe, gdy tabela ma 100 wierszy."
+          "d": "Zbierz w jednej tabeli 100 firm pasujących do opisu klienta. Korzystaj z LinkedIn, katalogów branżowych, list wystawców targów. Rozłóż to na trzy posiedzenia. Gotowe, gdy tabela ma 100 wierszy.",
+          "steps": [
+            "Załóż tabelę z kolumnami z gotowca",
+            "Posiedzenie 1: wpisz firmy znalezione na LinkedIn",
+            "Posiedzenie 2: dopisz firmy z katalogów branżowych",
+            "Posiedzenie 3: dopisz firmy z list wystawców targów",
+            "Usuń powtórzenia i sprawdź, czy tabela ma 100 wierszy"
+          ],
+          "tpl": "Nagłówki tabeli:\nNr | Firma | Strona www | Branża | Liczba osób | Miasto | Osoba (imię i nazwisko) | Stanowisko | Adres służbowy | Zdanie o firmie | Źródło\n\nJak szukać:\nLinkedIn: filtr branży i wielkości firmy, potem zakładka z pracownikami.\nKatalogi: „[branża] lista firm [region]”, „[branża] izba” albo „[branża] stowarzyszenie”.\nTargi: lista wystawców z ostatniej edycji największej imprezy w branży.\n\nKolumny od „Osoba” do „Zdanie o firmie” uzupełnisz w kolejnych zadaniach tego tygodnia."
         },
         {
           "t": "Imię i stanowisko osoby",
@@ -160,7 +199,8 @@
         },
         {
           "t": "Jedno zdanie o każdej firmie",
-          "d": "Dopisz przy każdej firmie jedno zdanie, które pokazuje, że wiesz, co się u niej dzieje: nowy produkt, rekrutacja, wpis właściciela. Dwie minuty na firmę. To zdanie otworzy twoją wiadomość."
+          "d": "Dopisz przy każdej firmie jedno zdanie, które pokazuje, że wiesz, co się u niej dzieje: nowy produkt, rekrutacja, wpis właściciela. Dwie minuty na firmę. To zdanie otworzy twoją wiadomość.",
+          "tpl": "Pięć początków zdania do wyboru:\n1. Widzę, że szukacie [stanowisko]. [Co z tego wynika dla twojego tematu].\n2. Wasz nowy [produkt, usługa, oddział] zwrócił moją uwagę: [konkretna obserwacja].\n3. We wpisie [imię] o [temat] zwróciło moją uwagę, że [co].\n4. Na waszej stronie jest [konkretna rzecz]. [Pytanie albo obserwacja].\n5. Byliście na [targi, konferencja] z [co pokazywaliście].\n\nGdzie szukać: zakładka z aktualnościami, oferty pracy, profil firmy i właściciela na LinkedIn."
         },
         {
           "t": "Sprawdź, czy adres jest służbowy",
@@ -174,11 +214,20 @@
         {
           "t": "10 wiadomości dziennie",
           "star": true,
-          "d": "Przez pięć dni roboczych wysyłaj po 10 osobnych wiadomości do osób z listy, każdą z własnym pierwszym zdaniem. Pierwszą dziesiątkę napisz prosto: zdanie o firmie, problem, jedno pytanie. Gotowe, gdy w piątek tabela pokazuje 50 wysłanych. Liczy się seria, nie idealny tekst."
+          "d": "Przez pięć dni roboczych wysyłaj po 10 osobnych wiadomości do osób z listy, każdą z własnym pierwszym zdaniem. Pierwszą dziesiątkę napisz prosto: zdanie o firmie, problem, jedno pytanie. Gotowe, gdy w piątek tabela pokazuje 50 wysłanych. Liczy się seria, nie idealny tekst.",
+          "steps": [
+            "Wybierz z listy 50 osób na ten tydzień, po 10 na dzień",
+            "Napisz pierwsze zdanie osobno dla każdej osoby",
+            "Wyślij 10 wiadomości dziennie, każdą pojedynczo",
+            "Zaznacz wysłane w tabeli",
+            "W piątek policz: gotowe przy 50 wysłanych"
+          ],
+          "tpl": "Temat: pytanie o [obszar] w [nazwa firmy]\n\nDzień dobry [imię],\n[zdanie o firmie z tabeli].\nRozmawiam z osobami na stanowisku [stanowisko] w branży [branża] i często słyszę, że [problem ich słowami].\nZajmuję się właśnie tym: [twoja usługa jednym zdaniem].\nCzy u was to też jest temat?\n\n[imię i nazwisko]\n[telefon]"
         },
         {
           "t": "Szablon z jednym pytaniem",
-          "d": "Z poniedziałkowych wiadomości zrób szablon na 4-5 zdań: zdanie o firmie, problem ich słowami, jedno zdanie o tobie i jedno pytanie na koniec. Pytanie ma dać się odpisać jednym słowem."
+          "d": "Z poniedziałkowych wiadomości zrób szablon na 4-5 zdań: zdanie o firmie, problem ich słowami, jedno zdanie o tobie i jedno pytanie na koniec. Pytanie ma dać się odpisać jednym słowem.",
+          "tpl": "Układ szablonu:\n1. [Zdanie o firmie: za każdym razem inne]\n2. [Problem ich słowami: stałe]\n3. [Jedno zdanie o tobie: stałe]\n4. [Pytanie na koniec: stałe]\n\nPytania, na które da się odpisać jednym słowem:\n„Czy u was to też jest temat?”\n„Czy to pani/pan zajmuje się tym w firmie?”\n„Czy warto wrócić do tego w tym kwartale?”\n„Czy mogę przesłać dwa zdania o tym, jak to rozwiązujemy?”\n\nUnikaj pytań otwartych typu „Co państwo o tym sądzą?”. Wymagają długiej odpowiedzi."
         },
         {
           "t": "Bez załączników i cennika",
@@ -198,7 +247,8 @@
         },
         {
           "t": "Podziękuj za każdą odmowę",
-          "d": "Na „nie, dziękuję” odpisz jednym uprzejmym zdaniem i zapytaj, czy możesz wrócić za pół roku. Zaznacz to w tabeli. Odmowa dziś bywa rozmową po zmianie budżetu."
+          "d": "Na „nie, dziękuję” odpisz jednym uprzejmym zdaniem i zapytaj, czy możesz wrócić za pół roku. Zaznacz to w tabeli. Odmowa dziś bywa rozmową po zmianie budżetu.",
+          "tpl": "Dzień dobry [imię],\ndziękuję za jasną odpowiedź, to oszczędza czas nam obojgu.\nCzy mogę odezwać się ponownie w [miesiąc], gdyby sytuacja się zmieniła?\nPowodzenia z [rzecz z pierwszego zdania twojej wiadomości].\n[imię i nazwisko]\n\nW tabeli wpisz: odpowiedź „nie”, następny krok „wrócić [miesiąc i rok]”."
         }
       ]
     },
@@ -208,11 +258,19 @@
         {
           "t": "Przypomnij się po 3 i 7 dniach",
           "star": true,
-          "d": "Do każdej osoby bez odpowiedzi wyślij krótkie przypomnienie po trzech dniach i drugie po siedmiu, w tym samym wątku. Dwa zdania, nowe ujęcie, to samo pytanie. Odpowiedź często przychodzi dopiero wtedy."
+          "d": "Do każdej osoby bez odpowiedzi wyślij krótkie przypomnienie po trzech dniach i drugie po siedmiu, w tym samym wątku. Dwa zdania, nowe ujęcie, to samo pytanie. Odpowiedź często przychodzi dopiero wtedy.",
+          "steps": [
+            "Przefiltruj tabelę: wysłane 3 dni temu, bez odpowiedzi",
+            "Wyślij pierwsze przypomnienie w tym samym wątku",
+            "Po 7 dniach od pierwszej wiadomości wyślij drugie, z nowym ujęciem",
+            "Wpisz w tabeli daty obu przypomnień"
+          ],
+          "tpl": "Po 3 dniach (odpowiedz w tym samym wątku):\nDzień dobry [imię], wracam do pytania z [dzień tygodnia]. Wiem, że skrzynka pęka w szwach. Czy [problem] jest u was tematem na ten kwartał?\n\nPo 7 dniach (nowe ujęcie, to samo pytanie):\nDzień dobry [imię], dopowiem jedno: w firmach podobnych do waszej [problem] najczęściej wychodzi przy [konkretna sytuacja]. Czy u was to też jest temat? Jeśli nie, proszę o jedno słowo, a nie będę wracać."
         },
         {
           "t": "Dzwoń, gdy ktoś odpisze",
-          "d": "Gdy ktoś odpisze z zainteresowaniem, zadzwoń albo zaproponuj rozmowę jeszcze tego samego dnia. Nie odpisuj długim mailem. Pięć minut przez telefon daje więcej niż trzy wymiany wiadomości."
+          "d": "Gdy ktoś odpisze z zainteresowaniem, zadzwoń albo zaproponuj rozmowę jeszcze tego samego dnia. Nie odpisuj długim mailem. Pięć minut przez telefon daje więcej niż trzy wymiany wiadomości.",
+          "tpl": "Skrypt telefonu (5 minut):\n1. „Dzień dobry, [imię i nazwisko], dziękuję za odpowiedź na moją wiadomość. Ma pani/pan dwie minuty?”\n2. „Napisała pani/napisał pan, że [cytat z odpowiedzi]. Jak to dziś u was wygląda?”\n3. Słuchaj. Dopytaj raz: „A ile to mniej więcej zabiera czasu w tygodniu?”\n4. „Brzmi to jak coś, w czym mogę pomóc. Proponuję 20-30 minut spokojnej rozmowy. Pasuje [dzień, godzina] czy [dzień, godzina]?”\n5. „Wyślę zaproszenie na ten termin. Do usłyszenia.”\n\nGdy nie odbiera: jedno zdanie mailem z dwoma terminami i linkiem do kalendarza."
         }
       ]
     },
@@ -222,7 +280,15 @@
         {
           "t": "8 rozmów w tygodniu",
           "star": true,
-          "d": "Doprowadź do ośmiu rozmów w jednym tygodniu z osobami, które odpisały. Jeśli brakuje chętnych, dołóż wiadomości i przypomnień. Rozmowy po 20-30 minut, najlepiej w dwóch blokach dni."
+          "d": "Doprowadź do ośmiu rozmów w jednym tygodniu z osobami, które odpisały. Jeśli brakuje chętnych, dołóż wiadomości i przypomnień. Rozmowy po 20-30 minut, najlepiej w dwóch blokach dni.",
+          "steps": [
+            "Policz rozmowy umówione na ten tydzień",
+            "Zaproponuj termin każdej osobie, która odpisała",
+            "Jeśli brakuje do ośmiu, dołóż wiadomości i przypomnień",
+            "Ułóż rozmowy w dwóch blokach dni",
+            "Po każdej wpisz wynik i następny krok w tabeli"
+          ],
+          "tpl": "Dzień dobry [imię],\ndziękuję za odpowiedź. Najprościej będzie porozmawiać 20 minut. Zadam kilka pytań o to, jak dziś wygląda u was [obszar], i powiem wprost, czy mogę pomóc.\nWolne terminy: [dzień, godzina], [dzień, godzina] albo dowolny z kalendarza: [link].\nTelefon albo wideo, jak wygodniej.\n[imię i nazwisko]"
         },
         {
           "t": "Pytaj, zamiast prezentować",
@@ -230,11 +296,13 @@
         },
         {
           "t": "Lista 7 stałych pytań",
-          "d": "Spisz siedem pytań, które zadajesz zawsze: o sytuację dziś, koszt problemu, wcześniejsze próby, osobę decyzyjną, budżet, termin i następny krok. Miej je przed oczami w trakcie rozmowy."
+          "d": "Spisz siedem pytań, które zadajesz zawsze: o sytuację dziś, koszt problemu, wcześniejsze próby, osobę decyzyjną, budżet, termin i następny krok. Miej je przed oczami w trakcie rozmowy.",
+          "tpl": "1. Sytuacja: Jak dziś wygląda u was [obszar]? Kto się tym zajmuje?\n2. Koszt: Ile to zabiera czasu albo pieniędzy w miesiącu?\n3. Wcześniejsze próby: Co już próbowaliście i co nie zadziałało?\n4. Decyzja: Kto poza panią/panem bierze udział w takiej decyzji?\n5. Budżet: Czy na ten rok jest przewidziana kwota na takie działania?\n6. Termin: Na kiedy chcielibyście mieć to rozwiązane? Co się stanie, jeśli nic się nie zmieni?\n7. Następny krok: Jeśli wyślę jutro propozycję na jednej stronie, kiedy możemy o niej porozmawiać?"
         },
         {
           "t": "Nagraj i odsłuchaj jedną rozmowę",
-          "d": "Za zgodą rozmówcy nagraj jedną rozmowę i odsłuchaj ją następnego dnia. Zanotuj, gdzie przerywasz, gdzie mówisz za długo i które pytanie otworzyło rozmówcę."
+          "d": "Za zgodą rozmówcy nagraj jedną rozmowę i odsłuchaj ją następnego dnia. Zanotuj, gdzie przerywasz, gdzie mówisz za długo i które pytanie otworzyło rozmówcę.",
+          "tpl": "Prośba o zgodę, na początku rozmowy:\n„Czy mogę nagrać naszą rozmowę? Nagranie jest tylko dla mnie, żeby nie notować w trakcie. Nikomu go nie udostępnię i usunę je po tygodniu.”\n\nKarta odsłuchu:\nIle minut mówię ja, a ile rozmówca: [minuty] / [minuty]\nGdzie przerywam: [minuta, co padło]\nGdzie mówię za długo: [minuta, o czym]\nPytanie, które otworzyło rozmówcę: [które]\nJedna rzecz do zmiany w następnej rozmowie: [co]"
         }
       ]
     },
@@ -244,11 +312,20 @@
         {
           "t": "Wyślij ofertę w 24 godziny",
           "star": true,
-          "d": "Po każdej rozmowie z zainteresowaną firmą wyślij ofertę najpóźniej następnego dnia. Jedna strona, problem słowami rozmówcy, zakres, cena, termin. Po tygodniu rozmowa jest już zapomniana."
+          "d": "Po każdej rozmowie z zainteresowaną firmą wyślij ofertę najpóźniej następnego dnia. Jedna strona, problem słowami rozmówcy, zakres, cena, termin. Po tygodniu rozmowa jest już zapomniana.",
+          "steps": [
+            "Otwórz notatkę z rozmowy",
+            "Wypełnij gotowiec słowami rozmówcy: problem, zakres, cena, termin",
+            "Sprawdź, czy całość mieści się na jednej stronie",
+            "Wyślij najpóźniej następnego dnia po rozmowie",
+            "Wpisz w tabeli datę wysyłki i termin decyzji"
+          ],
+          "tpl": "Temat: Propozycja po rozmowie z [data]\n\nDzień dobry [imię],\ndziękuję za rozmowę. Poniżej propozycja na jednej stronie.\n\nSytuacja: [problem słowami rozmówcy, 1-2 zdania]\nCo to kosztuje dziś: [liczba albo skutek, który padł w rozmowie]\nCo proponuję: [zakres w 3 punktach]\nEfekt: [co będzie inaczej po zakończeniu]\nTermin: start [data], koniec [data]\nCena: [kwota] zł netto, płatność: [warunki]\n\nNa odpowiedź czekam do [data]. Proponuję 10 minut rozmowy tego dnia o [godzina].\n[imię i nazwisko], [telefon]"
         },
         {
           "t": "Notatka po każdej rozmowie",
-          "d": "Zaraz po rozmowie zapisz pięć punktów: problem, koszt, kto decyduje, zastrzeżenia, następny krok. Pięć minut. Bez notatki oferta wychodzi ogólna i trafia do szuflady."
+          "d": "Zaraz po rozmowie zapisz pięć punktów: problem, koszt, kto decyduje, zastrzeżenia, następny krok. Pięć minut. Bez notatki oferta wychodzi ogólna i trafia do szuflady.",
+          "tpl": "Notatka z rozmowy: [firma], [imię i nazwisko], [data]\n\n1. Problem (ich słowami, w cudzysłowie): „[cytat]”\n2. Koszt: [ile czasu, pieniędzy, co tracą]\n3. Kto decyduje: [imię, stanowisko; kto jeszcze musi się zgodzić]\n4. Zastrzeżenia: [co padło: cena, termin, obecny dostawca]\n5. Następny krok: [co, kto, do kiedy]\n\nNa ile to pilne dla nich, od 1 do 5: [ocena]"
         },
         {
           "t": "Termin decyzji na piśmie",
@@ -262,11 +339,19 @@
         {
           "t": "Płatny pilotaż dla 3 firm",
           "star": true,
-          "d": "Zaproponuj trzem firmom z rozmów mały, płatny projekt na 1-3 tygodnie z jednym mierzalnym celem. Niższy próg wejścia ułatwia decyzję. Gotowe, gdy trzy firmy potwierdziły start."
+          "d": "Zaproponuj trzem firmom z rozmów mały, płatny projekt na 1-3 tygodnie z jednym mierzalnym celem. Niższy próg wejścia ułatwia decyzję. Gotowe, gdy trzy firmy potwierdziły start.",
+          "steps": [
+            "Wybierz z rozmów firmy z najwyraźniejszym problemem",
+            "Ustal dla każdej jeden mierzalny cel na 1-3 tygodnie",
+            "Wyślij propozycję pilotażu z ceną i datą startu",
+            "Wpisz w tabeli potwierdzenia startu: gotowe przy trzech"
+          ],
+          "tpl": "Dzień dobry [imię],\nzamiast od razu dużego projektu proponuję mały, płatny pilotaż. Sprawdzicie, jak pracuję, a ryzyko jest po obu stronach niewielkie.\n\nCel: [jedna liczba albo rzecz, np. skrócić czas odpowiedzi na zapytania]\nCzas: [liczba] tygodni, start [data]\nCo robię: [2-3 punkty]\nPo waszej stronie: [osoba do kontaktu, dostępy, około [liczba] godzin]\nCena: [kwota] zł netto, faktura przed startem\nNa koniec: raport ze stanem przed i po oraz rekomendacja, co dalej\n\nCzy możemy potwierdzić start do [data]?\n[imię i nazwisko]"
         },
         {
           "t": "Jasny zakres i termin",
-          "d": "Dla każdego pilotażu spisz na pół strony, co robisz, czego nie robisz, kiedy zaczynasz i kiedy oddajesz. Wyślij do akceptacji mailem. Niedopowiedziany zakres to częste źródło sporów."
+          "d": "Dla każdego pilotażu spisz na pół strony, co robisz, czego nie robisz, kiedy zaczynasz i kiedy oddajesz. Wyślij do akceptacji mailem. Niedopowiedziany zakres to częste źródło sporów.",
+          "tpl": "Zakres pilotażu: [nazwa], dla [firma]\n\nRobię:\n1. [rzecz 1]\n2. [rzecz 2]\n3. [rzecz 3]\n\nNie robię (w tym pilotażu): [rzecz], [rzecz]\n\nStart: [data]. Oddanie: [data].\nPotrzebuję od was do [data]: [dostępy, dane, osoba do kontaktu]\nPłatność: [kwota] zł netto, [warunki]\nZmiany zakresu: ustalamy mailem, z wpływem na termin i cenę.\n\nProszę o odpowiedź „akceptuję” na tego maila."
         },
         {
           "t": "Jedna liczba, którą poprawisz",
@@ -274,7 +359,8 @@
         },
         {
           "t": "Cotygodniowa wiadomość o postępie",
-          "d": "W każdy piątek wyślij klientowi trzy zdania: co zrobione, co w przyszłym tygodniu, czego od niego potrzebujesz. Klient, który wie, co się dzieje, nie dopytuje i chętniej przedłuża."
+          "d": "W każdy piątek wyślij klientowi trzy zdania: co zrobione, co w przyszłym tygodniu, czego od niego potrzebujesz. Klient, który wie, co się dzieje, nie dopytuje i chętniej przedłuża.",
+          "tpl": "Temat: [nazwa pilotażu], tydzień [numer]\n\nDzień dobry [imię],\nZrobione w tym tygodniu: [co, jedno zdanie].\nW przyszłym tygodniu: [co, jedno zdanie].\nPotrzebuję od was: [konkretna rzecz] do [dzień]. Jeśli niczego nie potrzebujesz, napisz: „Niczego, idziemy zgodnie z planem”.\n\nWskaźnik: [nazwa] na starcie [wartość], dziś [wartość].\n[imię i nazwisko]"
         },
         {
           "t": "Faktura przed startem",
@@ -288,15 +374,24 @@
         {
           "t": "Pokaż raport z efektu pilotażu",
           "star": true,
-          "d": "Przygotuj na 1-2 strony raport: stan przed, co zostało zrobione, stan na dziś, co rekomendujesz dalej. Jeśli pilotaż jeszcze trwa, pokaż wynik cząstkowy. Przedstaw go na rozmowie, nie tylko mailem. Od tej rozmowy zależy, czy pilotaż zmieni się we współpracę."
+          "d": "Przygotuj na 1-2 strony raport: stan przed, co zostało zrobione, stan na dziś, co rekomendujesz dalej. Jeśli pilotaż jeszcze trwa, pokaż wynik cząstkowy. Przedstaw go na rozmowie, nie tylko mailem. Od tej rozmowy zależy, czy pilotaż zmieni się we współpracę.",
+          "steps": [
+            "Wpisz do szkieletu stan przed i stan na dziś",
+            "Opisz w punktach, co zostało zrobione",
+            "Dopisz rekomendację na kolejne miesiące",
+            "Umów rozmowę i przedstaw raport na żywo"
+          ],
+          "tpl": "Raport z pilotażu: [nazwa], [firma], [daty]\n\n1. Cel: [jedno zdanie i wskaźnik ustalony na starcie]\n\n2. Stan przed: [wartość wskaźnika] z dnia [data]\n\n3. Co zostało zrobione:\n[działanie 1]\n[działanie 2]\n[działanie 3]\n\n4. Stan na dziś: [wartość wskaźnika] z dnia [data]. Zmiana: [różnica].\n\n5. Co nie zadziałało albo wymaga czasu: [uczciwie, jedno zdanie]\n\n6. Rekomendacja: [co warto zrobić w kolejnych miesiącach i dlaczego]\n\nZaproszenie: „Chcę pokazać wyniki pilotażu, 30 minut. Pasuje [termin] albo [termin]?”"
         },
         {
           "t": "Rozmowa o dalszej pracy",
-          "d": "Na spotkaniu z raportem zapytaj wprost, co klient chciałby osiągnąć w kolejnych miesiącach. Wysłuchaj, zanim cokolwiek zaproponujesz. Zanotuj jego priorytety jego słowami."
+          "d": "Na spotkaniu z raportem zapytaj wprost, co klient chciałby osiągnąć w kolejnych miesiącach. Wysłuchaj, zanim cokolwiek zaproponujesz. Zanotuj jego priorytety jego słowami.",
+          "tpl": "Pytania po pokazaniu raportu:\n1. „Co z tego, co pani/pan widzi, jest dla firmy najważniejsze?”\n2. „Co chcielibyście osiągnąć w tym obszarze w najbliższym półroczu?”\n3. „Co musiałoby się wydarzyć, żeby uznać to za udane?”\n4. „Co mogłoby w tym przeszkodzić?”\n5. „Kto jeszcze powinien zobaczyć te wyniki?”\n\nNa koniec: „Jutro wyślę propozycję opartą na tym, co tu padło. Kiedy możemy do niej wrócić?”"
         },
         {
           "t": "Propozycja umowy na 6 miesięcy",
-          "d": "W ciągu 24 godzin po rozmowie wyślij propozycję stałej współpracy na pół roku: zakres miesięczny, cena, sposób raportowania. Wzór umowy daj wcześniej do sprawdzenia prawnikowi."
+          "d": "W ciągu 24 godzin po rozmowie wyślij propozycję stałej współpracy na pół roku: zakres miesięczny, cena, sposób raportowania. Wzór umowy daj wcześniej do sprawdzenia prawnikowi.",
+          "tpl": "Dzień dobry [imię],\ndziękuję za wczorajszą rozmowę. Mam zapisane trzy priorytety: [priorytet 1], [priorytet 2], [priorytet 3]. Proponuję współpracę na 6 miesięcy.\n\nCo miesiąc: [zakres, 3-4 punkty]\nRaportowanie: krótka wiadomość co tydzień i raport z liczbami raz w miesiącu\nCena: [kwota] zł netto miesięcznie\nStart: [data]. Po trzech miesiącach wspólny przegląd zakresu.\n\nUmowę prześlę po akceptacji tych warunków. Czy możemy to potwierdzić do [data]?\n[imię i nazwisko]"
         }
       ]
     },
@@ -306,15 +401,24 @@
         {
           "t": "Poproś o polecenie",
           "star": true,
-          "d": "Poproś każdego klienta z pilotażu o przedstawienie cię jednej konkretnej osobie. Podaj gotowe dwa zdania, które może przesłać dalej. Najlepszy moment to dzień po pokazaniu dobrego raportu."
+          "d": "Poproś każdego klienta z pilotażu o przedstawienie cię jednej konkretnej osobie. Podaj gotowe dwa zdania, które może przesłać dalej. Najlepszy moment to dzień po pokazaniu dobrego raportu.",
+          "steps": [
+            "Wybierz dla każdego klienta jedną osobę, do której chcesz dotrzeć",
+            "Napisz dwa zdania, które klient może przesłać dalej",
+            "Wyślij prośbę dzień po pokazaniu raportu",
+            "Wpisz w tabeli, kto kogo przedstawił"
+          ],
+          "tpl": "Dzień dobry [imię],\ncieszę się z wyników pilotażu. Mam jedną prośbę. Widzę, że znacie się z [imię i nazwisko] z [firma]. Czy może pani/pan nas sobie przedstawić?\nŻeby to ułatwić, dwa zdania do przesłania dalej:\n\n„[Imię], polecam rozmowę z [twoje imię i nazwisko]. Pracowaliśmy razem przy [co] i w [liczba] tygodni [efekt z raportu]. Kontakt: [e-mail].”\n\nJeśli woli pani/pan kogoś innego, kto ma podobny kłopot, to dla mnie równie duża pomoc.\n[imię i nazwisko]"
         },
         {
           "t": "Case study z liczbami",
-          "d": "Opisz jeden pilotaż na jednej stronie: firma, problem, działania, liczba przed i po. Poproś klienta o zgodę na publikację, w razie potrzeby bez nazwy firmy."
+          "d": "Opisz jeden pilotaż na jednej stronie: firma, problem, działania, liczba przed i po. Poproś klienta o zgodę na publikację, w razie potrzeby bez nazwy firmy.",
+          "tpl": "[Tytuł: efekt i typ firmy, np. „Krótszy czas odpowiedzi w biurze rachunkowym”]\n\nFirma: [branża, wielkość; nazwa tylko za zgodą]\nProblem: [ich słowami, 1-2 zdania]\nCo zostało zrobione: [3 działania, każde w jednym zdaniu]\nLiczba przed: [wartość, data]\nLiczba po: [wartość, data]\nIle to trwało: [liczba] tygodni\nSłowa klienta: „[cytat]”\n\nProśba o zgodę:\n„Czy mogę opublikować ten opis? Jeśli wolicie bez nazwy firmy, napiszę: firma z branży [branża], [liczba] osób.”"
         },
         {
           "t": "Opinia z imieniem i firmą",
-          "d": "Poproś klienta o 2-3 zdania opinii podpisane imieniem, stanowiskiem i nazwą firmy. Ułatw mu to: zaproponuj szkic na podstawie jego słów z rozmowy do poprawienia."
+          "d": "Poproś klienta o 2-3 zdania opinii podpisane imieniem, stanowiskiem i nazwą firmy. Ułatw mu to: zaproponuj szkic na podstawie jego słów z rozmowy do poprawienia.",
+          "tpl": "Dzień dobry [imię],\nczy mogę prosić o krótką opinię o naszej współpracy? Żeby oszczędzić czas, poniżej szkic złożony ze słów, które padły na naszej rozmowie. Proszę poprawić wszystko, co nie pasuje.\n\n„[Zdanie o problemie przed.] [Zdanie o tym, co się zmieniło.] [Zdanie o samej współpracy.]”\n[imię i nazwisko], [stanowisko], [firma]\n\nCzy mogę ją opublikować z takim podpisem w ofercie i na LinkedIn?\n[imię i nazwisko]"
         },
         {
           "t": "Zapytaj: kogo jeszcze to boli?",
@@ -322,7 +426,8 @@
         },
         {
           "t": "Wyślij case study do 20 firm z listy",
-          "d": "Wybierz 20 firm, które nie odpisały albo odmówiły, i wyślij im krótką wiadomość z jednym zdaniem o wyniku i linkiem do opisu. Konkretny efekt u podobnej firmy to nowy powód do rozmowy."
+          "d": "Wybierz 20 firm, które nie odpisały albo odmówiły, i wyślij im krótką wiadomość z jednym zdaniem o wyniku i linkiem do opisu. Konkretny efekt u podobnej firmy to nowy powód do rozmowy.",
+          "tpl": "Temat: [efekt jednym wyrażeniem] w firmie z branży [branża]\n\nDzień dobry [imię],\nwracam do mojej wiadomości z [miesiąc] w sprawie [problem]. Mam konkret: w firmie podobnej do waszej w [liczba] tygodni [liczba przed] zmieniło się w [liczba po]. Opis na jednej stronie: [link].\nCzy warto porozmawiać o tym 20 minut?\n[imię i nazwisko]"
         },
         {
           "t": "Dodaj je do oferty",
@@ -336,7 +441,14 @@
         {
           "t": "Podwój to, co zadziałało",
           "star": true,
-          "d": "Sprawdź w tabeli, która branża, stanowisko i wersja wiadomości dały najwięcej rozmów. Zaplanuj na kolejny miesiąc dwa razy więcej dokładnie tego. Zapisz decyzję jednym zdaniem."
+          "d": "Sprawdź w tabeli, która branża, stanowisko i wersja wiadomości dały najwięcej rozmów. Zaplanuj na kolejny miesiąc dwa razy więcej dokładnie tego. Zapisz decyzję jednym zdaniem.",
+          "steps": [
+            "Policz w tabeli rozmowy według branży, stanowiska i wersji wiadomości",
+            "Zaznacz połączenie, które dało najwięcej rozmów",
+            "Zaplanuj na kolejny miesiąc dwa razy więcej wysyłek do tej grupy",
+            "Zapisz decyzję jednym zdaniem"
+          ],
+          "tpl": "Podsumowanie 12 tygodni:\nGrupa (branża i stanowisko) | Wersja wiadomości | Wysłane | Odpowiedzi | Rozmowy | Pilotaże\n[grupa 1] | [wersja] | [liczba] | [liczba] | [liczba] | [liczba]\n[grupa 2] | [wersja] | [liczba] | [liczba] | [liczba] | [liczba]\n\nNajwięcej rozmów na 100 wysłanych: [grupa i wersja]\n\nDecyzja:\nW [miesiąc] wysyłam [liczba] wiadomości w wersji [wersja] do [stanowisko] w firmach z branży [branża], czyli dwa razy więcej niż dotąd."
         },
         {
           "t": "Wytnij to, co nie działa",
@@ -348,7 +460,8 @@
         },
         {
           "t": "Plan na kolejny kwartał",
-          "d": "Zapisz na jednej stronie cel na 12 tygodni: ile wiadomości, rozmów i nowych współprac. Dopisz 100 nowych firm do listy. Wpisz do kalendarza stałe pory na wysyłkę i rozmowy."
+          "d": "Zapisz na jednej stronie cel na 12 tygodni: ile wiadomości, rozmów i nowych współprac. Dopisz 100 nowych firm do listy. Wpisz do kalendarza stałe pory na wysyłkę i rozmowy.",
+          "tpl": "Plan na kwartał: od [data] do [data]\n\nCel: [liczba] nowych współprac\nŻeby to się stało, potrzebuję: [liczba] rozmów, czyli [liczba] wiadomości (według moich liczb z ostatnich 12 tygodni)\n\nCo tydzień:\nWiadomości: [liczba] dziennie, [dni], przed 9\nPrzypomnienia: po 3 i 7 dniach\nRozmowy: [dni i godziny]\n\nLista: 100 nowych firm z grupy [branża, stanowisko], gotowa do [data]\nRobię dwa razy więcej: [co]\nPrzestaję robić: [co]\nPrzegląd liczb: co piątek, 15 minut"
         }
       ]
     }

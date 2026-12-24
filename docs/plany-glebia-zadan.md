@@ -11,7 +11,7 @@ Do zadań w `weeks[].tasks[]` dochodzą dwa opcjonalne pola (dopisz je po `d`, p
   Kroki rozbijają zadanie, nie powtarzają opisu `d` i nie dodają nowej pracy ponad to, co mówi tytuł. Ostatni krok to zwykle domknięcie: wyślij, zapisz, wpisz termin.
 - `"tpl": "..."` - gotowiec do skopiowania, 80-900 znaków: wzór wiadomości lub maila, skrypt rozmowy (3-6 kwestii), szkielet oferty/strony/posta, lista pytań, wzór tabeli (nagłówki kolumn).
   Pisz go tak, żeby dało się go wkleić i podmienić fragmenty w nawiasach kwadratowych: [imię], [nazwa firmy], [twoja usługa], [kwota].
-  Nowe linie zapisuj jako `\n` w JSON. Bez cudzysłowu prostego w środku (używaj „ ”). Brzmi jak człowiek, nie jak szablon korporacyjny: krótko, konkretnie, bez „Szanowni Państwo”, bez wykrzykników.
+  Nowe linie zapisuj jako `\n` w JSON. Listy w gotowcu numeruj (1. 2. 3.), nie zaczynaj linii od „- ” (walidator to odrzuca). Bez cudzysłowu prostego w środku (używaj „ ”). Brzmi jak człowiek, nie jak szablon korporacyjny: krótko, konkretnie, bez „Szanowni Państwo”, bez wykrzykników.
   Bez obietnic, zmyślonych liczb i wyników klientów. W sprawach prawnych/podatkowych gotowcem jest lista pytań do prawnika lub księgowej, nie porada.
 
 Zakres:

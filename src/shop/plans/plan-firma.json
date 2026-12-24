@@ -86,11 +86,14 @@
         {
           "t": "Wybierz jedną usługę, którą sprzedajesz",
           "star": true,
-          "d": "Wskaż jedną usługę, od której zaczyna się twoja oferta, i zapisz ją jednym zdaniem. Pozostałe możesz robić dla stałych klientów, ale nowym pokazujesz tylko tę. Decyzja na pół roku, nie na zawsze. W kolejnych dniach sprawdzisz ją na liście zleceń."
+          "d": "Wskaż jedną usługę, od której zaczyna się twoja oferta, i zapisz ją jednym zdaniem. Pozostałe możesz robić dla stałych klientów, ale nowym pokazujesz tylko tę. Decyzja na pół roku, nie na zawsze. W kolejnych dniach sprawdzisz ją na liście zleceń.",
+          "steps": ["Wypisz na kartce wszystkie usługi, które dziś robisz dla klientów", "Zaznacz jedną, od której ma się zaczynać oferta dla nowych klientów", "Zapisz ją jednym zdaniem według wzoru", "Wklej zdanie do notatki, do której wrócisz w kolejnych dniach"],
+          "tpl": "Wzór zdania:\nRobię [usługa] dla [komu], żeby [co mają po współpracy].\n\nPrzykład:\nProwadzę księgi małym sklepom internetowym, żeby właściciel nie zajmował się fakturami.\n\nSprawdzian: czy osoba spoza branży po przeczytaniu wie, co kupuje. Jeśli w zdaniu jest „oraz” albo „kompleksowo”, to są dwie usługi. Zostaw jedną.\n\nAI wypisze ci dziesięć wariantów tego zdania. Którą usługę stawiasz na pierwszym miejscu, decydujesz ty."
         },
         {
           "t": "Spisz wszystko, za co ktoś Ci już zapłacił",
-          "d": "Przejrzyj faktury i przelewy z ostatnich dwóch lat i wypisz zlecenia: co, dla kogo, za ile. Wystarczy prosta tabela. Zobaczysz, co naprawdę sprzedajesz, a nie co masz wpisane na stronie."
+          "d": "Przejrzyj faktury i przelewy z ostatnich dwóch lat i wypisz zlecenia: co, dla kogo, za ile. Wystarczy prosta tabela. Zobaczysz, co naprawdę sprzedajesz, a nie co masz wpisane na stronie.",
+          "tpl": "Nagłówki tabeli:\nData | Klient | Branża klienta | Co było do zrobienia | Kwota netto | Ile godzin pracy | Skąd przyszedł klient | Czy wrócił\n\nZasada: jedno zlecenie to jeden wiersz. Stałą współpracę wpisz jako jeden wiersz z kwotą łączną. Na dole zsumuj kwoty dla każdego rodzaju pracy. Zobaczysz, która usługa naprawdę zarabia."
         },
         {
           "t": "Zaznacz 3 zlecenia z najlepszym efektem",
@@ -108,15 +111,19 @@
         {
           "t": "Wybierz jeden typ klienta",
           "star": true,
-          "d": "Zdecyduj, dla jakiego typu klienta jest twoja usługa: branża, wielkość, sytuacja. Oprzyj się na trzech najlepszych zleceniach z zeszłego tygodnia. Zapisz wybór jednym zdaniem. Rozmowy w kolejnych dniach go potwierdzą albo poprawią."
+          "d": "Zdecyduj, dla jakiego typu klienta jest twoja usługa: branża, wielkość, sytuacja. Oprzyj się na trzech najlepszych zleceniach z zeszłego tygodnia. Zapisz wybór jednym zdaniem. Rozmowy w kolejnych dniach go potwierdzą albo poprawią.",
+          "steps": ["Otwórz trzy najlepsze zlecenia zaznaczone w zeszłym tygodniu", "Wypisz przy każdym branżę, wielkość firmy i sytuację klienta", "Podkreśl cechy, które powtarzają się co najmniej dwa razy", "Zapisz wybór jednym zdaniem według wzoru"],
+          "tpl": "Wzór zdania:\nMój klient to [typ firmy, branża], [wielkość: liczba osób albo skala], który [sytuacja, w której szuka pomocy].\n\nPrzykład:\nMój klient to biuro rachunkowe do 10 osób, które traci zapytania, bo nikt nie odpisuje na formularz ze strony.\n\nTrzy pytania kontrolne:\n1. Czy umiem wymienić z nazwy 3 takie firmy?\n2. Czy taka firma już mi kiedyś zapłaciła?\n3. Czy wiem, gdzie takich firm szukać?\n\nTrzy razy „tak” i zdanie zostaje."
         },
         {
           "t": "Zadzwoń do 3 byłych klientów",
-          "d": "Zadzwoń do trzech klientów, z którymi dobrze ci się pracowało, najlepiej w typie wybranym w poniedziałek. Powiedz, że porządkujesz ofertę i prosisz o 15 minut. Telefon, nie ankieta. W rozmowie pada więcej niż w mailu."
+          "d": "Zadzwoń do trzech klientów, z którymi dobrze ci się pracowało, najlepiej w typie wybranym w poniedziałek. Powiedz, że porządkujesz ofertę i prosisz o 15 minut. Telefon, nie ankieta. W rozmowie pada więcej niż w mailu.",
+          "tpl": "Skrypt telefonu:\n„Dzień dobry, [imię], tu [twoje imię]. Masz dwie minuty?”\n„Porządkuję ofertę i chcę ją oprzeć na tym, co mówią klienci, a nie na moich domysłach.”\n„Znajdziesz 15 minut w tym tygodniu na kilka pytań o naszą współpracę? Pasuje [dzień, godzina] albo [dzień, godzina]?”\n„Niczego nie sprzedaję. Interesuje mnie, jak to wyglądało z twojej strony.”\n„Dziękuję, wyślę zaproszenie do kalendarza.”"
         },
         {
           "t": "Zapytaj, co było problemem przed współpracą",
-          "d": "Zapytaj każdego, co się działo, zanim się do ciebie zgłosił, i dlaczego wtedy zaczął szukać pomocy. Odpowiedź pokaże moment, w którym klienci są gotowi kupić."
+          "d": "Zapytaj każdego, co się działo, zanim się do ciebie zgłosił, i dlaczego wtedy zaczął szukać pomocy. Odpowiedź pokaże moment, w którym klienci są gotowi kupić.",
+          "tpl": "Pytania do rozmowy:\n1. Co się działo w firmie tuż przed naszym pierwszym kontaktem?\n2. Dlaczego szukanie pomocy zaczęło się akurat wtedy?\n3. Co było próbowane wcześniej i czemu nie wystarczyło?\n4. Jakie były obawy przed startem?\n5. Co jest dziś inaczej niż przed współpracą?\n6. Jakimi słowami polecisz mnie znajomemu z branży?\n\nPo każdym pytaniu poczekaj. Najciekawsze zdanie zwykle pada po chwili ciszy."
         },
         {
           "t": "Zapisz ich słowa, dosłownie",
@@ -138,7 +145,9 @@
         {
           "t": "Ustal cenę za efekt, nie za godzinę",
           "star": true,
-          "d": "Ustal jedną kwotę za całą usługę z określonym wynikiem i terminem. Policz ją od wartości dla klienta. Zapisz cenę i powiedz ją na głos, zanim trafi do oferty. W kolejnych dniach sprawdzisz ją ze swoją stawką minimalną i cenami na rynku."
+          "d": "Ustal jedną kwotę za całą usługę z określonym wynikiem i terminem. Policz ją od wartości dla klienta. Zapisz cenę i powiedz ją na głos, zanim trafi do oferty. W kolejnych dniach sprawdzisz ją ze swoją stawką minimalną i cenami na rynku.",
+          "steps": ["Zapisz, co klient zyskuje albo przestaje tracić dzięki usłudze", "Oszacuj z grubsza, ile ta zmiana jest dla niego warta w roku", "Ustal jedną kwotę za całość z wynikiem i terminem", "Powiedz cenę na głos zdaniem ze wzoru i zapisz ją w notatce"],
+          "tpl": "Zdanie z ceną:\n[Nazwa usługi] kosztuje [kwota] zł netto. W tej cenie dostajesz [wynik] w [liczba] tygodni. Zaczynamy po zaliczce [kwota lub procent].\n\nRachunek pomocniczy:\nCo klient ma po usłudze: [wynik]\nIle to dla niego warte w roku (szacunek): [kwota]\nMoja cena: [kwota]\nMoje minimum za realizację (policzysz je w tym tygodniu): [kwota]\n\nPowiedz zdanie na głos trzy razy. Bez „około” i bez „to zależy”."
         },
         {
           "t": "Policz minimalną stawkę miesięczną",
@@ -146,7 +155,8 @@
         },
         {
           "t": "Sprawdź 5 ofert konkurencji",
-          "d": "Znajdź pięć firm oferujących podobną usługę twojemu typowi klienta. Zapisz, co obiecują, co wchodzi w zakres i ile biorą, jeśli podają. Szukasz widełek i luk, nie wzoru do skopiowania."
+          "d": "Znajdź pięć firm oferujących podobną usługę twojemu typowi klienta. Zapisz, co obiecują, co wchodzi w zakres i ile biorą, jeśli podają. Szukasz widełek i luk, nie wzoru do skopiowania.",
+          "tpl": "Nagłówki tabeli:\nFirma | Co obiecuje w nagłówku | Co wchodzi w zakres | Cena lub widełki | Termin realizacji | Czego w ofercie brakuje\n\nPod tabelą zapisz trzy rzeczy:\nNajniższa znaleziona cena: [kwota]\nNajwyższa znaleziona cena: [kwota]\nLuka, którą widzę: [czego nikt nie obiecuje albo nie podaje wprost]"
         }
       ]
     },
@@ -156,11 +166,14 @@
         {
           "t": "Spisz ofertę na jednej stronie",
           "star": true,
-          "d": "Złóż pierwszą wersję na jednej stronie: nagłówek, dla kogo, trzy kroki, zakres, cena, termin, kontakt. Wyślij ją tego samego dnia dwóm byłym klientom z pytaniem, co jest niejasne. Pozostałe zadania tygodnia to poprawki po ich uwagach."
+          "d": "Złóż pierwszą wersję na jednej stronie: nagłówek, dla kogo, trzy kroki, zakres, cena, termin, kontakt. Wyślij ją tego samego dnia dwóm byłym klientom z pytaniem, co jest niejasne. Pozostałe zadania tygodnia to poprawki po ich uwagach.",
+          "steps": ["Wypełnij szkielet oferty zdaniami z tygodni 1-3", "Sprawdź, czy całość mieści się na jednej stronie", "Wyślij ofertę dwóm byłym klientom z pytaniem, co jest niejasne", "Zbierz ich uwagi w jednej notatce jako listę poprawek na ten tydzień"],
+          "tpl": "[Nagłówek: co klient ma po współpracy]\n\nDla kogo: [typ klienta w jednym zdaniu]\n\nJak pracujemy:\n1. [start: co ustalamy]\n2. [praca: co robię i ile to trwa]\n3. [oddanie: co dostajesz]\n\nZakres: [3-5 punktów]\nPoza zakresem: [1-2 punkty]\n\nCena: [kwota] zł netto. Termin: [liczba] tygodni od zaliczki.\n\nNastępny krok: [umów rozmowę: link albo telefon]\n\nWiadomość do dwóch klientów:\nCześć [imię], porządkuję ofertę. W załączniku jedna strona. Co jest w niej niejasne albo czego brakuje? Wystarczą dwa zdania.\n\nSzkic może napisać AI z twoich notatek. Co obiecujesz i za ile, ustalasz ty."
         },
         {
           "t": "Nagłówek: efekt dla klienta",
-          "d": "Popraw nagłówek pierwszej wersji tak, żeby mówił, co klient będzie miał po współpracy, jego własnymi słowami z rozmów. Bez nazwy usługi i bez przymiotników. Przygotuj trzy wersje i wybierz najprostszą."
+          "d": "Popraw nagłówek pierwszej wersji tak, żeby mówił, co klient będzie miał po współpracy, jego własnymi słowami z rozmów. Bez nazwy usługi i bez przymiotników. Przygotuj trzy wersje i wybierz najprostszą.",
+          "tpl": "Trzy wzory nagłówka do wypełnienia:\n1. [Wynik] w [czas], bez [to, czego klient się obawia].\n2. [Typ klienta]: [co będzie mieć po współpracy].\n3. Koniec z [problem słowami klienta].\n\nSprawdzian: wykreśl nazwę usługi i przymiotniki. Jeśli zdanie dalej ma sens, zostaw je. Wybierz wersję, którą klient mógłby powiedzieć sam."
         },
         {
           "t": "Trzy kroki współpracy",
@@ -180,7 +193,8 @@
         },
         {
           "t": "Popraw profil LinkedIn pod ofertę",
-          "d": "Zmień nagłówek profilu na zdanie z oferty i dodaj link do strony. W opisie zostaw: komu pomagasz, w czym, jak się umówić. Osoby, do których napiszesz, zajrzą tam przed odpowiedzią."
+          "d": "Zmień nagłówek profilu na zdanie z oferty i dodaj link do strony. W opisie zostaw: komu pomagasz, w czym, jak się umówić. Osoby, do których napiszesz, zajrzą tam przed odpowiedzią.",
+          "tpl": "Nagłówek profilu:\n[Zdanie z oferty: co klient ma po współpracy]\n\nOpis:\nPomagam [typ klienta] w [problem ich słowami].\nJak to wygląda: [trzy kroki współpracy w jednym zdaniu].\nIle to trwa i kosztuje: [termin], od [kwota] zł netto.\nChcesz sprawdzić, czy to dla twojej firmy? Napisz wiadomość albo umów 20 minut rozmowy: [link do strony z ofertą]"
         }
       ]
     },
@@ -190,7 +204,9 @@
         {
           "t": "Lista 50 firm do kontaktu",
           "star": true,
-          "d": "Zbierz 50 firm pasujących do opisu klienta w jednej tabeli. Zacznij od próbki 10 i szukaj podobnych w katalogach branżowych i na LinkedIn. Gotowe, gdy masz 50 wierszy z nazwą i stroną."
+          "d": "Zbierz 50 firm pasujących do opisu klienta w jednej tabeli. Zacznij od próbki 10 i szukaj podobnych w katalogach branżowych i na LinkedIn. Gotowe, gdy masz 50 wierszy z nazwą i stroną.",
+          "steps": ["Załóż tabelę z kolumnami ze wzoru i wpisz próbkę 10 firm", "Dopisz 20 firm z katalogów branżowych", "Dopisz 20 firm z LinkedIn, szukając po branży i wielkości", "Usuń firmy, które nie pasują do zdania o kliencie, i uzupełnij do 50"],
+          "tpl": "Nagłówki tabeli:\nNazwa firmy | Strona | Branża | Wielkość | Miasto | Skąd ją znam | Dlaczego pasuje\n\nZasada wpisu: firma wchodzi na listę, jeśli pasuje do zdania o kliencie z tygodnia 2 i umiesz w kolumnie „Dlaczego pasuje” napisać jeden konkret, np. „sklep internetowy, 8 osób, brak opisów realizacji na stronie”.\n\nGdzie szukać: katalogi branżowe, wyszukiwarka firm na LinkedIn, mapy, listy członków izb i stowarzyszeń, klienci twoich klientów."
         },
         {
           "t": "Znajdź osobę decyzyjną w każdej",
@@ -198,7 +214,8 @@
         },
         {
           "t": "Napisz szablon pierwszej wiadomości",
-          "d": "Napisz krótką wiadomość: jedno zdanie o firmie adresata, problem słowami klientów, jedno zdanie o tobie i pytanie o krótką rozmowę. Pięć zdań. Przeczytaj na głos i wykreśl to, co brzmi jak reklama."
+          "d": "Napisz krótką wiadomość: jedno zdanie o firmie adresata, problem słowami klientów, jedno zdanie o tobie i pytanie o krótką rozmowę. Pięć zdań. Przeczytaj na głos i wykreśl to, co brzmi jak reklama.",
+          "tpl": "Dzień dobry, [imię],\n\nwidzę, że [jedno zdanie o firmie adresata: konkretna obserwacja].\n\nFirmy takie jak [nazwa firmy] często mówią mi, że [problem słowami klientów].\n\nZajmuję się właśnie tym: [twoja usługa jednym zdaniem].\n\nCzy 15 minut rozmowy w przyszłym tygodniu ma sens? Sprawdzimy, czy to temat także u was.\n\n[imię i nazwisko]\n[link do oferty]"
         },
         {
           "t": "Tabela: firma, osoba, status",
@@ -212,11 +229,14 @@
         {
           "t": "10 rozmów z ludźmi, których znasz",
           "star": true,
-          "d": "Porozmawiaj z dziesięcioma osobami z własnej sieci: byłymi klientami, współpracownikami, znajomymi z branży. Powiedz, co teraz oferujesz i komu. Znajomi odpisują szybciej niż obce firmy z listy."
+          "d": "Porozmawiaj z dziesięcioma osobami z własnej sieci: byłymi klientami, współpracownikami, znajomymi z branży. Powiedz, co teraz oferujesz i komu. Znajomi odpisują szybciej niż obce firmy z listy.",
+          "steps": ["Wypisz 10 osób: byłych klientów, współpracowników, znajomych z branży", "Wyślij każdej krótką wiadomość z prośbą o 15 minut rozmowy", "Powiedz w każdej rozmowie jednym zdaniem, co teraz oferujesz i komu", "Odhacz rozmowę na liście i zapisz, co z niej wynikło"],
+          "tpl": "Cześć [imię],\n\ndawno się nie słyszeliśmy. Poukładałem ostatnio ofertę i robię teraz jedną rzecz: [twoja usługa] dla [typ klienta].\n\nChcę o tym opowiedzieć kilku osobom, które znają mnie z pracy, i posłuchać, co o tym myślą. Znajdziesz 15 minut na telefon w tym tygodniu? Pasuje mi [dzień, godzina] albo [dzień, godzina].\n\n[twoje imię]\n\nW rozmowie:\n1. Co u ciebie słychać w firmie?\n2. Robię teraz [usługa] dla [typ klienta]. Czy to jest zrozumiałe?\n3. Co byś w tym zmienił, znając moją pracę?"
         },
         {
           "t": "Poproś każdego o 2 polecenia",
-          "d": "Na koniec każdej rozmowy poproś o dwa nazwiska osób, którym twoja usługa mogłaby pomóc, i o zgodę na powołanie się. Dopisz je do tabeli z adnotacją, od kogo pochodzą."
+          "d": "Na koniec każdej rozmowy poproś o dwa nazwiska osób, którym twoja usługa mogłaby pomóc, i o zgodę na powołanie się. Dopisz je do tabeli z adnotacją, od kogo pochodzą.",
+          "tpl": "Na koniec rozmowy:\n„Mam jeszcze jedną prośbę. Kto z osób, które znasz, ma dziś kłopot z [problem]? Wystarczą dwa nazwiska.”\n\nGdy padną nazwiska:\n„Mogę się na ciebie powołać, kiedy do nich napiszę?”\n\nWiadomość do poleconej osoby:\nDzień dobry, [imię], kontakt dostałem od [imię i nazwisko polecającego]. Wspomniał, że temat [problem] może być u was aktualny. Zajmuję się [usługa] dla [typ klienta]. Czy znajdzie się 15 minut na rozmowę w tym albo przyszłym tygodniu?"
         }
       ]
     },
@@ -226,7 +246,9 @@
         {
           "t": "10 wiadomości dziennie",
           "star": true,
-          "d": "Przez pięć dni roboczych wysyłaj po 10 wiadomości do osób z listy, każdą z własnym pierwszym zdaniem. W piątek w tabeli ma być 50 wysłanych. Stała pora rano pomaga utrzymać serię."
+          "d": "Przez pięć dni roboczych wysyłaj po 10 wiadomości do osób z listy, każdą z własnym pierwszym zdaniem. W piątek w tabeli ma być 50 wysłanych. Stała pora rano pomaga utrzymać serię.",
+          "steps": ["Zablokuj w kalendarzu 45 minut rano na każdy z pięciu dni", "Napisz dla 10 osób z listy własne pierwsze zdanie o ich firmie", "Wyślij 10 wiadomości i wpisz datę wysyłki w tabeli", "Powtarzaj codziennie, aż w piątek w tabeli będzie 50 wysłanych"],
+          "tpl": "Pięć sposobów na własne pierwsze zdanie (reszta wiadomości z szablonu z tygodnia 5):\n1. Widzę, że niedawno [zmiana w firmie: nowa usługa, oddział, rekrutacja].\n2. Na waszej stronie zwróciłem uwagę na [konkret].\n3. [Imię polecającego] wspomniał, że [sytuacja].\n4. Czytałem wasz wpis o [temat]. Zaciekawiło mnie [co].\n5. Pracowałem z [typ firmy] z [miasto lub branża] i było tam podobnie: [problem].\n\nDzienna norma: 10 zdań, 10 wysyłek, 10 dat w tabeli. Zdanie ma dotyczyć tej jednej firmy. Jeśli pasuje do każdej, napisz inne.\n\nAI może podsunąć obserwacje ze strony firmy. Komu i z czym piszesz, wybierasz ty."
         },
         {
           "t": "Odpowiadaj w ciągu 24 godzin",
@@ -234,11 +256,13 @@
         },
         {
           "t": "Przypomnij się po 3 dniach",
-          "d": "Osobom, które nie odpisały, wyślij po trzech dniach dwa zdania w tym samym wątku. Bez wyrzutów, z tym samym pytaniem. Brak odpowiedzi często oznacza zajęty tydzień, nie odmowę."
+          "d": "Osobom, które nie odpisały, wyślij po trzech dniach dwa zdania w tym samym wątku. Bez wyrzutów, z tym samym pytaniem. Brak odpowiedzi często oznacza zajęty tydzień, nie odmowę.",
+          "tpl": "Dzień dobry, [imię],\n\nwracam do wiadomości sprzed kilku dni. Czy temat [problem w dwóch słowach] jest u was teraz aktualny? Jeśli tak, proponuję 15 minut rozmowy w [dzień] albo [dzień].\n\n[imię i nazwisko]"
         },
         {
           "t": "Umów 5 rozmów",
-          "d": "Z odpowiedzi i poleceń umów pięć rozmów po 20-30 minut w tym i kolejnym tygodniu. Proponuj dwa konkretne terminy zamiast „kiedy panu pasuje”. Wpisz je od razu do kalendarza."
+          "d": "Z odpowiedzi i poleceń umów pięć rozmów po 20-30 minut w tym i kolejnym tygodniu. Proponuj dwa konkretne terminy zamiast „kiedy panu pasuje”. Wpisz je od razu do kalendarza.",
+          "tpl": "Dziękuję za odpowiedź. Proponuję krótką rozmowę, 20 minut przez telefon albo wideo. Pasuje mi [dzień, godzina] albo [dzień, godzina]. Który termin jest lepszy? Jeśli żaden, proszę podać swój, dopasuję się.\n\nPrzed rozmową wystarczy mi jedna informacja: [pytanie, np. kto dziś zajmuje się u was tym tematem].\n\n[imię i nazwisko]"
         },
         {
           "t": "Notatka po każdej rozmowie",
@@ -252,15 +276,19 @@
         {
           "t": "Zamknij pierwszą płatną realizację",
           "star": true,
-          "d": "Wybierz rozmówcę najbliżej decyzji i wyślij mu ofertę z zakresem, ceną, zaliczką i terminem odpowiedzi. Zadzwoń w ustalonym dniu i zapytaj o decyzję. Gotowe, gdy masz „tak” na piśmie."
+          "d": "Wybierz rozmówcę najbliżej decyzji i wyślij mu ofertę z zakresem, ceną, zaliczką i terminem odpowiedzi. Zadzwoń w ustalonym dniu i zapytaj o decyzję. Gotowe, gdy masz „tak” na piśmie.",
+          "steps": ["Wybierz z notatek rozmówcę, który jest najbliżej decyzji", "Wyślij mu ofertę z zakresem, ceną, zaliczką i terminem odpowiedzi", "Wpisz do kalendarza dzień telefonu z pytaniem o decyzję", "Zadzwoń tego dnia i poproś o potwierdzenie mailem"],
+          "tpl": "Dzień dobry, [imię],\n\ndziękuję za rozmowę. Tak jak ustaliliśmy, przesyłam ofertę.\n\nZakres: [co robię, 3 punkty]\nWynik: [co będzie gotowe]\nCena: [kwota] zł netto\nZaliczka: [kwota lub procent], start po jej wpływie\nTermin oddania: [data]\n\nProszę o decyzję do [dzień]. Zadzwonię tego dnia około [godzina], żeby odpowiedzieć na pytania.\n\n[imię i nazwisko]\n\nTelefon w ustalonym dniu:\n„Dzień dobry, dzwonię w sprawie oferty. Czy są pytania? Czy zaczynamy?”\nPo „tak”: „Dziękuję. Proszę o jedno zdanie potwierdzenia mailem, a ja wyślę umowę.”"
         },
         {
           "t": "Weź zaliczkę przed startem",
-          "d": "Poproś o zaliczkę, na przykład 30-50% kwoty, i zacznij pracę po jej wpływie. Ten sam warunek wpisz do umowy. Zaliczka chroni twój czas i potwierdza decyzję klienta."
+          "d": "Poproś o zaliczkę, na przykład 30-50% kwoty, i zacznij pracę po jej wpływie. Ten sam warunek wpisz do umowy. Zaliczka chroni twój czas i potwierdza decyzję klienta.",
+          "tpl": "Dziękuję za decyzję. Żeby zarezerwować termin, proszę o zaliczkę [kwota] zł, czyli [procent] ceny. Dane do przelewu przesyłam w załączniku.\n\nZaczynam pracę w dniu, w którym zaliczka wpłynie, i od tego dnia liczę termin oddania: [data]. Pozostałą część rozliczamy po odbiorze.\n\nTen sam zapis jest w umowie, którą wysyłam razem z tą wiadomością."
         },
         {
           "t": "Umowa na jednej stronie",
-          "d": "Spisz umowę z najważniejszymi ustaleniami: zakres, termin, kwota, zaliczka, co nie wchodzi w cenę. Wzór daj raz do sprawdzenia prawnikowi. Krótką umowę klient podpisuje tego samego dnia."
+          "d": "Spisz umowę z najważniejszymi ustaleniami: zakres, termin, kwota, zaliczka, co nie wchodzi w cenę. Wzór daj raz do sprawdzenia prawnikowi. Krótką umowę klient podpisuje tego samego dnia.",
+          "tpl": "Pytania do prawnika przy sprawdzaniu wzoru umowy:\n1. Czy zakres i wynik są opisane tak, żeby dało się stwierdzić wykonanie?\n2. Jak zapisać zaliczkę i co się z nią dzieje, gdy klient rezygnuje?\n3. Jak opisać prace dodatkowe poza zakresem i ich cenę?\n4. Jaki zapis o terminie, gdy klient spóźnia się z materiałami?\n5. Kiedy przechodzą na klienta prawa do efektów pracy?\n6. Czy potrzebuję zapisów o poufności i danych osobowych?\n7. Jak opisać odbiór i ile czasu klient ma na uwagi?"
         },
         {
           "t": "Ustal jeden termin oddania",
@@ -274,11 +302,14 @@
         {
           "t": "Zmierz efekt u klienta",
           "star": true,
-          "d": "Ustal z klientem, co i kiedy mierzycie: jedna, dwie liczby albo konkretna zmiana w codziennej pracy. Pierwszy pomiar zróbcie od razu, drugi po oddaniu pracy, i zapisz oba obok siebie. Bez pomiaru masz tylko wrażenie, że poszło dobrze."
+          "d": "Ustal z klientem, co i kiedy mierzycie: jedna, dwie liczby albo konkretna zmiana w codziennej pracy. Pierwszy pomiar zróbcie od razu, drugi po oddaniu pracy, i zapisz oba obok siebie. Bez pomiaru masz tylko wrażenie, że poszło dobrze.",
+          "steps": ["Zaproponuj klientowi jedną lub dwie miary efektu", "Ustalcie daty pierwszego i drugiego pomiaru", "Zrób pierwszy pomiar od razu i zapisz wynik z datą", "Wpisz drugi pomiar do kalendarza na dzień po oddaniu pracy"],
+          "tpl": "Wiadomość do klienta:\nDzień dobry, [imię],\nzanim zacznę, chcę ustalić, po czym poznamy, że praca przyniosła efekt. Proponuję mierzyć: [miara 1] i [miara 2]. Pierwszy pomiar zrobimy [data], drugi [data po oddaniu]. Czy to dobre miary z waszej strony?\n\nKarta pomiaru:\nMiara | Stan przed (data) | Stan po (data) | Skąd dane\n[np. liczba zapytań w tygodniu] | | |\n[np. czas przygotowania oferty] | | |\n\nJeśli liczby nie ma, opisz zmianę w codziennej pracy: kto i co robił przed, a co robi po."
         },
         {
           "t": "Zapisz stan „przed”",
-          "d": "Spisz pierwszy pomiar jako stan wyjściowy: jedna lub dwie liczby albo krótki opis sytuacji klienta. Poproś klienta o potwierdzenie mailem. Po zakończeniu pracy tego już nie odtworzysz."
+          "d": "Spisz pierwszy pomiar jako stan wyjściowy: jedna lub dwie liczby albo krótki opis sytuacji klienta. Poproś klienta o potwierdzenie mailem. Po zakończeniu pracy tego już nie odtworzysz.",
+          "tpl": "Dzień dobry, [imię],\n\ndla porządku zapisuję stan wyjściowy na dzień [data]:\n[miara 1]: [wartość]\n[miara 2]: [wartość]\nSytuacja: [jedno, dwa zdania opisu]\n\nCzy to się zgadza? Wystarczy odpowiedź „potwierdzam” albo poprawka. Do tych liczb wrócimy po oddaniu pracy.\n\n[imię i nazwisko]"
         },
         {
           "t": "Zrób zdjęcia lub zrzuty ekranu",
@@ -292,7 +323,9 @@
         {
           "t": "Opisz pierwszą realizację",
           "star": true,
-          "d": "Napisz opis realizacji na pół strony, w trzech akapitach: problem, twoja praca, wynik. Wyślij go klientowi do akceptacji. Ma go zrozumieć osoba spoza branży. Gotowe, gdy klient odpisze, że się zgadza z treścią."
+          "d": "Napisz opis realizacji na pół strony, w trzech akapitach: problem, twoja praca, wynik. Wyślij go klientowi do akceptacji. Ma go zrozumieć osoba spoza branży. Gotowe, gdy klient odpisze, że się zgadza z treścią.",
+          "steps": ["Wypisz w punktach problem klienta, swoją pracę i wynik z pomiaru", "Napisz z tego trzy akapity na pół strony", "Daj tekst osobie spoza branży i popraw zdania, których nie rozumie", "Wyślij opis klientowi z prośbą o akceptację"],
+          "tpl": "Szkielet opisu:\n[Tytuł: typ klienta i wynik]\n\nProblem: [Firma, branża i wielkość] miała kłopot z [problem słowami klienta]. Skutek: [co to powodowało].\n\nCo zostało zrobione: W ciągu [czas] [trzy najważniejsze działania, zwykłym językiem].\n\nWynik: [miara] zmieniła się z [stan przed] na [stan po] w ciągu [okres]. [Jedno zdanie o tym, co to znaczy w codziennej pracy klienta.]\n\nWiadomość do klienta:\n[Imię], spisałem naszą współpracę na pół strony. Czy wszystko się zgadza, zwłaszcza liczby? Na razie niczego nie publikuję.\n\nSzkic może napisać AI z twoich notatek. Ty sprawdzasz liczby i decydujesz, co pokazać."
         },
         {
           "t": "Problem, co zrobiłeś, wynik",
@@ -300,11 +333,13 @@
         },
         {
           "t": "Poproś klienta o opinię",
-          "d": "Poproś o dwa, trzy zdania opinii i podsuń pytania pomocnicze: co było problemem, jak przebiegała praca, co jest inaczej. Możesz zaproponować szkic z jego wypowiedzi do poprawienia."
+          "d": "Poproś o dwa, trzy zdania opinii i podsuń pytania pomocnicze: co było problemem, jak przebiegała praca, co jest inaczej. Możesz zaproponować szkic z jego wypowiedzi do poprawienia.",
+          "tpl": "[Imię], mam prośbę o dwa, trzy zdania opinii o naszej współpracy. Żeby było łatwiej, trzy pytania:\n1. Z czym był kłopot, zanim zaczęliśmy?\n2. Jak wyglądała praca ze mną?\n3. Co jest dziś inaczej?\n\nMożesz odpisać w punktach, nawet z telefonu. Jeśli wolisz, złożę z tego szkic i odeślę do poprawienia."
         },
         {
           "t": "Poproś o zgodę na publikację",
-          "d": "Zapytaj mailem, czy możesz opublikować opis i opinię z imieniem, nazwiskiem i nazwą firmy. Zachowaj odpowiedź. Jeśli klient woli pozostać anonimowy, opisz branżę i wielkość firmy."
+          "d": "Zapytaj mailem, czy możesz opublikować opis i opinię z imieniem, nazwiskiem i nazwą firmy. Zachowaj odpowiedź. Jeśli klient woli pozostać anonimowy, opisz branżę i wielkość firmy.",
+          "tpl": "[Imię], czy zgadzasz się, żebym opublikował na swojej stronie opis naszej realizacji i twoją opinię, z podpisem: [imię i nazwisko, stanowisko, nazwa firmy]?\n\nJeśli wolisz wersję bez nazwy, napiszę „[branża], [wielkość firmy]”.\n\nWystarczy odpowiedź: „zgoda z nazwą” albo „zgoda anonimowo”. Treść do publikacji jest w załączniku."
         },
         {
           "t": "Dodaj opis na stronę",
@@ -318,7 +353,9 @@
         {
           "t": "Druga i trzecia realizacja",
           "star": true,
-          "d": "Doprowadź do dwóch kolejnych płatnych realizacji z rozmów i poleceń, na tych samych zasadach co pierwsza. Jeśli brakuje chętnych, wróć do wiadomości z tygodnia 7. Zapisuj stan „przed” od pierwszego dnia."
+          "d": "Doprowadź do dwóch kolejnych płatnych realizacji z rozmów i poleceń, na tych samych zasadach co pierwsza. Jeśli brakuje chętnych, wróć do wiadomości z tygodnia 7. Zapisuj stan „przed” od pierwszego dnia.",
+          "steps": ["Wypisz z tabeli rozmówców i polecenia, od których nie padło „nie”", "Odezwij się do każdego z jednym zdaniem o wyniku pierwszej realizacji", "Wyślij ofertę dwóm osobom najbliżej decyzji, z zaliczką i terminem odpowiedzi", "Zapisz stan „przed” w dniu startu każdej realizacji"],
+          "tpl": "Dzień dobry, [imię],\n\nrozmawialiśmy [kiedy] o [problem]. Od tamtej pory skończyłem realizację dla firmy z branży [branża]: [wynik jednym zdaniem, za zgodą klienta albo bez nazwy].\n\nCzy temat jest u was nadal otwarty? Mam wolny termin startu od [data]. Mogę przesłać ofertę na jednej stronie albo wrócić do rozmowy: [dzień, godzina] lub [dzień, godzina].\n\n[imię i nazwisko]"
         },
         {
           "t": "Ten sam schemat opisu",
@@ -332,7 +369,9 @@
         {
           "t": "3 opisane realizacje na stronie",
           "star": true,
-          "d": "Opublikuj trzy opisy realizacji na stronie oferty, każdy z wynikiem i opinią. Ustaw je od najmocniejszego. Od teraz każda wiadomość do nowej firmy może się na nie powołać."
+          "d": "Opublikuj trzy opisy realizacji na stronie oferty, każdy z wynikiem i opinią. Ustaw je od najmocniejszego. Od teraz każda wiadomość do nowej firmy może się na nie powołać.",
+          "steps": ["Sprawdź, czy do każdego z trzech opisów masz zgodę klienta na publikację", "Ułóż opisy od najmocniejszego wyniku", "Wstaw je na stronę oferty według jednego układu", "Otwórz stronę na telefonie i sprawdź, czy każdy opis czyta się w minutę"],
+          "tpl": "Układ jednego opisu na stronie:\n[Wynik w nagłówku: liczba albo konkretna zmiana]\n[Typ klienta: branża, wielkość]\nProblem: [1-2 zdania]\nCo zostało zrobione: [1-2 zdania]\nWynik: [1-2 zdania z miarą i okresem]\n„[Opinia, 2-3 zdania]”\n[Imię i nazwisko, stanowisko, firma]\n\nNad trzema opisami jeden nagłówek sekcji: [Co zmieniło się u klientów].\nPod nimi ten sam przycisk kontaktu co w ofercie."
         },
         {
           "t": "Opinie z imieniem i firmą",
@@ -340,7 +379,8 @@
         },
         {
           "t": "Wyślij je do 20 firm z listy",
-          "d": "Wybierz 20 firm, które nie odpisały, i wyślij im dwa zdania z wynikiem z najbardziej podobnej realizacji oraz link. Nowy konkret to dobry powód, żeby odezwać się ponownie."
+          "d": "Wybierz 20 firm, które nie odpisały, i wyślij im dwa zdania z wynikiem z najbardziej podobnej realizacji oraz link. Nowy konkret to dobry powód, żeby odezwać się ponownie.",
+          "tpl": "Dzień dobry, [imię],\n\npisałem do was w [miesiąc]. Wracam z konkretem: dla [typ firmy podobnej do adresata] zrobiłem [usługa] i [wynik z miarą]. Opis na pół strony: [link].\n\nJeśli u was wygląda to podobnie, chętnie opowiem, jak to przebiegało.\n\n[imię i nazwisko]"
         },
         {
           "t": "Dodaj je do oferty",
@@ -362,15 +402,19 @@
         {
           "t": "Spisz kroki realizacji od A do Z",
           "star": true,
-          "d": "Rozpisz całą realizację krok po kroku, od zgody klienta do ostatniej faktury, na podstawie trzech zrobionych. Jedna strona, punkty. Przy następnym kliencie idź dokładnie według niej."
+          "d": "Rozpisz całą realizację krok po kroku, od zgody klienta do ostatniej faktury, na podstawie trzech zrobionych. Jedna strona, punkty. Przy następnym kliencie idź dokładnie według niej.",
+          "steps": ["Otwórz maile i notatki z trzech zrobionych realizacji", "Wypisz po kolei wszystko, co się działo od zgody klienta do ostatniej faktury", "Połącz powtarzające się czynności i ułóż je w etapy", "Zmieść listę na jednej stronie i zapisz tam, gdzie otworzysz ją przy następnym kliencie"],
+          "tpl": "Szkielet listy kroków:\n\nStart\n1. Zgoda klienta na piśmie\n2. Umowa i zaliczka\n3. Pytania na start, materiały, dostępy\n4. Pomiar stanu „przed”\n\nPraca\n5. [krok]\n6. [krok]\n7. Wiadomość o stanie prac\n8. [krok]\n\nOddanie\n9. Sprawdzenie według checklisty odbioru\n10. Oddanie i odbiór przez klienta\n11. Drugi pomiar efektu\n12. Faktura końcowa\n13. Prośba o opinię i zgodę na publikację\n\nPrzy każdym kroku dopisz: co jest potrzebne i po czym poznać, że gotowe."
         },
         {
           "t": "Lista pytań na start współpracy",
-          "d": "Zbierz pytania, które i tak zadajesz każdemu klientowi na początku, w jeden dokument lub formularz. Wysyłaj go zaraz po podpisaniu umowy. Jeden mail zamiast tygodnia dopytywania."
+          "d": "Zbierz pytania, które i tak zadajesz każdemu klientowi na początku, w jeden dokument lub formularz. Wysyłaj go zaraz po podpisaniu umowy. Jeden mail zamiast tygodnia dopytywania.",
+          "tpl": "Pytania na start współpracy:\n1. Kto po waszej stronie jest osobą do kontaktu i kto akceptuje pracę?\n2. Jakie materiały i dostępy mogę dostać do [data]?\n3. Co już było próbowane w tym temacie?\n4. Po czym poznacie, że praca się udała?\n5. Czego na pewno nie zmieniamy?\n6. Jakie terminy po waszej stronie muszę znać: urlopy, premiery, sezon?\n7. Jak wolicie się kontaktować: mail, telefon, komunikator?\n8. [pytanie specyficzne dla twojej usługi]\n\nProszę o odpowiedzi do [data]. Od tego dnia liczę termin realizacji."
         },
         {
           "t": "Checklista odbioru",
-          "d": "Spisz, co sprawdzasz przed oddaniem pracy i co klient ma potwierdzić przy odbiorze. Kilka punktów do odhaczenia. Mniej poprawek po terminie i jasny moment zakończenia."
+          "d": "Spisz, co sprawdzasz przed oddaniem pracy i co klient ma potwierdzić przy odbiorze. Kilka punktów do odhaczenia. Mniej poprawek po terminie i jasny moment zakończenia.",
+          "tpl": "Przed oddaniem sprawdzam:\n[ ] Zakres z umowy wykonany punkt po punkcie\n[ ] [kontrola jakości typowa dla twojej usługi]\n[ ] Pliki i dostępy nazwane i zebrane w folderze „oddanie”\n[ ] Krótka instrukcja: co jest w środku i jak z tego korzystać\n\nKlient potwierdza przy odbiorze:\n[ ] Otrzymałem całość opisaną w zakresie\n[ ] Uwagi zgłaszam do [data]\n[ ] Po tej dacie praca jest odebrana"
         },
         {
           "t": "Zmierz, ile trwa każdy krok",
@@ -384,11 +428,14 @@
         {
           "t": "Szablon oferty i umowy",
           "star": true,
-          "d": "Zrób z ostatniej oferty i umowy wzory, w których uzupełniasz tylko dane klienta, zakres i daty. Wzór umowy niech raz obejrzy prawnik. Cel: oferta wysłana w 15 minut po rozmowie."
+          "d": "Zrób z ostatniej oferty i umowy wzory, w których uzupełniasz tylko dane klienta, zakres i daty. Wzór umowy niech raz obejrzy prawnik. Cel: oferta wysłana w 15 minut po rozmowie.",
+          "steps": ["Skopiuj ostatnią ofertę i umowę do nowych plików", "Zamień dane klienta, zakres i daty na pola w nawiasach kwadratowych", "Wyślij wzór umowy prawnikowi z prośbą o sprawdzenie", "Wypełnij wzór oferty na próbę ze stoperem i sprawdź, czy mieścisz się w 15 minutach"],
+          "tpl": "Pola do podmiany we wzorze oferty:\n[nazwa klienta] [osoba] [cel klienta jego słowami] [zakres] [cena] [zaliczka] [termin oddania] [data ważności oferty]\n\nPola we wzorze umowy:\n[dane stron] [zakres] [termin] [kwota i zaliczka] [co nie wchodzi w cenę] [liczba rund poprawek] [czas na uwagi przy odbiorze]\n\nWiadomość do prawnika:\nDzień dobry, w załączniku wzór umowy na jedną stronę, którego chcę używać przy każdym kliencie. Proszę o sprawdzenie, czy pola do uzupełnienia są bezpiecznie opisane i czego we wzorze brakuje. Usługa: [opis]. Typowa kwota: [kwota]."
         },
         {
           "t": "Szablon faktury",
-          "d": "Ustaw w programie do faktur stałe pozycje, termin płatności i dane, tak żeby wystawienie faktury trwało dwie minuty. Zapytaj księgową, czy opis usługi i ustawienia pod KSeF są poprawne."
+          "d": "Ustaw w programie do faktur stałe pozycje, termin płatności i dane, tak żeby wystawienie faktury trwało dwie minuty. Zapytaj księgową, czy opis usługi i ustawienia pod KSeF są poprawne.",
+          "tpl": "Pytania do księgowej:\n1. Jak powinna brzmieć nazwa usługi na fakturze przy [twoja usługa]?\n2. Jaka stawka VAT albo jakie zwolnienie mnie dotyczy?\n3. Jak dokumentować zaliczkę, a jak pozostałą część kwoty?\n4. Jaki termin płatności wpisywać i co mogę zrobić przy opóźnieniu?\n5. Co muszę ustawić w programie pod KSeF i od kiedy mnie to obowiązuje?\n6. Jak fakturować stałą współpracę rozliczaną co miesiąc?"
         },
         {
           "t": "Automatyczne przypomnienie o płatności",
@@ -396,7 +443,8 @@
         },
         {
           "t": "Gotowy mail powitalny",
-          "d": "Napisz wiadomość, którą dostaje każdy nowy klient: co się teraz stanie, czego potrzebujesz, kiedy pierwszy kontakt. Zapisz ją jako szablon. Dobry start zmniejsza liczbę pytań w trakcie."
+          "d": "Napisz wiadomość, którą dostaje każdy nowy klient: co się teraz stanie, czego potrzebujesz, kiedy pierwszy kontakt. Zapisz ją jako szablon. Dobry start zmniejsza liczbę pytań w trakcie.",
+          "tpl": "Temat: Zaczynamy: [nazwa projektu]\n\nDzień dobry, [imię],\n\ndziękuję za zaufanie. Co się teraz stanie:\n1. Dziś: wysyłam pytania na start (w załączniku). Proszę o odpowiedzi do [data].\n2. [data]: zaczynam pracę.\n3. Co tydzień w [dzień]: krótka wiadomość o postępach.\n4. [data]: oddanie.\n\nOd was potrzebuję: [materiały, dostępy].\nKontakt ze mną: [mail, telefon]. Odpowiadam w ciągu jednego dnia roboczego.\n\n[imię i nazwisko]"
         },
         {
           "t": "Folder klienta według jednego wzoru",
@@ -410,11 +458,14 @@
         {
           "t": "Jeden stały termin oddania",
           "star": true,
-          "d": "Ustal jeden dzień tygodnia, w którym zawsze oddajesz prace, na przykład czwartek. Powiedz o tym klientom i wpisz do oferty. Stały dzień porządkuje tydzień tobie i im."
+          "d": "Ustal jeden dzień tygodnia, w którym zawsze oddajesz prace, na przykład czwartek. Powiedz o tym klientom i wpisz do oferty. Stały dzień porządkuje tydzień tobie i im.",
+          "steps": ["Sprawdź w kalendarzu, w który dzień tygodnia masz najmniej spotkań", "Wybierz jeden dzień jako stały dzień oddawania prac", "Wyślij obecnym klientom wiadomość o zmianie", "Dopisz dzień oddania do oferty"],
+          "tpl": "Dzień dobry, [imię],\n\njedna zmiana organizacyjna: od [data] wszystkie prace oddaję w [dzień tygodnia]. Dla was oznacza to, że co [dzień tygodnia] do godziny [godzina] macie w skrzynce gotową część pracy albo krótką informację o stanie.\n\nNajbliższe oddanie: [data]. Uwagi zebrane do [dzień] uwzględniam w kolejnym oddaniu.\n\n[imię i nazwisko]\n\nZdanie do oferty:\nPrace oddaję w każdy [dzień tygodnia]. Wiesz, kiedy spodziewać się efektów, i nie musisz pytać o postępy."
         },
         {
           "t": "Raport dla klienta raz w tygodniu",
-          "d": "W stały dzień wysyłaj każdemu klientowi krótką wiadomość: co zrobione, co dalej, czego potrzebujesz. Trzy zdania według jednego wzoru. Klient, który wie, na czym stoi, nie dzwoni z pytaniem."
+          "d": "W stały dzień wysyłaj każdemu klientowi krótką wiadomość: co zrobione, co dalej, czego potrzebujesz. Trzy zdania według jednego wzoru. Klient, który wie, na czym stoi, nie dzwoni z pytaniem.",
+          "tpl": "Temat: [projekt]: stan na [data]\n\nZrobione w tym tygodniu: [jedna, dwie konkretne rzeczy]\nNastępny krok: [co i do kiedy]\nPotrzebuję od was: [jedna rzecz i termin] albo „niczego, wszystko mam”\n\nTermin oddania bez zmian: [data]."
         }
       ]
     },
@@ -424,7 +475,9 @@
         {
           "t": "Skróć realizację o jedną piątą",
           "star": true,
-          "d": "Weź pomiar czasu z tygodnia 13 i zaplanuj realizację krótszą o 20%. Zacznij od dwóch najdłuższych kroków. Sprawdź wynik na najbliższym zleceniu i zapisz nowy czas."
+          "d": "Weź pomiar czasu z tygodnia 13 i zaplanuj realizację krótszą o 20%. Zacznij od dwóch najdłuższych kroków. Sprawdź wynik na najbliższym zleceniu i zapisz nowy czas.",
+          "steps": ["Otwórz pomiar czasu z tygodnia 13 i policz 80% łącznego czasu", "Zapisz przy dwóch najdłuższych krokach po jednym sposobie skrócenia", "Rozpisz najbliższe zlecenie na kroki z nowymi limitami czasu", "Zmierz tę realizację i zapisz nowy czas obok starego"],
+          "tpl": "Tabela skracania:\nKrok | Czas dziś | Limit po skróceniu | Jak skracam\n[krok 1] | [godziny] | [godziny] | [szablon, checklista, mniej rund poprawek, zlecam, usuwam]\n[krok 2] | [godziny] | [godziny] |\nRazem | [godziny] | [80% tego] |\n\nPytania do dwóch najdłuższych kroków:\n1. Co w tym kroku robię za każdym razem od zera?\n2. Na co czekam i od kogo?\n3. Co z tego klient w ogóle zauważa?\n4. Co może przygotować AI jako szkic, który tylko sprawdzam?"
         },
         {
           "t": "Usuń 3 zbędne kroki",
@@ -432,11 +485,13 @@
         },
         {
           "t": "Zamień wycenę na gotowy pakiet",
-          "d": "Zamiast liczyć każdą wycenę od nowa, opisz jeden pakiet o stałym zakresie i stałej cenie. Wyjątki wyceniaj jako dopłatę do pakietu. Oszczędzasz godzinę przy każdym zapytaniu."
+          "d": "Zamiast liczyć każdą wycenę od nowa, opisz jeden pakiet o stałym zakresie i stałej cenie. Wyjątki wyceniaj jako dopłatę do pakietu. Oszczędzasz godzinę przy każdym zapytaniu.",
+          "tpl": "Pakiet [nazwa]\nDla kogo: [typ klienta]\nCo dostajesz: [3-5 punktów stałego zakresu]\nTermin: [liczba] tygodni\nCena: [kwota] zł netto\n\nDopłaty:\n[wyjątek 1]: [kwota] zł\n[wyjątek 2]: [kwota] zł\nDodatkowa runda poprawek: [kwota] zł\n\nOdpowiedź na zapytanie:\nDziękuję za wiadomość. Taką pracę robię w pakiecie [nazwa]: [zakres jednym zdaniem], [kwota] zł netto, [termin]. Jeśli potrzebne jest też [wyjątek], dopłata wynosi [kwota] zł. Czy umawiamy 20 minut rozmowy?"
         },
         {
           "t": "Zleć jedną powtarzalną czynność",
-          "d": "Wybierz jedną czynność, która wraca przy każdej realizacji i nie wymaga twojej wiedzy. Przekaż ją podwykonawcy albo zautomatyzuj. Opisz ją w pięciu punktach, zanim oddasz."
+          "d": "Wybierz jedną czynność, która wraca przy każdej realizacji i nie wymaga twojej wiedzy. Przekaż ją podwykonawcy albo zautomatyzuj. Opisz ją w pięciu punktach, zanim oddasz.",
+          "tpl": "Instrukcja czynności: [nazwa]\n1. Kiedy to robimy: [moment w realizacji]\n2. Co dostajesz na wejściu: [pliki, dostępy]\n3. Co robisz po kolei: [3-6 czynności]\n4. Jak wygląda gotowy wynik: [przykład albo link do wzoru]\n5. Do kiedy i gdzie oddajesz: [termin, folder]\n\nZanim oddasz zadanie, daj instrukcję komuś do przeczytania i zapytaj, co jest niejasne."
         }
       ]
     },
@@ -446,11 +501,14 @@
         {
           "t": "Wybierz jeden kanał",
           "star": true,
-          "d": "Przypomnij sobie, skąd przyszły dotychczasowe zapytania, i zdecyduj, w jakim jednym miejscu regularnie publikujesz przez następne trzy miesiące. Wybierz to, gdzie są klienci, a nie to, co lubisz przeglądać. Zapisz decyzję i odpuść pozostałe."
+          "d": "Przypomnij sobie, skąd przyszły dotychczasowe zapytania, i zdecyduj, w jakim jednym miejscu regularnie publikujesz przez następne trzy miesiące. Wybierz to, gdzie są klienci, a nie to, co lubisz przeglądać. Zapisz decyzję i odpuść pozostałe.",
+          "steps": ["Wypisz, skąd przyszło każde dotychczasowe zapytanie", "Policz zapytania dla każdego miejsca", "Wybierz jedno miejsce, w którym są twoi klienci", "Zapisz decyzję zdaniem ze wzoru razem z datą, do której jej nie zmieniasz"],
+          "tpl": "Tabela decyzji:\nKanał | Ile zapytań stąd | Czy są tam moi klienci | Ile godzin w tygodniu mnie to kosztuje\nLinkedIn | | |\nPolecenia | | |\n[inny kanał] | | |\n\nDecyzja:\nDo [data za 3 miesiące] publikuję tylko w [kanał], raz w tygodniu, w [dzień]. Odpuszczam: [kanały]. Wracam do tej decyzji dopiero [data].\n\nAI może podsunąć tematy i napisać szkic posta. Wybór kanału i tego, z czego chcesz być znany, jest twój."
         },
         {
           "t": "Sprawdź, gdzie są Twoi klienci",
-          "d": "Potwierdź wybór kanału: zapytaj pięciu klientów, gdzie szukają informacji zawodowych i gdzie cię znaleźli. Jeśli odpowiedzi wskazują inne miejsce niż wybrane w poniedziałek, zmień decyzję teraz, a nie za trzy miesiące."
+          "d": "Potwierdź wybór kanału: zapytaj pięciu klientów, gdzie szukają informacji zawodowych i gdzie cię znaleźli. Jeśli odpowiedzi wskazują inne miejsce niż wybrane w poniedziałek, zmień decyzję teraz, a nie za trzy miesiące.",
+          "tpl": "Cześć [imię], krótkie pytanie, zajmie minutę. Planuję, gdzie regularnie pisać o swojej pracy, i nie chcę zgadywać.\n\n1. Gdzie szukasz informacji zawodowych: LinkedIn, grupy, newslettery, wydarzenia, coś innego?\n2. Pamiętasz, jak trafiła do ciebie informacja o mnie?\n\nWystarczą dwa zdania. Dziękuję."
         },
         {
           "t": "Spisz 12 tematów z ich pytań",
@@ -464,7 +522,9 @@
         {
           "t": "Publikuj raz w tygodniu",
           "star": true,
-          "d": "Wybierz stały dzień i opublikuj pierwszy tekst z listy tematów: pytanie klienta i twoja odpowiedź w kilku akapitach. Raz w tygodniu przez trzy miesiące daje więcej niż codziennie przez dwa tygodnie."
+          "d": "Wybierz stały dzień i opublikuj pierwszy tekst z listy tematów: pytanie klienta i twoja odpowiedź w kilku akapitach. Raz w tygodniu przez trzy miesiące daje więcej niż codziennie przez dwa tygodnie.",
+          "steps": ["Wybierz stały dzień publikacji i wpisz go do kalendarza jako powtarzające się zadanie", "Weź pierwsze pytanie z listy 12 tematów", "Napisz odpowiedź w kilku akapitach według szkieletu", "Opublikuj tekst w wybranym kanale"],
+          "tpl": "Szkielet publikacji:\n\n[Pytanie klienta, dosłownie, w pierwszej linijce]\n\n[Krótka odpowiedź w jednym zdaniu.]\n\n[Dlaczego tak: 2-3 zdania z twojej praktyki.]\n\n[Przykład z realizacji, bez nazwy klienta: sytuacja, co zostało zrobione, co się zmieniło.]\n\n[Co czytelnik może zrobić sam jeszcze dziś: jeden krok.]\n\n[Pytanie na koniec, np. „Jak to wygląda u was?”]\n\nSzkic możesz zlecić AI na podstawie swoich notatek. Przykład i stanowisko są twoje."
         },
         {
           "t": "Odpowiedz na każdy komentarz",
@@ -472,7 +532,8 @@
         },
         {
           "t": "Poproś 3 klientów o polecenie",
-          "d": "Napisz do trzech zadowolonych klientów z prośbą o przedstawienie cię jednej osobie z podobnym kłopotem. Dołącz dwa zdania, które mogą przesłać dalej."
+          "d": "Napisz do trzech zadowolonych klientów z prośbą o przedstawienie cię jednej osobie z podobnym kłopotem. Dołącz dwa zdania, które mogą przesłać dalej.",
+          "tpl": "[Imię], mam prośbę. Szukam jednej, dwóch firm, którym mogę pomóc tak jak wam. Czy znasz kogoś, kto ma kłopot z [problem]? Jeśli tak, będę wdzięczny za przedstawienie nas sobie mailem.\n\nŻeby było łatwiej, dwa zdania do przesłania dalej:\n„[Twoje imię] zrobił u nas [usługa]. Efekt: [wynik jednym zdaniem]. Jeśli macie podobny temat, warto z nim porozmawiać: [mail lub link].”"
         },
         {
           "t": "Dodaj link do oferty w profilu",
@@ -490,11 +551,14 @@
         {
           "t": "Newsletter do dotychczasowych kontaktów",
           "star": true,
-          "d": "Wyślij pierwszy mail do klientów i osób z dotychczasowych rozmów, jeśli masz ich zgodę na taki kontakt. Jedna przydatna rada i jedno zdanie o tym, czym się zajmujesz. Zasady zgód sprawdź z prawnikiem."
+          "d": "Wyślij pierwszy mail do klientów i osób z dotychczasowych rozmów, jeśli masz ich zgodę na taki kontakt. Jedna przydatna rada i jedno zdanie o tym, czym się zajmujesz. Zasady zgód sprawdź z prawnikiem.",
+          "steps": ["Wypisz klientów i rozmówców, od których masz zgodę na taki kontakt", "Zadaj prawnikowi pytania o zgody, zanim cokolwiek wyślesz", "Napisz mail: jedna przydatna rada i jedno zdanie o tym, czym się zajmujesz", "Wyślij go i zapisz datę oraz liczbę odbiorców"],
+          "tpl": "Temat: [Rada w kilku słowach, np. Jak sprawdzić X w 10 minut]\n\nCześć [imię],\n\npiszę do osób, z którymi pracowałem albo rozmawiałem o [temat]. Co dwa tygodnie wyślę jedną krótką rzecz, która przydaje się w [obszar].\n\nDziś: [rada w 3-5 zdaniach: sytuacja, co zrobić, po czym poznać efekt].\n\nDla przypomnienia: zajmuję się [usługa] dla [typ klienta].\n\nJeśli wolisz nie dostawać takich maili, odpisz „nie”, a usunę adres.\n\n[imię i nazwisko]\n\nPytania do prawnika:\n1. Do kogo z mojej listy mogę wysłać taki mail?\n2. Jak zapisać zgodę w formularzu?\n3. Co musi być w stopce?"
         },
         {
           "t": "Formularz zapisu na stronie",
-          "d": "Dodaj na stronie oferty prosty formularz: adres e-mail i informacja, co i jak często wysyłasz. Skorzystaj z popularnego narzędzia do newsletterów, które ułatwia obsługę zgód i wypisów."
+          "d": "Dodaj na stronie oferty prosty formularz: adres e-mail i informacja, co i jak często wysyłasz. Skorzystaj z popularnego narzędzia do newsletterów, które ułatwia obsługę zgód i wypisów.",
+          "tpl": "Nagłówek: [Jedna praktyczna rada o: temat] co dwa tygodnie\nOpis: Krótki mail dla [typ klienta]. Jedna rzecz do zastosowania od razu. Wypisujesz się jednym kliknięciem.\nPole: adres e-mail\nPrzycisk: Zapisz mnie\nPo zapisie: Dziękuję. Pierwszy mail przyjdzie [kiedy]. Zajrzyj do folderu ze spamem i dodaj mój adres do kontaktów.\n\nTreść zgody i informację o danych osobowych ustal z prawnikiem albo weź z narzędzia do newsletterów."
         },
         {
           "t": "Jeden mail co 2 tygodnie",
@@ -512,11 +576,14 @@
         {
           "t": "5 zapytań tygodniowo",
           "star": true,
-          "d": "Policz zapytania z ostatnich czterech tygodni i sprawdź, ile brakuje do pięciu w tygodniu. Dołóż działań w kanale, który daje najwięcej. To cel, do którego dążysz, a nie sprawdzian z jednego tygodnia."
+          "d": "Policz zapytania z ostatnich czterech tygodni i sprawdź, ile brakuje do pięciu w tygodniu. Dołóż działań w kanale, który daje najwięcej. To cel, do którego dążysz, a nie sprawdzian z jednego tygodnia.",
+          "steps": ["Policz zapytania z każdego z ostatnich czterech tygodni", "Zapisz średnią i to, ile brakuje do pięciu w tygodniu", "Sprawdź, który kanał dał najwięcej zapytań", "Wpisz do kalendarza jedno dodatkowe działanie w tym kanale na każdy z czterech tygodni"],
+          "tpl": "Tabela zapytań:\nTydzień | Zapytania razem | Z poleceń | Z publikacji | Z wiadomości | Z newslettera\n[data] | | | | |\n[data] | | | | |\n[data] | | | | |\n[data] | | | | |\nŚrednia: [liczba]. Do pięciu brakuje: [liczba].\n\nDodatkowe działania do wyboru w najlepszym kanale:\n1. Polecenia: poproś 2 kolejnych klientów o przedstawienie.\n2. Publikacje: dodaj w tygodniu drugą, z historią klienta.\n3. Wiadomości: wyślij 10 do nowych firm z opisem realizacji.\n4. Newsletter: wyślij jeden mail z zaproszeniem do rozmowy."
         },
         {
           "t": "Zapisuj, skąd przyszło każde",
-          "d": "Dodaj do tabeli kolumnę „źródło” i pytaj każdego nowego rozmówcę, jak na ciebie trafił. Wpisuj od razu. Po miesiącu wiesz, co działa, zamiast zgadywać."
+          "d": "Dodaj do tabeli kolumnę „źródło” i pytaj każdego nowego rozmówcę, jak na ciebie trafił. Wpisuj od razu. Po miesiącu wiesz, co działa, zamiast zgadywać.",
+          "tpl": "Pytanie na początku każdej pierwszej rozmowy:\n„Zanim zaczniemy: skąd o mnie wiecie?”\n\nJeśli pada „z internetu”, dopytaj:\n„A konkretnie: wyszukiwarka, LinkedIn, czyjś wpis, polecenie?”\n\nWartości do kolumny „źródło”:\npolecenie od [kto] | publikacja | wiadomość ode mnie | newsletter | wyszukiwarka | inne"
         },
         {
           "t": "Wytnij kanał bez efektu",
@@ -530,7 +597,9 @@
         {
           "t": "Ułóż pakiet miesięczny",
           "star": true,
-          "d": "Opisz stałą współpracę: co robisz co miesiąc, w jakim zakresie i za jaką stałą kwotę. Oprzyj się na tym, o co klienci proszą po zakończeniu realizacji. Pół strony, bez drobnego druku."
+          "d": "Opisz stałą współpracę: co robisz co miesiąc, w jakim zakresie i za jaką stałą kwotę. Oprzyj się na tym, o co klienci proszą po zakończeniu realizacji. Pół strony, bez drobnego druku.",
+          "steps": ["Wypisz, o co klienci proszą po zakończeniu realizacji", "Wybierz 3-5 czynności, które wchodzą do pakietu co miesiąc", "Ustal stałą kwotę miesięczną i porównaj ją ze swoją stawką minimalną", "Spisz pakiet na pół strony według szkieletu"],
+          "tpl": "Pakiet miesięczny: [nazwa]\n\nDla kogo: klienci po zakończonej realizacji, którzy chcą [co utrzymać lub rozwijać].\n\nCo miesiąc:\n1. [czynność z liczbą, np. 4 publikacje]\n2. [czynność]\n3. [czynność]\n4. Raport do [dzień] każdego miesiąca\n\nCzas reakcji: [np. jeden dzień roboczy]\nPakiet nie obejmuje: [1-2 rzeczy wyceniane osobno]\n\nCena: [kwota] zł netto miesięcznie\nUmowa: [liczba] miesięcy, wypowiedzenie [okres]\nLiczba miejsc: [limit]\n\nAI ułoży z tego ładny opis. Co wchodzi do pakietu, a co zostaje poza nim, ustalasz ty."
         },
         {
           "t": "Zakres i cena na stronie",
@@ -538,7 +607,8 @@
         },
         {
           "t": "Okres wypowiedzenia",
-          "d": "Ustal, z jakim wyprzedzeniem ty i klient możecie zakończyć pakiet, na przykład miesiąc. Wpisz to do wzoru umowy po konsultacji z prawnikiem. Masz czas na znalezienie następcy."
+          "d": "Ustal, z jakim wyprzedzeniem ty i klient możecie zakończyć pakiet, na przykład miesiąc. Wpisz to do wzoru umowy po konsultacji z prawnikiem. Masz czas na znalezienie następcy.",
+          "tpl": "Pytania do prawnika o okres wypowiedzenia:\n1. Jaki okres jest rozsądny przy umowie na 6 miesięcy?\n2. Czy ma być taki sam dla obu stron?\n3. Od kiedy liczy się jego bieg: od dnia wysłania czy od końca miesiąca?\n4. W jakiej formie trzeba złożyć wypowiedzenie, żeby było ważne?\n5. Jak rozliczyć niepełny miesiąc i prace w toku?\n6. Kiedy mogę zakończyć umowę od razu, na przykład przy braku płatności?"
         },
         {
           "t": "Limit klientów naraz",
@@ -552,7 +622,9 @@
         {
           "t": "Zaproponuj pakiet 5 klientom",
           "star": true,
-          "d": "Wybierz pięciu obecnych i byłych klientów, u których praca się powtarza, i przedstaw każdemu pakiet w rozmowie, nie mailem. Poproś o decyzję do konkretnego dnia. Gotowe po pięciu rozmowach."
+          "d": "Wybierz pięciu obecnych i byłych klientów, u których praca się powtarza, i przedstaw każdemu pakiet w rozmowie, nie mailem. Poproś o decyzję do konkretnego dnia. Gotowe po pięciu rozmowach.",
+          "steps": ["Wypisz pięciu obecnych i byłych klientów, u których praca się powtarza", "Umów z każdym rozmowę na 20-30 minut", "Przedstaw pakiet w rozmowie i podaj cenę", "Poproś o decyzję do konkretnego dnia i zapisz tę datę w tabeli"],
+          "tpl": "Umówienie rozmowy:\n[Imię], mam propozycję dotyczącą dalszej współpracy. Wolę ją omówić w rozmowie niż mailem. Znajdziesz 20 minut w [dzień] albo [dzień]?\n\nRozmowa:\n1. „Co chcecie osiągnąć w najbliższych 12 miesiącach w [obszar]?”\n2. „Po naszej realizacji wracały tematy: [co]. Dziś robimy to doraźnie.”\n3. „Proponuję stałą współpracę: co miesiąc [zakres], za [kwota] zł netto.”\n4. „Przyjmuję do pakietu [limit] klientów. Umowa na 6 miesięcy.”\n5. „Czy możemy ustalić, że dostanę odpowiedź do [dzień]?”\n\nPo rozmowie wyślij pół strony z opisem pakietu."
         },
         {
           "t": "Rozmowa o planie na rok",
@@ -568,7 +640,8 @@
         },
         {
           "t": "Podziękuj tym, którzy odmówili",
-          "d": "Napisz krótkie podziękowanie każdemu, kto nie wziął pakietu, i zostaw otwartą możliwość jednorazowych zleceń. Dobra relacja po odmowie często wraca jako polecenie."
+          "d": "Napisz krótkie podziękowanie każdemu, kto nie wziął pakietu, i zostaw otwartą możliwość jednorazowych zleceń. Dobra relacja po odmowie często wraca jako polecenie.",
+          "tpl": "[Imię], dziękuję za szczerą odpowiedź w sprawie pakietu. Rozumiem, że teraz to nie jest dla was: [powód ich słowami].\n\nW naszej dotychczasowej współpracy nic się nie zmienia. Pojedyncze zlecenia przyjmuję jak dotąd. Jeśli sytuacja się zmieni, wystarczy jedno zdanie.\n\n[twoje imię]"
         },
         {
           "t": "Zapisz powody odmowy",
@@ -582,11 +655,14 @@
         {
           "t": "Wyższa cena dla nowych klientów",
           "star": true,
-          "d": "Podnieś cenę realizacji i pakietu dla wszystkich, którzy zgłoszą się od dziś, i zaktualizuj stronę. Obecni klienci zostają na swoich warunkach do końca umowy. Masz proces, opinie i ograniczoną liczbę miejsc."
+          "d": "Podnieś cenę realizacji i pakietu dla wszystkich, którzy zgłoszą się od dziś, i zaktualizuj stronę. Obecni klienci zostają na swoich warunkach do końca umowy. Masz proces, opinie i ograniczoną liczbę miejsc.",
+          "steps": ["Ustal nową cenę realizacji i pakietu dla nowych klientów", "Zmień ceny na stronie, w ofercie i we wzorach", "Zapisz datę zmiany, żeby po miesiącu porównać liczbę odmów", "Powiedz na głos odpowiedź na pytanie, dlaczego jest drożej"],
+          "tpl": "Odpowiedź na „znajomy płacił mniej”:\n„Od [data] nowe realizacje kosztują [kwota] zł netto. Cena obejmuje [zakres] i oddanie w [termin]. Pracuję według stałego procesu i przyjmuję naraz [limit] klientów, żeby tego terminu dotrzymać.”\n\nGdy klient prosi o rabat:\n„Ceny nie obniżam. Mogę zmniejszyć zakres: bez [element] wychodzi [kwota] zł.”\n\nGdy pyta obecny klient:\n„U was nic się nie zmienia do końca obecnej umowy, czyli do [data].”"
         },
         {
           "t": "Lista oczekujących",
-          "d": "Gdy limit klientów jest pełny, zapisuj chętnych na listę z datą i potrzebą. Podaj im przybliżony termin. Odzywaj się do nich, gdy tylko zwolni się miejsce."
+          "d": "Gdy limit klientów jest pełny, zapisuj chętnych na listę z datą i potrzebą. Podaj im przybliżony termin. Odzywaj się do nich, gdy tylko zwolni się miejsce.",
+          "tpl": "Dziękuję za zapytanie. W tej chwili mam komplet klientów i nie chcę obiecywać terminu, którego nie dotrzymam. Najbliższy wolny start to około [miesiąc]. Czy mogę wpisać was na listę oczekujących? Odezwę się, gdy tylko zwolni się miejsce.\n\nŻeby dobrze przygotować start, proszę o dwa zdania: czego potrzebujecie i na kiedy.\n\nNagłówki listy:\nData zgłoszenia | Firma | Osoba | Potrzeba | Na kiedy | Podany termin | Kiedy się odezwać"
         }
       ]
     },
@@ -596,11 +672,14 @@
         {
           "t": "Odłóż rezerwę na 3 miesiące",
           "star": true,
-          "d": "Policz trzykrotność miesięcznego minimum firmy i życia, otwórz na to osobne konto i ustaw stały przelew po każdej wpłacie od klienta. Zapisz datę, kiedy rezerwa będzie pełna przy obecnym tempie."
+          "d": "Policz trzykrotność miesięcznego minimum firmy i życia, otwórz na to osobne konto i ustaw stały przelew po każdej wpłacie od klienta. Zapisz datę, kiedy rezerwa będzie pełna przy obecnym tempie.",
+          "steps": ["Policz miesięczne minimum firmy i życia i pomnóż je przez trzy", "Otwórz osobne konto na rezerwę", "Ustaw stały przelew na to konto po każdej wpłacie od klienta", "Zapisz datę, kiedy rezerwa będzie pełna przy obecnym tempie"],
+          "tpl": "Rachunek rezerwy:\nMinimum życia miesięcznie: [kwota]\nMinimum firmy miesięcznie (koszty, składki, podatki): [kwota]\nRazem miesięcznie: [kwota]\nCel rezerwy, czyli trzy takie miesiące: [kwota]\n\nOdkładam po każdej wpłacie: [procent albo kwota]\nŚrednie wpłaty miesięcznie: [kwota]\nMiesięcznie na rezerwę: [kwota]\nRezerwa pełna za [cel podzielony przez miesięczną kwotę] miesięcy, czyli około [data]\n\nZasada: z konta rezerwy biorę tylko wtedy, gdy przychód miesiąca jest niższy niż minimum."
         },
         {
           "t": "Przegląd liczb w każdy piątek",
-          "d": "Wpisz do kalendarza 20 minut w każdy piątek: przychód, zapytania, rozmowy, stan rezerwy. Cztery liczby w jednej tabeli. Problem widać wtedy po tygodniu, a nie po kwartale."
+          "d": "Wpisz do kalendarza 20 minut w każdy piątek: przychód, zapytania, rozmowy, stan rezerwy. Cztery liczby w jednej tabeli. Problem widać wtedy po tygodniu, a nie po kwartale.",
+          "tpl": "Nagłówki tabeli piątkowej:\nData | Przychód w tym tygodniu | Zapytania | Rozmowy | Stan rezerwy | Jedna decyzja na przyszły tydzień\n\nTrzy pytania na koniec przeglądu:\n1. Która liczba spadła drugi tydzień z rzędu?\n2. Co ją w tym tygodniu podniesie?\n3. Jakie jest zadanie North Star na poniedziałek?"
         },
         {
           "t": "Osobne konto na podatki",
@@ -608,7 +687,8 @@
         },
         {
           "t": "Plan na kolejne pół roku",
-          "d": "Zapisz na jednej stronie: cel przychodu, liczbę klientów w pakiecie, jeden kanał i jedną rzecz do poprawy w procesie. Wyznacz zadanie North Star na pierwszy tydzień."
+          "d": "Zapisz na jednej stronie: cel przychodu, liczbę klientów w pakiecie, jeden kanał i jedną rzecz do poprawy w procesie. Wyznacz zadanie North Star na pierwszy tydzień.",
+          "tpl": "Plan na kolejne pół roku: od [miesiąc] do [miesiąc]\n\nGłówny cel: [jedno zdanie]\nCel przychodu miesięcznie: [kwota]\nKlienci w pakiecie: dziś [liczba], cel [liczba]\nJeden kanał: [kanał], rytm: [jak często]\nJedna rzecz do poprawy w procesie: [co]\n\nCzego nie robię przez te pół roku: [1-2 rzeczy]\n\nZadanie North Star na pierwszy tydzień: [jedno zadanie, które najbardziej przesuwa cel]\n\nAI może rozpisać ten plan na tygodnie. Co jest celem i co odpuszczasz, wybierasz ty."
         },
         {
           "t": "Zamknij komputer o 15 i świętuj",

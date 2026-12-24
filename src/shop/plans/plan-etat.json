@@ -82,7 +82,14 @@
         {
           "t": "Wybierz jedną usługę na początek",
           "star": true,
-          "d": "Wypisz na szybko 5 rzeczy, które umiesz, i wybierz jedną, którą możesz zrobić dla klienta w dwa tygodnie po godzinach. Zapisz ją jednym zdaniem: co robisz i dla kogo. Resztę pomysłów odłóż na później."
+          "d": "Wypisz na szybko 5 rzeczy, które umiesz, i wybierz jedną, którą możesz zrobić dla klienta w dwa tygodnie po godzinach. Zapisz ją jednym zdaniem: co robisz i dla kogo. Resztę pomysłów odłóż na później.",
+          "steps": [
+            "Wypisz 5 rzeczy, które umiesz zrobić dla klienta",
+            "Skreśl te, których nie zrobisz w dwa tygodnie po godzinach",
+            "Wybierz jedną z pozostałych",
+            "Zapisz ją jednym zdaniem: co robisz i dla kogo"
+          ],
+          "tpl": "Wzór zdania:\nRobię [co konkretnie] dla [kto], żeby [jaki efekt].\n\nPrzykład:\nUkładam arkusze do rozliczeń dla małych biur rachunkowych, żeby zamykały miesiąc bez ręcznego przepisywania.\n\nSprawdzian przed wyborem:\n1. Czy zrobię to w dwa tygodnie po godzinach?\n2. Czy ktoś mnie już o to prosił?\n3. Czy znam z imienia choć jedną osobę, której to pomoże?"
         },
         {
           "t": "Spisz, co umiesz najlepiej",
@@ -90,7 +97,8 @@
         },
         {
           "t": "Komu to realnie pomaga",
-          "d": "Zapisz trzy typy osób lub firm, które mają problem rozwiązywany przez twoją usługę. Przy każdym dopisz jedno imię i nazwisko kogoś, kogo znasz. Jeśli nie znasz nikogo, to sygnał, żeby wybrać inną grupę."
+          "d": "Zapisz trzy typy osób lub firm, które mają problem rozwiązywany przez twoją usługę. Przy każdym dopisz jedno imię i nazwisko kogoś, kogo znasz. Jeśli nie znasz nikogo, to sygnał, żeby wybrać inną grupę.",
+          "tpl": "Tabela do wypełnienia:\nTyp osoby lub firmy | Jaki ma problem | Kogo znam (imię i nazwisko) | Skąd się znamy\n[typ 1] | [problem] | [osoba] | [praca, studia, znajomi]\n[typ 2] | [problem] | [osoba] | \n[typ 3] | [problem] | [osoba] | \n\nPusta trzecia kolumna przy którymś typie oznacza: wybierz inną grupę."
         }
       ]
     },
@@ -100,11 +108,20 @@
         {
           "t": "10 rozmów z możliwymi klientami",
           "star": true,
-          "d": "Umów 10 krótkich rozmów, po 15-20 minut, z ludźmi, którzy mogliby kupić twoją usługę. Nie sprzedajesz, tylko pytasz. Gotowe, gdy masz 10 notatek z rozmów, a nie 10 wysłanych zaproszeń."
+          "d": "Umów 10 krótkich rozmów, po 15-20 minut, z ludźmi, którzy mogliby kupić twoją usługę. Nie sprzedajesz, tylko pytasz. Gotowe, gdy masz 10 notatek z rozmów, a nie 10 wysłanych zaproszeń.",
+          "steps": [
+            "Wypisz 15 osób, które mogłyby kupić twoją usługę",
+            "Wyślij każdej prośbę o 15-20 minut rozmowy",
+            "Wpisz umówione terminy do kalendarza",
+            "Po każdej rozmowie zapisz notatkę jeszcze tego samego dnia",
+            "Policz notatki: gotowe, gdy jest ich 10"
+          ],
+          "tpl": "Cześć [imię],\nsprawdzam pomysł na usługę: [twoja usługa jednym zdaniem]. Niczego nie sprzedaję. Zbieram opinie ludzi, którzy znają temat od środka.\nZnajdziesz 15-20 minut na rozmowę w tym albo przyszłym tygodniu? Może być telefon albo wideo. Pasuje mi [dzień, godzina] albo [dzień, godzina].\nDzięki,\n[twoje imię]"
         },
         {
           "t": "Zapytaj, jak dziś to rozwiązują",
-          "d": "W każdej rozmowie zapytaj, co robią teraz z tym problemem: sami, przez kogoś, wcale. Dowiesz się, z czym naprawdę konkurujesz. Najczęściej jest to „robię to sam wieczorami”."
+          "d": "W każdej rozmowie zapytaj, co robią teraz z tym problemem: sami, przez kogoś, wcale. Dowiesz się, z czym naprawdę konkurujesz. Najczęściej jest to „robię to sam wieczorami”.",
+          "tpl": "Pytania do zadania w rozmowie:\n1. Kiedy ostatnio mieliście kłopot z [problem]? Jak to wyglądało?\n2. Kto się tym dziś zajmuje: ty, ktoś z zespołu, firma z zewnątrz?\n3. Ile czasu to zabiera w miesiącu?\n4. Co już próbowaliście i dlaczego to nie wystarczyło?\n5. Co by się zmieniło, gdyby ten kłopot zniknął?\n\nPo każdej odpowiedzi dopytaj: „Możesz podać przykład z ostatnich tygodni?”"
         },
         {
           "t": "Zapytaj, ile za to płacą",
@@ -116,7 +133,8 @@
         },
         {
           "t": "Poproś o kontakt do kolejnej osoby",
-          "d": "Na koniec każdej rozmowy zapytaj: „Kto jeszcze ma podobny kłopot?”. Poproś o imię i zgodę na powołanie się. Tak z 5 rozmów robi się 10 bez szukania obcych ludzi."
+          "d": "Na koniec każdej rozmowy zapytaj: „Kto jeszcze ma podobny kłopot?”. Poproś o imię i zgodę na powołanie się. Tak z 5 rozmów robi się 10 bez szukania obcych ludzi.",
+          "tpl": "Na koniec rozmowy:\n„Kto jeszcze ma podobny kłopot? Mogę się na ciebie powołać?”\n\nWiadomość do poleconej osoby:\nCześć [imię],\nkontakt do ciebie mam od [imię polecającego]. Sprawdzam pomysł na usługę dla [typ klienta] i rozmawiam z ludźmi, którzy znają [problem] z praktyki. Niczego nie sprzedaję.\nZnajdziesz 15 minut na telefon w tym tygodniu? Pasuje mi [dzień, godzina] albo [dzień, godzina].\n[twoje imię]"
         }
       ]
     },
@@ -126,11 +144,19 @@
         {
           "t": "Sprawdź swoją umowę o pracę",
           "star": true,
-          "d": "Przeczytaj całą umowę i regulamin pracy pod kątem dodatkowej działalności. Zaznacz fragmenty, których nie rozumiesz, i zapytaj o nie prawnika. Lepiej wiedzieć to teraz niż po pierwszej fakturze."
+          "d": "Przeczytaj całą umowę i regulamin pracy pod kątem dodatkowej działalności. Zaznacz fragmenty, których nie rozumiesz, i zapytaj o nie prawnika. Lepiej wiedzieć to teraz niż po pierwszej fakturze.",
+          "steps": [
+            "Znajdź umowę, aneksy i regulamin pracy",
+            "Przeczytaj całość i zaznacz zapisy o dodatkowej działalności",
+            "Wypisz fragmenty, których nie rozumiesz",
+            "Wyślij pytania prawnikowi i wpisz do kalendarza termin odpowiedzi"
+          ],
+          "tpl": "Pytania do prawnika (wyślij razem ze skanem umowy i regulaminu):\n1. Czy moja umowa albo regulamin pracy ogranicza dodatkową działalność po godzinach?\n2. Czy muszę poinformować pracodawcę albo uzyskać jego zgodę? W jakiej formie?\n3. Czy zapis „[wklej fragment]” obejmuje usługę: [twoja usługa]?\n4. Co z prawami do rzeczy, które tworzę po godzinach na własnym sprzęcie?\n5. Na co uważać przy pierwszym zleceniu, zanim założę firmę?"
         },
         {
           "t": "Zakaz konkurencji",
-          "d": "Sprawdź, czy masz w umowie albo w osobnym dokumencie zakaz konkurencji i co dokładnie obejmuje. Zapisz, których klientów i usług dotyczy. Wątpliwości rozstrzygnij z prawnikiem, nie z forum."
+          "d": "Sprawdź, czy masz w umowie albo w osobnym dokumencie zakaz konkurencji i co dokładnie obejmuje. Zapisz, których klientów i usług dotyczy. Wątpliwości rozstrzygnij z prawnikiem, nie z forum.",
+          "tpl": "Do sprawdzenia w dokumentach i do zadania prawnikowi:\n1. Czy zakaz jest w umowie, czy w osobnym dokumencie? Z jaką datą?\n2. Czy obowiązuje tylko w trakcie zatrudnienia, czy także po nim? Jak długo?\n3. Jak opisano działalność konkurencyjną: branża, usługi, klienci?\n4. Czy usługa [twoja usługa] dla [typ klienta] wchodzi w ten zakres?\n5. Czy mogę pracować dla obecnych klientów pracodawcy?\n6. Co grozi za naruszenie zakazu?"
         },
         {
           "t": "Okres wypowiedzenia",
@@ -144,11 +170,20 @@
         {
           "t": "Oferta na jednej stronie",
           "star": true,
-          "d": "Napisz jedną stronę: dla kogo, jaki problem, co dokładnie robisz, w jakim terminie i za ile. Użyj słów z rozmów, a cenę wpisz na razie roboczo. Gotowe, gdy możesz ją wysłać znajomemu jako PDF albo link bez tłumaczenia."
+          "d": "Napisz jedną stronę: dla kogo, jaki problem, co dokładnie robisz, w jakim terminie i za ile. Użyj słów z rozmów, a cenę wpisz na razie roboczo. Gotowe, gdy możesz ją wysłać znajomemu jako PDF albo link bez tłumaczenia.",
+          "steps": [
+            "Wybierz z notatek 3 zdania rozmówców, które się powtarzały",
+            "Wypełnij szkielet: dla kogo, problem, co robisz, termin, cena",
+            "Wpisz cenę roboczą",
+            "Przeczytaj na głos i skreśl wszystko, co wymaga tłumaczenia",
+            "Zapisz jako PDF albo link gotowy do wysłania"
+          ],
+          "tpl": "[Nazwa usługi: wynik, a nie czynność]\n\nDla kogo: [typ klienta i jego sytuacja]\n\nProblem: [zdanie z rozmów, ich słowami]\n\nCo robię:\n1. [element 1]\n2. [element 2]\n3. [element 3]\n\nCo dostajesz na koniec: [konkretna rzecz]\nTermin: [liczba dni] od startu\nCena: [kwota] zł\n\nJak zacząć: napisz na [e-mail] albo zadzwoń pod [telefon]. Odpowiadam tego samego dnia.\n\n[imię i nazwisko]"
         },
         {
           "t": "Cena testowa dla pierwszych 3 osób",
-          "d": "Ustal niższą cenę dla trzech pierwszych klientów w zamian za opinię i zgodę na opisanie efektu. Wpisz kwotę do oferty w miejsce roboczej i zaznacz, że dotyczy tylko trzech osób. Nie pracuj za darmo."
+          "d": "Ustal niższą cenę dla trzech pierwszych klientów w zamian za opinię i zgodę na opisanie efektu. Wpisz kwotę do oferty w miejsce roboczej i zaznacz, że dotyczy tylko trzech osób. Nie pracuj za darmo.",
+          "tpl": "Akapit do wklejenia w ofercie w miejsce ceny roboczej:\n\nCena dla pierwszych trzech klientów: [kwota testowa] zł. Później [kwota docelowa] zł.\nW zamian proszę o dwie rzeczy: krótką opinię po zakończeniu i zgodę na opisanie efektu.\nZakres i termin są takie same jak w pełnej cenie. Wolne miejsca: [liczba] z 3."
         },
         {
           "t": "Stałe godziny po pracy w kalendarzu",
@@ -160,7 +195,8 @@
         },
         {
           "t": "Powiedz o planie najbliższym",
-          "d": "Powiedz partnerowi albo rodzinie, co planujesz i ile wieczorów w tygodniu to zajmie. Ustalcie, które godziny są twoje na firmę. Łatwiej utrzymać rytm, gdy dom o nim wie."
+          "d": "Powiedz partnerowi albo rodzinie, co planujesz i ile wieczorów w tygodniu to zajmie. Ustalcie, które godziny są twoje na firmę. Łatwiej utrzymać rytm, gdy dom o nim wie.",
+          "tpl": "Plan rozmowy (15 minut, bez telefonów):\n1. „Chcę sprawdzić, czy da się zarabiać na [twoja usługa]. Na razie po godzinach, etatu nie ruszam.”\n2. „Potrzebuję na to [liczba] wieczorów w tygodniu przez kilka miesięcy. Myślę o [dni i godziny].”\n3. „Co ci w tym pasuje, a co nie? Które wieczory mają zostać nasze?”\n4. „Umówmy się, że za miesiąc sprawdzimy, czy ten układ działa.”\n\nPo rozmowie wpisz ustalone godziny do kalendarza."
         },
         {
           "t": "Jeden wolny dzień w tygodniu",
@@ -174,7 +210,14 @@
         {
           "t": "Napisz do 20 znajomych",
           "star": true,
-          "d": "Wyślij 20 osobnych wiadomości do ludzi, którzy cię znają: co teraz robisz, dla kogo i link do oferty. Pisz do każdego po imieniu, bez wysyłki zbiorczej. Gotowe, gdy poszło wszystkie 20."
+          "d": "Wyślij 20 osobnych wiadomości do ludzi, którzy cię znają: co teraz robisz, dla kogo i link do oferty. Pisz do każdego po imieniu, bez wysyłki zbiorczej. Gotowe, gdy poszło wszystkie 20.",
+          "steps": [
+            "Wypisz 20 imion z telefonu, LinkedIn i poprzednich prac",
+            "Dopisz przy każdym jedno osobiste zdanie na początek",
+            "Wyślij 20 wiadomości pojedynczo, każdą po imieniu",
+            "Odhacz wysłane na liście: gotowe przy 20"
+          ],
+          "tpl": "Cześć [imię],\n[jedno osobiste zdanie: nawiązanie do ostatniego kontaktu].\nPiszę, bo po godzinach robię [twoja usługa] dla [typ klienta]. Opis mieści się na jednej stronie: [link do oferty].\nNie namawiam. Jeśli znasz kogoś, kto się z tym męczy, prześlij mu ten link albo daj mi znać.\nDzięki,\n[twoje imię]"
         },
         {
           "t": "Poproś o polecenie",
@@ -182,11 +225,13 @@
         },
         {
           "t": "Post o tym, co robisz",
-          "d": "Opublikuj jeden post tam, gdzie masz najwięcej kontaktów: komu pomagasz, w czym i jak się z tobą skontaktować. Sprawdź wcześniej, czy umowa o pracę ci na to pozwala. Pięć zdań wystarczy."
+          "d": "Opublikuj jeden post tam, gdzie masz najwięcej kontaktów: komu pomagasz, w czym i jak się z tobą skontaktować. Sprawdź wcześniej, czy umowa o pracę ci na to pozwala. Pięć zdań wystarczy.",
+          "tpl": "Szkielet posta na pięć zdań:\n1. [Dla kogo]: jeśli [sytuacja klienta, jego słowami], to ten wpis jest dla ciebie.\n2. Od niedawna pomagam w tym po godzinach: [co robisz, jednym zdaniem].\n3. Na koniec dostajesz [konkretna rzecz] w [liczba dni].\n4. Biorę na początek trzy osoby.\n5. Napisz do mnie wiadomość albo na [e-mail], a odpowiem tego samego dnia."
         },
         {
           "t": "Odpowiedz każdemu tego samego dnia",
-          "d": "Na każdą odpowiedź i pytanie odpisz przed końcem dnia, choćby krótko, z propozycją terminu rozmowy. Szybka odpowiedź to na początku twoja największa przewaga nad większymi firmami."
+          "d": "Na każdą odpowiedź i pytanie odpisz przed końcem dnia, choćby krótko, z propozycją terminu rozmowy. Szybka odpowiedź to na początku twoja największa przewaga nad większymi firmami.",
+          "tpl": "Gdy ktoś pyta o szczegóły:\nDzięki za odpowiedź. Najłatwiej będzie to omówić w 15 minut przez telefon. Pasuje ci [dzień, godzina] albo [dzień, godzina]? Jeśli wolisz pisać, daj znać, co chcesz wiedzieć w pierwszej kolejności.\n\nGdy ktoś pisze, że to nie dla niego:\nJasne, dzięki, że dajesz znać. Gdyby temat wrócił u ciebie albo u kogoś znajomego, jestem pod tym adresem."
         }
       ]
     },
@@ -196,15 +241,24 @@
         {
           "t": "Weź pierwsze płatne zlecenie",
           "star": true,
-          "d": "Zaproponuj konkretnej osobie z rozmów albo z odpowiedzi zakres, termin i cenę testową. Poproś o decyzję do określonego dnia. Gotowe, gdy masz zgodę na piśmie, choćby w wiadomości."
+          "d": "Zaproponuj konkretnej osobie z rozmów albo z odpowiedzi zakres, termin i cenę testową. Poproś o decyzję do określonego dnia. Gotowe, gdy masz zgodę na piśmie, choćby w wiadomości.",
+          "steps": [
+            "Wybierz jedną osobę z rozmów albo z odpowiedzi",
+            "Wpisz do gotowca zakres, termin i cenę testową",
+            "Wyślij propozycję z dniem, do którego czekasz na decyzję",
+            "Zachowaj wiadomość ze zgodą jako potwierdzenie"
+          ],
+          "tpl": "Cześć [imię],\nwracam po naszej rozmowie o [problem]. Mogę to dla ciebie zrobić. Propozycja:\n\nZakres: [co dokładnie robię, 2-3 punkty]\nTermin: start [data], oddanie [data]\nCena: [kwota] zł (cena dla pierwszych trzech klientów)\n\nDaj znać do [dzień], czy wchodzisz. Wystarczy „tak” w odpowiedzi, a resztę ustalimy krótko przez telefon.\n[twoje imię]"
         },
         {
           "t": "Zaliczka na start",
-          "d": "Poproś o część kwoty przed rozpoczęciem pracy, na przykład 30-50%. Zaliczka pokazuje, że klient traktuje zlecenie poważnie. Sposób rozliczenia ustal wcześniej z księgową."
+          "d": "Poproś o część kwoty przed rozpoczęciem pracy, na przykład 30-50%. Zaliczka pokazuje, że klient traktuje zlecenie poważnie. Sposób rozliczenia ustal wcześniej z księgową.",
+          "tpl": "Do klienta:\nCieszę się, że zaczynamy. Pracuję tak: [procent]% kwoty, czyli [kwota] zł, przed startem, a reszta po oddaniu. Dane do przelewu: [numer konta], tytuł: [nazwa zlecenia]. Zaczynam w dniu wpływu, a termin oddania to [data].\n\nWcześniej zapytaj księgową:\n1. Jak rozliczyć zaliczkę przy umowie, którą wybieram?\n2. Jaki dokument wystawić klientowi i kiedy?"
         },
         {
           "t": "Umowa o dzieło lub zlecenie",
-          "d": "Spisz z klientem prostą umowę: zakres, termin, kwota, sposób zapłaty. Którą formę wybrać i jak ją rozliczyć bez firmy, zapytaj księgową lub prawnika. Nie zaczynaj pracy bez niczego na piśmie."
+          "d": "Spisz z klientem prostą umowę: zakres, termin, kwota, sposób zapłaty. Którą formę wybrać i jak ją rozliczyć bez firmy, zapytaj księgową lub prawnika. Nie zaczynaj pracy bez niczego na piśmie.",
+          "tpl": "Ustalenia do spisania z klientem, zanim trafią do umowy:\n1. Zakres: co dokładnie oddaję i czego zlecenie nie obejmuje.\n2. Termin: start [data], oddanie [data].\n3. Kwota: [kwota] zł, zaliczka [kwota] zł.\n4. Sposób i termin zapłaty.\n5. Poprawki: ile rund i w jakim czasie.\n\nPytania do księgowej lub prawnika:\n1. Umowa o dzieło czy zlecenie przy takim zakresie?\n2. Kto odprowadza podatek i składki, skoro mam etat?\n3. Co wpisać o prawach do efektu pracy?"
         }
       ]
     },
@@ -214,11 +268,19 @@
         {
           "t": "Oddaj w terminie",
           "star": true,
-          "d": "Dowieź zlecenie w umówionym dniu albo dzień wcześniej. Jeśli coś się sypie, napisz do klienta przed terminem, nie po. Pierwszy klient zapamięta termin lepiej niż szczegóły wykonania."
+          "d": "Dowieź zlecenie w umówionym dniu albo dzień wcześniej. Jeśli coś się sypie, napisz do klienta przed terminem, nie po. Pierwszy klient zapamięta termin lepiej niż szczegóły wykonania.",
+          "steps": [
+            "Ustaw w kalendarzu przypomnienie dwa dni przed terminem oddania",
+            "Sprawdź pracę z ustalonym zakresem punkt po punkcie",
+            "Jeśli coś się opóźnia, napisz do klienta przed terminem",
+            "Wyślij gotową pracę w umówionym dniu albo dzień wcześniej"
+          ],
+          "tpl": "Przy oddaniu:\nCześć [imię], w załączniku [co oddajesz], zgodnie z ustaleniami z [data]. Zrobione: [punkt 1], [punkt 2], [punkt 3]. Zerknij i daj znać do [dzień], czy coś poprawić. Uwagi zbierz proszę w jednej wiadomości.\n\nGdy termin jest zagrożony (wyślij przed terminem):\nCześć [imię], [co się stało, jedno zdanie]. Oddam [nowa data] zamiast [stara data]. Gotową część, czyli [co], wysyłam już dziś."
         },
         {
           "t": "Poproś o opinię",
-          "d": "W dniu oddania poproś o dwa, trzy zdania: co było problemem i co się zmieniło. Zapytaj o zgodę na publikację z imieniem. Im dłużej czekasz, tym rzadziej ją dostaniesz."
+          "d": "W dniu oddania poproś o dwa, trzy zdania: co było problemem i co się zmieniło. Zapytaj o zgodę na publikację z imieniem. Im dłużej czekasz, tym rzadziej ją dostaniesz.",
+          "tpl": "Cześć [imię],\ndzięki za współpracę. Mam prośbę o dwa, trzy zdania opinii. Wystarczy odpowiedzieć na te pytania:\n1. Z czym był kłopot, zanim zaczęliśmy?\n2. Co się zmieniło po [co zrobione]?\n3. Komu polecisz taką usługę?\n\nCzy mogę opublikować odpowiedź z twoim imieniem i nazwiskiem? Jeśli wolisz samo imię albo bez podpisu, też w porządku.\n[twoje imię]"
         },
         {
           "t": "Spisz, ile godzin to trwało",
@@ -240,11 +302,19 @@
         {
           "t": "Drugi i trzeci klient",
           "star": true,
-          "d": "Wróć do osób z rozmów i poleceń i zaproponuj dwie kolejne realizacje na tych samych zasadach. Celem jest sprawdzenie, czy pierwsze zlecenie nie było przypadkiem. Gotowe, gdy masz dwie zgody."
+          "d": "Wróć do osób z rozmów i poleceń i zaproponuj dwie kolejne realizacje na tych samych zasadach. Celem jest sprawdzenie, czy pierwsze zlecenie nie było przypadkiem. Gotowe, gdy masz dwie zgody.",
+          "steps": [
+            "Wypisz osoby z rozmów i poleceń, które nie dostały jeszcze propozycji",
+            "Wyślij każdej propozycję z zakresem, terminem i ceną",
+            "Przypomnij się po trzech dniach osobom bez odpowiedzi",
+            "Zachowaj dwie zgody na piśmie"
+          ],
+          "tpl": "Cześć [imię],\nrozmawialiśmy [kiedy] o [problem]. Mam już za sobą pierwszą realizację: [co zrobione, jedno zdanie].\nW [miesiąc] mam czas na dwie kolejne, na tych samych zasadach: [zakres], [liczba dni], [kwota] zł.\nCzy temat jest u ciebie dalej aktualny? Jeśli tak, zadzwonię [dzień] i ustalimy szczegóły.\n[twoje imię]"
         },
         {
           "t": "Podnieś cenę",
-          "d": "Przy trzecim kliencie podaj cenę wyższą od testowej, opartą na policzonej stawce za godzinę. Powiedz ją spokojnie i poczekaj na odpowiedź. Jeśli nikt nie mrugnie, była za niska."
+          "d": "Przy trzecim kliencie podaj cenę wyższą od testowej, opartą na policzonej stawce za godzinę. Powiedz ją spokojnie i poczekaj na odpowiedź. Jeśli nikt nie mrugnie, była za niska.",
+          "tpl": "Kwestia do powiedzenia na głos:\n„Za taki zakres biorę [nowa kwota] zł. Obejmuje to [zakres] w [liczba dni].”\nPotem cisza. Nie tłumacz ceny, poczekaj na odpowiedź.\n\nGdy usłyszysz „drogo”:\n„Rozumiem. Co z tego zakresu jest dla ciebie najważniejsze? Mogę zmniejszyć zakres, a stawka zostaje.”\n\nGdy usłyszysz „dobrze”:\n„Dziękuję. Dziś wyślę podsumowanie na piśmie i zaczynamy [data].”"
         }
       ]
     },
@@ -254,7 +324,14 @@
         {
           "t": "Policz swoje miesięczne minimum",
           "star": true,
-          "d": "Otwórz wyciąg z ostatniego miesiąca i zsumuj wszystko, co musisz zapłacić, żeby normalnie żyć. Zapisz jedną kwotę. To liczba, którą firma musi kiedyś pokryć. W kolejnych dniach ją doprecyzujesz, a zależą od niej trzy następne tygodnie."
+          "d": "Otwórz wyciąg z ostatniego miesiąca i zsumuj wszystko, co musisz zapłacić, żeby normalnie żyć. Zapisz jedną kwotę. To liczba, którą firma musi kiedyś pokryć. W kolejnych dniach ją doprecyzujesz, a zależą od niej trzy następne tygodnie.",
+          "steps": [
+            "Pobierz wyciąg z konta za ostatni miesiąc",
+            "Zaznacz wydatki, bez których nie da się normalnie żyć",
+            "Zsumuj zaznaczone pozycje",
+            "Zapisz jedną kwotę w notatce do planu"
+          ],
+          "tpl": "Tabela (arkusz albo kartka):\nKategoria | Kwota miesięcznie\nMieszkanie | [kwota]\nRachunki i media | [kwota]\nJedzenie | [kwota]\nTransport | [kwota]\nRaty i karty | [kwota]\nTelefon, internet, abonamenty | [kwota]\nZdrowie, dzieci, inne konieczne | [kwota]\n\nRAZEM, czyli moje miesięczne minimum: [kwota] zł\nPoliczone dnia: [data]"
         },
         {
           "t": "Spisz stałe wydatki",
@@ -266,11 +343,13 @@
         },
         {
           "t": "Dolicz składki i podatki",
-          "d": "Zapytaj księgową albo użyj oficjalnego kalkulatora, ile wyniosą składki i podatki przy twoim przewidywanym przychodzie. Dolicz tę kwotę do minimum. Etatowa pensja „na rękę” to nie to samo co przychód firmy."
+          "d": "Zapytaj księgową albo użyj oficjalnego kalkulatora, ile wyniosą składki i podatki przy twoim przewidywanym przychodzie. Dolicz tę kwotę do minimum. Etatowa pensja „na rękę” to nie to samo co przychód firmy.",
+          "tpl": "Dzień dobry,\nplanuję przejście z etatu na własną działalność i liczę, ile muszę zarabiać. Proszę o pomoc w oszacowaniu:\n1. Ile wyniosą składki i podatki przy przychodzie około [kwota] zł miesięcznie i kosztach około [kwota] zł?\n2. Ile z tego zostaje mi na rękę?\n3. Jak zmienią się te kwoty po pierwszych miesiącach działalności?\n4. Jakie stałe koszty firmy doliczyć poza składkami?\nCzy możemy to omówić w [termin]?\n[imię i nazwisko]"
         },
         {
           "t": "Porozmawiaj o liczbach w domu",
-          "d": "Usiądź z partnerem albo bliską osobą i pokaż minimum, wydatki i plan. Ustalcie, na co się oboje zgadzacie, jeśli pierwsze miesiące będą słabsze. Jedna rozmowa, około godziny."
+          "d": "Usiądź z partnerem albo bliską osobą i pokaż minimum, wydatki i plan. Ustalcie, na co się oboje zgadzacie, jeśli pierwsze miesiące będą słabsze. Jedna rozmowa, około godziny.",
+          "tpl": "Kolejność rozmowy:\n1. Pokaż tabelę: „Tyle potrzebujemy miesięcznie, żeby normalnie żyć: [kwota] zł.”\n2. Pokaż cięcia: „Z tych trzech rzeczy chcę zrezygnować na czas przejścia. Co ty na to?”\n3. Pokaż plan: „Odchodzę dopiero, gdy na osobnym koncie będzie [kwota] zł, a firma zacznie zarabiać.”\n4. Zapytaj: „Czego się w tym najbardziej obawiasz?”\n5. Ustalcie: „Jeśli przez [liczba] miesięcy będzie słabiej, robimy tak: [ustalenie].”\n\nZapisz ustalenia w dwóch zdaniach jeszcze tego wieczoru."
         }
       ]
     },
@@ -280,7 +359,14 @@
         {
           "t": "Osobne konto na poduszkę",
           "star": true,
-          "d": "Otwórz osobne konto albo konto oszczędnościowe tylko na poduszkę i nazwij je tak. Nie podpinaj do niego karty. Pieniądze, których nie widać na co dzień, trudniej wydać."
+          "d": "Otwórz osobne konto albo konto oszczędnościowe tylko na poduszkę i nazwij je tak. Nie podpinaj do niego karty. Pieniądze, których nie widać na co dzień, trudniej wydać.",
+          "steps": [
+            "Wybierz bank i rodzaj konta: osobne albo oszczędnościowe",
+            "Otwórz konto przez internet albo w aplikacji",
+            "Nazwij je „Poduszka”",
+            "Upewnij się, że nie ma do niego podpiętej karty"
+          ],
+          "tpl": "Zasady konta „Poduszka” (wklej do notatki do planu):\n1. Wpłaty: stały przelew w dniu wypłaty i cały dochód z firmy.\n2. Wypłaty: dopiero po odejściu z etatu. Wyjątek to nagła sytuacja: [jaka dokładnie].\n3. Bez karty i bez płatności z tego konta.\n4. Stan sprawdzam raz w tygodniu, w [dzień i godzina].\n\nKonto otwarte dnia: [data]. Stan na start: [kwota] zł."
         },
         {
           "t": "Stały przelew w dniu wypłaty",
@@ -298,7 +384,15 @@
         {
           "t": "Cel: 6 miesięcy życia",
           "star": true,
-          "d": "Pomnóż miesięczne minimum przez sześć i zapisz tę kwotę jako cel poduszki. Policz, kiedy ją osiągniesz przy obecnym tempie odkładania. Jeśli data jest za daleko, zmień kwotę przelewu albo wydatki."
+          "d": "Pomnóż miesięczne minimum przez sześć i zapisz tę kwotę jako cel poduszki. Policz, kiedy ją osiągniesz przy obecnym tempie odkładania. Jeśli data jest za daleko, zmień kwotę przelewu albo wydatki.",
+          "steps": [
+            "Pomnóż miesięczne minimum przez sześć",
+            "Zapisz wynik jako cel poduszki",
+            "Podziel brakującą kwotę przez to, co odkładasz miesięcznie",
+            "Zapisz miesiąc, w którym osiągniesz cel",
+            "Jeśli to za późno, zmień kwotę przelewu albo wydatki"
+          ],
+          "tpl": "Rachunek do wypełnienia:\nMiesięczne minimum ze składkami: [kwota] zł\nCel poduszki, czyli minimum x 6: [kwota] zł\nNa koncie poduszki dziś: [kwota] zł\nBrakuje: [kwota] zł\nOdkładam miesięcznie (stały przelew i średni dochód z firmy): [kwota] zł\nMiesięcy do celu, czyli brakuje / odkładam: [liczba]\nCel osiągnę w: [miesiąc i rok]\n\nJeśli to za późno, zmieniam: [kwota przelewu albo konkretny wydatek]"
         },
         {
           "t": "Spłać najdroższe raty",
@@ -310,7 +404,8 @@
         },
         {
           "t": "Sprawdzaj stan konta raz w tygodniu",
-          "d": "Ustaw w kalendarzu 10 minut raz w tygodniu, o stałej porze. Zapisz stan poduszki i przychód z firmy w jednej tabeli. Po miesiącu widzisz trend, a nie wrażenie."
+          "d": "Ustaw w kalendarzu 10 minut raz w tygodniu, o stałej porze. Zapisz stan poduszki i przychód z firmy w jednej tabeli. Po miesiącu widzisz trend, a nie wrażenie.",
+          "tpl": "Nagłówki tabeli:\nData | Stan poduszki | Zmiana od zeszłego tygodnia | Przychód z firmy w tym miesiącu | Brakuje do celu | Uwagi\n\nPrzykładowy wiersz:\n[data] | [kwota] zł | +[kwota] zł | [kwota] zł | [kwota] zł | [np. wpłynęła zaliczka od klienta]\n\nPrzypomnienie w kalendarzu: „Stan poduszki, 10 minut”, co tydzień w [dzień] o [godzina]."
         }
       ]
     },
@@ -320,7 +415,14 @@
         {
           "t": "Policz próg odejścia",
           "star": true,
-          "d": "Zapisz dwie liczby: ile ma być na koncie poduszki i ile firma ma zarabiać miesięcznie, żeby złożyć wypowiedzenie. To twój próg. Decyzja opiera się wtedy na liczbach, a nie na gorszym dniu w pracy."
+          "d": "Zapisz dwie liczby: ile ma być na koncie poduszki i ile firma ma zarabiać miesięcznie, żeby złożyć wypowiedzenie. To twój próg. Decyzja opiera się wtedy na liczbach, a nie na gorszym dniu w pracy.",
+          "steps": [
+            "Otwórz notatki: minimum, cel poduszki, dotychczasowe przychody",
+            "Zapisz liczbę 1: ile ma być na koncie poduszki",
+            "Zapisz liczbę 2: ile firma ma zarabiać miesięcznie",
+            "Połącz obie w jedno zdanie i dodaj je do notatki do planu"
+          ],
+          "tpl": "Mój próg odejścia:\nSkładam wypowiedzenie, gdy na koncie poduszki jest co najmniej [kwota] zł, a firma zarabia co najmniej [kwota] zł miesięcznie.\n\nSkąd te liczby:\nMinimum miesięczne ze składkami: [kwota] zł\nCel poduszki: [kwota] zł\nŚredni miesięczny przychód z firmy do tej pory: [kwota] zł\n\nStan na dziś: poduszka [kwota] zł, przychód [kwota] zł.\nDo progu brakuje: [kwota] zł na koncie i [kwota] zł przychodu miesięcznie."
         },
         {
           "t": "Ile zleceń daje minimum",
@@ -332,15 +434,18 @@
         },
         {
           "t": "Spisz plan B",
-          "d": "Napisz, co zrobisz, jeśli po pół roku na swoim przychód będzie poniżej minimum: powrót na etat, praca na część etatu, zlecenia dla byłego pracodawcy. Plan B na papierze zmniejsza strach."
+          "d": "Napisz, co zrobisz, jeśli po pół roku na swoim przychód będzie poniżej minimum: powrót na etat, praca na część etatu, zlecenia dla byłego pracodawcy. Plan B na papierze zmniejsza strach.",
+          "tpl": "Plan B (pół strony):\nUruchamiam go, gdy: przez [liczba] miesięcy z rzędu przychód jest poniżej [kwota] zł albo poduszka spada poniżej [kwota] zł.\n\nCo wtedy robię, w tej kolejności:\n1. [np. zlecenia dla byłego pracodawcy]: do kogo piszę, [imię].\n2. [np. praca na część etatu]: gdzie szukam, [miejsca].\n3. [np. powrót na etat]: aktualne CV leży w [gdzie].\n\nCzego nie ruszam: [np. oszczędności na inny cel].\nSprawdzam te warunki: pierwszego dnia każdego miesiąca."
         },
         {
           "t": "Sprawdź ubezpieczenie",
-          "d": "Sprawdź, co po odejściu stanie się z twoim ubezpieczeniem zdrowotnym, pakietem medycznym i polisą z pracy. Zapytaj w kadrach i u księgowej. Zapisz, co trzeba załatwić na własną rękę i ile to kosztuje."
+          "d": "Sprawdź, co po odejściu stanie się z twoim ubezpieczeniem zdrowotnym, pakietem medycznym i polisą z pracy. Zapytaj w kadrach i u księgowej. Zapisz, co trzeba załatwić na własną rękę i ile to kosztuje.",
+          "tpl": "Pytania do kadr:\n1. Do kiedy po ostatnim dniu pracy działa mój pakiet medyczny i czy mogę go kontynuować prywatnie? Za ile?\n2. Co stanie się z polisą grupową i czy mogę ją przejąć?\n3. Jakie inne świadczenia kończą się z dniem odejścia?\n\nPytania do księgowej:\n1. Jak będzie wyglądało moje ubezpieczenie zdrowotne po założeniu firmy?\n2. Co z ubezpieczeniem bliskich, którzy są dziś zgłoszeni przy mnie?\n3. Czy jest przerwa między etatem a firmą, o którą muszę zadbać?"
         },
         {
           "t": "Zapisz, co musi być prawdą, żeby odejść",
-          "d": "Wypisz trzy do pięciu warunków, na przykład: poduszka na 6 miesięcy, trzech klientów naraz, jedna umowa miesięczna. Powieś tę listę w widocznym miejscu. Odhaczasz warunki, a nie nastroje."
+          "d": "Wypisz trzy do pięciu warunków, na przykład: poduszka na 6 miesięcy, trzech klientów naraz, jedna umowa miesięczna. Powieś tę listę w widocznym miejscu. Odhaczasz warunki, a nie nastroje.",
+          "tpl": "Odchodzę z etatu, gdy wszystko poniżej jest prawdą:\n[ ] Na koncie poduszki jest [kwota] zł.\n[ ] Firma zarabia [kwota] zł miesięcznie.\n[ ] Mam [liczba] klientów naraz.\n[ ] Mam co najmniej jedną umowę miesięczną.\n[ ] [własny warunek, np. zgoda w domu, sprawdzona umowa o pracę]\n\nData, w której porównuję listę z liczbami: [data z kalendarza]\nDo tego dnia nie wracam do tematu odejścia."
         }
       ]
     },
@@ -350,7 +455,14 @@
         {
           "t": "Prowadź 3 klientów równolegle",
           "star": true,
-          "d": "Doprowadź do sytuacji, w której w tym samym czasie obsługujesz trzy zlecenia. Sprawdzasz, czy dajesz radę z terminami obok etatu. Jeśli się nie mieścisz, to wskazówka, co uprościć w usłudze."
+          "d": "Doprowadź do sytuacji, w której w tym samym czasie obsługujesz trzy zlecenia. Sprawdzasz, czy dajesz radę z terminami obok etatu. Jeśli się nie mieścisz, to wskazówka, co uprościć w usłudze.",
+          "steps": [
+            "Wypisz bieżące zlecenia z terminami oddania",
+            "Jeśli jest ich mniej niż trzy, wyślij propozycję kolejnym osobom",
+            "Rozpisz godziny tygodnia na każdego klienta",
+            "Po tygodniu zapisz, co się nie zmieściło i co uprościsz"
+          ],
+          "tpl": "Tabela trzech zleceń:\nKlient | Zakres | Termin oddania | Godzin w tym tygodniu | Następny krok | Na co czekam od klienta\n[klient 1] | [zakres] | [data] | [liczba] | [krok] | [co]\n[klient 2] | [zakres] | [data] | [liczba] | [krok] | [co]\n[klient 3] | [zakres] | [data] | [liczba] | [krok] | [co]\n\nPodsumowanie w niedzielę:\nGodzin łącznie: [liczba] z [liczba dostępnych]\nCo się nie zmieściło: [co]\nCo uproszczę w usłudze: [co]"
         },
         {
           "t": "Stały dzień na sprzedaż",
@@ -358,7 +470,8 @@
         },
         {
           "t": "Szablon oferty",
-          "d": "Zrób z dotychczasowych ofert jeden wzór, w którym zmieniasz tylko nazwę klienta, zakres i termin. Wysłanie oferty powinno zajmować 15 minut, nie cały wieczór."
+          "d": "Zrób z dotychczasowych ofert jeden wzór, w którym zmieniasz tylko nazwę klienta, zakres i termin. Wysłanie oferty powinno zajmować 15 minut, nie cały wieczór.",
+          "tpl": "Cześć [imię],\ndziękuję za rozmowę. Zgodnie z ustaleniami przesyłam ofertę.\n\nSytuacja: [problem słowami klienta]\nCo zrobię: [zakres w trzech punktach]\nCzego oferta nie obejmuje: [co]\nTermin: od [data startu] do [data oddania]\nCena: [kwota] zł, płatność: [warunki]\nCo mówi poprzedni klient: „[zdanie z opinii]”\n\nOferta jest ważna do [data]. Jeśli pasuje, odpisz „tak”, a wyślę umowę i listę rzeczy potrzebnych na start.\n[imię i nazwisko]"
         }
       ]
     },
@@ -368,15 +481,24 @@
         {
           "t": "Prosty proces realizacji",
           "star": true,
-          "d": "Spisz kroki zlecenia od pierwszej rozmowy do zapłaty, w punktach, na jednej stronie. Przejdź według nich jedno bieżące zlecenie i popraw to, co nie pasuje. Odtąd każde robisz tak samo."
+          "d": "Spisz kroki zlecenia od pierwszej rozmowy do zapłaty, w punktach, na jednej stronie. Przejdź według nich jedno bieżące zlecenie i popraw to, co nie pasuje. Odtąd każde robisz tak samo.",
+          "steps": [
+            "Wypisz z pamięci kroki ostatniego zlecenia, od rozmowy do zapłaty",
+            "Ułóż je w punktach na jednej stronie",
+            "Przejdź według listy jedno bieżące zlecenie",
+            "Popraw kroki, które nie pasowały, i zapisz wersję do używania"
+          ],
+          "tpl": "Proces zlecenia (podmień na swoje):\n1. Pierwsza rozmowa: problem, zakres, termin. Notatka tego samego dnia.\n2. Oferta: wysyłam w ciągu [liczba] dni.\n3. Zgoda na piśmie i umowa.\n4. Zaliczka [procent]% i lista rzeczy na start.\n5. Praca: [etap 1], [etap 2], [etap 3].\n6. Wiadomość o postępie w połowie terminu.\n7. Oddanie z krótkim raportem.\n8. Poprawki: jedna lista uwag, do [liczba] dni.\n9. Rozliczenie i zapłata w [liczba] dni.\n10. Prośba o opinię i polecenie."
         },
         {
           "t": "Checklista na start",
-          "d": "Zrób listę rzeczy, których potrzebujesz od klienta przed startem: dostępy, materiały, osoba do kontaktu, termin. Wysyłaj ją zaraz po zgodzie. Oszczędza tydzień dopytywania."
+          "d": "Zrób listę rzeczy, których potrzebujesz od klienta przed startem: dostępy, materiały, osoba do kontaktu, termin. Wysyłaj ją zaraz po zgodzie. Oszczędza tydzień dopytywania.",
+          "tpl": "Cześć [imię],\ncieszę się, że zaczynamy. Żeby ruszyć [data startu], potrzebuję od ciebie do [data]:\n1. Dostępy: [do czego]\n2. Materiały: [pliki, teksty, dane]\n3. Osoba do kontaktu: imię, e-mail, telefon\n4. Termin, który jest dla was nieprzekraczalny: [jeśli jest]\n5. [coś specyficznego dla twojej usługi]\n\nJeśli czegoś nie masz pod ręką, napisz, czego brakuje, i ustalimy, jak to obejść.\n[twoje imię]"
         },
         {
           "t": "Raport dla klienta",
-          "d": "Przygotuj krótki wzór podsumowania: co zrobione, jaki efekt, co dalej. Wysyłaj go przy oddaniu każdego zlecenia. Klient, który widzi efekt na piśmie, chętniej wraca i poleca."
+          "d": "Przygotuj krótki wzór podsumowania: co zrobione, jaki efekt, co dalej. Wysyłaj go przy oddaniu każdego zlecenia. Klient, który widzi efekt na piśmie, chętniej wraca i poleca.",
+          "tpl": "Podsumowanie zlecenia: [nazwa]\nDla: [klient] | Data: [data]\n\nCo było do zrobienia: [cel jednym zdaniem]\n\nCo zrobione:\n1. [rzecz 1]\n2. [rzecz 2]\n3. [rzecz 3]\n\nEfekt: [co się zmieniło, najlepiej liczbą albo konkretem]\n\nCo dalej:\n[co klient robi po swojej stronie]\n[co proponuję jako następny krok]\n\nPytania i uwagi: [e-mail], odpowiadam tego samego dnia."
         },
         {
           "t": "Szablon umowy",
@@ -394,7 +516,14 @@
         {
           "t": "Pierwsza umowa miesięczna",
           "star": true,
-          "d": "Zaproponuj jednemu z dotychczasowych klientów stałą współpracę: określony zakres co miesiąc za stałą kwotę. Wybierz tego, u którego praca się powtarza. Gotowe, gdy macie to ustalone na piśmie."
+          "d": "Zaproponuj jednemu z dotychczasowych klientów stałą współpracę: określony zakres co miesiąc za stałą kwotę. Wybierz tego, u którego praca się powtarza. Gotowe, gdy macie to ustalone na piśmie.",
+          "steps": [
+            "Wybierz klienta, u którego praca się powtarza",
+            "Spisz zakres miesięczny i stałą kwotę",
+            "Wyślij propozycję i umów krótką rozmowę",
+            "Potwierdź ustalenia na piśmie"
+          ],
+          "tpl": "Cześć [imię],\nw ostatnich miesiącach robiliśmy razem [co] i widzę, że [co się powtarza] wraca regularnie. Proponuję stałą współpracę zamiast osobnych zleceń.\n\nCo miesiąc: [zakres, 2-4 punkty]\nLimit: [liczba godzin albo zadań]\nKwota: [kwota] zł miesięcznie, płatne do [dzień] dnia miesiąca\nStart: [data]. Na początek trzy miesiące, potem decydujemy, co dalej.\n\nMasz 20 minut w tym tygodniu, żeby to omówić? Pasuje mi [termin] albo [termin].\n[twoje imię]"
         },
         {
           "t": "Jeden kanał z zapytaniami",
@@ -402,7 +531,8 @@
         },
         {
           "t": "Poproś o polecenia",
-          "d": "Napisz do każdego klienta, z którym praca jest zakończona, z prośbą o wskazanie jednej osoby, której możesz pomóc. Podaj gotowe zdanie do przekazania dalej. Zadowolony klient rzadko poleca sam z siebie."
+          "d": "Napisz do każdego klienta, z którym praca jest zakończona, z prośbą o wskazanie jednej osoby, której możesz pomóc. Podaj gotowe zdanie do przekazania dalej. Zadowolony klient rzadko poleca sam z siebie.",
+          "tpl": "Cześć [imię],\nminęło trochę czasu od [zlecenie]. Mam nadzieję, że [efekt] dalej działa.\nMam prośbę: czy znasz jedną osobę, która ma podobny kłopot z [problem]? Jeśli tak, prześlij jej proszę te dwa zdania:\n\n„[Twoje imię i nazwisko] robi [usługa] dla [typ klienta]. U mnie zajęło to [liczba dni] i mogę polecić. Kontakt: [e-mail].”\n\nDzięki, to dla mnie teraz duża pomoc.\n[twoje imię]"
         },
         {
           "t": "Podnieś cenę dla nowych",
@@ -416,11 +546,19 @@
         {
           "t": "Przychód z firmy = połowa pensji",
           "star": true,
-          "d": "Sprawdź w tabeli, czy miesięczny przychód z firmy doszedł do połowy twojej pensji z etatu. Jeśli nie, policz, ilu zleceń brakuje, i przeznacz na to dzień sprzedaży. To jeden z warunków progu."
+          "d": "Sprawdź w tabeli, czy miesięczny przychód z firmy doszedł do połowy twojej pensji z etatu. Jeśli nie, policz, ilu zleceń brakuje, i przeznacz na to dzień sprzedaży. To jeden z warunków progu.",
+          "steps": [
+            "Zsumuj w tabeli przychód z firmy z ostatniego miesiąca",
+            "Porównaj go z połową pensji z etatu",
+            "Jeśli brakuje, policz, ile to zleceń",
+            "Wpisz na dzień sprzedaży konkretne osoby i oferty"
+          ],
+          "tpl": "Sprawdzian miesiąca:\nPensja z etatu: [kwota] zł\nPołowa pensji: [kwota] zł\nPrzychód z firmy w [miesiąc]: [kwota] zł\nRóżnica: [kwota] zł\nŚrednia kwota zlecenia: [kwota] zł\nBrakuje zleceń, czyli różnica / średnia kwota: [liczba]\n\nNa najbliższy dzień sprzedaży:\nPiszę do: [imię], [imię], [imię]\nWracam do ofert bez odpowiedzi: [klient], [klient]\nProszę o polecenie: [klient]"
         },
         {
           "t": "Trzy miesiące z rzędu",
-          "d": "Zaznacz w tabeli miesiące, w których firma przekroczyła połowę pensji. Jeden dobry miesiąc to przypadek, trzy z rzędu to wzór. Jeśli seria się przerwie, zapisz dlaczego."
+          "d": "Zaznacz w tabeli miesiące, w których firma przekroczyła połowę pensji. Jeden dobry miesiąc to przypadek, trzy z rzędu to wzór. Jeśli seria się przerwie, zapisz dlaczego.",
+          "tpl": "Dodatkowe kolumny w tabeli:\nMiesiąc | Przychód z firmy | Połowa pensji | Przekroczona? (tak/nie) | Który miesiąc z rzędu | Jeśli nie: dlaczego\n\nPrzykładowe powody do wpisania w ostatniej kolumnie:\n„Jedno zlecenie przesunęło się na kolejny miesiąc”\n„Dwa tygodnie bez dnia sprzedaży”\n„Klient zapłacił po terminie”"
         }
       ]
     },
@@ -430,11 +568,18 @@
         {
           "t": "Wybierz formę działalności",
           "star": true,
-          "d": "Zacznij od umówienia na ten tydzień rozmowy z księgową i spisz pytania o formę działalności i opodatkowanie. Po rozmowie zapisz wybór i powód. Decyzję podejmujesz ty, ale na podstawie jej wyliczeń, nie artykułów z sieci."
+          "d": "Zacznij od umówienia na ten tydzień rozmowy z księgową i spisz pytania o formę działalności i opodatkowanie. Po rozmowie zapisz wybór i powód. Decyzję podejmujesz ty, ale na podstawie jej wyliczeń, nie artykułów z sieci.",
+          "steps": [
+            "Umów rozmowę z księgową na ten tydzień",
+            "Wyślij jej wcześniej pytania o formę działalności i opodatkowanie",
+            "Po rozmowie zapisz wybraną formę i powód w dwóch zdaniach"
+          ],
+          "tpl": "Dzień dobry,\nw [miesiąc] planuję odejść z etatu i zacząć działalność: [twoja usługa] dla [typ klienta]. Chcę umówić rozmowę w tym tygodniu, najlepiej [dzień, godzina]. Pytania wysyłam wcześniej:\n1. Jakie formy działalności wchodzą w grę w mojej sytuacji i czym się dla mnie różnią?\n2. Jakie formy opodatkowania mam do wyboru i jak wypadają przy moich liczbach?\n3. Do kiedy i gdzie zgłaszam wybór? Kiedy można go zmienić?\n4. Co zmienia to, że część zleceń może pochodzić od byłego pracodawcy?\n[imię i nazwisko]"
         },
         {
           "t": "Rozmowa z księgową",
-          "d": "Na umówioną godzinę z księgową przynieś liczby: przewidywany przychód, koszty, typ klientów. Zapytaj o formy działalności, podatki, składki i terminy. Spisz odpowiedzi tego samego dnia."
+          "d": "Na umówioną godzinę z księgową przynieś liczby: przewidywany przychód, koszty, typ klientów. Zapytaj o formy działalności, podatki, składki i terminy. Spisz odpowiedzi tego samego dnia.",
+          "tpl": "Kartka na rozmowę:\nPrzewidywany przychód miesięczny: [kwota] zł\nKoszty miesięczne: [kwota] zł, głównie [co]\nKlienci: [firmy / osoby prywatne / zagranica]\nLiczba faktur w miesiącu: około [liczba]\nPlanowana data startu: [data]\n\nNotatka po rozmowie:\nForma działalności: [co ustalono]\nPodatki: [co ustalono]\nSkładki: [kwota i od kiedy]\nTerminy, których pilnuję: [daty]\nDo załatwienia przed rejestracją: [lista]"
         },
         {
           "t": "Konto firmowe",
@@ -456,15 +601,25 @@
         {
           "t": "Ustal datę odejścia",
           "star": true,
-          "d": "Porównaj liczby z progiem i warunkami z tygodnia 12. Jeśli są spełnione, wybierz dzień złożenia wypowiedzenia i policz, kiedy kończy się okres wypowiedzenia. Wpisz obie daty do kalendarza."
+          "d": "Porównaj liczby z progiem i warunkami z tygodnia 12. Jeśli są spełnione, wybierz dzień złożenia wypowiedzenia i policz, kiedy kończy się okres wypowiedzenia. Wpisz obie daty do kalendarza.",
+          "steps": [
+            "Porównaj stan poduszki i przychód z progiem",
+            "Odhacz spełnione warunki z listy z tygodnia 12",
+            "Jeśli wszystkie są spełnione, wybierz dzień złożenia wypowiedzenia",
+            "Policz ostatni dzień pracy według okresu wypowiedzenia",
+            "Wpisz obie daty do kalendarza"
+          ],
+          "tpl": "Karta decyzji:\nPróg: poduszka [kwota] zł, przychód [kwota] zł miesięcznie\nStan na dziś: poduszka [kwota] zł, przychód [kwota] zł\n\nWarunki z tygodnia 12:\n[ ] [warunek 1]\n[ ] [warunek 2]\n[ ] [warunek 3]\n\nJeśli wszystkie spełnione:\nDzień złożenia wypowiedzenia: [data]\nOkres wypowiedzenia: [długość]\nOstatni dzień pracy: [data]\n\nJeśli nie:\nBrakuje: [czego]\nNastępne sprawdzenie: [data]\nDo tego dnia robię jedno: [działanie]"
         },
         {
           "t": "Rozmowa z szefem",
-          "d": "Przygotuj się do rozmowy: co powiesz, kiedy odchodzisz, jak przekażesz obowiązki. Powiedz szefowi osobiście, zanim dowie się od kogoś innego. Krótko, rzeczowo i bez tłumaczenia się."
+          "d": "Przygotuj się do rozmowy: co powiesz, kiedy odchodzisz, jak przekażesz obowiązki. Powiedz szefowi osobiście, zanim dowie się od kogoś innego. Krótko, rzeczowo i bez tłumaczenia się.",
+          "tpl": "Skrypt rozmowy (10 minut, w cztery oczy):\n1. „Chcę ci powiedzieć osobiście, zanim trafi to na papier: odchodzę z firmy. Wypowiedzenie złożę [data].”\n2. „To przemyślana decyzja. Zakładam własną działalność.”\n3. „Mój ostatni dzień wypada [data]. Do tego czasu chcę porządnie przekazać [projekty, obowiązki].”\n4. „Przygotuję dokument z zadaniami i dostępami. Komu mam go przekazać?”\n5. „Dziękuję za [konkretna rzecz]. Jak chcesz poinformować zespół?”"
         },
         {
           "t": "Zapytaj: etat jako pierwszy klient?",
-          "d": "Rozważ, czy pracodawca mógłby zlecać ci część pracy jako firmie, i zapytaj o to w rozmowie. Wcześniej sprawdź z księgową, jak wpływa to na ulgi i podatki. Czasem to najprostszy stały klient."
+          "d": "Rozważ, czy pracodawca mógłby zlecać ci część pracy jako firmie, i zapytaj o to w rozmowie. Wcześniej sprawdź z księgową, jak wpływa to na ulgi i podatki. Czasem to najprostszy stały klient.",
+          "tpl": "Pytanie do szefa, pod koniec rozmowy:\n„Jest jeszcze jedna rzecz. Gdyby po moim odejściu przydała się wam pomoc przy [konkretny obszar], mogę to robić jako zewnętrzny wykonawca, na fakturę. Czy to coś, o czym warto porozmawiać?”\n\nJeśli tak:\n„Przygotuję krótką propozycję: zakres, liczba godzin w miesiącu i stawka. Wyślę ją do [data].”\n\nWcześniej do księgowej:\n„Jak praca dla byłego pracodawcy wpłynie na moje ulgi i podatki?”"
         }
       ]
     },
@@ -474,15 +629,24 @@
         {
           "t": "Złóż wypowiedzenie",
           "star": true,
-          "d": "Złóż wypowiedzenie na piśmie w ustalonym dniu i poproś o potwierdzenie odbioru. Sprawdź wcześniej w umowie wymaganą formę. Od tej chwili obowiązuje data ostatniego dnia pracy."
+          "d": "Złóż wypowiedzenie na piśmie w ustalonym dniu i poproś o potwierdzenie odbioru. Sprawdź wcześniej w umowie wymaganą formę. Od tej chwili obowiązuje data ostatniego dnia pracy.",
+          "steps": [
+            "Sprawdź w umowie wymaganą formę wypowiedzenia",
+            "Przygotuj pismo w dwóch egzemplarzach",
+            "Złóż je w ustalonym dniu u przełożonego albo w kadrach",
+            "Poproś o podpis i datę odbioru na swoim egzemplarzu"
+          ],
+          "tpl": "Do potwierdzenia w kadrach albo z prawnikiem przed złożeniem pisma:\n1. W jakiej formie i komu składam wypowiedzenie?\n2. Od kiedy liczy się okres wypowiedzenia i jaki jest mój ostatni dzień pracy?\n3. Ile mam zaległego urlopu i co się z nim stanie?\n4. Czy możliwe jest porozumienie stron z inną datą?\n5. Jakie dokumenty dostanę na koniec i kiedy?\n6. Kiedy i komu oddaję sprzęt i dostępy?\n7. Czy po odejściu obowiązuje mnie zakaz konkurencji albo poufność?"
         },
         {
           "t": "Przekaż obowiązki",
-          "d": "Spisz swoje zadania, dostępy i otwarte sprawy w jednym dokumencie i przekaż go następcy albo przełożonemu. Zaproponuj krótkie wdrożenie. Porządne przekazanie zostaje w pamięci na lata."
+          "d": "Spisz swoje zadania, dostępy i otwarte sprawy w jednym dokumencie i przekaż go następcy albo przełożonemu. Zaproponuj krótkie wdrożenie. Porządne przekazanie zostaje w pamięci na lata.",
+          "tpl": "Przekazanie obowiązków: [imię i nazwisko], ostatni dzień [data]\n\n1. Zadania stałe\nCo | Jak często | Gdzie jest instrukcja | Kto przejmuje\n\n2. Otwarte sprawy\nSprawa | Stan na dziś | Następny krok | Termin | Osoba po drugiej stronie\n\n3. Dostępy i narzędzia\nNarzędzie | Kto jest administratorem | Co trzeba przepiąć\n\n4. Kontakty\nKlient lub dostawca | Osoba | W jakiej sprawie\n\n5. Rzeczy, o których nikt nie wie, a warto: [lista]\n\nProponuję wdrożenie: [liczba] spotkań po 30 minut, do [data]."
         },
         {
           "t": "Rozstań się w zgodzie",
-          "d": "Podziękuj osobiście ludziom, z którymi pracujesz, i zostaw prywatny kontakt. Nie krytykuj firmy na odchodne. Byli współpracownicy to częste źródło poleceń w pierwszym roku."
+          "d": "Podziękuj osobiście ludziom, z którymi pracujesz, i zostaw prywatny kontakt. Nie krytykuj firmy na odchodne. Byli współpracownicy to częste źródło poleceń w pierwszym roku.",
+          "tpl": "Wiadomość na ostatni dzień, do osób, z którymi chcesz zostać w kontakcie:\n\nCześć [imię],\ndziś mój ostatni dzień w [nazwa firmy]. Dziękuję za [konkretna rzecz, którą razem zrobiliście]. Dobrze mi się z tobą pracowało.\nOd [miesiąc] pracuję na własny rachunek: [twoja usługa] dla [typ klienta].\nZostawiam prywatny kontakt: [e-mail], [telefon]. Odezwij się, jak będziesz w okolicy na kawę.\n[twoje imię]"
         },
         {
           "t": "Zabierz kontakty, nie dane firmy",
@@ -496,7 +660,14 @@
         {
           "t": "Plan na pierwsze 90 dni",
           "star": true,
-          "d": "Rozpisz trzy miesiące: jeden cel przychodu, liczba klientów i trzy najważniejsze działania na każdy miesiąc. Jedna strona. Pierwszy tydzień bez szefa bywa pusty, jeśli nie masz planu."
+          "d": "Rozpisz trzy miesiące: jeden cel przychodu, liczba klientów i trzy najważniejsze działania na każdy miesiąc. Jedna strona. Pierwszy tydzień bez szefa bywa pusty, jeśli nie masz planu.",
+          "steps": [
+            "Wpisz cel przychodu i liczbę klientów na 90 dni",
+            "Rozpisz trzy najważniejsze działania na każdy miesiąc",
+            "Zmieść całość na jednej stronie",
+            "Wpisz działania z pierwszego miesiąca do kalendarza"
+          ],
+          "tpl": "Plan na 90 dni: od [data] do [data]\n\nCel przychodu: [kwota] zł łącznie\nLiczba klientów: [liczba], w tym umów miesięcznych: [liczba]\n\nMiesiąc 1: [hasło, np. utrzymać obecnych klientów]\n1. [działanie]\n2. [działanie]\n3. [działanie]\n\nMiesiąc 2: [hasło]\n1. [działanie]\n2. [działanie]\n3. [działanie]\n\nMiesiąc 3: [hasło]\n1. [działanie]\n2. [działanie]\n3. [działanie]\n\nSprawdzam postęp: co tydzień w [dzień], razem ze stanem konta."
         },
         {
           "t": "Pierwszy dzień we własnej firmie",
@@ -516,7 +687,8 @@
         },
         {
           "t": "Napisz do wszystkich klientów",
-          "d": "Wyślij do obecnych i byłych klientów osobną wiadomość: od dziś pracujesz tylko na swoje, masz więcej czasu i wolne terminy. Zapytaj, w czym możesz pomóc w tym kwartale."
+          "d": "Wyślij do obecnych i byłych klientów osobną wiadomość: od dziś pracujesz tylko na swoje, masz więcej czasu i wolne terminy. Zapytaj, w czym możesz pomóc w tym kwartale.",
+          "tpl": "Cześć [imię],\nkrótka wiadomość: od [data] pracuję już tylko na własny rachunek. W praktyce oznacza to, że odpowiadam w ciągu dnia i mam wolne terminy od [data].\nOstatnio robiliśmy razem [zlecenie]. Co w tym kwartale jest u was najpilniejsze w temacie [obszar]? Chętnie podpowiem, od czego zacząć, nawet jeśli skończy się na jednej rozmowie.\nPasuje ci telefon [dzień, godzina]?\n[twoje imię]"
         },
         {
           "t": "Zrób sobie wolny piątek",
