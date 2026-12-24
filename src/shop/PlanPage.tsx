@@ -6,6 +6,7 @@ import { getState, updateSettings } from '../store'
 import { AdsPin, useAdmin } from './AdsPin'
 import { PlanDemo } from './PlanDemo'
 import { Welcome } from './Welcome'
+import { TaskExtras } from './PlanDemo'
 import { fetchPlan, hasUpsell, loadPlan, ownedStart, planAt, planStart, PLAN_PRICE, PLAN_VIDEO, startTrial, TRIAL_DAYS, weeksWord, type Plan } from './plan'
 import './shop.css'
 
@@ -247,6 +248,7 @@ function Landing({ plan, price, consent, setConsent, trial, setTrial, buy, busy,
                     {task.star && <small>North Star tygodnia</small>}
                     <strong>{task.t}</strong>
                     <p>{task.d}</p>
+                    <TaskExtras task={task} />
                   </span>
                 </li>
               ))}

@@ -59,6 +59,8 @@ for (const id of ids) {
       tasks++
       if (!str(t?.t, 6, 70)) bad(id, `${at}, zadanie ${j + 1}: t 6-70 znaków`)
       if (!str(t?.d, 60, 300)) bad(id, `${at}, zadanie ${j + 1}: d 60-300 znaków (jest ${typeof t?.d === 'string' ? t.d.length : 'brak'})`)
+      if (t?.steps !== undefined && !(list(t.steps, 2, 5) && t.steps.every((x) => str(x, 8, 120)))) bad(id, `${at}, zadanie ${j + 1}: steps to 2-5 kroków po 8-120 znaków`)
+      if (t?.tpl !== undefined && !str(t.tpl, 80, 900)) bad(id, `${at}, zadanie ${j + 1}: tpl 80-900 znaków (jest ${typeof t.tpl === 'string' ? t.tpl.length : 'zły typ'})`)
       if ((j === 0) !== (t?.star === true)) bad(id, `${at}: gwiazdkę (star: true) ma dokładnie pierwsze zadanie tygodnia`)
       if (t?.t && seen.has(t.t)) bad(id, `${at}: powtórzony tytuł „${t.t}”`)
       seen.add(t?.t)

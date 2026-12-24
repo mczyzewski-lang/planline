@@ -7,6 +7,10 @@ export interface PlanTask {
   t: string
   d: string
   star?: boolean
+  /** Kroki zadania - w Planline lista kontrolna. */
+  steps?: string[]
+  /** Gotowiec do skopiowania: wzór wiadomości, skrypt, szkielet. */
+  tpl?: string
 }
 /** Pełna treść planu razem ze stroną sprzedażową (src/shop/plans/<id>.json). */
 export interface Plan {
@@ -116,8 +120,8 @@ export function planTasks(start: ISODate, plan: Plan): Task[] {
         done: false,
         northStar: star,
         kind: 'task',
-        notes: `${task.d}\n\nPlan „${plan.title}” · tydzień ${w + 1}: ${week.name}`,
-        checklist: [],
+        notes: `${task.d}${task.tpl ? `\n\nGotowiec do skopiowania:\n${task.tpl}` : ''}\n\nPlan „${plan.title}” · tydzień ${w + 1}: ${week.name}`,
+        checklist: (task.steps ?? []).map((text, k) => ({ id: `${plan.id}-${w + 1}-${i}-k${k}`, text, done: false })),
         order: w * 100 + i,
       })
     })

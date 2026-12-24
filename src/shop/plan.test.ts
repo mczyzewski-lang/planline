@@ -44,4 +44,17 @@ describe('gotowe plany', () => {
     const last = tasks[tasks.length - 1].date!
     expect(last >= '2027-04-26' && last <= '2027-04-30').toBe(true)
   })
+  it('kroki zadania stają się listą kontrolną, a gotowiec trafia do notatki', () => {
+    const plan = {
+      id: 'plan-x',
+      title: 'Plan X',
+      weeks: [{ name: 'Start', tasks: [{ t: 'Napisz do klienta', d: 'Opis.', star: true, steps: ['Wybierz klienta', 'Wyślij wiadomość'], tpl: 'Cześć [imię]' }, { t: 'Zapisz wynik', d: 'Opis.' }] }],
+    } as unknown as Parameters<typeof planTasks>[1]
+    const [star, other] = planTasks('2026-12-07', plan)
+    expect(star.checklist.map((c) => c.text)).toEqual(['Wybierz klienta', 'Wyślij wiadomość'])
+    expect(star.checklist.every((c) => !c.done && c.id.startsWith('plan-x-'))).toBe(true)
+    expect(star.notes).toContain('Gotowiec do skopiowania:\nCześć [imię]')
+    expect(other.checklist).toEqual([])
+    expect(other.notes).not.toContain('Gotowiec')
+  })
 })

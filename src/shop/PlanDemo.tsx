@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { ChevLeft, ChevRight, Star } from '../icons'
 import { AdsPin } from './AdsPin'
-import { weeksWord, type Plan, type PlanEntry } from './plan'
+import { weeksWord, type Plan, type PlanEntry, type PlanTask } from './plan'
 
 /** /<plan>/demo: cały plan tydzień po tygodniu, z opisami zadań. Tylko dla administratora. */
 export function PlanDemo({ entry, plan, admin }: { entry: PlanEntry; plan: Plan | null; admin: boolean }) {
@@ -92,6 +92,7 @@ export function PlanDemo({ entry, plan, admin }: { entry: PlanEntry; plan: Plan 
                     {task.star && <small>North Star tygodnia</small>}
                     <strong>{task.t}</strong>
                     <p>{task.d}</p>
+                    <TaskExtras task={task} />
                   </span>
                 </li>
               ))}
@@ -112,5 +113,27 @@ export function PlanDemo({ entry, plan, admin }: { entry: PlanEntry; plan: Plan 
       </main>
       <AdsPin id={entry.id} landingHref={entry.path} />
     </div>
+  )
+}
+
+/** Kroki i gotowiec zadania - to samo, co klient zobaczy w zadaniu po zakupie. */
+export function TaskExtras({ task }: { task: PlanTask }) {
+  if (!task.steps?.length && !task.tpl) return null
+  return (
+    <>
+      {task.steps && task.steps.length > 0 && (
+        <ol className="shop-steps">
+          {task.steps.map((step) => (
+            <li key={step}>{step}</li>
+          ))}
+        </ol>
+      )}
+      {task.tpl && (
+        <details className="shop-tpl">
+          <summary>Gotowiec do skopiowania</summary>
+          <pre>{task.tpl}</pre>
+        </details>
+      )}
+    </>
   )
 }
