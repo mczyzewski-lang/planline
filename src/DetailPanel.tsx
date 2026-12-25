@@ -666,9 +666,23 @@ export function DetailPanel({ task, onClose, onDeleted, onOpenSettings, toast }:
                 >
                   <span>{c.done && <Check width={14} height={14} />}</span>
                 </button>
-                <input
+                <textarea
+                  rows={1}
                   value={c.text}
                   aria-label={t('Podzadanie')}
+                  ref={(el) => {
+                    // Długie podzadanie (np. krok z gotowego planu) zawija się zamiast ucinać.
+                    if (el) {
+                      el.style.height = 'auto'
+                      el.style.height = `${el.scrollHeight}px`
+                    }
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter') {
+                      e.preventDefault()
+                      e.currentTarget.blur()
+                    }
+                  }}
                   onChange={(e) =>
                     patch({
                       checklist: task.checklist.map((x) => (x.id === c.id ? { ...x, text: e.target.value } : x)),

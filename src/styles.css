@@ -965,6 +965,24 @@ label.when-block {
   outline: 0;
   background: none;
 }
+.checklist li textarea {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 11px 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  resize: none;
+  overflow: hidden;
+  font: inherit;
+  color: inherit;
+  line-height: 22px;
+}
+.checklist li.is-done textarea {
+  text-decoration: line-through;
+  color: var(--faint);
+}
 .checklist li.is-done input {
   text-decoration: line-through;
   color: var(--faint);
