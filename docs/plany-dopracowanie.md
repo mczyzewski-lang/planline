@@ -40,3 +40,10 @@ Stałe zasady:
 - Na dzień 4: lista niespójności zgłoszonych przez redaktorów w `docs/plany-do-poprawy.md` (m.in. sprawdzić, czy czat w wizytówce Google jeszcze istnieje, limit notek w zaproszeniach LinkedIn, kolejność „prawnik przed zbieraniem adresów” w cold mailu).
 - Do decyzji właściciela: czy w sprzedawanym plan-firma wolno poprawić pisownię tytułów („Ci”, „Twoi”, forma męska „zrobiłeś”); czy gotowce w pierwszej osobie mają mieć warianty rodzaju; strona sprzedażowa pokazuje gotowce z pierwszych tygodni za darmo (uznałem to za próbkę).
 
+### 2026-12-25 - dzień 3 (ukończony)
+- Kroki i gotowce dopisane w pozostałych 15 planach: plan-90-dni, plan-agencja, plan-ai-w-firmie, plan-delegowanie, plan-finanse, plan-kurs-online, plan-marka-osobista, plan-newsletter, plan-procesy, plan-produkt-cyfrowy, plan-reklamy-meta, plan-strona-www, plan-tydzien-pod-kontrola, plan-webinar, plan-youtube. Wszystkie 30 planów mają teraz kroki i gotowiec przy każdej gwiazdce; łącznie 988 gotowców. Sprawdzone skryptem: poza `steps`/`tpl` nic się nie zmieniło, brak powtórzeń, wykrzykników i prostych cudzysłowów.
+- Test w aplikacji (zakup plan-linkedin w trybie demo, lokalnie): 59 zadań wczytanych, kroki widać jako podzadania do odhaczania, gotowiec jest w notatce. Znaleziony i poprawiony błąd: długie podzadania były ucinane w jednej linii, teraz się zawijają (`src/DetailPanel.tsx`, `src/styles.css`).
+- Nie sprawdzone: pełna lektura gotowców (dzień 5), wygląd na iOS.
+- Na dzień 4: lista około 80 niespójności w `docs/plany-do-poprawy.md` (dla wszystkich 30 planów). W trzech sprzedawanych planach wolno zmieniać tylko opisy, kroki i gotowce.
+- Do decyzji właściciela: bez zmian względem dnia 2.
+

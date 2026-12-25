@@ -79,3 +79,67 @@ W trzech sprzedawanych planach (plan-etat, plan-firma, plan-b2b) nie wolno zmien
 - Opinie z sesji próbnych (T2) zbierane dopiero w T5; szablon notatki po sesji powstaje w T9, a notatki pisze się od T2.
 - Gwiazdki T7 i T9 zależą od tego, czy ktoś się zapisał.
 
+## plan-kurs-online
+- T2/T4/T12: data wyższej ceny zapisana w T2, sprzedaż w cenie docelowej dopiero w T12; plan nie mówi, czy i za ile kurs da się kupić między T4 a T12.
+
+## plan-produkt-cyfrowy
+- T8 „Zapisz liczby z dwóch tygodni sprzedaży” wypada tydzień po premierze (T7).
+
+## plan-webinar
+- T4 planuje 3 przypomnienia, T9 dokłada czwarte; `outcomes` mówi o trzech.
+- T9 i T11: trzecia wiadomość po emisji i „ostatnie przypomnienie” z T11 to ta sama wiadomość.
+
+## plan-reklamy-meta
+- T10 gwiazdka: opis „zapytania, które zostały bez odpowiedzi” kłóci się z zasadą oddzwaniania tego samego dnia (od T7); chodzi o osoby, które zamilkły po kontakcie.
+- T8 gwiazdka: wyłączanie kreacji „po koszcie zapytania” nie działa przy zerze lub kilku zapytaniach; dopisać, co wtedy.
+- T3: „Załóż konto firmowe Meta i konto reklamowe” tematycznie należy do T4.
+
+## plan-strona-www
+- T11: liczby z dwóch tygodni zestawiane z liczbami z T1 obejmującymi 6 miesięcy (nieporównywalne okresy).
+- T5: układ strony ma sekcję „problem”, której wcześniej nic nie każe napisać.
+
+## plan-tydzien-pod-kontrola
+- T3 „Wpisz bloki w kalendarz jak spotkania z klientem”: tytuł nie mówi, jakie bloki (nazwa pada dopiero w T4).
+- T11: opis ma formę męską („że jesteś niedostępny”).
+
+## plan-finanse
+- T9 budżet: „koszty w pięciu kategoriach” i osobno „daniny”, a kategoria z T7 to „daniny i księgowość” (ryzyko policzenia dwa razy).
+- T2: dwa osobne pytania do księgowej w jednym tygodniu (rodzaj rachunku, zgłoszenie numeru).
+- T3: odkładanie części wpływu od razu, choć odpowiedź księgowej może przyjść po kilku dniach.
+
+## plan-delegowanie
+- T10: „godziny odzyskane w czterech tygodniach” liczy trzy oddane zadania, a trzecie przekazane dopiero w T9.
+- T5: rozmowy „w dwa dni” i zadanie próbne „na czwartek” tego samego tygodnia.
+
+## plan-procesy
+- T9: gwiazdka podaje zastępcy datę tygodnia testowego przed zadaniem, które tę datę wybiera; pytanie do prawnika o dane klientów jest po zadaniu, w którym zastępca może je zobaczyć.
+- T8 „Ustaw gotowe odpowiedzi w poczcie”: pomija szablon z T4.
+
+## plan-marka-osobista
+- T3: gwiazdka ogłasza, „o czym będziesz mówić”, a trzy stałe wątki wybiera dopiero czwarte zadanie tygodnia.
+- T10: „Podziękuj gospodarzowi” zakłada, że wystąpienie już było; brak wariantu awaryjnego.
+- T5: publikacja opisu przypadku kilka dni po wysłaniu do akceptacji (mało czasu na odpowiedź klienta).
+
+## plan-newsletter
+- T1: zaproszenie 15 osób, a wysyłka „do 10, które się zgodziły”.
+- T2: strona zapisu, prawnik i wydanie nr 2 z linkiem w jednym tygodniu; brak wariantu, gdy prawnik nie odpowie.
+- T10: przypomnienie „po 3 dniach” może wypaść w dniu zwykłego wydania.
+
+## plan-youtube
+- T5: „Popraw początek kolejnego filmu po obejrzeniu dwóch pierwszych”, a opublikowane są już trzy.
+- T2: opis kanału każe dodać link, a miejsce docelowe powstaje w T5.
+
+## plan-90-dni
+- T2: 12 kamieni „po jednym na tydzień”, a T1-T2 są już zużyte.
+- Kamień nr 6 nie ma zadania „dowieź” (T6 to tylko decyzja półmetka).
+- Przegląd tygodnia brakuje w T6, T7 i T12, choć `outcomes` mówi o stałym przeglądzie; przegląd w T4 mówi o „trzech tygodniach pracy”, a bloki są od T2.
+
+## plan-agencja
+- T4: gwiazdka proponuje płatne zadanie próbne, zanim zadanie pomocnicze ustali stawkę i termin.
+- T10-T12: marża i wrażenia klientów liczone w T11 dla projektów, które ruszyły w T10.
+- T7: przekazanie projektu przed ustaleniem punktów kontrolnych.
+
+## plan-ai-w-firmie
+- T10, opis gwiazdki: „AI wypisało pytania, ale nie zna twojej sytuacji” - przepisać zgodnie z przekazem o AI; T9 prosi o argumenty, nie pytania.
+- T8-T9 i T6-T7: gwiazdki zależą od odpowiedzi i rozmów, które mogą się nie odbyć na czas.
+

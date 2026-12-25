@@ -78,7 +78,9 @@
         {
           "t": "Spisz na jednej stronie stan finansów firmy",
           "star": true,
-          "d": "Zaloguj się do banku i programu do faktur. Cztery liczby: ile jest na kontach, ile winni są ci klienci, ile ty masz do zapłacenia, ile średnio zostaje miesięcznie. Czego nie wiesz, oszacuj i oznacz znakiem zapytania. W kolejnych dniach to sprawdzisz."
+          "d": "Zaloguj się do banku i programu do faktur. Cztery liczby: ile jest na kontach, ile winni są ci klienci, ile ty masz do zapłacenia, ile średnio zostaje miesięcznie. Czego nie wiesz, oszacuj i oznacz znakiem zapytania. W kolejnych dniach to sprawdzisz.",
+          "steps": ["Zaloguj się do banku i zapisz saldo każdego konta, z którego korzysta firma", "Wypisz z programu do faktur, ile winni są ci klienci", "Zapisz, ile masz do zapłacenia: faktury, podatki, składki, raty", "Policz, ile średnio zostawało miesięcznie w ostatnich trzech miesiącach", "Oznacz znakiem zapytania każdą liczbę, która jest szacunkiem"],
+          "tpl": "Stan finansów firmy na [data]\n1. Na kontach: [kwota] zł\n2. Klienci są mi winni: [kwota] zł, w tym po terminie [kwota] zł\n3. Mam do zapłacenia: [kwota] zł (faktury [kwota], podatki i składki [kwota], raty [kwota])\n4. Średnio zostaje miesięcznie: [kwota] zł\n\nSzacunki ze znakiem zapytania: [które liczby]\nDo sprawdzenia w tym tygodniu: [co i gdzie]"
         },
         {
           "t": "Pobierz wyciągi z ostatnich trzech miesięcy",
@@ -90,11 +92,13 @@
         },
         {
           "t": "Wypisz wszystkie stałe koszty firmy",
-          "d": "Składki, księgowość, abonamenty, telefon, biuro, raty. Kwota i dzień płatności przy każdej pozycji. Suma to twoje miesięczne minimum, zanim zarobisz cokolwiek dla siebie."
+          "d": "Składki, księgowość, abonamenty, telefon, biuro, raty. Kwota i dzień płatności przy każdej pozycji. Suma to twoje miesięczne minimum, zanim zarobisz cokolwiek dla siebie.",
+          "tpl": "Wzór tabeli stałych kosztów:\nKoszt | Kwota miesięcznie | Dzień płatności | Z którego konta lub karty\n\nPrzykład:\nSkładki | [kwota] | [dzień] | [konto]\nKsięgowość | [kwota] | [dzień] | [konto]\n[abonament] | [kwota] | [dzień] | [karta]\n\nNa dole: Suma stałych kosztów miesięcznie: [kwota] zł\nKoszty płacone raz w roku zapisz osobno, z kwotą i miesiącem płatności."
         },
         {
           "t": "Zrób listę faktur, za które jeszcze nie zapłacono",
-          "d": "Klient, kwota, termin płatności, liczba dni po terminie. Wystarczy prosta tabela. Na koniec popraw na kartce z poniedziałku liczby, które były tylko szacunkiem."
+          "d": "Klient, kwota, termin płatności, liczba dni po terminie. Wystarczy prosta tabela. Na koniec popraw na kartce z poniedziałku liczby, które były tylko szacunkiem.",
+          "tpl": "Wzór tabeli niezapłaconych faktur:\nKlient | Numer faktury | Kwota | Termin płatności | Dni po terminie\n\nPrzykład:\n[klient] | [numer] | [kwota] zł | [data] | 0, jeszcze w terminie\n[klient] | [numer] | [kwota] zł | [data] | 21\n\nNa dole:\nRazem do zapłaty przez klientów: [kwota] zł\nW tym po terminie: [kwota] zł"
         }
       ]
     },
@@ -104,7 +108,9 @@
         {
           "t": "Skieruj wszystkie wpływy i koszty firmy na jedno konto",
           "star": true,
-          "d": "Jeśli nie masz osobnego rachunku do działalności, załóż go w tym tygodniu. Jeśli masz, przestań używać prywatnego do spraw firmy. Zapytaj księgową, jaki rachunek jest wymagany w twojej sytuacji."
+          "d": "Jeśli nie masz osobnego rachunku do działalności, załóż go w tym tygodniu. Jeśli masz, przestań używać prywatnego do spraw firmy. Zapytaj księgową, jaki rachunek jest wymagany w twojej sytuacji.",
+          "steps": ["Sprawdź, czy masz rachunek używany wyłącznie do działalności", "Wyślij księgowej pytanie, jaki rachunek jest wymagany w twojej sytuacji", "Załóż rachunek albo wskaż istniejący jako jedyny firmowy", "Zapisz jego numer w jednym miejscu, z którego będziesz go kopiować"],
+          "tpl": "Dzień dobry, [imię],\nporządkuję finanse firmy i chcę, żeby wszystkie wpływy i koszty szły przez jeden rachunek.\nDziś korzystam z: [jakie konta, firmowe czy prywatne].\n\nPytania:\n1. Jaki rodzaj rachunku jest wymagany w mojej sytuacji?\n2. Czy rachunek, którego używam teraz, może zostać?\n3. Na co uważać przy przenoszeniu wpływów i płatności na nowy rachunek?\n\nChcę to zamknąć w tym tygodniu. Czy odpowiedź do [dzień] jest możliwa?\n[twoje imię]"
         },
         {
           "t": "Przepnij stałe płatności firmowe na konto firmy",
@@ -112,11 +118,14 @@
         },
         {
           "t": "Zapytaj księgową o zgłoszenie numeru rachunku",
-          "d": "Jedno pytanie: gdzie i w jakim terminie trzeba zgłosić rachunek używany w działalności i co z tego wynika dla twoich klientów. Wykonaj to, co zaleci."
+          "d": "Jedno pytanie: gdzie i w jakim terminie trzeba zgłosić rachunek używany w działalności i co z tego wynika dla twoich klientów. Wykonaj to, co zaleci.",
+          "tpl": "Dzień dobry, [imię],\nod [data] w działalności używam rachunku w [nazwa banku], końcówka numeru [cztery cyfry].\n1. Gdzie i w jakim terminie trzeba go zgłosić?\n2. Kto to robi: ja czy biuro? Jeśli ja, proszę o instrukcję krok po kroku.\n3. Co z tego wynika dla moich klientów i dla faktur wystawionych ze starym numerem?\n4. Po czym poznam, że zgłoszenie jest załatwione?\n[twoje imię]"
         },
         {
           "t": "Zaktualizuj numer rachunku na fakturach i w ofertach",
-          "d": "Zmień dane w programie do faktur, szablonie oferty i stopce wiadomości. Wyślij krótką informację stałym klientom, żeby kolejny przelew trafił we właściwe miejsce."
+          "d": "Zmień dane w programie do faktur, szablonie oferty i stopce wiadomości. Wyślij krótką informację stałym klientom, żeby kolejny przelew trafił we właściwe miejsce.",
+          "steps": ["Zmień numer rachunku w programie do faktur", "Podmień numer w szablonie oferty i w stopce wiadomości", "Wyślij stałym klientom krótką informację o nowym numerze"],
+          "tpl": "Dzień dobry, [imię],\nkrótka informacja porządkowa: od [data] zmienia się numer rachunku do płatności za moje faktury.\nNowy numer: [numer rachunku], [nazwa banku].\nBędzie na każdej kolejnej fakturze. Proszę o podmianę w zapisanych odbiorcach przelewów.\nZmiana numeru rachunku to rzecz, którą warto potwierdzić innym kanałem. Jeśli chcesz to zrobić, zadzwoń pod [numer telefonu].\n[twoje imię]"
         },
         {
           "t": "Ustal zasadę: zero prywatnych zakupów z konta firmy",
@@ -134,7 +143,9 @@
         {
           "t": "Ustal stałą miesięczną wypłatę dla siebie",
           "star": true,
-          "d": "Jedna kwota i jeden dzień w miesiącu. Zestaw koszty życia policzone w zeszłym tygodniu z tym, co firma udźwignie także w słabszym miesiącu. To najtrudniejsza decyzja w planie. Zapisz kwotę i datę pierwszej wypłaty."
+          "d": "Jedna kwota i jeden dzień w miesiącu. Zestaw koszty życia policzone w zeszłym tygodniu z tym, co firma udźwignie także w słabszym miesiącu. To najtrudniejsza decyzja w planie. Zapisz kwotę i datę pierwszej wypłaty.",
+          "steps": ["Weź miesięczne koszty życia policzone w zeszłym tygodniu", "Sprawdź na wyciągach, ile zostało w firmie w najsłabszym z ostatnich trzech miesięcy", "Wybierz kwotę, którą firma udźwignie także w takim miesiącu", "Zapisz kwotę, dzień miesiąca i datę pierwszej wypłaty"],
+          "tpl": "Moja wypłata\nKoszty życia miesięcznie: [kwota] zł\nW najsłabszym z ostatnich trzech miesięcy w firmie zostało: [kwota] zł\nWypłata: [kwota] zł, [dzień] każdego miesiąca\nPierwsza wypłata: [data]\n\nZasady:\n1. Jeden przelew w miesiącu, bez dopłat w trakcie.\n2. Gdy wypłata nie pokrywa kosztów życia, wracam do kwoty przy najbliższym przeglądzie. Nie sięgam po kartę firmową.\n3. Kwotę zmieniam najwyżej raz na kwartał."
         },
         {
           "t": "Ustaw zlecenie stałe z konta firmy na prywatne",
@@ -146,7 +157,8 @@
         },
         {
           "t": "Zapytaj księgową, jaką część wpływu odkładać",
-          "d": "Poproś o przybliżony procent każdej wpłaty, który pokryje twoje podatki i składki. Po każdym przelewie od klienta przenoś tę część na subkonto tego samego dnia."
+          "d": "Poproś o przybliżony procent każdej wpłaty, który pokryje twoje podatki i składki. Po każdym przelewie od klienta przenoś tę część na subkonto tego samego dnia.",
+          "tpl": "Dzień dobry, [imię],\nzakładam osobne subkonto na podatki i składki. Po każdej wpłacie od klienta chcę od razu przenosić na nie stałą część.\n1. Jaki przybliżony procent wpłaty odkładać w mojej sytuacji, żeby pokryć podatki i składki?\n2. Czy liczyć go od kwoty brutto z faktury, czy od netto?\n3. Czy są miesiące, w których trzeba odłożyć wyraźnie więcej?\n4. Kiedy warto ten procent sprawdzić ponownie?\nWystarczy przybliżenie. Wrócimy do niego za dwa miesiące.\n[twoje imię]"
         }
       ]
     },
@@ -156,7 +168,9 @@
         {
           "t": "Wystaw w tym tygodniu wszystkie zaległe faktury",
           "star": true,
-          "d": "Przejrzyj zakończone prace z ostatnich dwóch miesięcy i wystaw fakturę za wszystko, co nie zostało jeszcze zafakturowane. Nie czekaj na lepszy moment. Praca bez faktury to pożyczka dla klienta."
+          "d": "Przejrzyj zakończone prace z ostatnich dwóch miesięcy i wystaw fakturę za wszystko, co nie zostało jeszcze zafakturowane. Nie czekaj na lepszy moment. Praca bez faktury to pożyczka dla klienta.",
+          "steps": ["Wypisz prace zakończone w ostatnich dwóch miesiącach", "Zaznacz te, za które nie ma jeszcze faktury", "Wystaw fakturę za każdą zaznaczoną pozycję", "Wyślij faktury klientom tego samego dnia"],
+          "tpl": "Dzień dobry, [imię],\nw załączniku faktura [numer] za [co, np. projekt zakończony w marcu]. Wystawiam ją z opóźnieniem, które jest po mojej stronie.\nKwota: [kwota] zł, termin płatności: [data].\nJeśli do faktury potrzebne są dodatkowe dane albo numer zamówienia, proszę o znak. Poprawię od ręki.\n[twoje imię]"
         },
         {
           "t": "Wyznacz stały dzień fakturowania w tygodniu",
@@ -164,7 +178,8 @@
         },
         {
           "t": "Zdecyduj o jednym terminie płatności dla wszystkich",
-          "d": "Wybierz 7 albo 14 dni i stosuj wszędzie. Dłuższy termin tylko wtedy, gdy klient o niego poprosi i się zgodzisz. Wpisz termin do szablonu oferty i umowy."
+          "d": "Wybierz 7 albo 14 dni i stosuj wszędzie. Dłuższy termin tylko wtedy, gdy klient o niego poprosi i się zgodzisz. Wpisz termin do szablonu oferty i umowy.",
+          "tpl": "Zapis do oferty i umowy:\nTermin płatności: [7 / 14] dni od daty wystawienia faktury. Fakturę wystawiam w tygodniu zakończenia prac.\n\nOdpowiedź, gdy klient prosi o dłuższy termin:\n„Standardowo pracuję z terminem [7 / 14] dni. Mogę się zgodzić na [liczba] dni pod warunkiem [warunek, np. zaliczki przed startem]. Pasuje?”"
         },
         {
           "t": "Uporządkuj dane i szablon w programie do faktur",
@@ -172,7 +187,8 @@
         },
         {
           "t": "Zapytaj księgową, co KSeF zmienia w twoim fakturowaniu",
-          "d": "Poproś o konkret: od kiedy cię dotyczy, czy twój program jest gotowy i co masz zrobić po swojej stronie. Zapisz odpowiedź i terminy w kalendarzu."
+          "d": "Poproś o konkret: od kiedy cię dotyczy, czy twój program jest gotowy i co masz zrobić po swojej stronie. Zapisz odpowiedź i terminy w kalendarzu.",
+          "tpl": "Dzień dobry, [imię],\nchcę się przygotować do KSeF bez zgadywania. Proszę o odpowiedź na kilka pytań:\n1. Od kiedy KSeF dotyczy mojej firmy?\n2. Czy program, w którym wystawiam faktury ([nazwa]), jest na to gotowy?\n3. Co mam zrobić po swojej stronie i do kiedy?\n4. Co się zmienia w wysyłaniu faktur klientom i w odbieraniu faktur kosztowych?\n5. Kto będzie miał dostęp w moim imieniu i jak się go nadaje?\nTerminy wpiszę do kalendarza.\n[twoje imię]"
         }
       ]
     },
@@ -182,7 +198,9 @@
         {
           "t": "Odezwij się do każdego klienta z fakturą po terminie",
           "star": true,
-          "d": "Do zaległości powyżej 14 dni zadzwoń, do krótszych napisz. Spokojnie i konkretnie: numer faktury, kwota, pytanie o datę przelewu. Zapisz przy każdej, co ustaliliście."
+          "d": "Do zaległości powyżej 14 dni zadzwoń, do krótszych napisz. Spokojnie i konkretnie: numer faktury, kwota, pytanie o datę przelewu. Zapisz przy każdej, co ustaliliście.",
+          "steps": ["Otwórz listę niezapłaconych faktur i podziel ją: do 14 dni i powyżej 14 dni po terminie", "Zadzwoń do każdego klienta z zaległością powyżej 14 dni", "Napisz do klientów z krótszą zaległością", "Zapisz przy każdej fakturze ustaloną datę przelewu"],
+          "tpl": "Rozmowa, zaległość powyżej 14 dni:\n1. „Dzień dobry, [imię]. Dzwonię w sprawie faktury [numer] na [kwota] zł. Termin minął [data].”\n2. „Czy faktura dotarła i czy wszystko się w niej zgadza?”\n3. „Kiedy mogę spodziewać się przelewu?”\n4. „Zapisuję: [data]. Dziękuję.”\n\nWiadomość, zaległość do 14 dni:\nDzień dobry, [imię], faktura [numer] na [kwota] zł miała termin [data] i nie widzę jeszcze wpłaty. Kiedy mogę spodziewać się przelewu? W razie pytań do faktury proszę o znak.\n[twoje imię]"
         },
         {
           "t": "Załóż tabelę należności i aktualizuj ją co tydzień",
@@ -190,11 +208,13 @@
         },
         {
           "t": "Napisz trzy szablony przypomnień o płatności",
-          "d": "Dzień przed terminem, trzy dni po terminie i dwa tygodnie po terminie. Każde krótsze i bardziej rzeczowe od poprzedniego. Szkic może przygotować AI, ale ton dopasuj do swoich klientów."
+          "d": "Dzień przed terminem, trzy dni po terminie i dwa tygodnie po terminie. Każde krótsze i bardziej rzeczowe od poprzedniego. Szkic może przygotować AI, ale ton dopasuj do swoich klientów.",
+          "tpl": "1. Dzień przed terminem:\nDzień dobry, [imię], jutro mija termin płatności faktury [numer] na [kwota] zł. Numer rachunku jest na fakturze. Dziękuję.\n\n2. Trzy dni po terminie:\nDzień dobry, [imię], termin faktury [numer] na [kwota] zł minął [data]. Proszę o przelew albo o informację, kiedy zostanie zlecony.\n\n3. Dwa tygodnie po terminie:\n[imię], faktura [numer] na [kwota] zł jest 14 dni po terminie. Proszę o płatność do [data]."
         },
         {
           "t": "Ustal, co robisz po 30 dniach bez płatności",
-          "d": "Zapisz swoją kolejność kroków, na przykład wstrzymanie dalszych prac i formalne wezwanie. O szczegóły wezwania i odsetek zapytaj prawnika albo księgową. Ważne, żeby zasada istniała przed problemem."
+          "d": "Zapisz swoją kolejność kroków, na przykład wstrzymanie dalszych prac i formalne wezwanie. O szczegóły wezwania i odsetek zapytaj prawnika albo księgową. Ważne, żeby zasada istniała przed problemem.",
+          "tpl": "Moja kolejność po 30 dniach bez płatności:\n1. Dzień 30: wstrzymuję dalsze prace i informuję o tym klienta.\n2. Dzień [liczba]: wysyłam formalne wezwanie do zapłaty.\n3. Dzień [liczba]: [kolejny krok ustalony po konsultacji].\n\nPytania do prawnika albo księgowej:\n1. Co musi zawierać wezwanie do zapłaty i jak je doręczyć?\n2. Czy i na jakich zasadach mogę naliczyć odsetki za opóźnienie?\n3. Jakie mam możliwości, gdy wezwanie nie działa, i ile to kosztuje?\n4. Jak niezapłacona faktura wpływa na moje rozliczenia?"
         }
       ]
     },
@@ -204,11 +224,14 @@
         {
           "t": "Zaproponuj zaliczkę przy najbliższym nowym zleceniu",
           "star": true,
-          "d": "Powiedz o niej w rozmowie, zanim wyślesz ofertę: część kwoty przed startem, reszta po oddaniu. Powiedz to jednym zdaniem i nie tłumacz się. Jeśli w tym tygodniu nie ma nowego zlecenia, przećwicz to zdanie na głos i użyj przy pierwszej okazji."
+          "d": "Powiedz o niej w rozmowie, zanim wyślesz ofertę: część kwoty przed startem, reszta po oddaniu. Powiedz to jednym zdaniem i nie tłumacz się. Jeśli w tym tygodniu nie ma nowego zlecenia, przećwicz to zdanie na głos i użyj przy pierwszej okazji.",
+          "steps": ["Ustal, o jaką część kwoty prosisz przed startem", "Zapisz jedno zdanie o zaliczce i powiedz je trzy razy na głos", "Powiedz je w rozmowie przy najbliższym nowym zleceniu, przed wysłaniem oferty", "Zapisz, jak zareagował klient i co ustaliliście"],
+          "tpl": "Zdanie w rozmowie:\n„Pracuję tak: [część, np. połowa] kwoty przed startem, reszta po oddaniu. Po wpłacie zaliczki rezerwuję termin.”\n\nGdy klient pyta, dlaczego:\n„Zaliczka rezerwuje mój czas na ten projekt. Tak pracuję ze wszystkimi klientami.”\n\nGdy mówi, że u nich płaci się po wykonaniu:\n„Rozumiem. Mogę zaproponować rozliczenie etapami: po [etap 1] i po [etap 2]. Czy to jest do przyjęcia?”\n\nGdy odmawia:\n„Dziękuję za jasną odpowiedź. Do [dzień] dam znać, czy biorę to zlecenie na takich warunkach.”"
         },
         {
           "t": "Dopisz warunki płatności do szablonu oferty",
-          "d": "Wysokość zaliczki, termin płatności, co się dzieje przy opóźnieniu. Trzy zdania w stałym miejscu oferty. Klient widzi je przed podpisaniem, a nie na fakturze."
+          "d": "Wysokość zaliczki, termin płatności, co się dzieje przy opóźnieniu. Trzy zdania w stałym miejscu oferty. Klient widzi je przed podpisaniem, a nie na fakturze.",
+          "tpl": "Warunki płatności\n1. Zaliczka: [procent lub kwota], płatna przed rozpoczęciem prac. Termin realizacji liczę od dnia wpłaty.\n2. Pozostała część: faktura w tygodniu oddania prac, termin płatności [7 / 14] dni.\n3. Opóźnienie: gdy płatność spóźnia się ponad [liczba] dni, wstrzymuję dalsze prace do czasu wpłaty.\n\nUwaga dla ciebie, nie do oferty: zdanie o opóźnieniu i ewentualnych odsetkach pokaż prawnikowi, zanim trafi do umowy."
         },
         {
           "t": "Włącz automatyczne przypomnienia w programie do faktur",
@@ -216,7 +239,8 @@
         },
         {
           "t": "Porozmawiaj z klientem, który stale płaci po terminie",
-          "d": "Wybierz jednego. Zaproponuj zmianę: płatność z góry, krótszy termin albo rozliczenie etapami. Jeśli odmówi, masz informację potrzebną do decyzji o dalszej współpracy."
+          "d": "Wybierz jednego. Zaproponuj zmianę: płatność z góry, krótszy termin albo rozliczenie etapami. Jeśli odmówi, masz informację potrzebną do decyzji o dalszej współpracy.",
+          "tpl": "1. „[imię], chcę porozmawiać o płatnościach. Faktury z ostatnich [liczba] miesięcy były opłacane średnio [liczba] dni po terminie.”\n2. „Dobrze nam się pracuje i chcę, żeby tak zostało. Potrzebuję jednak przewidywalnych wpływów.”\n3. „Proponuję jedną z trzech zmian: płatność z góry za miesiąc, termin 7 dni albo rozliczenie po każdym etapie.”\n4. „Która z nich jest po waszej stronie do przyjęcia?”\n5. Gdy żadna: „Rozumiem. Do [dzień] dam znać, jak widzę dalszą współpracę.”"
         }
       ]
     },
@@ -226,7 +250,9 @@
         {
           "t": "Zrezygnuj z trzech kosztów, z których nie korzystasz",
           "star": true,
-          "d": "Otwórz listę stałych kosztów z tygodnia 1, wybierz trzy pozycje i wypowiedz je jeszcze dziś. Samo postanowienie się nie liczy, liczy się potwierdzenie rezygnacji w skrzynce."
+          "d": "Otwórz listę stałych kosztów z tygodnia 1, wybierz trzy pozycje i wypowiedz je jeszcze dziś. Samo postanowienie się nie liczy, liczy się potwierdzenie rezygnacji w skrzynce.",
+          "steps": ["Otwórz listę stałych kosztów z tygodnia 1", "Wybierz trzy pozycje, z których nie korzystasz", "Wypowiedz każdą jeszcze dziś: w ustawieniach konta albo wiadomością", "Sprawdź, czy w skrzynce są trzy potwierdzenia rezygnacji"],
+          "tpl": "Dzień dobry,\nrezygnuję z [nazwa usługi lub planu] przypisanego do konta [adres e-mail lub numer klienta].\nProszę o wyłączenie odnawiania z końcem bieżącego okresu rozliczeniowego i o pisemne potwierdzenie z datą, do której usługa jest aktywna.\nJeśli obowiązuje okres wypowiedzenia, proszę o podanie daty ostatniej płatności.\n[imię i nazwisko, nazwa firmy, NIP]"
         },
         {
           "t": "Przejrzyj pozostałe abonamenty i daty odnowień",
@@ -238,7 +264,8 @@
         },
         {
           "t": "Zapytaj o lepsze warunki przy jednym dużym koszcie",
-          "d": "Telefon, internet, ubezpieczenie albo prowizje za płatności. Jedna wiadomość lub rozmowa z pytaniem o ofertę dla stałego klienta. Zajmuje 20 minut."
+          "d": "Telefon, internet, ubezpieczenie albo prowizje za płatności. Jedna wiadomość lub rozmowa z pytaniem o ofertę dla stałego klienta. Zajmuje 20 minut.",
+          "tpl": "Dzień dobry,\nkorzystam z [usługa] od [od kiedy], numer klienta [numer]. Płacę teraz [kwota] zł miesięcznie.\nPrzeglądam koszty firmy i zanim porównam oferty na rynku, pytam u źródła: jakie warunki możecie zaproponować stałemu klientowi?\nInteresuje mnie niższa opłata przy tym samym zakresie albo tańszy plan, który obejmuje [to, z czego faktycznie korzystasz].\nProszę o propozycję do [dzień].\n[twoje imię]"
         }
       ]
     },
@@ -248,7 +275,9 @@
         {
           "t": "Załóż rachunek na poduszkę i zrób pierwszy przelew",
           "star": true,
-          "d": "Osobny rachunek, oddzielny od bieżącego konta i od subkonta na daniny, z łatwym dostępem do środków. Plan nie wskazuje, gdzie lokować pieniądze. Pierwszy przelew zrób dziś, nawet jeśli jest mały. Zaczyna się od nawyku."
+          "d": "Osobny rachunek, oddzielny od bieżącego konta i od subkonta na daniny, z łatwym dostępem do środków. Plan nie wskazuje, gdzie lokować pieniądze. Pierwszy przelew zrób dziś, nawet jeśli jest mały. Zaczyna się od nawyku.",
+          "steps": ["Wybierz osobny rachunek z łatwym dostępem do środków", "Załóż go i nadaj mu nazwę „Poduszka”", "Zrób pierwszy przelew jeszcze dziś", "Zapisz datę i kwotę pierwszego przelewu"],
+          "tpl": "Poduszka firmy\nRachunek: [bank, nazwa rachunku]\nPierwszy przelew: [kwota] zł, [data]\nKoszt jednego miesiąca bez przychodu: [kwota] zł\nCel: [liczba] miesięcy, czyli [kwota] zł\nPo każdej wpłacie od klienta przenoszę: [procent]\n\nDwie pierwsze linie uzupełnij dziś. Pozostałe wypełnisz przy kolejnych zadaniach tego tygodnia."
         },
         {
           "t": "Policz, ile kosztuje jeden miesiąc bez przychodu",
@@ -264,7 +293,8 @@
         },
         {
           "t": "Zapisz, w jakich sytuacjach wolno ruszyć poduszkę",
-          "d": "Dwie lub trzy sytuacje, na przykład miesiąc bez wpływów albo choroba. Nowy sprzęt i wakacje się do nich nie zaliczają. Zasada spisana zawczasu chroni przed pokusą."
+          "d": "Dwie lub trzy sytuacje, na przykład miesiąc bez wpływów albo choroba. Nowy sprzęt i wakacje się do nich nie zaliczają. Zasada spisana zawczasu chroni przed pokusą.",
+          "tpl": "Poduszkę wolno ruszyć tylko wtedy, gdy:\n1. Przez [liczba] tygodni nie ma żadnego wpływu od klientów.\n2. Choroba albo wypadek wyłącza mnie z pracy na dłużej niż [liczba] dni.\n3. [twoja trzecia sytuacja].\n\nPoduszki nie ruszam na: nowy sprzęt, wakacje, okazje. Na podatki i składki jest subkonto.\n\nPo każdym użyciu zapisuję kwotę i datę, a przy najbliższym przeglądzie ustalam, jak wrócić do celu."
         }
       ]
     },
@@ -274,7 +304,9 @@
         {
           "t": "Ułóż budżet firmy na najbliższe trzy miesiące",
           "star": true,
-          "d": "Jedna strona, trzy kolumny. W wierszach: spodziewane wpływy, koszty w pięciu kategoriach, daniny, wypłata, poduszka. Wpisz kwoty, które znasz dziś. Jeśli któryś miesiąc wychodzi na minus, widzisz to teraz, a nie w dniu przelewu."
+          "d": "Jedna strona, trzy kolumny. W wierszach: spodziewane wpływy, koszty w pięciu kategoriach, daniny, wypłata, poduszka. Wpisz kwoty, które znasz dziś. Jeśli któryś miesiąc wychodzi na minus, widzisz to teraz, a nie w dniu przelewu.",
+          "steps": ["Załóż arkusz z trzema kolumnami na trzy najbliższe miesiące", "Wpisz wiersze: wpływy, pięć kategorii kosztów, daniny, wypłata, poduszka", "Uzupełnij kwoty, które znasz dziś", "Policz wynik każdego miesiąca i zaznacz miesiące na minusie"],
+          "tpl": "Budżet firmy | [miesiąc 1] | [miesiąc 2] | [miesiąc 3]\nSpodziewane wpływy | | |\nKoszty: [kategoria 1] | | |\nKoszty: [kategoria 2] | | |\nKoszty: [kategoria 3] | | |\nKoszty: [kategoria 4] | | |\nKoszty: [kategoria 5] | | |\nDaniny, czyli kwota odkładana na subkonto | | |\nWypłata | | |\nPoduszka | | |\nWynik: wpływy minus wszystkie wiersze poniżej | | |\n\nPod tabelą:\nMiesiąc na minusie: [który]. Co z tym robię: [jedna decyzja].\nKażdą kwotę wpisz tylko w jednym wierszu."
         },
         {
           "t": "Zostaw w budżecie tylko wpływy z potwierdzonych zleceń",
@@ -290,7 +322,8 @@
         },
         {
           "t": "Przygotuj arkusz z pięcioma liczbami",
-          "d": "Przychód, koszty, to, co zostaje, należności, poduszka w miesiącach. Jeden wiersz na miesiąc. Nie dodawaj wykresów ani kolejnych wskaźników, bo przestaniesz go wypełniać. Wypełnisz go pierwszy raz w poniedziałek."
+          "d": "Przychód, koszty, to, co zostaje, należności, poduszka w miesiącach. Jeden wiersz na miesiąc. Nie dodawaj wykresów ani kolejnych wskaźników, bo przestaniesz go wypełniać. Wypełnisz go pierwszy raz w poniedziałek.",
+          "tpl": "Wzór arkusza, jeden wiersz na miesiąc:\nMiesiąc | Przychód | Koszty | Zostaje | Należności | Poduszka w miesiącach\n\nJak liczyć:\n1. Przychód: suma faktur wystawionych w miesiącu.\n2. Koszty: wydatki firmy z wyciągu, bez twojej wypłaty i bez przelewów na własne rachunki.\n3. Zostaje: przychód minus koszty.\n4. Należności: suma niezapłaconych faktur na ostatni dzień miesiąca.\n5. Poduszka w miesiącach: stan rachunku poduszki podzielony przez [koszt jednego miesiąca bez przychodu].\n\nO to, jak w kosztach ująć podatki i składki, zapytaj księgową."
         }
       ]
     },
@@ -300,7 +333,9 @@
         {
           "t": "Zrób pierwszy comiesięczny przegląd liczb",
           "star": true,
-          "d": "60 minut, zamknięte drzwi. Wpisz do arkusza pięć liczb za poprzedni miesiąc i porównaj je z budżetem. Na koniec zapisz jedną decyzję, która z nich wynika."
+          "d": "60 minut, zamknięte drzwi. Wpisz do arkusza pięć liczb za poprzedni miesiąc i porównaj je z budżetem. Na koniec zapisz jedną decyzję, która z nich wynika.",
+          "steps": ["Zarezerwuj 60 minut i zamknij pocztę", "Wpisz do arkusza pięć liczb za poprzedni miesiąc", "Porównaj każdą liczbę z budżetem i zaznacz największą różnicę", "Zapisz jedną decyzję, która z tego wynika, z terminem"],
+          "tpl": "Przegląd miesiąca: [miesiąc], 60 minut\n1. 0-20 min. Pięć liczb do arkusza: przychód, koszty, to, co zostaje, należności, poduszka w miesiącach.\n2. 20-40 min. Porównanie z budżetem: gdzie różnica jest największa i skąd się wzięła?\n3. 40-50 min. Czego w tych liczbach nie rozumiem? Zapisuję na liście pytań do księgowej.\n4. 50-60 min. Jedna decyzja: „W [miesiąc] zmieniam [co], bo [liczba, z której to wynika]. Termin: [data].”"
         },
         {
           "t": "Wyznacz stały termin przeglądu w każdym miesiącu",
@@ -308,11 +343,13 @@
         },
         {
           "t": "Spisz pytania do księgowej po przeglądzie",
-          "d": "Wszystko, czego nie rozumiesz w liczbach, trafia na jedną listę. Nie szukaj odpowiedzi samodzielnie po forach. Lista przyda się w przyszłym tygodniu."
+          "d": "Wszystko, czego nie rozumiesz w liczbach, trafia na jedną listę. Nie szukaj odpowiedzi samodzielnie po forach. Lista przyda się w przyszłym tygodniu.",
+          "tpl": "Pytania po przeglądzie za [miesiąc]:\n1. W moim arkuszu koszty wyszły [kwota] zł, a w zestawieniu z biura [kwota] zł. Skąd różnica?\n2. Na subkoncie mam [kwota] zł. Czy to pokryje najbliższe podatki i składki?\n3. Na ostatnim rozliczeniu nie rozumiem pozycji: [pozycja]. Co oznacza?\n4. Jak ująć i udokumentować wydatek na [co]?\n5. [twoje pytanie]\n\nPrzy każdym pytaniu dopisz liczbę albo dokument, którego dotyczy."
         },
         {
           "t": "Umów rozmowę z księgową na przyszły tydzień",
-          "d": "Poproś o 30-45 minut, najlepiej w poniedziałek lub wtorek. Napisz, że chcesz przejść swoje liczby i kilka pytań, i wyślij listę wcześniej. Gotowe, gdy termin jest w kalendarzu."
+          "d": "Poproś o 30-45 minut, najlepiej w poniedziałek lub wtorek. Napisz, że chcesz przejść swoje liczby i kilka pytań, i wyślij listę wcześniej. Gotowe, gdy termin jest w kalendarzu.",
+          "tpl": "Dzień dobry, [imię],\nproszę o 30-45 minut rozmowy w przyszłym tygodniu, najlepiej w poniedziałek lub wtorek. Pasuje mi [termin 1] albo [termin 2].\nChcę przejść swoje liczby za [miesiąc] i kilka pytań. Listę wysyłam w załączniku, żeby dało się przygotować.\nJeśli taka rozmowa jest dodatkowo płatna, proszę o informację o koszcie.\n[twoje imię]"
         }
       ]
     },
@@ -322,15 +359,19 @@
         {
           "t": "Przejdź z księgową listę pytań z przeglądu",
           "star": true,
-          "d": "Rozmowa umówiona w zeszłym tygodniu, 30-45 minut. Zadaj wszystkie pytania z listy i jedno więcej: na co w mojej sytuacji warto uważać w najbliższych miesiącach. Notuj odpowiedzi i umów taką rozmowę raz na kwartał."
+          "d": "Rozmowa umówiona w zeszłym tygodniu, 30-45 minut. Zadaj wszystkie pytania z listy i jedno więcej: na co w mojej sytuacji warto uważać w najbliższych miesiącach. Notuj odpowiedzi i umów taką rozmowę raz na kwartał.",
+          "steps": ["Otwórz listę pytań i arkusz z pięcioma liczbami", "Zadaj wszystkie pytania po kolei i notuj odpowiedź przy każdym", "Zapytaj, na co w twojej sytuacji uważać w najbliższych miesiącach", "Umów kolejną rozmowę za kwartał i wpisz termin do kalendarza"],
+          "tpl": "1. Na start: „Dziękuję za czas. Mam [liczba] pytań z listy i arkusz z liczbami za [miesiąc]. Zacznijmy od pierwszego.”\n2. Po każdej odpowiedzi: „Czyli po mojej stronie do zrobienia jest [co], do [kiedy]. Dobrze rozumiem?”\n3. Gdy pada niezrozumiałe słowo: „Proszę pokazać to na moich liczbach.”\n4. Pytanie dodatkowe: „Na co w mojej sytuacji warto uważać w najbliższych miesiącach?”\n5. Na koniec: „Chcę taką rozmowę raz na kwartał. Czy pasuje [miesiąc], ten sam dzień tygodnia?”"
         },
         {
           "t": "Uzgodnij stały termin przekazywania dokumentów",
-          "d": "Jeden dzień w miesiącu, w którym księgowa ma od ciebie komplet. Zapytaj, w jakiej formie jej najwygodniej. Wpisz termin do kalendarza na cały rok."
+          "d": "Jeden dzień w miesiącu, w którym księgowa ma od ciebie komplet. Zapytaj, w jakiej formie jej najwygodniej. Wpisz termin do kalendarza na cały rok.",
+          "tpl": "Pytania do księgowej:\n1. Do którego dnia miesiąca najlepiej przekazać komplet dokumentów, żeby rozliczenie nie było robione w pośpiechu?\n2. W jakiej formie jest najwygodniej: mail, folder w chmurze, system biura?\n3. Których dokumentów najczęściej u mnie brakuje?\n\nUstalenie do zapisania:\nDo [dzień] każdego miesiąca przekazuję: [lista dokumentów]. Forma: [forma]. Gdy czegoś brakuje, biuro pisze na [adres]."
         },
         {
           "t": "Wpisz do kalendarza terminy płatności danin",
-          "d": "Poproś księgową o listę terminów, które cię dotyczą, i dodaj je jako cykliczne z przypomnieniem trzy dni wcześniej. Sprawdź, czy subkonto na daniny pokrywa najbliższą płatność."
+          "d": "Poproś księgową o listę terminów, które cię dotyczą, i dodaj je jako cykliczne z przypomnieniem trzy dni wcześniej. Sprawdź, czy subkonto na daniny pokrywa najbliższą płatność.",
+          "tpl": "Dzień dobry, [imię],\nchcę wpisać do kalendarza wszystkie terminy płatności, które mnie dotyczą. Proszę o listę:\n1. Jakie podatki i składki płacę i w jakim dniu miesiąca lub kwartału?\n2. Skąd biorę kwotę do zapłaty i kiedy ją od was dostaję?\n3. Na jakie rachunki idą przelewy?\n4. Czy w tym roku są terminy jednorazowe, o których łatwo zapomnieć?\nUstawię przypomnienia trzy dni przed każdym terminem.\n[twoje imię]"
         },
         {
           "t": "Skoryguj procent odkładany na daniny",
@@ -344,7 +385,9 @@
         {
           "t": "Zrób drugi przegląd i porównaj liczby z budżetem",
           "star": true,
-          "d": "Ten sam arkusz, ta sama godzina. Tym razem masz dwa wiersze i widzisz kierunek. Zapisz, co się nie zgadza z budżetem i dlaczego. Drugi przegląd zamienia jednorazowe sprzątanie w nawyk."
+          "d": "Ten sam arkusz, ta sama godzina. Tym razem masz dwa wiersze i widzisz kierunek. Zapisz, co się nie zgadza z budżetem i dlaczego. Drugi przegląd zamienia jednorazowe sprzątanie w nawyk.",
+          "steps": ["Wpisz do arkusza pięć liczb za ostatni miesiąc", "Porównaj drugi wiersz z pierwszym i zaznacz kierunek każdej liczby", "Zestaw liczby z budżetem i wypisz, co się nie zgadza", "Dopisz przy każdej różnicy jej przyczynę"],
+          "tpl": "Drugi przegląd: [miesiąc]\nLiczba | Poprzedni miesiąc | Ten miesiąc | Budżet | Kierunek\nPrzychód | | | |\nKoszty | | | |\nZostaje | | | |\nNależności | | | |\nPoduszka w miesiącach | | | |\n\nCo się nie zgadza z budżetem i dlaczego:\n1. [liczba]: w budżecie [kwota], wyszło [kwota], bo [przyczyna]\n2. [liczba]: w budżecie [kwota], wyszło [kwota], bo [przyczyna]\n\nNastępny przegląd: [data]"
         },
         {
           "t": "Popraw budżet na kolejny kwartał",
@@ -356,11 +399,13 @@
         },
         {
           "t": "Ustal jeden cel finansowy na następny kwartał",
-          "d": "Na przykład poduszka na dwa miesiące albo zero faktur starszych niż 14 dni. Jedna liczba z datą. Wpisz ją jako główny cel w Planline."
+          "d": "Na przykład poduszka na dwa miesiące albo zero faktur starszych niż 14 dni. Jedna liczba z datą. Wpisz ją jako główny cel w Planline.",
+          "tpl": "Wzór celu: [jedna liczba] do [data].\n\nPrzykłady:\n1. Poduszka na 2 miesiące do [data].\n2. Zero faktur starszych niż 14 dni na koniec każdego miesiąca, do [data].\n3. Stałe koszty poniżej [kwota] zł miesięcznie do [data].\n\nMój cel na kolejny kwartał: [liczba] do [data].\nPierwszy krok w tym tygodniu: [jedna czynność]."
         },
         {
           "t": "Porównaj stan na dziś z kartką z tygodnia 1",
-          "d": "Te same cztery liczby, dwie daty. Zapisz, co się zmieniło i która zasada dała najwięcej. Zachowaj obie kartki."
+          "d": "Te same cztery liczby, dwie daty. Zapisz, co się zmieniło i która zasada dała najwięcej. Zachowaj obie kartki.",
+          "tpl": "Liczba | Tydzień 1, [data] | Dziś, [data] | Zmiana\nNa kontach | | |\nWinni mi klienci | | |\nMam do zapłacenia | | |\nŚrednio zostaje miesięcznie | | |\n\nCo się zmieniło: [dwa zdania]\nZasada, która dała najwięcej: [jedna]\nCo zostawiam bez zmian na kolejny kwartał: [lista]"
         }
       ]
     }
